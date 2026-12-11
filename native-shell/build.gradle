@@ -6,11 +6,12 @@ android {
         applicationId 'dev.k770.launcher'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '0.2.0-native'
+        versionCode 4
+        versionName '0.3.0-shell'
         testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    buildFeatures { aidl true }
     sourceSets {
         main {
             java.srcDir '../app/src/main/java'
@@ -22,5 +23,9 @@ android {
         }
     }
     buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
 }
 layout.buildDirectory = file('../../artifacts/android-launcher/native-shell')

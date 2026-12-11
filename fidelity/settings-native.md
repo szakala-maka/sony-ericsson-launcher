@@ -1,0 +1,165 @@
+# Native settings implementation
+
+`dev.k770.nativeui.settings.SonySettingsApp(SonyUi)` implements `SonyApp`, with
+`appId() == "settings"`. `supports(String)` identifies the exact entries below.
+It uses the common 240x320 original-font/theme `SonyUi.list`, `message` and
+`editor` primitives. Original leaf titles are resolved from the actual
+`sony/fs/tpa/preset/system/menu/menu.ml` labels and packed original resources;
+additional Android control/status labels describe adaptations explicitly.
+The existing five-tab menu and its tab geometry remain owned by the launcher.
+These are native Android implementations under the original visual shell, not
+recovered firmware implementations of the individual settings applications.
+
+## Native controls
+
+| Original entry ID | Operation and actual readback |
+| --- | --- |
+| `Settings_Sounds_RingVolume_Id` | Android ring stream volume, actual device min/max range; `getStreamVolume` after `setStreamVolume`. |
+| `SelectProfile_Id`, `Sound_SetSilentMode_Id` | Android normal/vibrate/silent ringer mode, read after setting. Original named profile definitions are not emulated. DND restrictions can require explicit access enrollment. |
+| `Settings_Sounds_SetRingSignal_Id` | Android ringtone catalog through `RingtoneManager`; normal Android API changes the default ringtone, including silent, and reads the default URI back. Requires Modify system settings. |
+| `Settings_Sounds_SetMessageAlert_Id` | Same catalog/readback for Android's default notification tone. Individual app/channel notification sounds can override this default. |
+| `Settings_Vibrator_Id` | Actual ring-vibration setting, haptic-feedback setting, and vibrate-only ringer mode. OEMs may ignore legacy ring-vibration policy. |
+| `Settings_KeySound_Id` | Android `sound_effects_enabled`, read after write; Android UI effects policy does not install firmware keypad audio. |
+| `Settings_Brightness_Id` | Native controls for brightness 1..255 and auto-brightness, with related screen timeout and global rotation options. Automatic/OEM brightness can override the stored level. |
+| `Settings_ScreenSaver_Id` | Android screen-off timeout 15 seconds..30 minutes. This adapts the original screensaver entry to Android sleep, without claiming to install the firmware screensaver. |
+| `Settings_AutoKeylock_Id`, `UIPhonelock_Id` | Real Keyguard configured/locked state and secure lock delay 0..30 minutes after screen off. Shizuku is required for the secure setting. Does not remove, configure or bypass credentials, and device policy may override the delay. |
+| `MenuItem_Clock_SetTime` | Sony numeric editor, strict HHMM in 24-hour time; changes system time through Shizuku after checking auto-time is off; verifies wall clock within 10 seconds. |
+| `MenuItem_Clock_SetDate` | Sony numeric editor, strict YYYYMMDD, 2000..2099; preserves current local time; same actual clock check. Invalid dates and DST gaps are rejected. |
+| `MenuItem_Clock_SetTimeZone` | Enumerates real Android/Java time-zone IDs; requires auto-zone off; Shizuku changes zone and verifies `persist.sys.timezone`. |
+| `MenuItem_Clock_Nitz` | Separate actual Android `auto_time` and `auto_time_zone` controls; original network-time UI adapted to Android's automatic-time policies. |
+| `Settings_SetLanguage_Id` | Android 13+ per-app locale via `LocaleManager`, read back after writing. Explicitly states that original firmware text remains in the bundled language. Does not pretend to change the global device language. |
+| `FlightMode_Id` | Android airplane-mode status/toggle, adapted from the original flight-mode settings entry. Requires Shizuku and a separate Sony confirmation. |
+| `MenuItem_Bt_Activation` | Real adapter state and Bluetooth on/off. Normal Android API before Android 13 where permitted; Shizuku otherwise. Nearby devices consent is explicit on Android 12+. |
+| `MenuItem_Bt_PhoneName` | Sony multi-tap editor and public Bluetooth adapter rename. Reports request acceptance and the immediately observed name separately because adapter changes can be asynchronous. |
+| `UINW_PS_PREF_SERVICE` | Actual default-subscription mobile-data status/toggle and network information. Shizuku toggle, explicit confirmation. No SIM-specific policy is invented. |
+| `InternetAccount`, `WAP_ProfileSettings` | Read-only count from the APN provider where permitted. Falls back to a fixed Shizuku query of APN IDs only. Permission denial, unreadable provider output and output limit are reported; no credentials or APN writes. |
+| `Settings_Status_Id` | Actual build/model/API/security patch, uptime, effective Android app locale, time zone and battery. Native links to Wi-Fi, mobile data, Bluetooth, airplane mode, global rotation, screen timeout and access setup. |
+| `Settings_Battery_Id` | Actual sticky battery broadcast: percentage, Android status/plug type, temperature and voltage. |
+
+The `Settings_Status_Id` Wi-Fi control uses public APIs on Android 8/9 and
+Shizuku on Android 10+. Global rotation exposes both auto-rotate and the stored
+0/90/180/270-degree user rotation. The original LCD keeps its portrait layout;
+Android and individual apps may override global rotation.
+
+## Native information and honest limitations
+
+These original IDs are handled as read-only information or explicit limitations:
+
+| Original entry IDs | Displayed behavior |
+| --- | --- |
+| `MenuItem_Clock_SetDST` | Current real zone and DST state; Android derives DST from its zone rules and has no separate supported DST switch. |
+| `Settings_InputLanguage_Id` | Actual Android default input-method component and explanation that the bundled Sony multi-tap groups are independent. |
+| `Settings_Sounds_IncreasingRingSignal_Id` | No supported Android public/shell equivalent; no synthetic saved switch. |
+| `MenuItem_Bt_Visibility`, `MenuItem_Bt_MyDevices`, `MenuItem_Bt_Connected`, `MenuItem_Bt_Handsfree` | Actual Bluetooth name/state, paired-device count and scan mode. No invented discovery/pairing/connected-device list. |
+| `MenuItem_Bt_Internet`, `MenuItem_Bt_Multilink` | Actual adapter state and explicit unsupported tethering/original power-policy explanation. |
+| `TechMode`, `UINW_NET_NEW_SEARCH`, `UINW_NET_SELECT_NET`, `UINW_NET_SEARCH_MODE`, `UINW_NET_PREFERRED_LIST`, `UINW_NET_SYSTEM_MODE_SWITCH`, `UINW_PS_SMS_PREF_BEARER`, `UINW_PS_CLOSE_CONNECTION`, `JavaSettings`, `Streaming_MediaPlayer` | Actual network transport/operator/SIM/data/airplane status, with an explicit explanation that original carrier selection, bearer preferences, closing other apps' connections and Java/streaming profiles are not implemented. |
+
+Unknown IDs return `false` from `open`; no unrelated apps or original call/SMS
+settings are swallowed by a broad prefix match. Total: 43 exact original IDs,
+plus the explicit launcher route `ShellSetup`.
+
+## Access and lifecycle
+
+`ShellSetup` is a native Access list. Only explicit user selection opens
+Android's required consent panels: Modify system settings and Do Not Disturb
+access. Nearby devices and phone-state access use runtime permission requests.
+No ordinary control opens `ACTION_SETTINGS`, Wi-Fi settings, Bluetooth settings,
+APN settings, date settings or language settings.
+
+Request codes: `7720` Nearby devices, `7721` special access activity result,
+`7722` Shizuku's own permission callback, `7723` phone state. The launcher must
+forward `activityResult`, `permissionResult`, resume/pause/destroy, and saved
+state to the active `SonyApp`. Opening a screen does not request permissions.
+
+Backend reads, provider queries, mutations and Shizuku Binder work run on
+dedicated single workers. Rendering and physical-key editor changes run on the
+UI thread. Logical LSK/SELECT activates, RSK/BACK goes back, and UP/DOWN
+navigates/scrolls. Raw Qin keycodes are owned by the launcher. Native result
+screens show actual readback or Android's error; radio changes additionally
+require a separate Yes/Back Sony confirmation and distinguish requested state
+from observed asynchronous adapter/modem state. All pending actions stop being
+interactive while their worker runs. Returning to a control refreshes it.
+Date/time and Bluetooth-name drafts survive saved-state recreation; writes and
+confirmation actions are never replayed on restore.
+
+## Privileged boundary
+
+Official Maven dependencies, verified against Maven Central metadata:
+
+```groovy
+implementation 'dev.rikka.shizuku:api:13.1.5'
+implementation 'dev.rikka.shizuku:provider:13.1.5'
+```
+
+The parent enables AIDL and AndroidX annotation support and registers the official
+`rikka.shizuku.ShizukuProvider` with `${applicationId}.shizuku`, exported/enabled,
+`multiprocess=false`, protected by `android.permission.INTERACT_ACROSS_USERS_FULL`.
+`SettingsUserService` is a Shizuku-loaded Binder class, not an exported Android
+Service. It needs no service manifest entry. There are no intent-supplied
+commands. The optional service uses non-daemon mode; destroy unregisters
+listeners and removes the user service. It requires Shizuku server API 12+;
+permission and service connection begin only after explicit Allow/Connect.
+
+`ISettingsService.aidl` uses explicit IDs for every method, including the
+Shizuku-required destroy transaction:
+
+| AIDL method | Explicit ID | Allowed operation |
+| --- | --- | --- |
+| `readValues()` | 0 | Read only the fixed settings allowlist. |
+| `writeSetting(name,value)` | 1 | Validate namespace, key and numeric range, write, then compare actual provider readback. |
+| `setRadio(radio,enabled)` | 2 | Only `wifi`, `bluetooth`, `data`, `airplane`; fixed Android service command/arguments. Returns actual provider state, which may lag. |
+| `setClock(epochMillis)` | 3 | Only 2000..2099, auto-time must already be off; fixed `cmd alarm set-time`; verify actual clock. |
+| `setTimeZone(zoneId)` | 4 | Only a real `TimeZone.getAvailableIDs()` member, auto-zone must already be off; fixed `cmd alarm set-timezone`; verify actual property. |
+| `apnCount()` | 5 | Fixed read-only `content://telephony/carriers` query projecting `_id`, count actual result rows or report denial/limit. |
+| `destroy()` | 16777114 | Exit only this dedicated user-service process, as specified by Shizuku. |
+
+The setting allowlist is `screen_brightness` (1..255),
+`screen_brightness_mode` (0/1), `screen_off_timeout` (15000..1800000),
+`accelerometer_rotation` (0/1), `user_rotation` (0..3),
+`sound_effects_enabled`, `haptic_feedback_enabled`, `vibrate_when_ringing`,
+`auto_time`, `auto_time_zone` (all 0/1), and
+`lock_screen_lock_after_timeout` (0..1800000). System/secure writes explicitly
+target Android's current user. Global radio/time state remains device-wide.
+
+Every command uses fixed absolute executables and argument arrays via
+`ProcessBuilder`; no `sh`, `su`, command interpolation, arbitrary executable,
+arbitrary provider URI or arbitrary setting namespace/key is accepted. Each
+subprocess has a four-second limit and an 8 KiB output limit. Output drains on
+a separate thread; truncation fails rather than producing a partial APN count.
+`readValues()` can require up to eleven bounded reads. Shizuku authorization is
+not treated as proof that an OEM permits a given operation. Root versus shell,
+carrier rules, device management and Android releases can reject individual
+controls, and those failures remain native messages.
+
+## Validation and remaining qualification
+
+Run without touching a device:
+
+```powershell
+python android-launcher/fidelity/settings-native-tests/verify_settings.py
+```
+
+Confirmed locally: all 43 original IDs exist in the actual asset; real AIDL
+generation succeeds against the installed API 35 framework; owned Java and the
+necessary actual Sony UI/resource dependencies compile with Java 8 source/target,
+API 35 and the existing official Shizuku 13.1.5 AARs. The standalone classpath
+omits optional AndroidX annotations, producing annotation/bootstrap warnings;
+the parent Gradle build owns the complete dependency graph. The host test passes
+2,276 assertions, including forbidden settings/commands, numeric boundary values,
+null/control/unicode/injection inputs, radio names, real zone IDs and clock limits.
+Temporary compile outputs are removed by the test script.
+
+No device actions, radio changes, permission requests, phone/SMS role changes,
+or actual privileged writes were performed during this work. APK integration,
+rendered-device UI, Qin physical input and real OEM/Shizuku operations require
+parent validation. A safe first device pass can inspect status/control pages
+without granting access or selecting mutation options; compile success is not
+device-operation proof.
+
+Official references consulted:
+
+- [Shizuku API guide and UserService lifecycle](https://github.com/RikkaApps/Shizuku-API/blob/master/README.md).
+- [Official Shizuku API source](https://github.com/RikkaApps/Shizuku-API/blob/master/api/src/main/java/rikka/shizuku/Shizuku.java).
+- [Official provider manifest example](https://github.com/RikkaApps/Shizuku-API/blob/master/demo/src/main/AndroidManifest.xml).
+- [Maven Central API metadata](https://repo.maven.apache.org/maven2/dev/rikka/shizuku/api/maven-metadata.xml).
+- [AOSP Android 12 alarm shell implementation](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-12.0.0_r1/apex/jobscheduler/service/java/com/android/server/alarm/AlarmManagerService.java), confirming `set-time` and `set-timezone` arguments. OEM command availability remains subject to device checks.

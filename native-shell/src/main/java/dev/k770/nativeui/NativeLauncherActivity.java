@@ -17,6 +17,10 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     public volatile NativeLauncherView originalView;
     private NativeNavigation nav;
     private NativeAndroidBridge bridge;
+    private SonyUi sonyUi;
+    private final List<SonyApp> sonyApps=new ArrayList<>();
+    private SonyApp activeApp;
+    private Intent pendingApplicationIntent;
     public NativeTabs tabs;
     private List<NativeAndroidBridge.App> allApps=Collections.emptyList(),shownApps=Collections.emptyList();
     private int appIndex,optionIndex;
@@ -40,7 +44,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             artwork=new NativeArtwork(context);chrome=new NativeChrome(context,artwork);
         }
     }
-    private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","Android settings","Map left softkey","Map right softkey","Key help"};
+    private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help"};
     private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options"};
 
     @Override public void onCreate(Bundle state){
@@ -75,24 +79,34 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 if(!optionMode.isEmpty())options=Arrays.asList("apps".equals(optionMode)?APP_OPTIONS:MAIN_OPTIONS);
             }
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
+            sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp);
+            for(String implementation:new String[]{"phone.SonyPhoneApp","messages.SonyMessagesApp","rss.SonyRssApp","imaging.SonyImagingApp","media.SonyMediaApp","codememo.SonyCodeMemoApp","organizer.SonyOrganizerApp","files.SonyFilesApp","settings.SonySettingsApp"}){
+                try{sonyApps.add((SonyApp)Class.forName("dev.k770.nativeui."+implementation).getConstructor(SonyUi.class).newInstance(sonyUi));}
+                catch(ReflectiveOperationException failure){android.util.Log.w("K770Native","Native application not built: "+implementation,failure);}
+            }
+            if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
             if(homeWhileLoading)home();
             pendingState=null;if(hasWindowFocus())view.start();
+            Intent applicationIntent=pendingApplicationIntent==null?getIntent():pendingApplicationIntent;pendingApplicationIntent=null;handleApplicationIntent(applicationIntent);
             List<KeyEvent> keys=new ArrayList<>(pendingKeys);pendingKeys.clear();for(KeyEvent key:keys)dispatchKeyEvent(key);
         }catch(IOException|IllegalArgumentException failure){throw new IllegalStateException("Original Sony native launcher resources failed validation",failure);}
     }
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
-    @Override protected void onResume(){super.onResume();immersive();if(originalView!=null)originalView.start();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
-    @Override protected void onPause(){if(originalView!=null)originalView.stop();super.onPause();}
+    @Override protected void onResume(){super.onResume();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
+    @Override protected void onPause(){if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
+    @Override protected void onDestroy(){for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
     @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();}
-    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(Intent.ACTION_MAIN.equals(intent.getAction()))home();}
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(nav==null){pendingApplicationIntent=intent;return;}if(!handleApplicationIntent(intent)&&Intent.ACTION_MAIN.equals(intent.getAction()))home();}
     @Override protected void onSaveInstanceState(Bundle out){
         if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
         out.putString("navigation",nav.saveState());out.putInt("app-index",appIndex);out.putString("filter",filter);out.putString("number",number);
         out.putBoolean("favourites-only",favouritesOnly);out.putString("options",optionMode);out.putInt("option-index",optionIndex);super.onSaveInstanceState(out);
         out.putString("help-text",helpText);out.putString("help-title",helpTitle);out.putInt("help-scroll",helpScroll);
+        if(activeApp!=null){out.putString("sony-app",activeApp.appId());out.putBundle("sony-state",activeApp.save());}
     }
-    @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);bridge.handleActivityResult(request,result,data);}
+    @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);for(SonyApp app:sonyApps)app.activityResult(request,result,data);bridge.handleActivityResult(request,result,data);}
+    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants){super.onRequestPermissionsResult(request,permissions,grants);for(SonyApp app:sonyApps)app.permissionResult(request,permissions,grants);redraw();}
     @Override public NativeNavigation navigation(){return nav;}
     @Override public List<NativeAndroidBridge.App> apps(){return shownApps;}
     @Override public int appSelection(){return appIndex;}
@@ -100,12 +114,14 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public List<String> options(){return options;}
     @Override public int optionSelection(){return optionIndex;}
     @Override public String number(){return number;}
+    @Override public SonyApp activeApp(){return activeApp;}
+    public List<SonyApp> nativeApplications(){return Collections.unmodifiableList(sonyApps);}
     @Override public String helpText(){return helpText;}
     @Override public String helpTitle(){return helpTitle;}
     @Override public int helpScroll(){return helpScroll;}
     private void redraw(){if(originalView!=null)originalView.invalidate();}
-    public void home(){options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();redraw();}
-    public void openApps(){options=null;optionMode="";number="";helpText="";nav.openApps();filter="";appIndex=0;refreshApps();redraw();}
+    public void home(){closeSonyApp();options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();redraw();}
+    public void openApps(){closeSonyApp();options=null;optionMode="";number="";helpText="";nav.openApps();filter="";appIndex=0;refreshApps();redraw();}
     public void refreshApps(){
         String component=appIndex>=0&&appIndex<shownApps.size()?shownApps.get(appIndex).componentId:null;
         allApps=bridge.apps();filterApps();
@@ -122,13 +138,17 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(c>='a'&&c<='z')n.append(c<='c'?'2':c<='f'?'3':c<='i'?'4':c<='l'?'5':c<='o'?'6':c<='s'?'7':c<='v'?'8':'9');else if(c>='0'&&c<='9')n.append(c);
     }return n.toString();}
     @Override public void left(){
+        if(options!=null){activateOption();return;}
+        if(activeApp!=null){featureKey(SonyApp.LSK,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
-        if(!number.isEmpty()){bridge.dial(number);return;}
+        if(!number.isEmpty()){dialInSony(number,true);return;}
         if(options!=null){activate();return;}
-        if(nav.screen()==NativeNavigation.Screen.HOME){bridge.open("Calls","");return;}
+        if(nav.screen()==NativeNavigation.Screen.HOME){openSonyApp("Calls",new Bundle());return;}
         activate();
     }
     @Override public void right(){
+        if(options!=null){options=null;optionMode="";redraw();return;}
+        if(activeApp!=null){featureKey(SonyApp.RSK,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
         if(!number.isEmpty()){clear();return;}
         if(options!=null){back();return;}
@@ -143,9 +163,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }else back();
     }
     @Override public void activate(){
+        if(options!=null){activateOption();return;}
+        if(activeApp!=null){featureKey(SonyApp.SELECT,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
         if(captureSoftkey!=0)return;
-        if(!number.isEmpty()){bridge.dial(number);return;}
+        if(!number.isEmpty()){dialInSony(number,true);return;}
         if(options!=null){activateOption();return;}
         if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty())shownApps.get(appIndex).launch();return;}
         NativeNavigation.Action action=nav.activate();
@@ -153,11 +175,13 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(action.kind==NativeNavigation.Kind.APPS)openApps();
         else if(action.kind==NativeNavigation.Kind.HANDOFF||action.kind==NativeNavigation.Kind.UNRESOLVED){
             if("Applications".equals(action.entryId)||"Games".equals(action.entryId))openApps();
-            else if(action.entryId!=null)bridge.open(action.entryId,action.internalHook);
+            else if(action.entryId!=null)openSonyApp(action.entryId,new Bundle());
         }
         redraw();
     }
     @Override public void back(){
+        if(options!=null){options=null;optionMode="";redraw();return;}
+        if(activeApp!=null){if(!featureKey(SonyApp.BACK,0,0))closeSonyApp();return;}
         if(captureSoftkey!=0){captureSoftkey=0;toast("Key mapping cancelled");}
         else if(!helpText.isEmpty())helpText="";
         else if(options!=null){options=null;optionMode="";}
@@ -165,7 +189,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter="";filterApps();}
         else if(!tabs.backToParent(nav))nav.back();redraw();
     }
-    private void clear(){if(!number.isEmpty())number=number.substring(0,number.length()-1);else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter=filter.substring(0,filter.length()-1);filterApps();}else back();redraw();}
+    private void clear(){if(activeApp!=null){featureKey(SonyApp.CLEAR,0,0);return;}if(!number.isEmpty())number=number.substring(0,number.length()-1);else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter=filter.substring(0,filter.length()-1);filterApps();}else back();redraw();}
     @Override public void touchEntry(int index){
         int count=options!=null?options.size():nav.screen()==NativeNavigation.Screen.APPS?shownApps.size():nav.entries().size();
         if(index<0||index>=count)return;
@@ -193,18 +217,57 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }else switch(selected){
             case 0:openApps();break;
             case 1:startAndroid(new Intent(Settings.ACTION_HOME_SETTINGS));break;
-            case 2:startAndroid(new Intent(Settings.ACTION_SETTINGS));break;
+            case 2:openSonyApp("ShellSetup",new Bundle());break;
             case 3:case 4:captureSoftkey=selected-2;toast("Press the physical "+(captureSoftkey==1?"left":"right")+" softkey. Back cancels.");break;
-            case 5:toast("D-pad moves; centre selects; Back returns. Menu opens Android apps/settings. F1/F2 or mapped keys are softkeys. Number keys dial at standby and select main-menu icons. Type to filter Android apps.");break;
+            case 5:toast("Qin: Menu = left softkey; Back = right softkey. Hold Back or Escape to go back. Hold Menu for launcher options. D-pad/centre select; Call/End control calls. Number keys dial or select main icons.");break;
         }
         redraw();
     }
     private void startAndroid(Intent intent){try{startActivity(intent);}catch(ActivityNotFoundException|SecurityException ex){toast("This Android settings screen is unavailable");}}
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
+    public void openSonyApp(String originalId,Bundle arguments){
+        if(originalId==null||sonyUi==null)return;
+        options=null;optionMode="";helpText="";
+        for(SonyApp app:sonyApps)if(app.open(originalId,arguments==null?new Bundle():arguments)){
+            if(activeApp!=null&&activeApp!=app)activeApp.pause();activeApp=app;number="";app.resume();
+            if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+            redraw();return;
+        }
+        helpTitle="";try{if(nav.selectedEntry()!=null)helpTitle=originalView.entryName(nav.selectedEntry());}catch(IOException ignored){}
+        if(helpTitle.isEmpty())helpTitle="Sony Ericsson";
+        helpText="This firmware application has not been implemented in this native build yet.";helpScroll=0;redraw();
+    }
+    private void closeSonyApp(){if(activeApp!=null){activeApp.pause();activeApp=null;}getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);redraw();}
+    private boolean featureKey(int key,int unicode,int repeat){if(activeApp==null)return false;boolean handled=activeApp.key(key,unicode,repeat);redraw();return handled;}
+    private void dialInSony(String value,boolean callKey){Bundle args=new Bundle();args.putString("number",value);openSonyApp("Dial",args);if(callKey&&activeApp!=null&&!value.isEmpty())featureKey(SonyApp.CALL,0,0);}
+    private boolean handleApplicationIntent(Intent intent){
+        if(intent==null)return false;
+        if("dev.k770.OPEN_APP".equals(intent.getAction())){
+            String id=intent.getStringExtra("entry_id");if(id==null||id.length()>128)return false;
+            Bundle raw=intent.getBundleExtra("arguments"),args=new Bundle();
+            if(raw!=null){
+                for(String key:new String[]{"message_id","thread_id"})if(raw.containsKey(key))args.putLong(key,raw.getLong(key));
+                for(String key:new String[]{"number","address","body"}){String value=raw.getString(key);if(value!=null)args.putString(key,value.substring(0,Math.min(value.length(),"body".equals(key)?10000:256)));}
+            }
+            openSonyApp(id,args);return true;
+        }
+        if(Intent.ACTION_SENDTO.equals(intent.getAction())&&intent.getData()!=null){
+            String scheme=intent.getData().getScheme();if(!Arrays.asList("sms","smsto","mms","mmsto").contains(scheme))return false;
+            openSonyApp("Msg_WriteNew",dev.k770.nativeui.messages.MessagesContract.composeArguments(intent));return true;
+        }return false;
+    }
     private static boolean reserved(int key){return key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_HOME||key==KeyEvent.KEYCODE_POWER||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_CALL||key==KeyEvent.KEYCODE_MENU||key>=KeyEvent.KEYCODE_0&&key<=KeyEvent.KEYCODE_9||key>=KeyEvent.KEYCODE_DPAD_UP&&key<=KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_DEL||key==KeyEvent.KEYCODE_STAR||key==KeyEvent.KEYCODE_POUND;}
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
         if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
+        // Qin F22's physical softkeys report Android MENU and BACK. Act on
+        // release so a held key cannot first send/dial and then navigate.
+        if(captureSoftkey==0&&(code==KeyEvent.KEYCODE_MENU||code==KeyEvent.KEYCODE_BACK)){
+            if(event.getAction()==KeyEvent.ACTION_UP){boolean held=event.getEventTime()-event.getDownTime()>=650;
+                if(code==KeyEvent.KEYCODE_MENU){if(held)showOptions(nav.screen()==NativeNavigation.Screen.APPS);else left();}
+                else if(held)back();else right();
+            }return true;
+        }
         if(event.getAction()==KeyEvent.ACTION_UP){
             if(handled(code,event))return true;return super.dispatchKeyEvent(event);
         }
@@ -216,18 +279,18 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(code==other){toast("That key is already assigned to the other softkey");return true;}
             prefs.edit().putInt(captureSoftkey==1?"left-key":"right-key",code).apply();captureSoftkey=0;toast("Physical softkey saved");return true;
         }
-        if(code==KeyEvent.KEYCODE_BACK){back();return true;}
-        if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}
-        if(code==KeyEvent.KEYCODE_CALL){bridge.dial(number);return true;}
-        if(code==KeyEvent.KEYCODE_MENU){if(event.getRepeatCount()==0)showOptions(nav.screen()==NativeNavigation.Screen.APPS);return true;}
+        if(code==KeyEvent.KEYCODE_ESCAPE){back();return true;}
+        if(code==KeyEvent.KEYCODE_ENDCALL){if(!featureKey(SonyApp.END,0,event.getRepeatCount()))home();return true;}
+        if(code==KeyEvent.KEYCODE_CALL){if(!featureKey(SonyApp.CALL,0,event.getRepeatCount()))dialInSony(number,!number.isEmpty());return true;}
         if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)){if(event.getRepeatCount()==0)left();return true;}
         if(code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){if(event.getRepeatCount()==0)right();return true;}
         if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){clear();return true;}
         if(code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER){if(event.getRepeatCount()==0)activate();return true;}
         if(code>=KeyEvent.KEYCODE_DPAD_UP&&code<=KeyEvent.KEYCODE_DPAD_RIGHT){
+            if(activeApp!=null&&options==null){featureKey(code==KeyEvent.KEYCODE_DPAD_UP?SonyApp.UP:code==KeyEvent.KEYCODE_DPAD_DOWN?SonyApp.DOWN:code==KeyEvent.KEYCODE_DPAD_LEFT?SonyApp.LEFT:SonyApp.RIGHT,0,event.getRepeatCount());return true;}
             if(nav.screen()==NativeNavigation.Screen.HOME&&options==null&&number.isEmpty()){
-                if(code==KeyEvent.KEYCODE_DPAD_RIGHT)openApps();else if(code==KeyEvent.KEYCODE_DPAD_LEFT)bridge.open("Msg_Inbox","");
-                else if(code==KeyEvent.KEYCODE_DPAD_DOWN)bridge.open("Phonebook","");else showOptions(false);
+                if(code==KeyEvent.KEYCODE_DPAD_RIGHT)openApps();else if(code==KeyEvent.KEYCODE_DPAD_LEFT)openSonyApp("Msg_Inbox",new Bundle());
+                else if(code==KeyEvent.KEYCODE_DPAD_DOWN)openSonyApp("Phonebook",new Bundle());else showOptions(false);
             }else{
                 if(options==null&&number.isEmpty()&&helpText.isEmpty()&&(code==KeyEvent.KEYCODE_DPAD_LEFT||code==KeyEvent.KEYCODE_DPAD_RIGHT)
                         &&tabs.switchTab(nav,code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1)){redraw();return true;}
@@ -237,6 +300,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         char ch=(char)event.getUnicodeChar();
         if(code==KeyEvent.KEYCODE_STAR)ch='*';else if(code==KeyEvent.KEYCODE_POUND)ch='#';
+        if(activeApp!=null&&options==null){if(ch>=32)featureKey(code,ch,event.getRepeatCount());return true;}
         if(options==null&&nav.screen()==NativeNavigation.Screen.MAIN&&("123456789*0#".indexOf(ch)>=0&&ch!=0)){
             int index=ch>='1'&&ch<='9'?ch-'1':ch=='*'?9:ch=='0'?10:11;nav.selectIndex(index);if(event.getRepeatCount()==0)activate();redraw();return true;
         }
@@ -248,7 +312,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         return super.dispatchKeyEvent(event);
     }
-    private boolean handled(int code,KeyEvent event){return reserved(code)||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)||code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_NUMPAD_ENTER||nav.screen()==NativeNavigation.Screen.APPS&&event.getUnicodeChar()>=32;}
+    private boolean handled(int code,KeyEvent event){return reserved(code)||code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)||code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_NUMPAD_ENTER||nav.screen()==NativeNavigation.Screen.APPS&&event.getUnicodeChar()>=32;}
     public void touchTab(int index){if(!tabs.isTabPage(nav))return;nav.back();if(index>=0&&index<nav.entries().size())nav.selectIndex(index);tabs.enter(nav);redraw();}
-    @Override public void onBackPressed(){back();}
+    @Override public void onBackPressed(){right();}
 }

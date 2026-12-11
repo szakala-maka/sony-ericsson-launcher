@@ -21,6 +21,7 @@ public final class NativeLauncherView extends View {
         List<String> options();
         int optionSelection();
         String number();
+        SonyApp activeApp();
         String helpText();String helpTitle();int helpScroll();
         void left(); void right(); void activate(); void back();
         void touchEntry(int index);
@@ -74,17 +75,18 @@ public final class NativeLauncherView extends View {
         long now=frozenTime>=0?frozenTime:System.currentTimeMillis();
         long elapsed=frozenAnimation>=0?frozenAnimation:SystemClock.uptimeMillis()-started;
         NativeNavigation nav=host.navigation();
-        boolean standby=nav.screen()==NativeNavigation.Screen.HOME&&host.options()==null&&host.number().isEmpty();
+        boolean standby=host.activeApp()==null&&nav.screen()==NativeNavigation.Screen.HOME&&host.options()==null&&host.number().isEmpty();
         renderError=null;
         try{
             lcd.drawColor(Color.BLACK,PorterDuff.Mode.SRC);
-            if(nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
+            if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
                 lcd.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);
             else artwork.drawBackground(lcd,standby,elapsed);
             chrome.drawStatus(lcd,standby,now);
-            if(!host.helpText().isEmpty())drawHelp();
+            if(host.options()!=null)drawOptions();
+            else if(host.activeApp()!=null){int appClip=lcd.save();lcd.clipRect(0,28,240,320);host.activeApp().draw(lcd);lcd.restoreToCount(appClip);}
+            else if(!host.helpText().isEmpty())drawHelp();
             else if(!host.number().isEmpty())drawNumber();
-            else if(host.options()!=null)drawOptions();
             else switch(nav.screen()){
                 case HOME:drawHome(now);break;
                 case MAIN:drawMain();break;
@@ -223,6 +225,7 @@ public final class NativeLauncherView extends View {
         if(scale<=0)return true;float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
         if(x<0||x>=240||y<0||y>=320)return true;
         if(y>=290){if(x<120)host.left();else host.right();}
+        else if(host.activeApp()!=null)host.activate();
         else if(host instanceof NativeLauncherActivity&&host.options()==null&&host.helpText().isEmpty()&&((NativeLauncherActivity)host).tabs.isTabPage(host.navigation())){
             NativeLauncherActivity activity=(NativeLauncherActivity)host;
             if(y>=28&&y<68)activity.touchTab(Math.min(4,(int)x/48));

@@ -1,0 +1,216 @@
+package dev.k770.nativeui.media;
+
+import android.app.*;
+import android.content.*;
+import android.content.pm.ServiceInfo;
+import android.media.*;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.*;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/** Local audio engine. MediaPlayer and all source IO live on one HandlerThread. */
+public final class SonyPlaybackService extends Service {
+    public static final String PLAY="dev.k770.media.PLAY",PAUSE="dev.k770.media.PAUSE",TOGGLE="dev.k770.media.TOGGLE",
+        NEXT="dev.k770.media.NEXT",PREVIOUS="dev.k770.media.PREVIOUS",STOP="dev.k770.media.STOP";
+    private static final String CHANNEL="sony_music";
+    private static final String QUEUE="dev.k770.media.QUEUE";
+    private static final int NOTICE=770;
+    private static volatile SonyPlaybackService active;
+    public static final class State {
+        public final MediaItem item;
+        public final boolean playing,preparing,shuffle;
+        public final int repeat,position,duration;
+        public final String error;
+        State(MediaItem item,boolean playing,boolean preparing,boolean shuffle,int repeat,int position,int duration,String error){
+            this.item=item;this.playing=playing;this.preparing=preparing;this.shuffle=shuffle;this.repeat=repeat;this.position=position;this.duration=duration;this.error=error;
+        }
+    }
+    private volatile State state=new State(null,false,false,false,0,0,0,"");
+    private HandlerThread thread;
+    private Handler worker;
+    private final LocalBinder binder=new LocalBinder();
+    private final PlaybackOrder order=new PlaybackOrder();
+    private List<MediaItem> queue=Collections.emptyList();
+    private MediaPlayer player;
+    private MediaSession session;
+    private AudioManager audio;
+    private AudioFocusRequest focus;
+    private boolean hasFocus,preparing,wantPlay,resumeAfterFocus,ducked,ready;
+    private volatile boolean foreground;
+    private String error="";
+    private final AudioAttributes attributes=new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
+    private final BroadcastReceiver noisy=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){worker.post(()->pauseInternal(true));}};
+    public final class LocalBinder extends Binder {
+        public State state(){return state;}
+        public void queue(List<MediaItem> rows,int index){
+            List<MediaItem> copy=Collections.unmodifiableList(new ArrayList<>(rows));
+            if(copy.isEmpty())return;
+            startPlaybackService(QUEUE);
+            worker.post(()->{queue=copy;order.reset(copy.size(),index);loadCurrent();});
+        }
+        public void command(String action){startPlaybackService(action);}
+        public void seek(int delta){worker.post(()->seekInternal((long)state.position+delta));}
+        public void shuffle(){worker.post(()->{order.toggleShuffle();publish(true);});}
+        public void repeat(){worker.post(()->{order.cycleRepeat();publish(true);});}
+    }
+    private void startPlaybackService(String action){
+        Intent intent=new Intent(this,SonyPlaybackService.class).setAction(action);
+        // All UI and notification requests are explicit user actions. No cold auto-play.
+        if(QUEUE.equals(action)||PLAY.equals(action)||TOGGLE.equals(action)||NEXT.equals(action)||PREVIOUS.equals(action))startForegroundService(intent);
+        else startService(intent);
+    }
+    @Override public void onCreate(){
+        super.onCreate();thread=new HandlerThread("Sony audio");thread.start();worker=new Handler(thread.getLooper());
+        audio=(AudioManager)getSystemService(AUDIO_SERVICE);
+        focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
+            .setOnAudioFocusChangeListener(this::focusChanged,worker).setWillPauseWhenDucked(false).build();
+        session=new MediaSession(this,"Sony music");
+        session.setFlags(MediaSession.FLAG_HANDLES_MEDIA_BUTTONS|MediaSession.FLAG_HANDLES_TRANSPORT_CONTROLS);
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this,0,new Intent(Intent.ACTION_MEDIA_BUTTON).setComponent(new ComponentName(this,SonyMediaButtonReceiver.class)),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));
+        session.setCallback(new MediaSession.Callback(){
+            @Override public void onPlay(){startPlaybackService(PLAY);}
+            @Override public void onPause(){pauseInternal(true);}
+            @Override public void onStop(){stopInternal();}
+            @Override public void onSkipToNext(){startPlaybackService(NEXT);}
+            @Override public void onSkipToPrevious(){startPlaybackService(PREVIOUS);}
+            @Override public void onSeekTo(long position){seekInternal(position);}
+            @Override public boolean onMediaButtonEvent(Intent intent){KeyEvent key=intent.getParcelableExtra(Intent.EXTRA_KEY_EVENT);return handleButton(key);}
+        },worker);
+        session.setActive(true);active=this;
+        NotificationManager manager=getSystemService(NotificationManager.class);
+        manager.createNotificationChannel(new NotificationChannel(CHANNEL,"Sony music playback",NotificationManager.IMPORTANCE_LOW));
+        IntentFilter filter=new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
+        if(Build.VERSION.SDK_INT>=33)registerReceiver(noisy,filter,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(noisy,filter);
+    }
+    @Override public IBinder onBind(Intent intent){return binder;}
+    @Override public int onStartCommand(Intent intent,int flags,int id){
+        String action=intent==null?null:intent.getAction();
+        if(action==null){stopSelf();return START_NOT_STICKY;}
+        if(QUEUE.equals(action)||PLAY.equals(action)||TOGGLE.equals(action)||NEXT.equals(action)||PREVIOUS.equals(action)){
+            try{promote();}catch(RuntimeException failure){worker.post(()->{error="Playback service unavailable: "+failure.getClass().getSimpleName();pauseInternal(true);});stopSelf();return START_NOT_STICKY;}
+        }
+        worker.post(()->commandInternal(action));return START_NOT_STICKY;
+    }
+    private void promote(){
+        if(Build.VERSION.SDK_INT>=29)startForeground(NOTICE,notification(),ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        else startForeground(NOTICE,notification());foreground=true;
+    }
+    private PendingIntent action(String action,int request){
+        Intent intent=new Intent(this,SonyPlaybackService.class).setAction(action);
+        return PendingIntent.getForegroundService(this,request,intent,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+    private Notification notification(){
+        State snapshot=state;
+        Notification.Builder builder=new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_media_play)
+            .setContentTitle(snapshot.item==null?"Music player":snapshot.item.title)
+            .setContentText(!snapshot.error.isEmpty()?snapshot.error:snapshot.item==null?"Preparing playback":snapshot.item.artist)
+            .setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(snapshot.playing||snapshot.preparing)
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_previous,"Previous",action(PREVIOUS,1)).build())
+            .addAction(new Notification.Action.Builder(snapshot.playing?android.R.drawable.ic_media_pause:android.R.drawable.ic_media_play,snapshot.playing?"Pause":"Play",action(TOGGLE,2)).build())
+            .addAction(new Notification.Action.Builder(android.R.drawable.ic_media_next,"Next",action(NEXT,3)).build())
+            .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0,1,2));
+        Intent open=getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if(open!=null)builder.setContentIntent(PendingIntent.getActivity(this,4,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT));
+        return builder.build();
+    }
+    private MediaItem current(){return order.current()<0||order.current()>=queue.size()?null:queue.get(order.current());}
+    private void commandInternal(String action){
+        if(PAUSE.equals(action))pauseInternal(true);
+        else if(STOP.equals(action))stopInternal();
+        else if(TOGGLE.equals(action)){if(wantPlay)pauseInternal(true);else playInternal();}
+        else if(PLAY.equals(action))playInternal();
+        else if(NEXT.equals(action)){if(order.next(false)>=0)loadCurrent();else idle();}
+        else if(PREVIOUS.equals(action)){if(ready&&state.position>3000)seekInternal(0);else if(order.previous()>=0)loadCurrent();else idle();}
+    }
+    private void releasePlayer(){
+        worker.removeCallbacks(tick);if(player!=null){player.release();player=null;}preparing=false;ready=false;
+    }
+    private void loadCurrent(){
+        worker.removeCallbacks(expire);releasePlayer();error="";MediaItem item=current();if(item==null){idle();return;}
+        wantPlay=true;resumeAfterFocus=false;
+        player=new MediaPlayer();player.setAudioAttributes(attributes);player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);if(ducked)player.setVolume(.2f,.2f);preparing=true;
+        player.setOnPreparedListener(value->{if(value!=player)return;preparing=false;ready=true;if(wantPlay)playInternal();else publish(true);});
+        player.setOnCompletionListener(value->{if(value!=player)return;if(order.next(true)>=0)loadCurrent();else{wantPlay=false;seekInternal(0);pauseInternal(true);}});
+        player.setOnErrorListener((value,what,extra)->{if(value==player)failed("Cannot play this recording ("+what+"/"+extra+")");return true;});
+        publish(true);
+        try{player.setDataSource(this,item.uri);player.prepareAsync();}catch(Exception unavailable){failed("Cannot open audio: "+unavailable.getClass().getSimpleName());}
+    }
+    private boolean acquireFocus(){
+        if(hasFocus)return true;
+        hasFocus=audio!=null&&audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+        return hasFocus;
+    }
+    private void playInternal(){
+        worker.removeCallbacks(expire);
+        if(current()==null){idle();return;}
+        wantPlay=true;resumeAfterFocus=false;
+        if(player==null){loadCurrent();return;}
+        if(preparing){publish(true);return;}
+        if(!ready)return;
+        if(!foreground){try{promote();}catch(RuntimeException failure){failed("Playback service unavailable");return;}}
+        if(!acquireFocus()){error="Audio is in use by another app";pauseInternal(true);return;}
+        try{error="";player.start();worker.removeCallbacks(tick);worker.post(tick);publish(true);}catch(RuntimeException failure){failed("Audio playback failed");}
+    }
+    private void pauseInternal(boolean abandon){
+        if(current()==null&&error.isEmpty()){wantPlay=false;idle();return;}
+        wantPlay=false;if(abandon)resumeAfterFocus=false;
+        if(player!=null&&ready)try{if(player.isPlaying())player.pause();}catch(RuntimeException ignored){}
+        worker.removeCallbacks(tick);
+        if(abandon){if(audio!=null)audio.abandonAudioFocusRequest(focus);hasFocus=false;}
+        if(ducked&&player!=null){try{player.setVolume(1f,1f);}catch(RuntimeException ignored){}ducked=false;}
+        publish(true);
+        if(abandon){worker.removeCallbacks(expire);worker.postDelayed(expire,10*60*1000);}
+    }
+    private void focusChanged(int change){
+        if(change==AudioManager.AUDIOFOCUS_GAIN){hasFocus=true;if(ducked&&player!=null){player.setVolume(1f,1f);ducked=false;}if(resumeAfterFocus)playInternal();}
+        else if(change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK){if(player!=null&&ready){player.setVolume(.2f,.2f);ducked=true;}}
+        else if(change==AudioManager.AUDIOFOCUS_LOSS_TRANSIENT){boolean resume=wantPlay;hasFocus=false;pauseInternal(false);resumeAfterFocus=resume;}
+        else if(change==AudioManager.AUDIOFOCUS_LOSS){hasFocus=false;pauseInternal(true);}
+    }
+    private void seekInternal(long position){
+        if(player!=null&&ready)try{player.seekTo(Math.max(0,Math.min(position,player.getDuration())),MediaPlayer.SEEK_CLOSEST);}catch(RuntimeException ignored){}
+        publish(false);
+    }
+    private void failed(String reason){error=reason;releasePlayer();pauseInternal(true);}
+    private void stopInternal(){worker.removeCallbacks(expire);releasePlayer();wantPlay=false;pauseInternal(true);worker.removeCallbacks(expire);idle();}
+    private void idle(){if(foreground){stopForeground(STOP_FOREGROUND_REMOVE);foreground=false;}getSystemService(NotificationManager.class).cancel(NOTICE);stopSelf();}
+    private final Runnable expire=()->{if(!wantPlay&&!preparing){releasePlayer();idle();}};
+    private final Runnable tick=new Runnable(){@Override public void run(){publish(false);if(wantPlay&&ready)worker.postDelayed(this,1000);}};
+    private void publish(boolean notify){
+        int position=0,duration=0;boolean playing=false;
+        if(player!=null&&ready)try{position=player.getCurrentPosition();duration=player.getDuration();playing=player.isPlaying();}catch(RuntimeException ignored){}
+        MediaItem item=current();state=new State(item,playing,preparing,order.shuffle(),order.repeat(),position,duration,error);
+        int playback=!error.isEmpty()?PlaybackState.STATE_ERROR:preparing?PlaybackState.STATE_BUFFERING:playing?PlaybackState.STATE_PLAYING:item==null?PlaybackState.STATE_NONE:PlaybackState.STATE_PAUSED;
+        PlaybackState.Builder builder=new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_STOP)
+            .setState(playback,position,playing?1f:0f,SystemClock.elapsedRealtime());
+        if(!error.isEmpty())builder.setErrorMessage(error);session.setPlaybackState(builder.build());
+        if(notify){
+            if(item!=null)session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,item.title).putString(MediaMetadata.METADATA_KEY_ARTIST,item.artist).putString(MediaMetadata.METADATA_KEY_ALBUM,item.album).putLong(MediaMetadata.METADATA_KEY_DURATION,duration>0?duration:item.duration).build());
+            getSystemService(NotificationManager.class).notify(NOTICE,notification());
+        }
+    }
+    private boolean handleButton(KeyEvent key){
+        if(key==null)return false;
+        String action;
+        switch(key.getKeyCode()){
+            case KeyEvent.KEYCODE_HEADSETHOOK:case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:action=TOGGLE;break;
+            case KeyEvent.KEYCODE_MEDIA_PLAY:action=PLAY;break;
+            case KeyEvent.KEYCODE_MEDIA_PAUSE:action=PAUSE;break;
+            case KeyEvent.KEYCODE_MEDIA_NEXT:action=NEXT;break;
+            case KeyEvent.KEYCODE_MEDIA_PREVIOUS:action=PREVIOUS;break;
+            case KeyEvent.KEYCODE_MEDIA_STOP:action=STOP;break;
+            default:return false;
+        }
+        if(key.getAction()==KeyEvent.ACTION_DOWN&&key.getRepeatCount()==0)startPlaybackService(action);return true;
+    }
+    static void mediaButton(KeyEvent key){SonyPlaybackService service=active;if(service!=null)service.worker.post(()->service.handleButton(key));}
+    @Override public void onDestroy(){
+        active=null;try{unregisterReceiver(noisy);}catch(IllegalArgumentException ignored){}
+        worker.post(()->{releasePlayer();if(audio!=null)audio.abandonAudioFocusRequest(focus);session.setActive(false);session.release();thread.quitSafely();});
+        super.onDestroy();
+    }
+}

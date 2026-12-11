@@ -2,11 +2,81 @@
 
 This covers the native original-resource application in `native-shell`. The old widget/artwork prototype is historical and its tests do not establish original fidelity.
 
+## Native application integration, 2026-12-12
+
+The current working source adds native phone, SMS, imaging/browser, media,
+organizer, scoped files, settings/Shizuku, Code memo and RSS applications. Qin short
+Menu maps to LSK and short Back to RSK; hold Menu opens launcher options and
+hold Back navigates back. Actions occur on release to protect held Send/Call.
+The public v0.2.0 preview predates these changes.
+
+The saved integrated shell runner passed **1,589 checks, zero failing groups**
+on the disposable API26 AVD before phone/SMS role enrollment. It intercepts
+outgoing activities and checks denied-permission surfaces, original resource
+rendering, editor/key behavior, routes and recreation. It does not test real
+application functions; it must not be rerun on a configured personal phone by
+revoking roles or permissions to meet its fixture assumptions.
+
+Separate direct tests on the same isolated virtual modem enrolled the default
+phone and SMS roles through Android consent. Native InCallService/CallActivity
+handled incoming ring, answer, hold/retrieve and End; native outgoing dialing
+reached the virtual modem and disconnected. Inbound injected SMS appeared unread
+in the native inbox and opened with its exact body and Read state. No external
+call or carrier message was placed.
+
+The first outbound SMS exposed a bug: reading BroadcastReceiver.getResultCode()
+after goAsync() loses the broadcast result and produced a false failure (0).
+The receiver now captures the result before detaching. Native composer Send
+then produced a successful virtual-modem callback, and native Sent messages
+showed the exact fixture body with **Sent; delivery unconfirmed**. Carrier
+delivery remains unproved. A dedicated callback-only instrumentation test also
+checks real PendingIntent multipart aggregation and provider state without
+dispatching any modem message. Its initial cleanup URI failure was a test
+fixture issue. Final rerun passed **9 checks**, including deletion of only the
+synthetic fixture and tracking, with `INSTRUMENTATION_CODE: -1`.
+
+Code memo passed **70 device checks** using the real AndroidKeyStore wrapper
+and isolated ciphertext paths: create/unlock/save/passcode change, corruption
+preservation, atomic-write failure, native lifecycle locking, stale-worker
+cancellation and host entry/exit screenshot protection. Existing vault files
+were untouched; the fixed app keystore alias was retained. Full Activity
+recreation of the restored host's screenshot flag and exact visual fidelity
+remain untested.
+
+Native RSS was exercised through physical keys against a loopback-only feed:
+subscription save, explicit refresh, two exact articles, read markers, cached
+reading after process restart with server stopped, failed-refresh cache
+preservation, Delete No and Delete Yes. The own-browser article link exposed
+a missing WebView provider on this AVD. Browser startup now shows a usable
+native unavailable screen; that screen and Back return passed on-device.
+Web page rendering was not tested because the provider is absent. Test feed,
+server and ADB reverse were cleaned up. Host RSS tests passed62 checks.
+
+Final app/test APK assembly, lint(**0 errors/32 warnings**) and v2 signature
+verification passed. Final original-resource runner passed **408 checks**.
+Local development APK SHA256:
+`075aefa2f353bc8864412b4ec2ac620e600706cd95d453cbc8854baee99226c7`.
+This build is the candidate for `v0.3.0-shell-preview`; the older
+`v0.2.0-native-preview` predates the native application integration.
+
+Official Shizuku manager 13.6.0 with API/provider13.1.5 was enrolled explicitly.
+The native settings service ran as shell UID; brightness changed from102 to13,
+actual system readback was13, and restoration requested102. Radio/time/APN
+mutations, root access and OEM compatibility are not established by this test.
+
+Receipts: `artifacts/android-launcher/device/sony-shell-02.txt`,
+`sony-native-services.json`, `sony-sms-status-regression-final.txt`,
+`sony-codememo-01.txt`, native RSS/SMS PNGs,
+and `artifacts/android-launcher/shizuku-device-test/verification.json`.
+Phone audio/DTMF sound, locked-screen behavior, real carrier services, actual
+Qin controls, complete app command coverage and original pixel fidelity remain
+open. See the [application census](../fidelity/app-scope/README.md).
+
 ## Local build
 
 JDK17.0.21, installed Gradle9.5.0, AGP9.3.1 and SDK35. `Build-Launcher.ps1` builds only `native-shell`: debug APK, instrumentation APK and lint. No runtime libraries, native libraries, executable firmware or GitHub Actions.
 
-Integrated build/lint passed; latest final-build status and release hash are recorded in the release notes. Lint reports zero errors and20 warnings (compatibility API constant fallback, target API, localization and development component warnings). The APK is debug signed for public development distribution.
+The earlier resource preview had zero lint errors and20 warnings. Current native application-shell build/lint status and local APK hash are recorded above. The APK is debug signed for development distribution.
 
 ## API26 Android emulator
 

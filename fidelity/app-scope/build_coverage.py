@@ -1,0 +1,518 @@
+"""Bounded, source-only native application census. Python 3.12 stdlib; no builds/devices.
+
+Run with --project-root <root>, optionally --check (read-only reproducibility).
+Writes exclusively beside this script. Rules below are explicit reviewed judgments,
+not a claim that regexes or a menu declaration establish working application code.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+BASE = "android-launcher/native-shell/src/main/"
+JAVA = BASE + "java/dev/k770/nativeui/"
+MENU = BASE + "assets/sony/fs/tpa/preset/system/menu/menu.ml"
+REGISTRY = "research/offline-feature-inventory/registry.json"
+OUT = "android-launcher/fidelity/app-scope"
+MAX_FILE = 8 * 1024 * 1024
+MAX_TOTAL = 32 * 1024 * 1024
+MAX_FILES = 180
+NATIVE = "native_functional_backend_implemented"
+MENU_ONLY = "original_menu_only"
+UNAVAILABLE = "explicit_unavailable_or_unsupported"
+REDIRECT = "external_android_redirect"
+UNKNOWN = "unverified"
+CATEGORIES = [NATIVE, MENU_ONLY, UNAVAILABLE, REDIRECT, UNKNOWN]
+
+
+class Audit:
+    def __init__(self, root):
+        self.root = root.resolve(strict=True)
+        self.pins = {}
+        self.cache = {}
+
+    def path(self, rel):
+        p = self.root / rel
+        if not p.resolve().is_relative_to(self.root):
+            raise ValueError(f"Outside project: {rel}")
+        return p
+
+    def read(self, rel):
+        if rel not in self.cache:
+            if self.path(rel).stat().st_size > MAX_FILE:
+                raise ValueError(f"File bound exceeded before read: {rel}")
+            data = self.path(rel).read_bytes()
+            if len(data) > MAX_FILE:
+                raise ValueError(f"File bound exceeded: {rel}")
+            self.pins[rel] = {"path": rel, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            if len(self.pins) > MAX_FILES or sum(p["bytes"] for p in self.pins.values()) > MAX_TOTAL:
+                raise ValueError("Input census bounds exceeded")
+            self.cache[rel] = data.decode("utf-8-sig")
+        return self.cache[rel]
+
+    def evidence(self, rel, needle=None):
+        text = self.read(rel)
+        if needle is None:
+            return {"path": rel}
+        if needle not in text:
+            raise ValueError(f"Reviewed source anchor missing: {rel}: {needle}")
+        return {"path": rel, "line": text[:text.index(needle)].count("\n") + 1, "anchor": needle}
+
+
+def build(a):
+    registry = json.loads(a.read(REGISTRY))
+    menu_text = a.read(MENU)
+    original = "research/offline-feature-inventory/menu-00.xml"
+    a.read(original)
+    if a.pins[MENU]["sha256"] != a.pins[original]["sha256"]:
+        raise ValueError("Bundled actual menu differs from original inventory bytes")
+    if a.pins[MENU]["sha256"] != registry["original_menu_source"]["sha256"]:
+        raise ValueError("Original menu provenance hash mismatch")
+    if "<!DOCTYPE" in menu_text.upper() or "<!ENTITY" in menu_text.upper():
+        raise ValueError("External XML declarations refused")
+    root = ET.fromstring(menu_text)
+    if sum(1 for _ in root.iter()) > 5000:
+        raise ValueError("XML node bound exceeded")
+    host = a.read(JAVA + "NativeLauncherActivity.java")
+    order_match = re.search(r'for\(String implementation:new String\[\]\{([^}]+)\}', host)
+    if not order_match:
+        raise ValueError("Host module-registration form changed; review routing")
+    order = re.findall(r'"([^"]+)"', order_match[1])
+    expected_order = ["phone.SonyPhoneApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp",
+                      "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "settings.SonySettingsApp"]
+    if order != expected_order:
+        raise ValueError("Module precedence changed; review exact-ID ownership")
+    for rel in sorted(a.path(JAVA).rglob("*.java")):
+        a.read(rel.relative_to(a.root).as_posix())
+    for name in ["phone", "messages", "settings", "media", "organizer", "files", "imaging", "codememo", "rss"]:
+        a.read(f"android-launcher/fidelity/{name}-native.md")
+    for rel in [BASE + "AndroidManifest.xml", "docs/k770-offline-functions.md",
+                "docs/k770-offline-feature-inventory.md", "research/offline-feature-inventory/static-app-resources.json",
+                "research/offline-feature-inventory/photomate.json", "research/offline-feature-inventory/game-java.json",
+                "android-launcher/fidelity/shell-device-tests.md", "android-launcher/docs/native-validation.md"]:
+        a.read(rel)
+    manifest = a.read(BASE + "AndroidManifest.xml")
+    E = a.evidence
+    HOST = E(JAVA + "NativeLauncherActivity.java", 'for(SonyApp app:sonyApps)if(app.open(')
+    FALLBACK = E(JAVA + "NativeLauncherActivity.java", 'This firmware application has not been implemented')
+    MODULES = {
+        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java"]),
+        "messages": ("messages/SonyMessagesApp.java", ["messages/MessageRepository.java", "messages/SmsAccess.java"]),
+        "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
+        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
+        "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java"]),
+        "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/SettingsPolicy.java"]),
+        "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
+        "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
+    }
+    module_reports = []
+    for key, (front, backs) in MODULES.items():
+        module_reports.append({"module": key, "registered_in_source": True,
+            "registration_evidence": E(JAVA + "NativeLauncherActivity.java", key + ".Sony"),
+            "frontend": E(JAVA + front), "backends": [E(JAVA + p) for p in backs],
+            "manifest_reviewed": BASE + "AndroidManifest.xml",
+            "device_function_verified": False,
+            "qualification": "Source implementation only; primary Canvas UI and Android backend are adaptations. Constructor success and live operation require runtime evidence."})
+
+    # Exact original-ID judgments. Category refers to the stated implemented subset;
+    # named-operation parity is separate so adaptations cannot silently close it.
+    rules = {}
+    def rule(ids, category, module, behavior, limits, parity="partial", reason="unfinished_native_port"):
+        for id_ in ids.split():
+            if id_ in rules:
+                raise ValueError(f"Duplicate rule: {id_}")
+            front, backs = MODULES[module]
+            rules[id_] = {"classification": category, "module": module,
+                "implemented_behavior": behavior, "remaining_or_runtime_limits": limits,
+                "original_function_parity": parity, "gap_kind": reason,
+                "evidence": [HOST, E(JAVA + front, '"' + id_ + '"')] + [E(JAVA + b) for b in backs]}
+
+    rule("Calls Phonebook", NATIVE, "phone", "Native call-history/contacts lists and details; contact name/number CRUD; explicit native dial/Telecom flow.",
+         "Default dialer role, contacts/call-log/call permissions and enabled account/SIM gate operations. No live call, provider mutation or incoming-call qualification established here. SIM contacts, service codes, conference/video UI remain absent.")
+    rule("Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", NATIVE, "messages",
+         "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+         "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.")
+    rule("Camera PictureEditor InternetServices", NATIVE, "imaging",
+         "Camera2 still capture/save, sampled PhotoDJ rotate/crop/brightness/contrast/red-eye/undo/save-copy, or own-activity WebView address/bookmark/history browsing, respectively.",
+         "Hardware/permission/MediaStore/network/WebView dependent. Camera video and advanced menus absent; PhotoDJ algorithms/layout are adaptations; no full-resolution/decorative editor. PictureEditor reaches imaging before media viewer. No live camera/edit-export/browser qualification here.")
+    rule("PlayNow", UNAVAILABLE, "imaging", "Explicit online-service-unavailable screen with optional generic address entry.",
+         "No verified Sony PlayNow endpoint/account/content service; generic browsing does not implement PlayNow.", "not_implemented", "service_availability_unverified")
+    rule("RSS_Reader", NATIVE, "rss", "Native subscription CRUD, explicit bounded RSS2/Atom refresh, cached article reading and read state; optional article links open own browser.",
+         "Ten subscriptions/30 items per feed, bounded plain-text rendering; no background scheduling, enclosures, authentication or original-layout fidelity claim. Android parser/network/persistence require separate device qualification.")
+    rule("MusicRecognition", UNAVAILABLE, "imaging", "Exact original TrackID ID reaches a native service-status page.",
+         "No recognition recording/fingerprint/upload/backend is implemented or verified. Service endpoint availability is separate and unknown.", "not_implemented", "service_backend_unimplemented")
+    rule("MediaPlayer MediaPlayer_Video SoundRecorder LatestPicture", NATIVE, "media",
+         "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+         "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
+    rule("FMRadio", UNAVAILABLE, "media", "Native unsupported-status screen only.",
+         "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
+    rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
+         "Real bounded local note/task/appointment CRUD, month/day calendar, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+         "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
+    rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
+         "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
+    rule("FileManager", NATIVE, "files", "Native SAF folder browser; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+         "User SAF enrollment required. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.")
+
+    rule("Settings_Status_Id Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
+         "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
+    rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_Vibrator_Id Settings_KeySound_Id Settings_Brightness_Id", NATIVE, "settings",
+         "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
+         "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
+    rule("SelectProfile_Id", NATIVE, "settings", "Android normal/vibrate/silent ringer mode and readback.",
+         "Seven original named profiles and profile edit/rename/reset semantics are absent; three ringer modes are only a partial profile adaptation.")
+    rule("MenuItem_Clock_SetTime MenuItem_Clock_SetDate MenuItem_Clock_SetTimeZone MenuItem_Clock_Nitz FlightMode_Id MenuItem_Bt_Activation MenuItem_Bt_PhoneName UINW_PS_PREF_SERVICE", NATIVE, "settings",
+         "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
+         "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
+    rule("Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
+         "Real alternative Android controls: screen timeout, secure lock delay, or API33+ per-app locale.",
+         "These do not install a Sony screensaver, reproduce Sony keypad/credential protection, or change bundled original language text. Alternate backend writes exist, but the named original function remains unfinished.", "not_implemented")
+    rule("MenuItem_Clock_SetDST Settings_InputLanguage_Id Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
+         "Read-only Android diagnostics and/or explicit unsupported explanation.",
+         "No named DST override, Sony input-language switch, increasing ring, discovery/pairing/connected-device manager, tethering/powersave policy, APN account editor, carrier selection/search, SMS bearer, close-connection, Java/streaming profile operation. An API/carrier restriction may apply; unsupported wording alone is not proof that a native implementation is impossible.", "not_implemented", "unfinished_native_port_or_platform_limit")
+
+    line_hits = iter([(m.group(1), menu_text[:m.start()].count("\n") + 1)
+                      for m in re.finditer(r'<element\b[^>]*\bid="([^"]+)"', menu_text)])
+    declarations = []
+    old_decls = registry["menu_resource_declarations"]
+    def walk(node, path, ancestors, reachable=True, depth=0):
+        if depth > 64:
+            raise ValueError("XML depth bound exceeded")
+        siblings = Counter()
+        for child in node:
+            siblings[child.tag] += 1
+            child_path = f"{path}/{child.tag}[{siblings[child.tag]}]"
+            next_ancestors = ancestors
+            included = reachable
+            if child.tag == "element":
+                id_ = child.attrib["id"]
+                source_id, line = next(line_hits)
+                if source_id != id_:
+                    raise ValueError("XML lexical/source-order mismatch")
+                index = len(declarations)
+                old = old_decls[index]
+                if old["resource_element_id"] != id_:
+                    raise ValueError("Original inventory declaration order mismatch")
+                branches = child.findall("menu")
+                labels = [{"attributes": dict(n.attrib), "literal_text": "".join(n.itertext()).strip()} for n in child.findall("label")]
+                links = [{"attributes": dict(n.attrib), "body": (n.text or "").strip()} for n in child.findall("link")]
+                named = any(n.get("type") == "name" for n in child.findall("label"))
+                selected = (named or bool(branches)) and id_ not in {"OperatorWebPage", "DesktopCallListLink_Hook_Id", "Messaging_Settings"}
+                included = bool(reachable and selected and (id_ == "MainMenu" or (ancestors and ancestors[0] == "MainMenu")))
+                if id_ == "MainMenu":
+                    included = True
+                entry = {"ordinal": index + 1, "original_id": id_, "original_occurrence_path": child_path,
+                    "original_ancestry_ids": ancestors + [id_], "registry_declaration_id": old["id"],
+                    "source": {"path": MENU, "line": line}, "attributes": dict(child.attrib),
+                    "labels": labels, "links": links, "inline_menu_ids": [m.get("id") for m in branches],
+                    "kind": "inline_container" if branches else "internal_leaf",
+                    "android_profile_included": selected, "main_tree_reachable_by_profile": included,
+                    "device_function_verified": False, "device_verification": "not_established_for_current_native_module",
+                    "fidelity_verified": False}
+                if branches:
+                    entry.update(classification=MENU_ONLY, module="navigation", implemented_behavior="Original inline menu/list/tab branch only; child functionality classified independently.",
+                                 original_function_parity="menu_structure_only", gap_kind="children_require_individual_implementation",
+                                 evidence=[E(JAVA + "NativeNavigation.java", 'List<OriginalMenu.Menu> branches = entry.menus();')])
+                elif id_ in {"Applications", "Games"}:
+                    entry.update(classification=REDIRECT, module="android_app_catalog",
+                        implemented_behavior="Opens the launcher's Android package catalog, from which installed Android apps launch externally.",
+                        original_function_parity="not_implemented", gap_kind="unfinished_java_native_runtime_or_port",
+                        remaining_or_runtime_limits="No original MIDlet manager, bundled Photo Mate, FaceWarp, Solitaire or FotoQuest runtime implemented. Android catalog is not original Java app coverage.",
+                        evidence=[E(JAVA + "NativeLauncherActivity.java", '"Applications".equals(action.entryId)||"Games".equals(action.entryId)'), E(JAVA + "NativeAndroidBridge.java")])
+                elif id_ in rules:
+                    entry.update(rules[id_])
+                elif not named:
+                    entry.update(classification=UNKNOWN, module=None, implemented_behavior="Unpopulated/unnamed original hook; no native handler identified.",
+                        original_function_parity="unverified", gap_kind="conditional_original_registration",
+                        remaining_or_runtime_limits="Runtime hook population/model visibility unresolved. Do not invent an English name or treat absence as proof of unsupported hardware.", evidence=[FALLBACK])
+                else:
+                    entry.update(classification=MENU_ONLY, module=None, implemented_behavior="Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
+                        original_function_parity="not_implemented", gap_kind="unfinished_native_port", evidence=[FALLBACK])
+                entry["native_function_backend_implemented"] = None if entry["classification"] == UNKNOWN else entry["classification"] == NATIVE
+                entry["implementation_evidence_level"] = "reviewed_handler_and_backend_source" if entry["classification"] == NATIVE else "named_function_not_established"
+                entry["alternate_backend_implemented"] = id_ in {"Settings_ScreenSaver_Id", "Settings_AutoKeylock_Id", "UIPhonelock_Id", "Settings_SetLanguage_Id"}
+                declarations.append(entry)
+                next_ancestors = ancestors + [id_]
+            walk(child, child_path, next_ancestors, included, depth + 1)
+    walk(root, "/mml[1]", [])
+    if len(declarations) != 309 or len(old_decls) != 309:
+        raise ValueError("Expected exactly 309 original declarations; review scope changes")
+    if len({d["original_occurrence_path"] for d in declarations}) != 309:
+        raise ValueError("Duplicate occurrence path")
+
+    # Internal options have no published element IDs. Audit explicit commands, not
+    # friendly-name->symbol substitutions or inheritance from a functional parent.
+    internal_rules = {}
+    def internal_rule(menu_id, labels, category, module, source, needle, behavior):
+        observed = next(m for m in registry["observed_menu_options"] if m["id"] == menu_id)
+        existing = {o["label"] for o in observed["options"]}
+        for label in labels:
+            if label not in existing:
+                raise ValueError(f"Observed label changed: {menu_id}: {label}")
+            internal_rules[(menu_id, label)] = {"classification": category, "module": module,
+                "implemented_behavior": behavior, "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
+                "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]], "original_function_parity": "adapted_function"}
+
+    org = "organizer/SonyOrganizerApp.java"
+    files = "files/SonyFilesApp.java"
+    photo = "imaging/NativePhotoActivity.java"
+    internal_rule("observed.notes-more", ["Edit", "Delete"], NATIVE, "organizer", org, 'if(feature.equals("notes")){option(labels,"editNote","Edit")', "Native edit and confirmed delete with real local-store mutation.")
+    internal_rule("observed.tasks-more", ["Mark as done", "Edit", "Delete"], NATIVE, "organizer", org, 'a.done=draftDone;', "Edit/task-done/delete effects exist in native task form; original More menu placement not reproduced.")
+    internal_rule("observed.tasks-new", ["Task"], NATIVE, "organizer", org, 'case "taskText":case "eventText"', "Native task text/form and persisted record creation; no Phone call task type.")
+    internal_rule("observed.calendar-more", ["Reschedule", "Edit", "Delete"], NATIVE, "organizer", org, 'a.minute=draftMinute;', "Existing appointment form edits day/time/subject, confirmed delete mutates local store; exact original More menu differs.")
+    internal_rule("observed.calendar-general", ["Subject", "Start time"], NATIVE, "organizer", org, 'case "eventTime":draftMinute=OrganizerData.parseTime(value)', "Native subject and minute-of-day editors persist appointment fields; duration is absent.")
+    internal_rule("observed.contacts-fields", ["Name", "New number"], NATIVE, "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native contact name/number editor and PhoneData provider writes; approved contacts access required.")
+    internal_rule("observed.file-manage", ["Copy", "Move", "Rename"], NATIVE, "files", files, 'if(action.equals("Copy")||action.equals("Cut"))', "Native rename and Copy/Cut/Paste file effects; Move uses verified cut. Directories cannot be copied/moved.")
+    internal_rule("observed.file-folder-manage", ["Rename"], NATIVE, "files", files, 'if(action.equals("Rename"))', "Native SAF folder rename with session/provider checks.")
+    internal_rule("observed.file-own-more", ["New folder", "Delete"], NATIVE, "files", files, 'if(action.equals("New file")||action.equals("New folder")', "Native folder creation and confirmed regular-file/empty-folder delete; SAF write grant required.")
+    for menu_id in ["observed.file-root-more", "observed.file-own-more"]:
+        internal_rule(menu_id, ["Send"], REDIRECT, "files", files, '"Send opens Android\'s share chooser.', "Explicit native explanation then Android share chooser with URI grant; external recipient handles transfer.")
+    internal_rule("observed.file-root-more", ["Information"], UNKNOWN, "files", files, 'if(action.equals("Details"))', "Native document metadata Details exists; exact original root Information semantics/route have not been compared.")
+    internal_rule("observed.photo-menu", ["Save picture", "Open picture"], NATIVE, "imaging", photo, 'case 9:saveCopy();break;case 10:', "Native save-as-copy to MediaStore, and Open via explicit image-picker enrollment plus native editor; save/reopen needs device qualification.")
+    internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
+    internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")
+    internal_rule("observed.sms-exit", ["Save message", "Continue writing"], UNKNOWN, "messages", "messages/SonyMessagesApp.java", 'saveEditorLocally();', "Explicit provider draft save and journal recovery exist, but exact original exit-choice semantics have not been compared; retained unverified.")
+    # Complete absent families are reviewed against the finite Java source census and
+    # exact host dispatch. Their observed firmware commands are not native functions.
+    absent_menu_prefixes = ("observed.music-", "observed.video-", "observed.solitaire-", "observed.fotoquest-", "observed.photomate-", "observed.java-")
+    absent_menu_ids = {"observed.message-settings", "observed.sms-settings", "observed.rss-profile", "observed.message-alert",
+                       "observed.profile-list", "observed.profile-more", "observed.phone-languages", "observed.writing-languages",
+                       "observed.date-format", "observed.wallpaper", "observed.themes", "observed.startup-screen", "observed.flight-pref",
+                       "observed.update-service", "observed.voice-control", "observed.setup-wizard", "observed.certificates",
+                       "observed.usb", "observed.service-root", "observed.service-info", "observed.service-tests"}
+    internal = []
+    for menu_index, observed in enumerate(registry["observed_menu_options"]):
+        for option_index, option in enumerate(observed["options"]):
+            item = {"inventory_occurrence_path": f"{REGISTRY}#/observed_menu_options/{menu_index}/options/{option_index}",
+                "observed_menu_id": observed["id"], "observed_branch": observed["menu_branch"],
+                "original_id": None, "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
+                "observed_label": option["label"], "observed_disabled": option.get("observed_disabled", False),
+                "historical_firmware_status": option["status"], "classification": UNKNOWN,
+                "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+                "historical_evidence": observed["evidence"], "device_function_verified": False}
+            menu_id = observed["id"]
+            if menu_id.startswith(absent_menu_prefixes) or menu_id in absent_menu_ids:
+                item.update(classification=MENU_ONLY, reason="Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.", evidence=[FALLBACK])
+            if (menu_id, option["label"]) in internal_rules:
+                item.update(internal_rules[(menu_id, option["label"])])
+            internal.append(item)
+    operations = []
+    operation_rules = {}
+    def operation_rule(ids, module, source, needle, behavior):
+        for id_ in ids.split():
+            if id_ not in {op["id"] for op in registry["operations"]}:
+                raise ValueError(f"Unknown operation ID: {id_}")
+            operation_rules[id_] = {"classification": NATIVE, "module": module,
+                "implemented_behavior": behavior, "original_function_parity": "adapted_function",
+                "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
+                "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
+    operation_rule("op.contacts.name-crud", "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native name/number create/edit/confirmed-delete with real provider writes; approved contacts access required.")
+    operation_rule("op.notes.text-crud op.notes.multiple op.notes.delete-cancel", "organizer", org, 'case "note":', "Independent persisted notes with text editor and native deletion confirmation/cancel.")
+    operation_rule("op.tasks.text-crud op.tasks.done", "organizer", org, 'a.done=draftDone;', "Local task CRUD and done toggle through native form, with saved day/text/status.")
+    operation_rule("op.calendar.subject-crud op.calendar.reschedule op.calendar.month-boundaries op.calendar.delete-cancel", "organizer", org, 'a.minute=draftMinute;', "Native local appointments subject/day/minute CRUD, delete cancellation and date/month navigation.")
+    operation_rule("op.calculator.addition op.calculator.subtract op.calculator.multiply op.calculator.divide op.calculator.error", "organizer", org, 'new CalculatorEngine(editor.text,state.answer).parse()', "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.")
+    a.read("android-launcher/app/src/main/java/dev/k770/launcher/CalculatorEngine.java")
+    operation_rule("op.stopwatch.sample op.stopwatch.resume op.stopwatch.multilap op.stopwatch.background", "organizer", org, 'OrganizerData.watchMillis', "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.")
+    by_registry_id = {d["registry_declaration_id"]: d["original_occurrence_path"] for d in declarations}
+    for index, op in enumerate(registry["operations"]):
+        item = {"operation_id": op["id"], "source_pointer": f"{REGISTRY}#/operations/{index}",
+            "original_branch": op["menu_branch"], "historical_firmware_status": op["status"],
+            "historical_dependency": op["dependency"], "historical_qualification": op.get("qualification", ""),
+            "original_resource_ids": op.get("resource_ids", []),
+            "linked_declaration_paths": [by_registry_id[id_] for id_ in op.get("resource_ids", []) if id_ in by_registry_id],
+            "classification": UNKNOWN, "device_function_verified": False,
+            "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+            "candidate_action": op.get("operation_to_test") or op.get("established_operation"),
+            "historical_evidence": op["evidence"]}
+        if op["id"].startswith(("op.musicdj.", "op.videodj.", "op.photomate.", "op.solitaire.", "op.fotoquest.", "op.java-language.")):
+            item.update(classification=MENU_ONLY, reason="Original firmware/JAR operation is known; original app runtime/native implementation absent. No historical success is transferred to Android.", evidence=[FALLBACK])
+        if op["id"] in operation_rules:
+            item.update(operation_rules[op["id"]])
+        operations.append(item)
+    if len(internal) != 293 or len(operations) != 406:
+        raise ValueError("Historical inventory bounds changed; review rather than silently expanding")
+
+    app_queue = [
+        ("P0", "phone-real-telecom", "Calls Phonebook", "Qualify existing native Dial/InCallService and contacts backend; finish missing native controls by exact operation.",
+         "Disposable contacts CRUD/recreation, approved role-denied/role-granted flows; authorized isolated incoming/outgoing call with answer/reject/end/hold/mute/speaker/DTMF/account selection. Source tests alone do not close this."),
+        ("P0", "messages-sms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", "Qualify SMS provider/role/send/receive/status and draft recovery; add native original message-type chooser.",
+         "Authorized isolated subscription; sent/delivery/failure callbacks and received-row/read/delete behavior, Unicode/long messages, activity/process loss, role denial. Keep explicit Send distinct from Open/Select/permission callbacks."),
+        ("P0", "settings-functional-gaps", "Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony screensaver/keylock and source-backed language/profile selection; retain secure Android credential ownership.",
+         "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices."),
+        ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Route original message settings to native functional controls; distinguish SMSC/carrier capability from app-local draft/settings work.",
+         "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented."),
+        ("P1", "mms", "Msg_WriteNew Msg_Sett_MMS Msg_Sett_MMS_Profile", "Implement native picture/voice-message composer, parts/attachment store, PDU decode/download/send through supported Android/carrier APIs.",
+         "Current receiver preserving pending push data is not an MMS viewer/download/send backend. Verify content and delivery on authorized isolated service; keep carrier availability separate."),
+        ("P1", "email", "Msg_Email_WriteNew Msg_Email_Inbox Msg_Email_Drafts Msg_Email_Outbox Msg_Email_SentItems Msg_Email_SavedItems Msg_Email_AutoConfig Msg_Email_Settings Msg_Email_Debug", "Implement native local account/folder/draft/reader/composer then authenticated transport with explicit enrollment.",
+         "Real local draft CRUD and configured test account sync/send outcomes; not Android mail redirects. Remote server/account availability does not excuse missing local UI/store."),
+        ("P1", "rss", "RSS_Reader", "Qualify native feed profiles/parser/cache/reader/refresh on device; extend unsupported enclosure/authentication/background workflows.",
+         "Local feed fixtures and controlled endpoint; malformed/redirect/TLS/charset handling; no generic browser navigation counted as RSS."),
+        ("P1", "contacts-and-call-settings", "SpeedDial UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id", "Add speed dial, contact search/groups/fields and exact native call settings where Android APIs allow; document per-operation carrier/OEM restrictions.",
+         "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification."),
+        ("P1", "codememo", "Menu_CodeWallet", "Qualify native keystore/filesystem/lifecycle implementation and original workflow fidelity; module is registered before Organizer.",
+         "Original route, own-record create/edit/delete, persistence/recreation and credential/checkword semantics need evidence; no original security equivalence claim."),
+        ("P1", "media-and-files", "MediaPlayer MediaPlayer_Video SoundRecorder FileManager PictureEditor Camera", "Qualify real playback/focus/recording/SAF/capture/edit-export; finish native playlists, image/camera menus and original command gaps.",
+         "Read/save/reopen bytes, permission/lifecycle/failure paths and own media fixtures. Prior launcher-prototype SAF smoke pass cannot qualify new SonyFilesApp."),
+        ("P2", "musicdj", "MidiComposer", "Implement native block/track timeline, original pattern/resource decoding, tempo, composition save/open and audio backend.",
+         "Existing firmware research establishes silent composition examples, not Android implementation; verify file roundtrip and real output separately."),
+        ("P2", "videodj", "VideoDJ", "Implement native picture/text/video timeline, duration/copy/move/delete, preview/export/import.",
+         "Controlled fixtures and exported media verification; native MediaPlayer_Video playback does not implement VideoDJ."),
+        ("P2", "java-apps-and-games", "Applications Games", "Implement a supported original MIDlet runtime/native ports and manager for exact bundled JARs: Photo Mate, FaceWarp, Solitaire 4 Pack, FotoQuest Fishing.",
+         "Original JAR identities/resources are cataloged. Photo Mate has only three installed guide modules; six absent module payloads require separate content availability. Android package catalog is not a Java manager."),
+        ("P2", "trackid", "MusicRecognition", "Fix exact-ID routing; recover native recording/fingerprint/recognition flow only with a real supported backend.",
+         "Original MusicRecognition now reaches a service-status page. Generic address entry cannot be counted; remote endpoint availability is unverified independently of the missing native flow."),
+        ("P2", "fm", "FMRadio", "Investigate actual target tuner/vendor API; implement native station/tuning/audio controls only if supported.",
+         "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception."),
+        ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; finish standby notes, copy/reminders/call tasks/calendar fields, alarms, wallpaper/theme/shortcut behavior.",
+         "Preserve exact observed option identities; source-backed functional tests for each effect and original layout comparisons remain required."),
+        ("P3", "conditional-services-hooks", "SimApplicationToolkit MenuItem_Bt_HID Settings_Synchronisation Settings_DeviceManagement OperatorWebPage InfoBrowserDemo DemoMode_Id", "Separate missing native local pages/store from SIM/accessory/service/platform execution limits; recover dynamic hook registration only as source evidence permits.",
+         "No invented labels for unnamed hooks; read-only evidence does not authorize hardware/firmware-goal revival or protected reset/security changes."),
+    ]
+    queue = []
+    for priority, id_, ids, task, acceptance in app_queue:
+        exact = ids.split()
+        queue.append({"priority": priority, "id": id_, "status": "candidate_remaining_work",
+            "original_ids": exact, "original_occurrence_paths": [d["original_occurrence_path"] for d in declarations if d["original_id"] in exact],
+            "task": task, "acceptance_evidence_needed": acceptance, "authorization": "planning only; this source audit performs none of the runtime actions"})
+
+    duplicate_ids = {k: v for k, v in Counter(d["original_id"] for d in declarations).items() if v > 1}
+    counts = lambda rows: {k: sum(r["classification"] == k for r in rows) for k in CATEGORIES}
+    # Pin all Code memo source; the reviewed rule above describes only its implemented subset.
+    codememo_files = [p.relative_to(a.root).as_posix() for p in sorted(a.path(JAVA).rglob("*Code*Memo*.java"))]
+    for p in codememo_files:
+        a.read(p)
+    static_apps = json.loads(a.read("research/offline-feature-inventory/static-app-resources.json"))
+    dynamic_app_families = []
+    for jar in static_apps["jars"]:
+        dynamic_app_families.append({"original_jar_phone_path": jar["phone_path"], "original_jar_sha256": jar["jar_sha256"],
+            "original_element_id": None, "original_parent_id": "Games" if "Fishing" in jar["phone_path"] or "Solitaire" in jar["phone_path"] else "Applications",
+            "classification": MENU_ONLY, "device_function_verified": False,
+            "implementation": "Original JAR resources known; no original MIDlet runtime/native port identified. Android package catalog redirect is a separate parent route.",
+            "content_limits": "PhotoMate: three installed modules only; six other modules have no installed content." if "PhotoMate" in jar["phone_path"] else "Native app/game operation remains unfinished.",
+            "evidence": [E("research/offline-feature-inventory/static-app-resources.json"), FALLBACK]})
+    report = {
+        "schema_version": 1,
+        "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
+        "rules_version": 1,
+        "bounds": {"max_files": MAX_FILES, "max_file_bytes": MAX_FILE, "max_total_bytes": MAX_TOTAL,
+                   "menu_declarations_expected": 309, "historical_operations_expected": 406, "observed_internal_option_rows_expected": 293,
+                   "no_network_build_device_git_or_firmware_execution": True},
+        "source_menu": {"path": MENU, "original_phone_path": "/tpa/preset/system/menu/menu.ml",
+                        "note": "Actual menu source is named menu.ml; no separate actualmenu.ml file was used. Exact original 79106-byte menu-00.xml/provenance hash equality required.",
+                        **a.pins[MENU]},
+        "classification_definitions": {
+            NATIVE: "A concrete native functional subset has real backend code. Runtime permission/service gates and remaining original parity are explicit; not device verified or full original app implemented.",
+            MENU_ONLY: "Original inline menu/container or named leaf only; generic unimplemented message does not count as a functional backend.",
+            UNAVAILABLE: "Explicit unsupported/deferred handler OR reviewed alternate surface that does not implement the named original function. Alternate backend writes/diagnostics do not close original function.",
+            REDIRECT: "Primary route substitutes Android package catalog/external applications; original app is not implemented.",
+            UNKNOWN: "Original dynamic registration or exact internal command/backend relationship has not been established. Historical firmware evidence does not establish Android coverage."},
+        "counts": {"menu_declarations": len(declarations), "unique_original_ids": len({d["original_id"] for d in declarations}),
+            "internal_leaves": sum(d["kind"] == "internal_leaf" for d in declarations),
+            "inline_containers": sum(d["kind"] == "inline_container" for d in declarations),
+            "menu_classifications": counts(declarations),
+            "leaf_classifications": counts([d for d in declarations if d["kind"] == "internal_leaf"]),
+            "observed_internal_option_rows": len(internal), "observed_internal_classifications": counts(internal),
+            "historical_operation_records": len(operations), "historical_operation_classifications": counts(operations),
+            "current_native_device_function_passes_established_by_this_audit": 0},
+        "registered_module_order": order, "modules": module_reports,
+        "dynamic_java_app_families": dynamic_app_families,
+        "manifest_components": [{"tag": n.tag, "name": n.get("{http://schemas.android.com/apk/res/android}name"), "exported": n.get("{http://schemas.android.com/apk/res/android}exported")} for n in ET.fromstring(manifest).iter() if n.tag in {"activity", "service", "receiver", "provider"}],
+        "duplicate_original_ids": duplicate_ids,
+        "verification": {"this_run": "Source structure/hash/anchor/census checks only; no Java compilation, unit-test execution or device control.",
+            "historical_firmware": "406 operations/293 options are preserved from the frozen source registry. Later firmware research may supersede statuses; none transfers to the Android port.",
+            "prior_android": "native-validation.md records earlier navigation/resource/adapter checks and separate native shell/service observations. This source census does not independently replay or promote those runtime results.",
+            "new_shell_runner": "SonyShellDeviceTest source/contract tests denied-role native surfaces and intercepts other activities; even a passed run would not establish real Call/Send/Record/Play/settings writes.",
+            "codememo_candidate_files": codememo_files,
+            "codememo_qualification": "Native code, registration precedence and successful host tests reviewed. Classification describes a functional subset; device evidence and complete original parity are separate. Later source changes require regeneration and review."},
+        "critical_route_findings": [
+            {"original_id": "MusicRecognition", "native_alias": "TrackID", "finding": "Exact original ID reaches the service-status page; recognition backend remains absent.", "evidence": [E(JAVA + "imaging/SonyImagingApp.java", '"MusicRecognition".equals(id)')]},
+            {"original_id": "PictureEditor", "finding": "Imaging registered before media; real native photo editor wins over media's older picture viewer. media-native.md alone understates current route.", "evidence": [E(JAVA + "NativeLauncherActivity.java", '"imaging.SonyImagingApp"'), E(JAVA + "imaging/SonyImagingApp.java", '"PictureEditor".equals(id)')]},
+            {"original_id": "RSS_Reader", "finding": "Dedicated native RSS module precedes the legacy imaging fallback.", "evidence": [E(JAVA + "rss/SonyRssApp.java", '"RSS_Reader".equals(originalEntryId)')]},
+            {"original_id": "Menu_CodeWallet", "finding": "Code memo precedes Organizer's obsolete deferred handler.", "evidence": [E(JAVA + "codememo/SonyCodeMemoApp.java", '"Menu_CodeWallet".equals(originalEntryId)')]}],
+        "declarations": declarations, "observed_internal_options": internal, "historical_operations": operations,
+        "prioritized_candidate_work": queue,
+        "completeness_limits": [
+            "309 declarations are all exact original resource occurrences, not 309 independently implemented apps. Duplicate IDs remain distinct by original occurrence path.",
+            "293 observed internal options and 406 historical operation records overlap; do not sum them into a function denominator or a completion percentage.",
+            "Internal rows use explicit per-command effect mappings or reviewed absent-app families; remaining rows stay unverified. Functional parent rows never upgrade descendants.",
+            "Original symbols/textid values are copied unchanged. Human task descriptions are annotations, never substitute original resource names.",
+            "Compiled firmware/JAR-generated and newly discovered menus, exhaustive inputs, languages and conditional descendants remain open beyond this finite census.",
+            "This audit does not certify implementation fidelity, service retirement, security strength or device behavior; no historical hardware work is resumed."],
+        "input_pins": []}
+    a.read(OUT + "/build_coverage.py")
+    report["input_pins"] = [a.pins[p] for p in sorted(a.pins)]
+    return report
+
+
+def readme(report):
+    c = report["counts"]
+    lines = ["# Native app coverage and remaining work", "",
+        "Source-only audit of the full native firmware app-shell requirement. No builds, devices, network, Git or original-firmware execution. This does not revive the independent firmware/hardware goal.", "",
+        "`coverage.json` retains all **309 original declarations** by exact XML occurrence path, including duplicate IDs, labels/textids, attributes, links and source lines. The bundled actual file is `menu.ml`, byte-identical to the inventory's original `menu-00.xml` (79,106 bytes; SHA256 in JSON). It is not a reconstructed English menu.", "",
+        f"There are **{c['inline_containers']} inline containers / {c['internal_leaves']} internal leaves**, and **{c['unique_original_ids']} unique IDs**. Classification counts apply to occurrences:", "",
+        "| Classification | All declarations | Internal leaves |", "| --- | ---: | ---: |"]
+    for cat in CATEGORIES:
+        lines.append(f"| `{cat}` | {c['menu_classifications'][cat]} | {c['leaf_classifications'][cat]} |")
+    lines += ["", "**Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.", "",
+        f"The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **{c['observed_internal_classifications'][NATIVE]} internal options** and **{c['historical_operation_classifications'][NATIVE]} operation records** with a matching native functional subset; **{c['observed_internal_classifications'][UNKNOWN]} options / {c['historical_operation_classifications'][UNKNOWN]} operations remain unverified**. Other rows record absent-app/menu-only families or explicit Android redirects. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.", "",
+        "Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.", "",
+        "Nine modules are registered in source: phone, messages, RSS, imaging, media, Code memo, organizer, files, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.", "",
+        "Important scope findings:", "",
+        "- `PictureEditor` reaches imaging before media, so the native PhotoDJ editing subset exists despite older media documentation describing only a viewer.",
+        "- Firmware TrackID `MusicRecognition` now reaches its native service-status page. Recognition/fingerprint/backend remain unimplemented; endpoint availability is a separate unknown.",
+        "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
+        "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open. MMS pending-push preservation is not an MMS send/download/reader stack. Email has original menus without native account/transport functionality.",
+        "- `MidiComposer` (MusicDJ) and `VideoDJ` have no native implementation. Games/Applications substitute Android's app catalog; original Java manager, Photo Mate, FaceWarp, Solitaire and FotoQuest are absent. Photo Mate's six uninstalled guide modules also lack bundled content, separately from its three local modules needing a native runtime/port.",
+        "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Original profiles are only partially adapted as three ringer modes.",
+        "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
+        "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
+        "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/keylock/screensaver behavior.",
+        "2. Implement MMS/email and missing contact/call settings; qualify and extend RSS/Code memo. Qualify media, SAF, camera and PhotoDJ save/reopen, then fill original internal commands.",
+        "3. Implement MusicDJ, VideoDJ, original Java app/game runtime or native ports; investigate TrackID backend and target FM capability; audit conditional service/accessory hooks individually.", "",
+        "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
+        "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
+        "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
+        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 180 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project-root", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    a = Audit(args.project_root)
+    output = a.path(OUT)
+    if output.resolve() != Path(__file__).resolve().parent:
+        raise ValueError("Script must execute in its declared project output directory")
+    report = build(a)
+    products = {"coverage.json": json.dumps(report, ensure_ascii=False, indent=2) + "\n", "README.md": readme(report)}
+    for name, value in products.items():
+        data = value.encode("utf-8")
+        if len(data) > MAX_FILE:
+            raise ValueError("Output bound exceeded")
+        path = output / name
+        if path.resolve().parent != output.resolve():
+            raise ValueError(f"Output target escapes assigned directory: {name}")
+        if args.check:
+            if not path.is_file() or path.read_bytes() != data:
+                raise ValueError(f"Stale report: {name}; regenerate and review source drift")
+        else:
+            path.write_bytes(data)
+    print(json.dumps({"result": "PASS", "mode": "check" if args.check else "generate", "counts": report["counts"], "input_files": len(a.pins)}, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError, ET.ParseError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        sys.exit(1)

@@ -2,7 +2,7 @@
 
 Native Android HOME launcher for physical-key phones such as the Qin F22. The Sony interface uses the original K770 resources and recovered behavior in a 240×320 Canvas, scaled with its aspect ratio preserved. No phone bezel, software numeric keypad, QEMU, executable firmware or PC connection is required.
 
-The earlier v0.1.0 artwork/widget prototype was rejected. `native-shell` is the active application; the retained `app` directory supplies the Android file-manager and utility adapters and historical prototype sources.
+`native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
 ## Included
 
@@ -10,30 +10,35 @@ The earlier v0.1.0 artwork/widget prototype was rejected. `native-shell` is the 
 - Original MAIN symbol lookup tables and image records: all 300 menu label symbols and 102 menu icon symbols resolve to actual original resources. The complete 1,926-record icon bank also supplies status images.
 - Recovered twelve-cell menu order, initial Messaging focus, exact settled icon rectangles, linear horizontal wrap, vertical stride and numeric accelerators.
 - Original nested menus and five Settings tabs, saved navigation/focus, physical softkeys and original information text.
-- Android dialer, messaging, contacts, camera, media, calendar, alarms and settings handoffs at original menu boundaries. Calls/SMS are completed in the installed Android apps.
+- Native phone, contacts, call history and in-call UI backed by Android Telecom; native SMS folders/composer/reader backed by Android's SMS provider and modem. Default phone/SMS roles require Android consent.
+- Native music/video playback, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing.
+- Native notes, tasks, calendar, calculator, stopwatch, timer, alarms and encrypted Code memo.
+- Native RSS2/Atom subscriptions, explicit refresh, cached articles and read state.
+- Native system controls with actual readback and optional user-approved Shizuku access for privileged operations. Required Android permission and role dialogs remain platform boundaries.
 - Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
-- Android adapter screens for scoped file browsing, create/rename/delete/share, Copy/Cut/Paste with destination readback verification and cooperative cancellation; notes, calculator and stopwatch.
+- Native scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 
-The Android app catalog, utility screens and Android service activities are deliberate platform adaptations. This version does **not** establish complete 1:1 fidelity: original font rasterization, translucent compositing, transitions, dynamic visibility predicates and some original internal actions remain incomplete. The original GIF stores zero delays; the current native animation assumes 50 ms per frame. See [validation](docs/native-validation.md) and [the fidelity contract](fidelity/README.md).
+The requested full shell replacement remains **incomplete**. MMS/email, several original settings and commands, MusicDJ/VideoDJ and original Java apps/games still need implementation. Device checks cover bounded workflows; they do not prove complete 1:1 fidelity. Original font rasterization, compositing, transitions and dynamic visibility remain open. The zero-delay original GIF currently assumes 50 ms per frame. See [application coverage](fidelity/app-scope/README.md), [validation](docs/native-validation.md) and [the fidelity contract](fidelity/README.md).
 
 ## Physical controls
 
 | Screen | Keys |
 | --- | --- |
-| Standby | Centre or right softkey: original main menu; left softkey/Call: Android calls; digits: number entry |
+| Standby | Centre or right softkey: original main menu; left softkey: native Calls; Call/digits: native number entry |
 | Main menu | Arrows: original wrap rules; centre/left softkey: select; `1…9,*0#`: original cell selection and activation; Back: standby |
 | Lists | Up/Down: selection; centre/left softkey: open; Back: previous menu |
 | Settings tab pages | Left/Right: original tabs; Up/Down: rows; right softkey: original Info when present; Back: main menu |
 | Android apps | Type name/T9 digits: filter; centre: launch; right softkey: favourites, info and refresh |
-| Anywhere | Menu: explicit Android launcher options; End: standby; F1/F2 or Soft Left/Right: softkeys |
+| Qin F22 | Short Menu: left softkey; short Back: context right softkey; hold Menu: launcher options; hold Back or Escape: navigate back |
+| Anywhere | End: hang up/standby; F1/F2 or Soft Left/Right: softkeys |
 
-Standby Right opens Android apps; Left opens Android messaging; Down opens contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Options can map vendor-specific physical softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before a launcher receives them; verify the actual Qin handset. There is no software keyboard emulating the phone buttons.
+Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Softkeys act on release, so holding Menu cannot first activate Send or Call. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
 
 Bottom labels and menu entries also accept touch. Original phone screens retain their LCD geometry instead of reflowing into Android widgets.
 
 ## Build and install
 
-Android 8/API26 minimum; SDK35, JDK17+, installed Gradle9.5 and AGP9.3.1. No external runtime libraries or native libraries. Uses the machine's existing SDK/toolchain; local build only, no GitHub Actions.
+Android 8/API26 minimum; SDK35, JDK17+, installed Gradle9.5 and AGP9.3.1. Official Shizuku API/provider 13.1.5 support optional privileged access; no native libraries or firmware runtime. Local build only, no GitHub Actions.
 
 From this directory:
 

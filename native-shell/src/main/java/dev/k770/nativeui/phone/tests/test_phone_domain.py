@@ -1,0 +1,89 @@
+"""Run platform-free phone input/history domain regressions with the installed JDK.
+
+No device, SDK, contact provider or telephone network is touched.
+"""
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+HARNESS = r'''
+package dev.k770.nativeui.phone;
+public final class PhoneDomainTest {
+    static int checks;
+    static void eq(Object expected,Object actual){
+        checks++;if(!expected.equals(actual))throw new AssertionError("Expected "+expected+", got "+actual);
+    }
+    public static void main(String[] args){
+        eq("",PhoneLogic.dialable(null));
+        eq("",PhoneLogic.dialable(""));
+        eq("+40123456789",PhoneLogic.dialable("+40 (123) 456-789"));
+        eq("01234",PhoneLogic.dialable("01.23/4"));
+        eq("123,45;6",PhoneLogic.dialable("123p45w6"));
+        eq("123,45;6",PhoneLogic.dialable("123P45W6"));
+        eq("*#06#",PhoneLogic.dialable("*#06#"));
+        eq("",PhoneLogic.dialable("++40123"));
+        eq("",PhoneLogic.dialable("123+456"));
+        eq("",PhoneLogic.dialable("tel:123"));
+        eq("",PhoneLogic.dialable("123?body=call"));
+        eq("",PhoneLogic.dialable("123%0a456"));
+        eq("",PhoneLogic.dialable("123@456"));
+        eq("",PhoneLogic.dialable("1-800-CALL"));
+        eq("",PhoneLogic.dialable("\uFF11\uFF12\uFF13"));
+        StringBuilder longNumber=new StringBuilder();for(int i=0;i<128;i++)longNumber.append('1');
+        eq(longNumber.toString(),PhoneLogic.dialable(longNumber.toString()));
+        longNumber.append('1');eq("",PhoneLogic.dialable(longNumber.toString()));
+        eq(false,PhoneLogic.hasNumber(null));
+        eq(false,PhoneLogic.hasNumber("+"));
+        eq(false,PhoneLogic.hasNumber("*#"));
+        eq(true,PhoneLogic.hasNumber("+40123"));
+        eq(true,PhoneLogic.serviceCode("*123#"));
+        eq(false,PhoneLogic.serviceCode("+40123,45"));
+        eq("00:00",PhoneLogic.duration(-1));
+        eq("00:00",PhoneLogic.duration(0));
+        eq("00:59",PhoneLogic.duration(59));
+        eq("01:00",PhoneLogic.duration(60));
+        eq("59:59",PhoneLogic.duration(3599));
+        eq("1:00:00",PhoneLogic.duration(3600));
+        eq("25:01:01",PhoneLogic.duration(90061));
+        eq("Answered",PhoneLogic.callType(1));
+        eq("Dialled",PhoneLogic.callType(2));
+        eq("Missed calls",PhoneLogic.callType(3));
+        eq("Voicemail",PhoneLogic.callType(4));
+        eq("Rejected",PhoneLogic.callType(5));
+        eq("Blocked",PhoneLogic.callType(6));
+        eq("Calls",PhoneLogic.callType(999));
+        CallActionTokens<Object> tokens=new CallActionTokens<>();
+        // Distinct live Call identities must never share notification authority,
+        // including the case where two call objects compare equal.
+        Object first=new String("same-number"),second=new String("same-number");
+        String a=tokens.issue(first),b=tokens.issue(second);
+        eq(false,a.equals(b));
+        eq(a,tokens.issue(first));
+        eq(true,tokens.take("forged-token")==null);
+        eq(true,tokens.take(null)==null);
+        eq(true,tokens.take(a)==first);
+        eq(true,tokens.take(a)==null);
+        eq(true,tokens.take(b)==second);
+        String stale=tokens.issue(first);tokens.forget(first);
+        eq(true,tokens.take(stale)==null);
+        String fresh=tokens.issue(second);tokens.clear();
+        eq(true,tokens.take(fresh)==null);
+        System.out.println("PASS: "+checks+" phone domain checks; no device or calls used");
+    }
+}
+'''
+
+
+def main():
+    source_dir = Path(__file__).resolve().parents[1]
+    with tempfile.TemporaryDirectory(prefix="sony-phone-domain-") as temp:
+        out = Path(temp)
+        harness = out / "PhoneDomainTest.java"
+        harness.write_text(HARNESS, encoding="utf-8")
+        subprocess.run(["javac", "-encoding", "UTF-8", "--release", "8", "-d", str(out), str(source_dir / "PhoneLogic.java"), str(source_dir / "CallActionTokens.java"), str(harness)], check=True)
+        subprocess.run(["java", "-cp", str(out), "dev.k770.nativeui.phone.PhoneDomainTest"], check=True)
+
+
+if __name__ == "__main__":
+    main()

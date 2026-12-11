@@ -1,0 +1,427 @@
+package dev.k770.nativeui.phone;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.NotificationManager;
+import android.app.role.RoleManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import android.telecom.Call;
+import android.telecom.PhoneAccount;
+import android.telecom.PhoneAccountHandle;
+import android.telecom.TelecomManager;
+import android.telephony.PhoneNumberUtils;
+import android.telephony.TelephonyManager;
+import dev.k770.nativeui.SonyApp;
+import dev.k770.nativeui.SonyEditor;
+import dev.k770.nativeui.SonyUi;
+import java.io.IOException;
+import java.text.DateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Native Sony phonebook, history, dial input and real Telecom call controls. */
+public final class SonyPhoneApp implements SonyApp {
+    public static final int REQUEST_PERMISSIONS=7701,REQUEST_DIALER=7702;
+    private static final int DIAL=0,CONTACTS=1,CONTACT=2,RECENTS=3,RECENT=4,OPTIONS=5,
+            EDIT_NAME=6,EDIT_NUMBER=7,DELETE=8,NOTICE=9,ACCOUNTS=10,CALL_OPTIONS=11,EMERGENCY=12,EDIT_PICK=13;
+    private final SonyUi ui;
+    private final PhoneData data;
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private final SonyEditor dial=new SonyEditor("",true),editor=new SonyEditor();
+    private final Map<String,String> labels=new HashMap<>();
+    private final List<PhoneData.Contact> contacts=new ArrayList<>();
+    private final List<PhoneData.Recent> recents=new ArrayList<>();
+    private final List<PhoneAccountHandle> accounts=new ArrayList<>();
+    private final List<String> accountLabels=new ArrayList<>();
+    private int page=DIAL,selected,contactSelected,recentSelected,filter,optionsFrom=DIAL,noticeFrom=DIAL,scroll;
+    private int contactsVersion,recentsVersion;
+    private long restoreContact=-1,restorePhone=-1;
+    private boolean restoreEdit;
+    private boolean active,destroyed,loading,writing,hadCalls;
+    private String notice="",noticeTitle="Phone",editName="",editNumber="",pendingNumber="";
+    private PhoneData.Contact contact,editContact;
+    private PhoneData.Number editPhone;
+    private PhoneData.Recent recent;
+    private Call accountCall;
+    private final SonyInCallService.Listener callListener=this::callsChanged;
+    private void callsChanged(){
+        boolean now=SonyInCallService.hasCalls();
+        if(now&&!hadCalls){page=DIAL;selected=0;}
+        if(!now&&hadCalls){page=DIAL;show("Call",SonyInCallService.endReason(),DIAL);}
+        hadCalls=now;ui.invalidate();
+    }
+    private final Runnable tick=new Runnable(){@Override public void run(){if(!active)return;if(SonyInCallService.hasCalls())ui.invalidate();main.postDelayed(this,1000);}};
+    private final Runnable refresh=()->{if(active){if(isContactPage())loadContacts();else if(page==RECENTS||page==RECENT)loadRecents();}};
+
+    public SonyPhoneApp(SonyUi ui){this.ui=ui;dial.maximum=128;data=new PhoneData(ui.activity.getContentResolver(),()->{
+        main.removeCallbacks(refresh);main.postDelayed(refresh,250);
+    });}
+    @Override public String appId(){return "phone";}
+    @Override public boolean open(String id,Bundle args){
+        if("Calls".equals(id)||"CallList".equals(id)){page=RECENTS;selected=recentSelected=0;loadRecents();request(Manifest.permission.READ_CALL_LOG);}
+        else if("Phonebook".equals(id)||"Contacts".equals(id)){page=CONTACTS;selected=contactSelected=0;loadContacts();request(Manifest.permission.READ_CONTACTS);}
+        else if("NewContact".equals(id)||"Phonebook_NewContact".equals(id)){startEdit(null,null);request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS);}
+        else if("Dial".equals(id)){page=DIAL;dial.set(PhoneLogic.dialable(args==null?"":args.getString("number","")));}
+        else return false;
+        ui.invalidate();return true;
+    }
+    private String t(String text){String found=labels.get(text);if(found!=null)return found;
+        try{found=ui.text(text);}catch(IOException ex){found=text;}
+        labels.put(text,found);return found;
+    }
+    private int color()throws IOException{return ui.artwork.color("Text");}
+    @Override public void draw(Canvas c)throws IOException{
+        if(SonyInCallService.hasCalls()&&page!=CALL_OPTIONS&&page!=NOTICE&&page!=ACCOUNTS){drawCall(c);return;}
+        switch(page){
+            case DIAL:drawDial(c);break;
+            case CONTACTS:{List<String> rows=new ArrayList<>();rows.add(t("New contact"));for(PhoneData.Contact row:contacts)rows.add(row.name.isEmpty()?t("No name"):row.name);
+                if(loading)rows.add(t("Loading..."));ui.list(c,t("Contacts"),rows,contactSelected,t("Open"),t("Back"));break;}
+            case CONTACT:{if(contact==null){ui.message(c,t("Contacts"),t("Loading..."),0,"",t("Back"));break;}
+                List<String> rows=new ArrayList<>();for(PhoneData.Number number:contact.numbers)rows.add(number.value);
+                if(rows.isEmpty())rows.add(t("No number"));rows.add(t("Edit"));rows.add(t("Delete"));
+                ui.list(c,contact==null?t("Contacts"):contact.name,rows,selected,selected<numberCount()?t("Call"):t("Select"),t("Back"));break;}
+            case RECENTS:{List<String> rows=new ArrayList<>();for(PhoneData.Recent row:recents)rows.add(row.label());if(rows.isEmpty())rows.add(loading?t("Loading..."):t("No calls"));
+                String[] headings={"Calls","Missed calls","Dialled","Answered"};ui.list(c,t(headings[filter]),rows,recentSelected,t("Open"),t("Back"));break;}
+            case RECENT:ui.message(c,t("Calls"),recent==null?"":recent.label()+"\n"+displayNumber(recent)+"\n"+t(PhoneLogic.callType(recent.type))+"\n"+
+                    DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(recent.date))+"\n"+PhoneLogic.duration(recent.duration),scroll,t("Call"),t("Back"));break;
+            case OPTIONS:ui.list(c,t("More"),optionLabels(),selected,t("Select"),t("Back"));break;
+            case EDIT_NAME:ui.editor(c,t("Name"),editor,t("Next"),t("Cancel"));break;
+            case EDIT_NUMBER:ui.editor(c,t("Number"),editor,t("Save"),t("Back"));break;
+            case EDIT_PICK:{List<String> rows=new ArrayList<>();if(contact!=null)for(PhoneData.Number phone:contact.numbers)rows.add(phone.value);
+                rows.add("Add number");ui.list(c,t("Edit"),rows,selected,t("Select"),t("Back"));break;}
+            case DELETE:ui.message(c,t("Delete contact?"),(contact==null?"":contact.name)+"\nThis removes the whole contact and all its numbers. Synced account changes may reach other devices.",scroll,t("Delete"),t("Cancel"));break;
+            case NOTICE:ui.message(c,t(noticeTitle),notice,scroll,t("OK"),t("Back"));break;
+            case ACCOUNTS:ui.list(c,"Calling account",accountLabels,selected,t("Call"),t("Cancel"));break;
+            case CALL_OPTIONS:ui.list(c,t("More"),callOptions(),selected,t("Select"),t("Back"));break;
+            case EMERGENCY:ui.message(c,"Emergency call","Emergency calls use Android's emergency dialer. No call has been placed.",scroll,
+                    Build.VERSION.SDK_INT>=29?t("Open"):"",t("Back"));break;
+        }
+        if(writing)ui.centered(c,t("Saving..."),278,18,color());
+    }
+    private void drawDial(Canvas c)throws IOException{
+        // CallInput.xml: FontE_60R, row=60, X=4 Y=55 W=232 H=172.
+        if(dial.text.isEmpty()){ui.title(c,t("Call"));ui.centered(c,t("Enter number"),130,24,color());}
+        else{
+            int clip=c.save();c.clipRect(4,55,236,227);List<String> rows=ui.wrap(dial.text,60,232);int first=Math.max(0,rows.size()-2);
+            for(int i=first;i<rows.size();i++)ui.text(c,rows.get(i),4,118+(i-first)*60,60,color());c.restoreToCount(clip);
+        }
+        ui.chrome.drawSoftkeys(c,dial.text.isEmpty()?t("More"):t("Call"),t("More"),dial.text.isEmpty()?t("Back"):t("Clear"));
+    }
+    private void drawCall(Canvas c)throws IOException{
+        Call call=SonyInCallService.primary();if(call==null)return;
+        // CallStatusCallIds.xml: FontE_24R, row height 31, x-offset 11.
+        ui.centered(c,t(SonyInCallService.state(call)),88,24,color());
+        int clip=c.save();c.clipRect(11,110,229,182);
+        List<String> identity=ui.wrap(SonyInCallService.identity(call),24,218);
+        for(int i=0;i<Math.min(2,identity.size());i++)ui.text(c,identity.get(i),11,141+i*31,24,color());c.restoreToCount(clip);
+        String number=SonyInCallService.number(call);
+        if(!number.equals(SonyInCallService.identity(call)))ui.centered(c,number,205,20,color());
+        String status=(SonyInCallService.muted()?t("Muted")+"  ":"")+(SonyInCallService.speaker()?t("Speaker"):"");
+        if(!status.isEmpty())ui.centered(c,status,237,18,color());
+        // CallStatusInfo.xml: FontE_20R, height 24, x/y inset 5, timer left.
+        if(call.getState()==Call.STATE_ACTIVE||call.getState()==Call.STATE_HOLDING)ui.text(c,PhoneLogic.duration(SonyInCallService.seconds(call)),5,280,20,color());
+        String remaining=call.getRemainingPostDialSequence();
+        if(remaining!=null&&!remaining.isEmpty())ui.centered(c,"Waiting: More > Send next digits",258,14,color());
+        ui.softkeys(c,call.getState()==Call.STATE_RINGING?t("Answer"):t("More"),call.getState()==Call.STATE_RINGING?t("Reject"):t("End call"));
+    }
+    @Override public boolean key(int key,int unicode,int repeat){
+        if(key==MENU)key=LSK;
+        if((key==LSK||key==RSK||key==SELECT||key==CALL||key==END||key==BACK)&&repeat>0)return true;
+        if(key==END){if(SonyInCallService.hasCalls())callResult(SonyInCallService.end());else ui.exit();return true;}
+        if(writing)return true;
+        if(SonyInCallService.hasCalls()&&page!=NOTICE&&page!=CALL_OPTIONS&&page!=ACCOUNTS){
+            Call call=SonyInCallService.primary();
+            if(key==LSK||key==CALL){if(call.getState()==Call.STATE_RINGING)callResult(SonyInCallService.answer());else{page=CALL_OPTIONS;selected=0;}}
+            else if(key==RSK)callResult(SonyInCallService.end());
+            else if(key==BACK)ui.exit();
+            else if(key==SELECT){page=CALL_OPTIONS;selected=0;}
+            else if(repeat==0&&"0123456789*#".indexOf((char)unicode)>=0&&unicode!=0)callResult(SonyInCallService.dtmf((char)unicode));
+            ui.invalidate();return true;
+        }
+        if(key==BACK||key==RSK){back(key);ui.invalidate();return true;}
+        if(key==UP||key==DOWN){int delta=key==UP?-1:1;
+            if(page==CONTACTS)contactSelected=cycle(contactSelected,delta,contacts.size()+1);
+            else if(page==RECENTS)recentSelected=cycle(recentSelected,delta,recents.size());
+            else if(page==CONTACT)selected=cycle(selected,delta,numberCount()+2);
+            else if(page==EDIT_PICK)selected=cycle(selected,delta,numberCount()+1);
+            else if(page==OPTIONS)selected=cycle(selected,delta,optionLabels().size());
+            else if(page==CALL_OPTIONS)selected=cycle(selected,delta,callOptions().size());
+            else if(page==ACCOUNTS)selected=cycle(selected,delta,accounts.size());
+            else scroll=Math.max(0,scroll+delta);
+            ui.invalidate();return true;
+        }
+        if(page==RECENTS&&(key==LEFT||key==RIGHT)){filter=cycle(filter,key==LEFT?-1:1,4);recentSelected=0;loadRecents();ui.invalidate();return true;}
+        if(page==EDIT_NAME||page==EDIT_NUMBER){
+            if(key==LSK||key==SELECT){if(page==EDIT_NAME){editName=editor.text;editor.set(editNumber);editor.numeric=true;editor.maximum=128;page=EDIT_NUMBER;}
+                else saveContact();}
+            else editor.key(key,unicode,repeat);ui.invalidate();return true;
+        }
+        if(key==LSK||key==SELECT||key==CALL){activate(key);ui.invalidate();return true;}
+        if(page==DIAL){
+            if(repeat>0&&unicode=='0'&&dial.cursor==dial.text.length()&&dial.text.endsWith("0")){
+                if(repeat==1)dial.set(dial.text.substring(0,dial.text.length()-1)+"+");
+            }else dial.key(key,unicode,repeat);
+            ui.invalidate();return true;
+        }
+        if(page==CONTACTS&&unicode>=32){
+            char needle=Character.toLowerCase((char)unicode);for(int step=1;step<=contacts.size();step++){
+                int index=(Math.max(0,contactSelected-1)+step)%contacts.size();String name=contacts.get(index).name;
+                if(!name.isEmpty()&&Character.toLowerCase(name.charAt(0))==needle){contactSelected=index+1;break;}}
+            ui.invalidate();return true;
+        }
+        return key!=0||unicode>=32;
+    }
+    private static int cycle(int value,int delta,int count){return count<=0?0:(value+delta+count)%count;}
+    private void activate(int key){switch(page){
+        case DIAL:if((key==CALL||key==LSK)&&!dial.text.isEmpty())beginCall(dial.text);else if(key!=CALL)options(DIAL);else{page=RECENTS;loadRecents();request(Manifest.permission.READ_CALL_LOG);}break;
+        case CONTACTS:
+            if(contactSelected==0)startEdit(null,null);
+            else if(contactSelected<=contacts.size()){contact=contacts.get(contactSelected-1);selected=0;page=CONTACT;}
+            break;
+        case CONTACT:
+            if(contact==null){if(restoreContact<0)page=CONTACTS;break;}
+            if(selected<numberCount()){if(key==CALL||key==LSK)beginCall(contact.numbers.get(selected).value);else{dial.set(PhoneLogic.dialable(contact.numbers.get(selected).value));page=DIAL;}}
+            else if(selected==numberCount()){if(contact.numbers.isEmpty())startEdit(contact,null);else{page=EDIT_PICK;selected=0;}}else{page=DELETE;scroll=0;}
+            break;
+        case EDIT_PICK:startEdit(contact,selected<numberCount()?contact.numbers.get(selected):null);break;
+        case RECENTS:
+            if(!recents.isEmpty()&&recentSelected<recents.size()){recent=recents.get(recentSelected);page=RECENT;scroll=0;if(key==CALL)beginCall(displayNumber(recent));}break;
+        case RECENT:if(key==CALL||key==LSK)beginCall(displayNumber(recent));break;
+        case OPTIONS:activateOption();break;
+        case DELETE:if(key==LSK||key==SELECT)deleteContact();break;
+        case NOTICE:page=noticeFrom;scroll=0;break;
+        case ACCOUNTS:if((key==CALL||key==LSK||accountCall!=null&&key==SELECT)&&selected<accounts.size()){
+            if(accountCall!=null){Call target=accountCall;accountCall=null;page=DIAL;
+                if(target.getState()==Call.STATE_SELECT_PHONE_ACCOUNT)try{target.phoneAccountSelected(accounts.get(selected),false);}
+                catch(RuntimeException ex){callResult("Unable to select calling account");}
+            }else place(pendingNumber,accounts.get(selected));}break;
+        case CALL_OPTIONS:activateCallOption();break;
+        case EMERGENCY:if(Build.VERSION.SDK_INT>=29&&(key==LSK||key==SELECT)){
+            try{TelecomManager telecom=telecom();String system=telecom==null?null:telecom.getSystemDialerPackage();
+                if(system==null||system.equals(ui.activity.getPackageName()))throw new IllegalStateException();
+                ui.activity.startActivity(new Intent(Intent.ACTION_DIAL,Uri.fromParts("tel",pendingNumber,null)).setPackage(system));}
+            catch(RuntimeException ex){show("Emergency call","Emergency dialer unavailable. Use the Android lock-screen Emergency button.",DIAL);}}
+            break;
+    }}
+    private void back(int key){switch(page){
+        case DIAL:if(key==RSK&&!dial.text.isEmpty())dial.key(CLEAR,0,0);else ui.exit();break;
+        case CONTACTS:case RECENTS:ui.exit();break;
+        case CONTACT:page=CONTACTS;break;
+        case EDIT_PICK:page=CONTACT;selected=numberCount();break;
+        case RECENT:page=RECENTS;break;
+        case OPTIONS:page=optionsFrom;break;
+        case EDIT_NAME:page=editContact==null?CONTACTS:CONTACT;break;
+        case EDIT_NUMBER:editNumber=editor.text;editor.set(editName);editor.numeric=false;editor.maximum=200;page=EDIT_NAME;break;
+        case DELETE:page=CONTACT;break;
+        case NOTICE:page=noticeFrom;scroll=0;break;
+        case ACCOUNTS:accountCall=null;page=DIAL;break;
+        case CALL_OPTIONS:case EMERGENCY:page=DIAL;break;
+    }}
+    private int numberCount(){return contact==null?0:contact.numbers.size();}
+    private String displayNumber(PhoneData.Recent row){return row.presentation==android.provider.CallLog.Calls.PRESENTATION_ALLOWED&&row.number!=null?row.number:"";}
+    private void options(int from){optionsFrom=from;page=OPTIONS;selected=0;}
+    private List<String> optionLabels(){return Arrays.asList(t("Enter number"),t("Contacts"),t("Calls"),t("New contact"),"Use as phone app","Call notification access");}
+    private void activateOption(){int action=selected;selected=0;switch(action){
+        case 0:page=DIAL;break;
+        case 1:open("Phonebook",null);break;
+        case 2:open("Calls",null);break;
+        case 3:startEdit(null,null);break;
+        case 4:page=optionsFrom;requestRole();break;
+        case 5:page=optionsFrom;notificationAccess();break;
+    }}
+    private List<String> callOptions(){return Arrays.asList(t("End call"),t("Hold")+" / "+t("Retrieve"),SonyInCallService.muted()?"Unmute":t("Mute"),
+            SonyInCallService.speaker()?"Speaker off":t("Speaker"),"Resume held call","Send next digits","Cancel next digits","Calling account");}
+    private void activateCallOption(){int action=selected;page=DIAL;String error=null;switch(action){
+        case 0:error=SonyInCallService.end();break;case 1:error=SonyInCallService.hold();break;
+        case 2:error=SonyInCallService.mute();break;case 3:error=SonyInCallService.speakerphone();break;case 4:error=SonyInCallService.resumeHeld();break;
+        case 5:case 6:Call call=SonyInCallService.primary();if(call!=null){try{call.postDialContinue(action==5);}catch(RuntimeException ex){error="Unable to change waiting digits";}}break;
+        case 7:selectCallAccount();break;
+    }callResult(error);}
+    private void selectCallAccount(){
+        Call call=SonyInCallService.primary();
+        if(call==null||call.getState()!=Call.STATE_SELECT_PHONE_ACCOUNT){callResult("This call is not waiting for an account");return;}
+        try{
+            Bundle extras=call.getDetails().getExtras();ArrayList<PhoneAccountHandle> available=extras==null?null:extras.getParcelableArrayList(Call.AVAILABLE_PHONE_ACCOUNTS);
+            if(available==null||available.isEmpty()){callResult("No calling accounts are available for this call");return;}
+            accounts.clear();accountLabels.clear();TelecomManager manager=telecom();
+            for(PhoneAccountHandle handle:available){PhoneAccount account=manager==null?null:manager.getPhoneAccount(handle);
+                accounts.add(handle);accountLabels.add(account==null||account.getLabel()==null?"Calling account "+accounts.size():account.getLabel().toString());}
+            accountCall=call;page=ACCOUNTS;selected=0;
+        }catch(RuntimeException ex){callResult("Calling accounts are unavailable");}
+    }
+    private void callResult(String error){if(error!=null)show("Call",error,DIAL);}
+    private void show(String title,String message,int returnPage){noticeTitle=title;notice=message;noticeFrom=returnPage;page=NOTICE;scroll=0;ui.invalidate();}
+    private boolean has(String permission){return ui.activity.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
+    private boolean request(String... permissions){List<String> missing=new ArrayList<>();for(String p:permissions)if(!has(p))missing.add(p);
+        if(missing.isEmpty())return true;ui.activity.requestPermissions(missing.toArray(new String[0]),REQUEST_PERMISSIONS);return false;}
+    private boolean isContactPage(){return page==CONTACTS||page==CONTACT;}
+    private void loadContacts(){
+        if(!has(Manifest.permission.READ_CONTACTS)){loading=false;return;}
+        final int version=++contactsVersion;loading=true;data.contacts((rows,error)->{
+            if(version!=contactsVersion)return;loading=false;
+            if(error!=null){if(isContactPage()||restoreContact>=0)show("Contacts",error,restoreEdit?EDIT_NUMBER:CONTACTS);return;}
+            contacts.clear();contacts.addAll(rows);contactSelected=Math.min(contactSelected,contacts.size());
+            if(restoreContact>=0){
+                PhoneData.Contact found=null;for(PhoneData.Contact item:rows)if(item.id==restoreContact){found=item;break;}
+                boolean missingNumber=false;
+                if(found!=null){contact=found;if(restoreEdit){editContact=found;editPhone=null;for(PhoneData.Number phone:found.numbers)if(phone.dataId==restorePhone)editPhone=phone;
+                    missingNumber=restorePhone>=0&&editPhone==null;}}
+                restoreContact=-1;restorePhone=-1;restoreEdit=false;
+                if(found==null){contact=null;editContact=null;editPhone=null;
+                    if(page==CONTACT||page==EDIT_NAME||page==EDIT_NUMBER)show("Contacts","The contact being edited was removed. Reopen Contacts.",CONTACTS);}
+                else if(missingNumber&&(page==EDIT_NAME||page==EDIT_NUMBER))show("Contacts","The number being edited was removed. Reopen Edit before saving.",CONTACT);
+            }
+            if(contact!=null){PhoneData.Contact found=null;for(PhoneData.Contact item:rows)if(item.id==contact.id){found=item;break;}
+                if(found==null&&page==CONTACT){contact=null;page=CONTACTS;}else if(found!=null){contact=found;selected=Math.min(selected,numberCount()+1);}}
+            ui.invalidate();
+        });
+    }
+    private void loadRecents(){
+        if(!has(Manifest.permission.READ_CALL_LOG)){loading=false;return;}
+        final int version=++recentsVersion;int type=filter==1?3:filter==2?2:filter==3?1:0;loading=true;
+        data.recents(type,(rows,error)->{if(version!=recentsVersion)return;loading=false;if(error!=null){if(page==RECENTS||page==RECENT)show("Calls",error,RECENTS);return;}
+            recents.clear();recents.addAll(rows);recentSelected=Math.min(recentSelected,Math.max(0,recents.size()-1));ui.invalidate();});
+    }
+    private void startEdit(PhoneData.Contact original,PhoneData.Number number){
+        restoreContact=-1;restorePhone=-1;restoreEdit=false;
+        editContact=original;editPhone=number;editName=original==null?"":original.name;editNumber=number==null?"":number.value;
+        editor.set(editName);editor.numeric=false;editor.maximum=200;page=EDIT_NAME;
+    }
+    private void saveContact(){
+        editNumber=editor.text;String number=PhoneLogic.dialable(editNumber);
+        if(!editNumber.isEmpty()&&number.isEmpty()){show("Contacts","Enter a valid telephone number.",EDIT_NUMBER);return;}
+        if(editName.trim().isEmpty()&&number.isEmpty()){show("Contacts","Enter a name or number.",EDIT_NUMBER);return;}
+        if(!request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS))return;
+        if(restoreContact>=0){show("Contacts","Wait for the contact to load before saving.",EDIT_NUMBER);return;}
+        writing=true;data.save(editContact,editPhone,editName.trim(),number,(ok,error)->{
+            writing=false;if(error!=null)show("Contacts",error,EDIT_NUMBER);else{page=CONTACTS;editContact=null;editPhone=null;loadContacts();}ui.invalidate();});
+    }
+    private void deleteContact(){
+        if(contact==null){page=CONTACTS;return;}
+        if(!request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS))return;
+        writing=true;data.delete(contact,(ok,error)->{writing=false;if(error!=null)show("Contacts",error,CONTACT);else{contact=null;page=CONTACTS;loadContacts();}ui.invalidate();});
+    }
+    private TelecomManager telecom(){return ui.activity.getSystemService(TelecomManager.class);}
+    private boolean isDefault(){TelecomManager manager=telecom();try{return manager!=null&&ui.activity.getPackageName().equals(manager.getDefaultDialerPackage());}catch(RuntimeException ex){return false;}}
+    private void requestRole(){
+        try{
+            if(isDefault()){show("Phone","Sony phone is already the default phone app.",DIAL);return;}
+            Intent intent;
+            if(Build.VERSION.SDK_INT>=29){RoleManager roles=ui.activity.getSystemService(RoleManager.class);
+                if(roles==null||!roles.isRoleAvailable(RoleManager.ROLE_DIALER)){show("Phone","This device does not offer a default phone role.",DIAL);return;}
+                intent=roles.createRequestRoleIntent(RoleManager.ROLE_DIALER);
+            }else intent=new Intent(TelecomManager.ACTION_CHANGE_DEFAULT_DIALER).putExtra(TelecomManager.EXTRA_CHANGE_DEFAULT_DIALER_PACKAGE_NAME,ui.activity.getPackageName());
+            ui.activity.startActivityForResult(intent,REQUEST_DIALER);
+        }catch(RuntimeException ex){show("Phone","The Android default phone picker is unavailable.",DIAL);}
+    }
+    private void notificationAccess(){
+        if(Build.VERSION.SDK_INT>=33&&!request(Manifest.permission.POST_NOTIFICATIONS))return;
+        try{
+            NotificationManager manager=ui.activity.getSystemService(NotificationManager.class);
+            if(Build.VERSION.SDK_INT>=34&&manager!=null&&!manager.canUseFullScreenIntent()){
+                ui.activity.startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,Uri.parse("package:"+ui.activity.getPackageName())));
+            }else ui.activity.startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,ui.activity.getPackageName()));
+        }catch(RuntimeException ex){show("Phone","Call notification settings are unavailable.",DIAL);}
+    }
+    private void beginCall(String input){
+        String number=PhoneLogic.dialable(input);
+        if(!PhoneLogic.hasNumber(number)){show("Call","Enter a telephone number first.",page);return;}
+        if(PhoneLogic.serviceCode(number)){show("Call","Network service and USSD codes are unavailable in this phone UI.",page);return;}
+        pendingNumber=number;
+        // The legacy check needs no dangerous permission and recognizes emergency
+        // numbers before requesting the dialer role. Recheck subscription-aware
+        // rules after READ_PHONE_STATE is available on API 29+.
+        try{if(PhoneNumberUtils.isEmergencyNumber(number)){page=EMERGENCY;scroll=0;return;}}
+        catch(RuntimeException ex){show("Call","Emergency-number rules are unavailable. Use the Android emergency dialer if needed.",DIAL);return;}
+        if(!isDefault()){show("Phone","Choose More > Use as phone app from number entry, then press Call again. Android asks you to approve the default phone role.",DIAL);dial.set(number);return;}
+        if(!request(Manifest.permission.CALL_PHONE,Manifest.permission.READ_PHONE_STATE))return;
+        try{
+            TelephonyManager radio=ui.activity.getSystemService(TelephonyManager.class);
+            if(Build.VERSION.SDK_INT>=29&&radio!=null&&radio.isEmergencyNumber(number)){page=EMERGENCY;scroll=0;return;}
+            TelecomManager manager=telecom();if(manager==null){show("Call","Telecom calling is unavailable on this device.",DIAL);return;}
+            accountCall=null;accounts.clear();accountLabels.clear();
+            for(PhoneAccountHandle handle:manager.getCallCapablePhoneAccounts()){
+                PhoneAccount account=manager.getPhoneAccount(handle);if(account!=null&&account.isEnabled()&&account.supportsUriScheme("tel")){
+                    accounts.add(handle);CharSequence label=account.getLabel();accountLabels.add(label==null?"Calling account "+accounts.size():label.toString());}}
+            if(accounts.isEmpty()){show("Call","No enabled calling account or SIM is available. Insert/enable a SIM or configure a phone account in Android.",DIAL);return;}
+            PhoneAccountHandle preferred=manager.getDefaultOutgoingPhoneAccount("tel");
+            if(accounts.size()>1&&(preferred==null||!accounts.contains(preferred))){selected=0;page=ACCOUNTS;return;}
+            place(number,preferred!=null&&accounts.contains(preferred)?preferred:accounts.get(0));
+        }catch(SecurityException ex){show("Call","Android denied access to calling accounts. Check phone permissions.",DIAL);}
+        catch(RuntimeException ex){show("Call","Calling accounts are unavailable.",DIAL);}
+    }
+    private void place(String number,PhoneAccountHandle account){
+        // This method is reached solely by an explicit CALL/LSK event, never by
+        // open(), lifecycle, role completion, or permission completion.
+        if(!isDefault()||!has(Manifest.permission.CALL_PHONE)||!has(Manifest.permission.READ_PHONE_STATE)){
+            show("Call","Phone role or permission changed. Press Call again after allowing access.",DIAL);return;}
+        try{Bundle extras=new Bundle();extras.putParcelable(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE,account);
+            TelecomManager manager=telecom();if(manager==null)throw new IllegalStateException();
+            manager.placeCall(Uri.fromParts("tel",number,null),extras);dial.set(number);page=DIAL;
+        }catch(SecurityException ex){show("Call","Android refused this call. Phone role, permission or emergency routing may restrict it.",DIAL);}
+        catch(RuntimeException ex){show("Call","The call could not be started. Check SIM and network availability.",DIAL);}
+    }
+    @Override public void permissionResult(int requestCode,String[] permissions,int[] grants){
+        if(requestCode!=REQUEST_PERMISSIONS)return;
+        boolean denied=false;for(int grant:grants)if(grant!=PackageManager.PERMISSION_GRANTED)denied=true;
+        if(denied){show("Phone","Permission was not granted. You can enable it in Android app permissions. No call or contact change was made.",page);return;}
+        if(isContactPage()||restoreContact>=0)loadContacts();if(page==RECENTS||page==RECENT)loadRecents();
+        if(active)observe();ui.invalidate();
+    }
+    @Override public void activityResult(int requestCode,int result,Intent intent){
+        if(requestCode!=REQUEST_DIALER)return;
+        show("Phone",isDefault()?"Default phone enabled. Press Call to place your call. Enable call notification access for incoming calls when the app is closed.":
+                "Default phone was not changed. Sony contacts and number entry remain available.",DIAL);
+        if(isDefault()&&Build.VERSION.SDK_INT>=33)request(Manifest.permission.POST_NOTIFICATIONS);
+    }
+    private void observe(){data.observe(has(Manifest.permission.READ_CONTACTS),has(Manifest.permission.READ_CALL_LOG));}
+    @Override public void resume(){if(destroyed||active)return;active=true;hadCalls=SonyInCallService.hasCalls();SonyInCallService.listen(callListener);observe();
+        if(isContactPage()||restoreContact>=0)loadContacts();else if(page==RECENTS)loadRecents();main.post(tick);ui.invalidate();}
+    @Override public void pause(){if(!active)return;active=false;SonyInCallService.unlisten(callListener);data.stopObserving();main.removeCallbacks(tick);main.removeCallbacks(refresh);}
+    @Override public void destroy(){pause();destroyed=true;data.close();}
+    @Override public Bundle save(){Bundle state=new Bundle();state.putInt("page",page);state.putBundle("dial",dial.save());state.putBundle("editor",editor.save());
+        state.putString("editName",editName);state.putString("editNumber",editNumber);
+        boolean editing=page==EDIT_NAME||page==EDIT_NUMBER;
+        // A new-contact draft must not inherit the previously viewed contact ID.
+        state.putLong("contact",restoreContact>=0?restoreContact:editing?(editContact==null?-1:editContact.id):(contact==null?-1:contact.id));
+        state.putLong("phoneData",restoreContact>=0?restorePhone:editPhone==null?-1:editPhone.dataId);
+        state.putBoolean("operationPending",writing);state.putInt("contactSelected",contactSelected);state.putInt("recentSelected",recentSelected);state.putInt("filter",filter);return state;}
+    @Override public void restore(Bundle state){if(state==null)return;dial.restore(state.getBundle("dial"));editor.restore(state.getBundle("editor"));
+        editName=state.getString("editName","");editNumber=state.getString("editNumber","");restoreContact=state.getLong("contact",-1);
+        contactSelected=Math.max(0,state.getInt("contactSelected"));recentSelected=Math.max(0,state.getInt("recentSelected"));filter=Math.max(0,Math.min(3,state.getInt("filter")));
+        int saved=state.getInt("page",DIAL);page=saved==CONTACTS||saved==CONTACT||saved==RECENTS||saved==EDIT_NAME||saved==EDIT_NUMBER?saved:DIAL;
+        // Restore IDs through the same versioned query used for normal refresh;
+        // regranting READ_CONTACTS must resolve the original data row before Save.
+        restorePhone=state.getLong("phoneData",-1);restoreEdit=page==EDIT_NAME||page==EDIT_NUMBER;
+        if(restoreContact>=0||page==CONTACTS)loadContacts();if(page==RECENTS)loadRecents();
+        if(state.getBoolean("operationPending")){editContact=null;editPhone=null;show("Contacts","A contact change was submitted before this screen restarted. Check Contacts before making another change.",CONTACTS);loadContacts();}
+        ui.invalidate();
+    }
+    /** Standalone call-activity touch support in native LCD coordinates. */
+    public void touch(float x,float y){
+        if(y>=290){key(x<80?LSK:x>=160?RSK:SELECT,0,0);return;}
+        if(SonyInCallService.hasCalls()&&page!=CALL_OPTIONS&&page!=NOTICE)return;
+        if(y<63)return;int row=(int)((y-63)/32),index;
+        switch(page){
+            case CONTACTS:index=Math.max(0,contactSelected-6)+row;if(index<=contacts.size()){contactSelected=index;key(SELECT,0,0);}break;
+            case RECENTS:index=Math.max(0,recentSelected-6)+row;if(index<recents.size()){recentSelected=index;key(SELECT,0,0);}break;
+            case CONTACT:case EDIT_PICK:index=Math.max(0,selected-6)+row;if(index<numberCount()+(page==EDIT_PICK?1:2)){selected=index;key(SELECT,0,0);}break;
+            case OPTIONS:case CALL_OPTIONS:index=Math.max(0,selected-6)+row;if(index<(page==OPTIONS?optionLabels().size():callOptions().size())){selected=index;key(SELECT,0,0);}break;
+            case ACCOUNTS:index=Math.max(0,selected-6)+row;if(index<accounts.size()){selected=index;ui.invalidate();}break;
+            default:break;
+        }
+    }
+}

@@ -8,7 +8,7 @@ if($LASTEXITCODE -ne 0){throw 'Launcher installation failed'}
 if($Tests){
     & $adbTool -s $Serial install -r -t (Join-Path $outputDirectory 'androidTest\debug\native-shell-debug-androidTest.apk')
     if($LASTEXITCODE -ne 0){throw 'Test runner installation failed'}
-    $instrumentationOutput = & $adbTool -s $Serial shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.NativeLauncherDeviceTest
+    $instrumentationOutput = & $adbTool -s $Serial shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.SonyShellDeviceTest
     $instrumentationOutput | Write-Output
-    if($LASTEXITCODE -ne 0 -or ($instrumentationOutput -join "`n") -notmatch 'PASS \d+ native launcher checks'){throw 'Instrumentation regression checks did not pass'}
+    if($LASTEXITCODE -ne 0 -or ($instrumentationOutput -join "`n") -notmatch 'PASS \d+ checks; 0 failing groups'){throw 'Instrumentation regression checks did not pass'}
 }

@@ -16,6 +16,7 @@ public final class OriginalResources implements OriginalMenu.OriginalResources {
     private final Map<String,JSONObject> hashes=new HashMap<>();
     private final Map<Integer,String> iconProvenance=new HashMap<>();
     private final Map<Integer,JSONObject> bankHashes=new HashMap<>();
+    private final byte[] englishIndex;
 
     public OriginalResources(AssetManager assets)throws IOException {
         this.assets=assets;
@@ -32,6 +33,8 @@ public final class OriginalResources implements OriginalMenu.OriginalResources {
             languageBytes=read("sony/fs/tpa/preset/system/language/en.lng",1024*1024);
             if(!sha(languageBytes).equals("f6ad4f76546461c451d80c7e34ed957c8b1328ce2e284ffd29b9e8117056108c"))throw new IOException("Original compressed English bytes changed");
             language=OriginalLanguage.parse(languageBytes);
+            englishIndex=read("sony/english/slots.tbl",128*1024);
+            if(englishIndex.length!=8898*8||!sha(englishIndex).equals("65fb24c42adc7d6c106d5605115007c3cb1e003c57f6841ce8bcf2dd3429adf9"))throw new IOException("Original English slot index changed");
             JSONObject bank=new JSONObject(new String(read("sony/bank/provenance.json",2*1024*1024),java.nio.charset.StandardCharsets.UTF_8));
             JSONArray records=bank.getJSONArray("records");
             for(int i=0;i<records.length();i++)bankHashes.put(records.getJSONObject(i).getInt("id"),records.getJSONObject(i));
@@ -71,6 +74,14 @@ public final class OriginalResources implements OriginalMenu.OriginalResources {
     public String text(String originalSymbol)throws IOException{return language.slot(textId(originalSymbol)).text;}
     public OriginalLanguage language(){return language;}
     public String textSlot(int originalId)throws IOException{return language.slot(originalId).text;}
+    private static long little32(byte[] b,int at){return (b[at]&255L)|((b[at+1]&255L)<<8)|((b[at+2]&255L)<<16)|((b[at+3]&255L)<<24);}
+    /** Derived hash accelerates lookup; actual original compressed text is always rechecked. */
+    public int englishSlot(String exactText)throws IOException{
+        long hash=exactText.hashCode()&0xffffffffL;int low=0,high=englishIndex.length/8;
+        while(low<high){int middle=(low+high)>>>1;if(little32(englishIndex,middle*8)<hash)low=middle+1;else high=middle;}
+        for(int at=low*8;at<englishIndex.length&&little32(englishIndex,at)==hash;at+=8){int id=(int)little32(englishIndex,at+4);if(exactText.equals(textSlot(id)))return id;}
+        throw new FileNotFoundException("Exact original English resource absent: "+exactText);
+    }
     /** Actual original numeric ID; no substitute image if it is absent. */
     public byte[] iconOriginalBytes(int originalId)throws IOException{
         JSONObject expected=bankHashes.get(originalId);

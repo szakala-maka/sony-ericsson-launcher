@@ -8,5 +8,8 @@
     </application>
     <instrumentation android:name="dev.k770.nativeui.OriginalResourceDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.NativeLauncherDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.SonyShellDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.messages.SmsStatusDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.codememo.CodeMemoDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.launcher.FilesProviderSmokeTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

@@ -104,8 +104,7 @@ public final class NativeChrome {
         if (exactEnglish == null) throw new IllegalArgumentException("Exact original English text required");
         Integer id = englishSlots.get(exactEnglish);
         if(id==null){
-            OriginalLanguage language=artwork.resources.language();
-            for(int candidate=0;candidate<language.resourceCount();candidate++)if(exactEnglish.equals(artwork.resources.textSlot(candidate))){id=candidate;englishSlots.put(exactEnglish,id);break;}
+            id=artwork.resources.englishSlot(exactEnglish);englishSlots.put(exactEnglish,id);
         }
         if (id == null) throw new FileNotFoundException("Exact original English LNG text absent: " + exactEnglish);
         return artwork.resources.textSlot(id);

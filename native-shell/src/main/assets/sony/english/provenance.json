@@ -1,0 +1,9 @@
+{
+  "kind": "derived-original-English-slot-index",
+  "source": "sony/fs/tpa/preset/system/language/en.lng",
+  "source_sha256": "f6ad4f76546461c451d80c7e34ed957c8b1328ce2e284ffd29b9e8117056108c",
+  "records": 8898,
+  "bytes": 71184,
+  "sha256": "65fb24c42adc7d6c106d5605115007c3cb1e003c57f6841ce8bcf2dd3429adf9",
+  "format": "sorted uint32 JavaUTF16hash, uint32 originalLNGslot; LE; exact decoded text rechecked on lookup"
+}
