@@ -96,8 +96,13 @@ The parent enables AIDL and AndroidX annotation support and registers the offici
 `multiprocess=false`, protected by `android.permission.INTERACT_ACROSS_USERS_FULL`.
 `SettingsUserService` is a Shizuku-loaded Binder class, not an exported Android
 Service. It needs no service manifest entry. There are no intent-supplied
-commands. The optional service uses non-daemon mode; destroy unregisters
-listeners and removes the user service. It requires Shizuku server API 12+;
+commands. The optional service uses non-daemon mode; Activity cleanup unregisters
+listeners and detaches only that client. It does not kill a service another
+Activity is using. Shizuku owns process cleanup when the application dies.
+Connections time out after12seconds, offer Retry, and reject late callbacks
+from an expired attempt. A connection change arriving while a settings page
+loads is queued for refresh rather than dropped. User-service version2 refreshes
+the previously cached version1 implementation. It requires Shizuku server API 12+;
 permission and service connection begin only after explicit Allow/Connect.
 
 `ISettingsService.aidl` uses explicit IDs for every method, including the

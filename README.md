@@ -32,7 +32,7 @@ The requested full shell replacement remains **incomplete**. MMS/email, several 
 | Qin F22 | Short Menu: left softkey; short Back: context right softkey; hold Menu: launcher options; hold Back or Escape: navigate back |
 | Anywhere | End: hang up/standby; F1/F2 or Soft Left/Right: softkeys |
 
-Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Softkeys act on release, so holding Menu cannot first activate Send or Call. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
+Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Short softkeys act on release, so holding Menu cannot first activate Send or Call. Holding Back for about650ms navigates to the previous menu immediately while the button is still held; release does not perform a second action. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
 
 Bottom labels and menu entries also accept touch. Original phone screens retain their LCD geometry instead of reflowing into Android widgets.
 

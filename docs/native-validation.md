@@ -2,6 +2,38 @@
 
 This covers the native original-resource application in `native-shell`. The old widget/artwork prototype is historical and its tests do not establish original fidelity.
 
+## Back and Shizuku recovery patch, v0.3.1
+
+User report: Qin F22/Android11, Shizuku13.6.0.r1086.2650830c; stuck connection
+text and difficult menu exit. Held Back now dispatches logical Back at650ms
+while still down, suppresses the short RSK action and suppresses repeat/release
+duplicates. The common handler is used in launcher/phone/imaging/video and
+cancels on pause/focus loss.
+
+Shizuku changes no longer disappear while a settings page is busy. Binding has
+a12second deadline, Retry, attempt identity checks for late connect/disconnect,
+and recoverable null/invalid Binder handling. Activity cleanup detaches only its
+connection rather than removing the shared user-service process. User-service
+version2 replaces cached version1 code.
+
+`ShellRecoveryDeviceTest` passed **28 checks**, `INSTRUMENTATION_CODE:-1`, on
+the existing API26 AVD with the exact reported Shizuku version. It tests short
+and held Back before release in a native number editor, repeat/cancel behavior,
+missing/late/disconnected/null binding, retry, the busy-page race, real approved
+Shizuku binding, live Binder response and preservation of a replacement client
+after old-client destruction. No settings values, permissions, phone/SMS roles,
+calls or sends were changed. Initial runner failures were synthetic Binder
+descriptor and API26 test-interface issues; final fixture uses a real descriptor
+and invokes its own null-binding handler without requiring Android28.
+
+Final app/test assembly and lint pass (0errors/32warnings); APK v2 signature
+verifies. APK SHA256:
+`2153f2c5ebb594d87b0484d3599426ab3bb189b10710e812a6aa8ec49afa6144`.
+Receipt: `artifacts/android-launcher/device/sony-shell-recovery-final.txt`.
+The updated app was opened through the Device panel; key/timing/failure tests
+run in the project instrumentation runner. Actual Qin/Android11 qualification
+is still open. Earlier app availability and fidelity gaps remain unchanged.
+
 ## Native application integration, 2026-12-12
 
 The current working source adds native phone, SMS, imaging/browser, media,

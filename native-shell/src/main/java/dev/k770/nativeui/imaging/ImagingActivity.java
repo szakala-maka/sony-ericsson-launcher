@@ -16,7 +16,7 @@ abstract class ImagingActivity extends Activity {
     View engine;
     Rect viewport=new Rect(0,63,240,290);
     boolean showEngine;
-    private long backStarted;
+    private final HeldBackKey heldBack=new HeldBackKey(()->{key(SonyApp.RSK,0,0);refresh();},()->{key(SonyApp.BACK,0,0);refresh();});
     private boolean engineTouch;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -75,6 +75,7 @@ abstract class ImagingActivity extends Activity {
     abstract boolean key(int key,int unicode,int repeat);
     void touch(float x,float y){key(SonyApp.SELECT,0,0);}
     @Override public boolean dispatchKeyEvent(KeyEvent event){
+        if(heldBack.dispatch(event))return true;
         int code=event.getKeyCode(),mapped=0;
         switch(code){
             case KeyEvent.KEYCODE_DPAD_UP:mapped=SonyApp.UP;break;case KeyEvent.KEYCODE_DPAD_DOWN:mapped=SonyApp.DOWN;break;
@@ -83,9 +84,6 @@ abstract class ImagingActivity extends Activity {
             case KeyEvent.KEYCODE_MENU:case KeyEvent.KEYCODE_SOFT_LEFT:mapped=SonyApp.LSK;break;
             case KeyEvent.KEYCODE_SOFT_RIGHT:mapped=SonyApp.RSK;break;
             case KeyEvent.KEYCODE_ESCAPE:mapped=SonyApp.BACK;break;
-            case KeyEvent.KEYCODE_BACK:
-                if(event.getAction()==KeyEvent.ACTION_DOWN){if(event.getRepeatCount()==0)backStarted=event.getEventTime();return true;}
-                mapped=event.getEventTime()-backStarted>=500?SonyApp.BACK:SonyApp.RSK;break;
             case KeyEvent.KEYCODE_DEL:mapped=SonyApp.CLEAR;break;
             case KeyEvent.KEYCODE_ENDCALL:mapped=SonyApp.END;break;
         }
@@ -94,4 +92,6 @@ abstract class ImagingActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
     @Override public void onBackPressed(){key(SonyApp.BACK,0,0);refresh();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(!focused)heldBack.cancel();}
+    @Override protected void onPause(){heldBack.cancel();super.onPause();}
 }

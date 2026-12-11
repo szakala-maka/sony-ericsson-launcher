@@ -31,6 +31,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private SharedPreferences prefs;
     private boolean favouritesOnly;
     private int captureSoftkey;
+    private final HeldBackKey heldBack=new HeldBackKey(this::right,this::back);
     private final Set<String> favourites=new HashSet<>();
     private Bundle pendingState;
     private boolean homeWhileLoading;
@@ -94,9 +95,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
     @Override protected void onResume(){super.onResume();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
-    @Override protected void onPause(){if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
+    @Override protected void onPause(){heldBack.cancel();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else heldBack.cancel();}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(nav==null){pendingApplicationIntent=intent;return;}if(!handleApplicationIntent(intent)&&Intent.ACTION_MAIN.equals(intent.getAction()))home();}
     @Override protected void onSaveInstanceState(Bundle out){
         if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
@@ -260,12 +261,12 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
         if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
+        if(captureSoftkey==0&&heldBack.dispatch(event))return true;
         // Qin F22's physical softkeys report Android MENU and BACK. Act on
         // release so a held key cannot first send/dial and then navigate.
-        if(captureSoftkey==0&&(code==KeyEvent.KEYCODE_MENU||code==KeyEvent.KEYCODE_BACK)){
+        if(captureSoftkey==0&&code==KeyEvent.KEYCODE_MENU){
             if(event.getAction()==KeyEvent.ACTION_UP){boolean held=event.getEventTime()-event.getDownTime()>=650;
-                if(code==KeyEvent.KEYCODE_MENU){if(held)showOptions(nav.screen()==NativeNavigation.Screen.APPS);else left();}
-                else if(held)back();else right();
+                if(!event.isCanceled()){if(held)showOptions(nav.screen()==NativeNavigation.Screen.APPS);else left();}
             }return true;
         }
         if(event.getAction()==KeyEvent.ACTION_UP){

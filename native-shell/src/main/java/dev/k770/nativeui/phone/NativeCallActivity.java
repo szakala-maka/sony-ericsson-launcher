@@ -15,6 +15,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
 import dev.k770.nativeui.NativeArtwork;
+import dev.k770.nativeui.HeldBackKey;
 import dev.k770.nativeui.NativeChrome;
 import dev.k770.nativeui.SonyApp;
 import dev.k770.nativeui.SonyUi;
@@ -24,6 +25,7 @@ import java.io.IOException;
 public final class NativeCallActivity extends Activity {
     public static final String EXTRA_IN_CALL="dev.k770.nativeui.phone.IN_CALL";
     private SonyPhoneApp phone;
+    private final HeldBackKey heldBack=new HeldBackKey(()->{if(phone!=null)phone.key(SonyApp.RSK,0,0);else if(SonyInCallService.hasCalls())SonyInCallService.end();else finish();},()->{if(phone!=null)phone.key(SonyApp.BACK,0,0);else finish();});
     private LcdView lcd;
     private boolean resumed,closed;
     private Bundle restored;
@@ -71,15 +73,16 @@ public final class NativeCallActivity extends Activity {
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);PhoneCallActionReceiver.consumeActivityAction(intent);openIntent(intent);updateLockscreen();}
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else heldBack.cancel();}
     @Override protected void onResume(){super.onResume();resumed=true;immersive();if(phone!=null)phone.resume();updateLockscreen();}
-    @Override protected void onPause(){resumed=false;if(phone!=null)phone.pause();super.onPause();}
+    @Override protected void onPause(){heldBack.cancel();resumed=false;if(phone!=null)phone.pause();super.onPause();}
     @Override protected void onDestroy(){closed=true;if(phone!=null)phone.destroy();super.onDestroy();}
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);if(phone!=null)out.putBundle("phone",phone.save());}
     @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){super.onRequestPermissionsResult(code,permissions,grants);if(phone!=null)phone.permissionResult(code,permissions,grants);}
     @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(phone!=null)phone.activityResult(request,result,data);}
     @Override public void onBackPressed(){if(phone!=null)phone.key(SonyApp.RSK,0,0);else finish();}
     @Override public boolean dispatchKeyEvent(KeyEvent event){
+        if(heldBack.dispatch(event))return true;
         int logical=logical(event.getKeyCode());int unicode=event.getUnicodeChar();
         if(phone==null&&event.getAction()==KeyEvent.ACTION_DOWN&&SonyInCallService.hasCalls()){
             // Hardware call controls must remain responsive while original fonts decode.
@@ -95,6 +98,7 @@ public final class NativeCallActivity extends Activity {
         return super.dispatchKeyEvent(event);
     }
     private int logical(int code){switch(code){
+        case KeyEvent.KEYCODE_ESCAPE:return SonyApp.BACK;
         case KeyEvent.KEYCODE_DPAD_UP:return SonyApp.UP;case KeyEvent.KEYCODE_DPAD_DOWN:return SonyApp.DOWN;
         case KeyEvent.KEYCODE_DPAD_LEFT:return SonyApp.LEFT;case KeyEvent.KEYCODE_DPAD_RIGHT:return SonyApp.RIGHT;
         case KeyEvent.KEYCODE_DPAD_CENTER:case KeyEvent.KEYCODE_ENTER:case KeyEvent.KEYCODE_NUMPAD_ENTER:return SonyApp.SELECT;

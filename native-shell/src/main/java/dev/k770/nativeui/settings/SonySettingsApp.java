@@ -64,12 +64,14 @@ public final class SonySettingsApp implements SonyApp {
     private final ShizukuSettings shizuku;
     private final SettingsBackend backend;
     private Page page = new Page("ShellSetup");
-    private boolean destroyed, active;
+    private boolean destroyed, active, reloadAfterBusy;
     private String entry = "ShellSetup";
     public SonySettingsApp(SonyUi ui) {
         this.ui = ui;
         shizuku = new ShizukuSettings(ui.activity, () -> {
-            if (active && !destroyed && ("$shizuku".equals(page.route) || "ShellSetup".equals(page.route)) && !page.busy) reload();
+            if (active && !destroyed && ("$shizuku".equals(page.route) || "ShellSetup".equals(page.route))) {
+                if(page.busy)reloadAfterBusy=true;else reload();
+            }
         });
         backend = new SettingsBackend(ui.activity, shizuku);
     }
@@ -122,6 +124,7 @@ public final class SonySettingsApp implements SonyApp {
                 if (destroyed || target.generation != generation) return;
                 target.title = loaded.title; target.body = loaded.body; target.items = loaded.items; target.left = loaded.left;
                 target.selected = Math.min(target.selected, Math.max(0, target.items.size() - 1)); target.busy = false; ui.invalidate();
+                if(reloadAfterBusy&&page==target){reloadAfterBusy=false;reload();}
             });
         });
     }
