@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.k770.launcher'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.k770.launcher'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        testInstrumentationRunner 'dev.k770.launcher.LauncherSmokeTest'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    buildTypes { release { minifyEnabled false } }
+}
+layout.buildDirectory = file('../../artifacts/android-launcher/app')
