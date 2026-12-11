@@ -240,6 +240,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -7670,6 +7676,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -7776,7 +7788,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7795,6 +7807,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -7850,7 +7868,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7869,6 +7887,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -7924,7 +7948,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7943,6 +7967,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -8019,6 +8049,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -8079,7 +8115,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8098,6 +8134,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -8234,6 +8276,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -8313,6 +8361,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -8945,7 +8999,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8964,6 +9018,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -9105,6 +9165,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -9382,6 +9448,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10075,6 +10147,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -10391,6 +10469,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -10495,7 +10579,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10514,6 +10598,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10568,7 +10658,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10587,6 +10677,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10641,7 +10737,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10660,6 +10756,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10742,6 +10844,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -10794,7 +10902,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10813,6 +10921,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10874,7 +10988,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10893,6 +11007,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -10947,7 +11067,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -10966,6 +11086,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -11536,6 +11662,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -11653,7 +11785,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -11672,6 +11804,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -14612,6 +14750,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -15032,7 +15176,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -15051,6 +15195,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -15134,6 +15284,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -15213,6 +15369,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -15296,6 +15458,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -15375,6 +15543,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -15458,6 +15632,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -15539,6 +15719,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -15599,7 +15785,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -15618,6 +15804,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -16451,6 +16643,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -16523,6 +16721,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -16599,6 +16803,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -16671,6 +16881,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -16754,6 +16970,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -16833,6 +17055,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -16962,6 +17190,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -17015,7 +17249,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
+      "remaining_or_runtime_limits": "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -17034,6 +17268,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -17110,6 +17350,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -17182,6 +17428,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -17325,6 +17577,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -17406,6 +17664,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -17477,6 +17741,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -18873,7 +19143,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -18892,6 +19162,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -18944,7 +19220,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -18963,6 +19239,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -19043,6 +19325,12 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
@@ -19093,7 +19381,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -19112,6 +19400,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -19164,7 +19458,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "settings",
       "implemented_behavior": "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
+      "remaining_or_runtime_limits": "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -19183,6 +19477,12 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
@@ -41022,13 +41322,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 11314,
-      "sha256": "3d71957f56a1c92e28ca49e4c0594cac722919bf947124c3a0e298cbf153325a"
+      "bytes": 13169,
+      "sha256": "2b300759fecc661b069888e81f7bd0dfbaf4a1a9af54d44158feb6e825c474c5"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 56946,
-      "sha256": "4d71fc30e6eb57fd42ffaec4bc9bf9a30e8cbbb1af8ff4d7116ad776fda4edd2"
+      "bytes": 57200,
+      "sha256": "7cbe1b0afc8efc90b2fba5b105cd5855c27d9afd728f93aeb3e9158d995e6c2b"
     },
     {
       "path": "android-launcher/fidelity/codememo-native.md",
@@ -41072,8 +41372,8 @@
     },
     {
       "path": "android-launcher/fidelity/settings-native.md",
-      "bytes": 13821,
-      "sha256": "c1bf45d0d0b422c068d8ca0f9b3d6ce617513e9b1117df2097fe323209424652"
+      "bytes": 16516,
+      "sha256": "89fc9ba94ba03d2a9c22a539fe6f0afad301ace2483cf05e9631a186fbb47864"
     },
     {
       "path": "android-launcher/fidelity/shell-device-tests.md",
@@ -41491,6 +41791,11 @@
       "sha256": "695e7f5098ca62da894b325298903e66aa75d27b6884b1677743afffe833da61"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java",
+      "bytes": 8122,
+      "sha256": "07d94d805c618ba9624f96dbcc80c84da316933672cc3e5140b8f98a54cb7d5b"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java",
       "bytes": 19346,
       "sha256": "936bce60406832fe250201329f20e18f6a28954708886a28adecf85f1a72b107"
@@ -41507,8 +41812,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java",
-      "bytes": 8172,
-      "sha256": "be75b7758c9bddb202de4e5c588abadc53e8d8a6ee7866db887ec14f8d658763"
+      "bytes": 10596,
+      "sha256": "5aaa36b4c9df52aac3695894950ba1252d521b3dc45a5d03813a675151290c7b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",

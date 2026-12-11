@@ -14,7 +14,7 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 - Native music/video playback, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing.
 - Native notes, tasks, calendar, calculator, stopwatch, timer, alarms and encrypted Code memo.
 - Native RSS2/Atom subscriptions, explicit refresh, cached articles and read state.
-- Native system controls with actual readback and optional user-approved Shizuku access for privileged operations. Required Android permission and role dialogs remain platform boundaries.
+- Native system controls with actual readback and optional user-approved Shizuku access. If an OEM ROM cannot start the separate service, a direct settings compatibility connection is attempted; its [supported values and limits](fidelity/settings-native.md) are explicit. Required Android permission and role dialogs remain platform boundaries.
 - Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
 - Native scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 

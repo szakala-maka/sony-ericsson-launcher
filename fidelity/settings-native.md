@@ -105,6 +105,44 @@ loads is queued for refresh rather than dropped. User-service version2 refreshes
 the previously cached version1 implementation. It requires Shizuku server API 12+;
 permission and service connection begin only after explicit Allow/Connect.
 
+### OEM compatibility connection (v0.3.2)
+
+If the separate user service fails or does not bind within12seconds, the app
+tests a direct settings connection using the already-authorized Shizuku Binder.
+It sends only validated settings get/put operations to Android's `settings`
+service using the framework shell-command Binder protocol. It does not launch
+ADB, `app_process`, `settings`, `cmd`, or a new privileged application process.
+The handshake reads brightness only; connecting never changes a setting.
+
+This mode supports the existing11-key `SettingsPolicy` allowlist: brightness/
+mode, screen timeout, auto-rotation/user rotation, key sounds, haptic feedback,
+ring vibration, automatic time/time zone, and secure lock delay. It checks real
+readback after each write. Android/OEM policy may still reject individual changes.
+Manual clock/time zone changes, privileged radio toggles and APN queries return
+an explicit unsupported result in this mode. Normal public-API controls remain
+independent. Successful compatibility mode is labeled in the native status page.
+
+Calls are off the UI thread, bounded to5seconds each, with two transaction
+workers and8KiB output. A timed-out Binder call cannot be assumed canceled on
+the server; the error asks the user to check the current value before retrying.
+Late callbacks from the failed user service cannot replace or disconnect the
+working compatibility connection.
+
+Rationale: [upstream Shizuku13.6 issue1171](https://github.com/RikkaApps/Shizuku/issues/1171)
+documents authorized clients whose user-service startup fails under OEM/MediaTek
+framework changes. This is a plausible explanation for the reported F22, not a
+confirmed handset diagnosis. Protocol reference: [Android11 BinderProxy.shellCommand](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/core/java/android/os/BinderProxy.java)
+and [SettingsService](https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-11.0.0_r1/packages/SettingsProvider/src/com/android/providers/settings/SettingsService.java).
+
+`DirectSettingsDeviceTest` passed17checks on API26 with the same Shizuku13.6
+manager: actual direct read/write/readback, independently confirmed brightness
+change and restoration, invalid setting/value rejection, explicit unsupported
+operations, and a deliberately stalled user-service connection recovering through
+the real direct Binder. Existing recovery28checks also pass. No authorization
+or role changes were requested; no radio/manual-time/APN action was performed.
+The runner's initial foreground/Binder-delivery precondition was corrected; a
+successful API26 test does not establish F22/Android11 execution.
+
 `ISettingsService.aidl` uses explicit IDs for every method, including the
 Shizuku-required destroy transaction:
 

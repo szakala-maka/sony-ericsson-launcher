@@ -2,6 +2,36 @@
 
 This covers the native original-resource application in `native-shell`. The old widget/artwork prototype is historical and its tests do not establish original fidelity.
 
+## Direct settings compatibility patch, v0.3.2
+
+User confirms v0.3.1 still times out on the Qin F22/Android11 despite Shizuku
+running and authorization granted. A separate service process is now optional
+for the validated stored-setting operations. After service startup failure or
+timeout, the app probes Android's settings Binder through Shizuku and identifies
+a successful settings-only compatibility connection. This bypasses ADB/command
+executables and custom process startup. It does not bypass Android/OEM policy.
+Manual clock, privileged radio and APN operations remain unsupported in this mode.
+
+Actual API26 checks with Shizuku13.6.0.r1086.2650830c:
+
+- **17 direct settings checks passed**: read actual brightness, reject invalid
+  names/values, actual direct privileged change, independent Android API readback,
+  original-value restoration, honest unsupported actions, forced stalled service
+  startup recovering through the real direct Binder, and stale callback rejection.
+- **28 existing recovery checks passed**: physical short/held Back timing, retry,
+  connection lifecycle and busy-page recovery.
+
+Both runners finish with `INSTRUMENTATION_CODE:-1`. App/test assembly and lint
+pass; APK v2 signature verifies. Direct test changes only one disposable brightness
+step and restores it in finally. It requires existing Shizuku approval; the first
+test precondition failed before the app was foregrounded and was corrected to
+wait for normal foreground Binder delivery. No role/radio/manual clock/APN changes.
+
+APK SHA256: `1342747d50959d5d7ecbe7011e4c5a40503422911ff6858a735ebc524e9863b2`.
+Receipts: `artifacts/android-launcher/device/sony-direct-settings-final.txt` and
+`sony-shell-recovery-compat.txt`. F22/Android11 behavior remains unverified.
+See [compatibility details](../fidelity/settings-native.md).
+
 ## Back and Shizuku recovery patch, v0.3.1
 
 User report: Qin F22/Android11, Shizuku13.6.0.r1086.2650830c; stuck connection

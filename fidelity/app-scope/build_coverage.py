@@ -108,7 +108,7 @@ def build(a):
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
         "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java"]),
-        "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/SettingsPolicy.java"]),
+        "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
     }
@@ -165,12 +165,12 @@ def build(a):
          "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
     rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_Vibrator_Id Settings_KeySound_Id Settings_Brightness_Id", NATIVE, "settings",
          "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
-         "Modify-system-settings/DND access or explicitly connected Shizuku may be required; OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
+         "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
     rule("SelectProfile_Id", NATIVE, "settings", "Android normal/vibrate/silent ringer mode and readback.",
          "Seven original named profiles and profile edit/rename/reset semantics are absent; three ringer modes are only a partial profile adaptation.")
     rule("MenuItem_Clock_SetTime MenuItem_Clock_SetDate MenuItem_Clock_SetTimeZone MenuItem_Clock_Nitz FlightMode_Id MenuItem_Bt_Activation MenuItem_Bt_PhoneName UINW_PS_PREF_SERVICE", NATIVE, "settings",
          "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
-         "Clock/global/secure/radio changes can require Shizuku, approved access and device capability; no privileged/device test established. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
+         "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
     rule("Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
          "Real alternative Android controls: screen timeout, secure lock delay, or API33+ per-app locale.",
          "These do not install a Sony screensaver, reproduce Sony keypad/credential protection, or change bundled original language text. Alternate backend writes exist, but the named original function remains unfinished.", "not_implemented")
