@@ -1,4 +1,4 @@
-﻿# K770 Native Launcher
+# K770 Native Launcher
 
 Native Android HOME launcher for physical-key phones such as the Qin F22. The Sony interface uses the original K770 resources and recovered behavior in a 240×320 Canvas, scaled with its aspect ratio preserved. No phone bezel, software numeric keypad, QEMU, executable firmware or PC connection is required.
 
@@ -48,6 +48,6 @@ Use `Install-Launcher.ps1 -Serial SERIAL -Tests` on a disposable Android emulato
 
 ## Download and provenance
 
-[Private GitHub Releases](https://github.com/szakala-maka/sony-ericsson-launcher/releases) contain locally compiled, debug-signed APKs and SHA-256 sums. Sign in with an authorized account to download.
+[GitHub Releases](https://github.com/szakala-maka/sony-ericsson-launcher/releases) contain locally compiled, debug-signed APKs and SHA-256 sums. The repository and release downloads are public.
 
 [Original resources](fidelity/resources.md), [symbol linkage](fidelity/resource-linker/report.md), [desktop geometry](fidelity/desktop-behavior/README.md), [native navigation](fidelity/native-navigation/README.md), [artwork/GIF](fidelity/native-artwork.md), and [Android boundary](fidelity/native-bridge.md) describe source identities, recovered formats and limitations. Original resource bytes and provenance manifests are bundled in `native-shell/src/main/assets/sony/`. Executable firmware, the emulator, signing keys, SDKs and research device data are not included.

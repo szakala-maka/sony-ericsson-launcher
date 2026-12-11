@@ -1,4 +1,4 @@
-﻿# Native launcher task graph
+# Native launcher task graph
 
 Acceptance follows `../fidelity/README.md`: actual native Android UI using original Sony resources/formats/recovered behavior, physical keys, Android handoffs and installed apps. Original firmware execution and the old invented-art/widget prototype are rejected.
 
@@ -12,6 +12,6 @@ Acceptance follows `../fidelity/README.md`: actual native Android UI using origi
 | Native Canvas/Activity/keys/tabs | root plus tab helper worker | integrated; original resources and Android adapters |
 | Cold launch | root | asynchronous cached resources; proven chrome slots avoid eager whole-language expansion |
 | Device/resource/SAF regression | test workers plus root |1,209native,408resource and56SAF checks; final release notes record latest runs |
-| Private distribution | root | local build/signature and private GitHub Releases; no Actions |
+| Public distribution | root | local build/signature and public GitHub Releases; no Actions |
 
 All original-source changes remain separate from Android implementation. Full1:1 completion remains open: text raster, translucent compositing, transitions/GIFtiming, original internal actions/editors and dynamic visibility need further recovery and comparisons. A native-resource preview must not be described as fully faithful.

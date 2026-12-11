@@ -6,7 +6,7 @@ This covers the native original-resource application in `native-shell`. The old 
 
 JDK17.0.21, installed Gradle9.5.0, AGP9.3.1 and SDK35. `Build-Launcher.ps1` builds only `native-shell`: debug APK, instrumentation APK and lint. No runtime libraries, native libraries, executable firmware or GitHub Actions.
 
-Integrated build/lint passed; latest final-build status and release hash are recorded in the release notes. Lint reports zero errors and20 warnings (compatibility API constant fallback, target API, localization and development component warnings). The APK is debug signed for local/private development distribution.
+Integrated build/lint passed; latest final-build status and release hash are recorded in the release notes. Lint reports zero errors and20 warnings (compatibility API constant fallback, target API, localization and development component warnings). The APK is debug signed for public development distribution.
 
 ## API26 Android emulator
 
@@ -39,3 +39,5 @@ The native main-menu icon pixels and settled geometry pass. Overall original-fra
 Remaining device qualification: actual Qin hardware key mapping/colors, Android versions beyond API26, real system picker/persisted grants/reboot, third-party viewers/sharing, cloud-provider durability, real calls/SMS delivery and incoming-call UI. Cut validates destination bytes at readback time; concurrent edits and remote durability remain provider limitations.
 
 Cold-launch regression: a separate uninstrumented launch hit a no-focused-window startup ANR under host load while original resources decoded synchronously. Resource preparation now runs on a dedicated worker after publishing a window, is cached across Activity recreation, and verifies the ten proven chrome LNG slots directly rather than expanding all8,898 strings at startup. Final cold-launch measurements are recorded in the release evidence.
+
+The user subsequently authorized public distribution. The repository and existing native preview release are public; builds remain local and workflow count remains zero.
