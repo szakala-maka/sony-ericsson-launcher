@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM"/>
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
+        <intent><action android:name="android.intent.action.DIAL"/><data android:scheme="tel"/></intent>
+        <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="smsto"/></intent>
+    </queries>
+    <application android:label="K770 Native Launcher" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:enableOnBackInvokedCallback="false">
+        <activity android:name=".NativeLauncherActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="stateAlwaysHidden">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name=".ResourceValidationActivity" android:exported="false"/>
+        <activity android:name="dev.k770.launcher.FilesActivity" android:exported="false"/>
+        <activity android:name="dev.k770.launcher.ToolsActivity" android:exported="false" android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+    </application>
+</manifest>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider android:name="dev.k770.launcher.FixtureDocumentsProvider" android:authorities="dev.k770.launcher.test.documents" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS">
+            <path-permission android:path="/fixture-control" android:readPermission="android.permission.ACCESS_NETWORK_STATE"/>
+            <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER"/></intent-filter>
+        </provider>
+    </application>
+    <instrumentation android:name="dev.k770.nativeui.OriginalResourceDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.NativeLauncherDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.launcher.FilesProviderSmokeTest" android:targetPackage="dev.k770.launcher"/>
+</manifest>

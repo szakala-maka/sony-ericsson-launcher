@@ -17,6 +17,8 @@ import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.OperationCanceledException;
+import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.provider.DocumentsContract.Document;
 import android.view.View;
@@ -32,11 +34,15 @@ import android.widget.Toast;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -44,9 +50,12 @@ import java.util.concurrent.Executors;
 public final class FilesActivity extends Activity {
     private static final int PICK_TREE = 301, PICK_FILE = 302;
     private static final int BG = 0xff091d30, PANEL = 0xff12344a, INK = 0xffeef8ef, GREEN = 0xff9ee8aa;
+    private static boolean partial(int flags) {
+        return android.os.Build.VERSION.SDK_INT >= 29 && (flags & Document.FLAG_PARTIAL) != 0;
+    }
     private BrowserSession session;
     private LinearLayout root;
-    private TextView breadcrumb, status, selection;
+    private TextView breadcrumb, status, selection, clipboardStatus;
     private ListView list;
     private ArrayAdapter<Entry> adapter;
     private Button up, refresh, open, actions, choose;
@@ -156,6 +165,7 @@ public final class FilesActivity extends Activity {
             return true;
         });
         root.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+        clipboardStatus = label("", 13); clipboardStatus.setMaxLines(2); root.addView(clipboardStatus);
         selection = label("No item selected", 13); selection.setMaxLines(2); root.addView(selection);
         up = button("Up folder", this::navigateUp);
         open = button("Open selected", this::openSelected);
@@ -172,7 +182,7 @@ public final class FilesActivity extends Activity {
             trail.append(folder.name);
         }
         breadcrumb.setText(trail.length() == 0 ? "Choose a folder to browse" : trail.toString());
-        status.setText(session.loading ? "Loading folder…" : session.mutating ? "Working…" : session.message);
+        updateStatus();
         int previous = selected;
         adapter.clear(); adapter.addAll(session.entries); adapter.notifyDataSetChanged();
         selected = adapter.getCount() == 0 ? -1 : Math.max(0, Math.min(previous, adapter.getCount() - 1));
@@ -187,6 +197,15 @@ public final class FilesActivity extends Activity {
         return selected >= 0 && selected < session.entries.size() ? session.entries.get(selected) : null;
     }
 
+    private void updateStatus() {
+        Transfer transfer = session.transfer;
+        status.setText(transfer != null ? transfer.status() : session.loading ? "Loading folder…"
+                : session.mutating ? "Working…" : session.message);
+        actions.setText(transfer != null ? "Cancel transfer" : session.loading && !session.lastTransferResult.isEmpty()
+                ? "Transfer result" : "Actions…");
+        actions.setEnabled(transfer != null ? !transfer.cancelled && !transfer.deletionStarted : actions.isEnabled());
+    }
+
     private void updateActions() {
         if (selection == null) return;
         Entry entry = selectedEntry();
@@ -196,12 +215,21 @@ public final class FilesActivity extends Activity {
         refresh.setEnabled(ready && session.tree != null);
         open.setEnabled(ready && entry != null);
         boolean create = ready && session.tree != null && (session.folderFlags & Document.FLAG_DIR_SUPPORTS_CREATE) != 0;
-        actions.setEnabled(ready && (entry != null || create));
+        actions.setEnabled(session.transfer != null ? !session.transfer.cancelled && !session.transfer.deletionStarted
+                : !session.mutating && (!session.lastTransferResult.isEmpty()
+                || ready && (entry != null || create || session.clipboard != null)));
+        Clipboard clip = session.clipboard;
+        clipboardStatus.setVisibility(clip == null ? View.GONE : View.VISIBLE);
+        clipboardStatus.setText(clip == null ? "" : (clip.cut ? "Cut: " : "Copy: ") + clip.source.name
+                + (clip.source.size < 0 ? " (size unknown)" : " (" + clip.source.size + " bytes)")
+                + "\nBrowse destination, then Actions → Paste.");
         selection.setText(entry == null ? "No item selected" : "Selected: " + entry.name);
         if (entry != null) list.setItemChecked(selected, true);
     }
 
     private void showActions() {
+        if (session.transfer != null) { session.transfer.requestCancel(); updateStatus(); return; }
+        if (session.loading && !session.lastTransferResult.isEmpty()) { showLastTransferResult(); return; }
         Entry entry = selectedEntry();
         if (session.loading || session.mutating) return;
         PopupMenu menu = new PopupMenu(this, actions);
@@ -211,6 +239,13 @@ public final class FilesActivity extends Activity {
         menu.getMenu().add(0, 3, 2, "Rename selected…").setEnabled(entry != null && (entry.flags & Document.FLAG_SUPPORTS_RENAME) != 0);
         menu.getMenu().add(0, 4, 3, "Delete selected…").setEnabled(entry != null && (entry.flags & Document.FLAG_SUPPORTS_DELETE) != 0);
         menu.getMenu().add(0, 5, 4, "Share selected…").setEnabled(entry != null && !entry.directory && !entry.virtual);
+        boolean regular = entry != null && !entry.directory && !entry.virtual
+                && !partial(entry.flags);
+        menu.getMenu().add(0, 6, 5, "Copy selected").setEnabled(regular);
+        menu.getMenu().add(0, 7, 6, "Cut selected").setEnabled(regular && (entry.flags & Document.FLAG_SUPPORTS_DELETE) != 0);
+        menu.getMenu().add(0, 8, 7, "Paste into this folder…").setEnabled(create && session.clipboard != null);
+        menu.getMenu().add(0, 9, 8, "Clear file clipboard").setEnabled(session.clipboard != null);
+        menu.getMenu().add(0, 10, 9, "Last transfer result…").setEnabled(!session.lastTransferResult.isEmpty());
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case 1: editOperation("text", null, null, null); break;
@@ -218,11 +253,32 @@ public final class FilesActivity extends Activity {
                 case 3: editOperation("rename", selectedEntry(), null, null); break;
                 case 4: confirmDelete(); break;
                 case 5: shareSelected(); break;
+                case 6: rememberFile(false); break;
+                case 7: rememberFile(true); break;
+                case 8: editOperation("paste", null, null, null); break;
+                case 9: session.clipboard = null; updateActions(); break;
+                case 10: showLastTransferResult(); break;
                 default: return false;
             }
             return true;
         });
         menu.show();
+    }
+
+    private void showLastTransferResult() {
+        new AlertDialog.Builder(this).setTitle("Last transfer result")
+                .setMessage(session.lastTransferResult).setPositiveButton("OK", null).show();
+    }
+
+    private void rememberFile(boolean cut) {
+        Entry entry = selectedEntry();
+        if (session.loading || session.mutating || entry == null || entry.directory || entry.virtual
+                || (entry.flags & Document.FLAG_PARTIAL) != 0
+                || (cut && (entry.flags & Document.FLAG_SUPPORTS_DELETE) == 0)) return;
+        session.clipboard = new Clipboard(entry, cut);
+        updateActions();
+        toast((cut ? "Cut queued; source is unchanged. " : "Copy queued. ")
+                + "Browse to a destination and choose Actions → Paste.");
     }
 
     private void pickFolder() {
@@ -323,14 +379,21 @@ public final class FilesActivity extends Activity {
     private void editOperation(String action, Entry entry, String savedName, String savedText) {
         if (session.loading || session.mutating) return;
         if (action.equals("rename") && entry == null) return;
+        final Clipboard clip = action.equals("paste") ? session.clipboard : null;
+        if (action.equals("paste") && clip == null) return;
         editorAction = action; editorEntry = entry;
         LinearLayout content = new LinearLayout(this); content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(20), dp(8), dp(20), dp(8)); content.setBackgroundColor(BG);
+        if (clip != null) content.addView(label((clip.cut ? "Move " : "Copy ") + clip.source.name
+                + " into " + session.path.get(session.path.size() - 1).name
+                + ". Existing names are refused."
+                + (clip.cut ? "\nCut copies first, then deletes the source after successful close. Do not edit the source during transfer."
+                : "\nThe original is kept."), 14));
         content.addView(label(action.equals("rename") ? "New name" : "Name", 15));
         nameInput = new EditText(this); nameInput.setSingleLine(true); nameInput.setTextColor(INK);
         nameInput.setHintTextColor(0xffa6bbc9); focusStyle(nameInput);
         nameInput.setHint(action.equals("text") ? "note.txt" : "Folder name");
-        nameInput.setText(savedName != null ? savedName : action.equals("rename") ? entry.name : "");
+        nameInput.setText(savedName != null ? savedName : clip != null ? clip.source.name : action.equals("rename") ? entry.name : "");
         content.addView(nameInput);
         textInput = null;
         if (action.equals("text")) {
@@ -344,10 +407,10 @@ public final class FilesActivity extends Activity {
             content.addView(textInput);
         }
         android.widget.ScrollView scroll = new android.widget.ScrollView(this); scroll.addView(content);
-        editor = new AlertDialog.Builder(this).setTitle(action.equals("rename") ? "Rename document" :
+        editor = new AlertDialog.Builder(this).setTitle(clip != null ? "Paste file" : action.equals("rename") ? "Rename document" :
                         action.equals("folder") ? "New folder" : "New text document")
                 .setView(scroll).setNegativeButton("Cancel", null)
-                .setPositiveButton(action.equals("rename") ? "Rename" : "Create", null).create();
+                .setPositiveButton(clip != null ? "Paste" : action.equals("rename") ? "Rename" : "Create", null).create();
         editor.setOnShowListener(d -> editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String name = nameInput.getText().toString().trim();
             if (name.isEmpty() || name.equals(".") || name.equals("..") || name.contains("/")
@@ -362,6 +425,7 @@ public final class FilesActivity extends Activity {
             final String operation = action;
             final Uri target = entry == null ? null : entry.uri;
             editor.dismiss();
+            if (clip != null) { session.paste(clip, parent, name); return; }
             session.mutate(resolver -> {
                 if (operation.equals("rename")) {
                     Uri renamed = DocumentsContract.renameDocument(resolver, target, name);
@@ -429,7 +493,11 @@ public final class FilesActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (session.mutating) { toast("Please wait for the document operation to finish."); return; }
+        if (session.mutating) {
+            toast(session.transfer != null ? "Use Cancel transfer, or wait for the provider to finish."
+                    : "Please wait for the document operation to finish.");
+            return;
+        }
         if (session.path.size() > 1) {
             session.path.remove(session.path.size() - 1); selected = -1; session.load();
         } else super.onBackPressed();
@@ -455,6 +523,48 @@ public final class FilesActivity extends Activity {
         }
     }
 
+    /** In-app clipboard only: configuration changes retain it, process death discards it. */
+    private static final class Clipboard {
+        final Entry source;
+        final boolean cut;
+        Clipboard(Entry source, boolean cut) { this.source = source; this.cut = cut; }
+    }
+
+    private static final class Transfer {
+        volatile boolean cancelled, deletionStarted;
+        volatile long bytes, size = -1;
+        volatile String phase = "Checking source and destination…";
+
+        synchronized void requestCancel() { if (!deletionStarted) cancelled = true; }
+        synchronized boolean beginDelete() {
+            if (cancelled) return false;
+            deletionStarted = true; return true;
+        }
+        void check() { if (cancelled) throw new OperationCanceledException(); }
+        String status() {
+            return (cancelled ? "Cancellation requested; waiting for provider…" : phase)
+                    + "\n" + bytes + (size < 0 ? " bytes (total unknown)" : " / " + size + " bytes")
+                    + (deletionStarted ? "\nFinishing source deletion…" : "\nCancel transfer keeps the source.");
+        }
+    }
+
+    private static final class DocumentInfo {
+        final String name, mime;
+        final int flags;
+        final long size, modified;
+        DocumentInfo(String name, String mime, int flags, long size, long modified) {
+            this.name = name; this.mime = mime; this.flags = flags; this.size = size; this.modified = modified;
+        }
+        boolean regular() {
+            return mime != null && !Document.MIME_TYPE_DIR.equals(mime)
+                    && (flags & Document.FLAG_VIRTUAL_DOCUMENT) == 0 && !partial(flags);
+        }
+        boolean sameVersion(DocumentInfo other) {
+            return regular() && other.regular() && name.equals(other.name) && mime.equals(other.mime)
+                    && size == other.size && modified == other.modified;
+        }
+    }
+
     private interface DocumentWork { String run(ContentResolver resolver) throws Exception; }
 
     /** Retained across configuration changes. Workers only retain application context. */
@@ -474,6 +584,9 @@ public final class FilesActivity extends Activity {
         String message = "Choose a folder, or open a file through the system picker.";
         String grantWarning = "";
         String operationMessage = "";
+        Clipboard clipboard;
+        Transfer transfer;
+        String lastTransferResult = "";
         CancellationSignal queryCancellation;
         Uri pendingOpen;
         String pendingMime;
@@ -624,6 +737,181 @@ public final class FilesActivity extends Activity {
                     load();
                 });
             });
+        }
+
+        void paste(Clipboard clip, Uri folder, String name) {
+            if (closed || loading || mutating || clipboard != clip
+                    || (folderFlags & Document.FLAG_DIR_SUPPORTS_CREATE) == 0) return;
+            Transfer job = new Transfer();
+            transfer = job;
+            mutate(ignored -> {
+                String result = copyFile(clip, folder, name, job);
+                main.post(() -> {
+                    lastTransferResult = result;
+                    // A Cut must be selected afresh after any attempt, including a partial copy.
+                    if (clip.cut && clipboard == clip) clipboard = null;
+                    transfer = null;
+                });
+                return result;
+            });
+        }
+
+        private DocumentInfo documentInfo(Uri uri) throws IOException {
+            try (Cursor cursor = resolver.query(uri, new String[]{Document.COLUMN_DISPLAY_NAME,
+                    Document.COLUMN_MIME_TYPE, Document.COLUMN_FLAGS, Document.COLUMN_SIZE,
+                    Document.COLUMN_LAST_MODIFIED}, null, null, null)) {
+                if (cursor == null || !cursor.moveToFirst()) throw new FileNotFoundException();
+                return new DocumentInfo(cursor.isNull(0) ? "Unnamed document" : cursor.getString(0),
+                        cursor.getString(1), cursor.getInt(2), cursor.isNull(3) ? -1 : cursor.getLong(3),
+                        cursor.isNull(4) ? -1 : cursor.getLong(4));
+            }
+        }
+
+        private static boolean sameDocument(Uri a, Uri b) {
+            return a.getAuthority().equals(b.getAuthority())
+                    && DocumentsContract.getDocumentId(a).equals(DocumentsContract.getDocumentId(b));
+        }
+
+        private Set<String> destinationIds(Uri folder, String name, Transfer job) throws IOException {
+            Set<String> ids = new HashSet<>();
+            Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(folder, DocumentsContract.getDocumentId(folder));
+            try (Cursor cursor = resolver.query(children,
+                    new String[]{Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+                if (cursor == null) throw new IOException("Cannot check destination names. Refresh and retry.");
+                while (cursor.moveToNext()) {
+                    job.check();
+                    if (cursor.isNull(0)) throw new IOException("Provider returned an incomplete destination listing.");
+                    ids.add(cursor.getString(0));
+                    if (name.equalsIgnoreCase(cursor.getString(1)))
+                        throw new IOException("That name already exists. Paste again using a different name.");
+                }
+                Bundle extras = cursor.getExtras();
+                if (extras != null && (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false)
+                        || extras.getString(DocumentsContract.EXTRA_ERROR) != null))
+                    throw new IOException("Destination listing is incomplete. Refresh and retry before pasting.");
+            }
+            return ids;
+        }
+
+        private void transferProgress(Transfer job) {
+            main.post(() -> {
+                if (!closed && transfer == job && owner != null) owner.updateStatus();
+            });
+        }
+
+        private String copyFile(Clipboard clip, Uri folder, String requestedName, Transfer job) {
+            Uri created = null;
+            String destinationName = requestedName;
+            boolean creationAttempted = false, completed = false;
+            try {
+                job.check();
+                DocumentInfo source = documentInfo(clip.source.uri);
+                if (!source.regular()) throw new IOException("Only complete, nonvirtual regular files can be copied.");
+                if (clip.cut && (source.flags & Document.FLAG_SUPPORTS_DELETE) == 0)
+                    throw new IOException("The provider no longer supports deleting this source. Use Copy instead.");
+                DocumentInfo parent = documentInfo(folder);
+                if (!Document.MIME_TYPE_DIR.equals(parent.mime) || (parent.flags & Document.FLAG_DIR_SUPPORTS_CREATE) == 0)
+                    throw new IOException("This destination does not support creating documents.");
+                Set<String> existing = destinationIds(folder, requestedName, job);
+                MessageDigest writtenDigest = MessageDigest.getInstance("SHA-256");
+                job.size = source.size;
+                job.check();
+                // Open the source before creating anything. Both descriptors and streams must close
+                // successfully before completed becomes true; read/flush/close failures retain source.
+                try (ParcelFileDescriptor inputFd = resolver.openFileDescriptor(clip.source.uri, "r");
+                     InputStream input = inputFd == null ? null : new ParcelFileDescriptor.AutoCloseInputStream(inputFd)) {
+                    if (input == null) throw new IOException("Provider returned no source stream.");
+                    job.check();
+                    creationAttempted = true;
+                    created = DocumentsContract.createDocument(resolver, folder, source.mime, requestedName);
+                    if (created == null) throw new IOException("Provider did not confirm document creation.");
+                    // Never open a known existing document for writing, even if a broken provider
+                    // returns one from createDocument. IDs are compared across tree URI aliases.
+                    if (sameDocument(created, clip.source.uri) || !folder.getAuthority().equals(created.getAuthority())
+                            || existing.contains(DocumentsContract.getDocumentId(created)))
+                        throw new IOException("Provider did not return a new destination. Nothing was written.");
+                    DocumentInfo destination = documentInfo(created);
+                    destinationName = destination.name;
+                    if (!destination.regular() || (destination.flags & Document.FLAG_SUPPORTS_WRITE) == 0)
+                        throw new IOException("Created destination does not support regular file writing.");
+                    job.check();
+                    job.phase = "Copying “" + destinationName + "”…";
+                    transferProgress(job);
+                    try (ParcelFileDescriptor outputFd = resolver.openFileDescriptor(created, "w");
+                         OutputStream output = outputFd == null ? null : new ParcelFileDescriptor.AutoCloseOutputStream(outputFd)) {
+                        if (output == null) throw new IOException("Provider returned no destination stream.");
+                        byte[] buffer = new byte[64 * 1024];
+                        long lastUpdate = 0;
+                        int count;
+                        while (true) {
+                            job.check();
+                            count = input.read(buffer);
+                            if (count < 0) break;
+                            job.check();
+                            if (source.size >= 0 && count > source.size - job.bytes)
+                                throw new IOException("Source grew beyond its reported size during transfer.");
+                            output.write(buffer, 0, count);
+                            writtenDigest.update(buffer, 0, count);
+                            job.bytes += count;
+                            long now = SystemClock.elapsedRealtime();
+                            if (now - lastUpdate >= 250) { transferProgress(job); lastUpdate = now; }
+                        }
+                        job.check();
+                        if (source.size >= 0 && job.bytes != source.size)
+                            throw new IOException("Source size changed or the provider returned incomplete data.");
+                        output.flush();
+                        inputFd.checkError(); outputFd.checkError();
+                        job.phase = "Closing destination…"; transferProgress(job);
+                    }
+                }
+                completed = true;
+                String copied = "Copy completed: “" + destinationName + "” (" + job.bytes + " bytes). ";
+                if (!clip.cut) return copied + "Source kept.";
+                if (job.cancelled) return copied + "Cut cancelled; source kept.";
+                job.phase = "Checking before source deletion…"; transferProgress(job);
+                DocumentInfo destination = documentInfo(created);
+                if (!destination.regular() || (destination.size >= 0 && destination.size != job.bytes))
+                    return copied + "Source kept: provider has not confirmed the destination size/state. Inspect both files.";
+                // A provider can accept writes without preserving their bytes. Read the closed
+                // destination back before allowing Cut to remove the original.
+                job.phase = "Verifying destination bytes…"; transferProgress(job);
+                MessageDigest readDigest = MessageDigest.getInstance("SHA-256");
+                long verifiedBytes = 0;
+                try (ParcelFileDescriptor verifyFd = resolver.openFileDescriptor(created, "r");
+                     InputStream verify = verifyFd == null ? null : new ParcelFileDescriptor.AutoCloseInputStream(verifyFd)) {
+                    if (verify == null) throw new IOException("Cannot read the destination to verify it.");
+                    byte[] buffer = new byte[64 * 1024];
+                    int count;
+                    while ((count = verify.read(buffer)) != -1) {
+                        job.check();
+                        if (count > job.bytes - verifiedBytes) throw new IOException("Destination contains unexpected extra bytes.");
+                        readDigest.update(buffer, 0, count); verifiedBytes += count;
+                    }
+                    verifyFd.checkError();
+                }
+                if (verifiedBytes != job.bytes || !MessageDigest.isEqual(writtenDigest.digest(), readDigest.digest()))
+                    return copied + "Source kept: destination byte verification failed. Inspect both files.";
+                DocumentInfo after = documentInfo(clip.source.uri);
+                if (!source.sameVersion(after) || (after.flags & Document.FLAG_SUPPORTS_DELETE) == 0)
+                    return copied + "Source kept: its metadata or delete capability changed during transfer.";
+                if (source.size < 0 || source.modified <= 0)
+                    return copied + "Source kept: provider cannot verify the source size/modification time. Delete it manually after inspection.";
+                // Atomically stop accepting cancellation before the irreversible provider call.
+                if (!job.beginDelete()) return copied + "Cut cancelled; source kept.";
+                job.phase = "Removing original…"; transferProgress(job);
+                if (!DocumentsContract.deleteDocument(resolver, clip.source.uri))
+                    return copied + "Source deletion was not confirmed. Inspect the source before retrying.";
+                return "Moved to “" + destinationName + "” (" + job.bytes + " bytes); source deleted.";
+            } catch (Exception ex) {
+                String reason = ex instanceof OperationCanceledException ? "Transfer cancelled." : explain(ex);
+                if (job.deletionStarted)
+                    return "Copy completed: “" + destinationName + "”. Source deletion was not confirmed; inspect both locations. " + reason;
+                if (completed)
+                    return "Copy completed: “" + destinationName + "”. Source kept; final verification failed. " + reason;
+                return "Source untouched. " + (created != null ? "Destination “" + destinationName
+                        + "” may be incomplete; inspect or delete it before retrying. " : creationAttempted
+                        ? "Provider may have created a destination; inspect the folder before retrying. " : "No destination created. ") + reason;
+            }
         }
 
         static String explain(Exception ex) {

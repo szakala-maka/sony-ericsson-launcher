@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'dev.k770.nativeui'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.k770.launcher'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.2.0-native'
+        testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    sourceSets {
+        main {
+            java.srcDir '../app/src/main/java'
+            java.include 'dev/k770/nativeui/**', 'dev/k770/launcher/FilesActivity.java', 'dev/k770/launcher/ToolsActivity.java', 'dev/k770/launcher/CalculatorEngine.java'
+        }
+        androidTest {
+            java.srcDir '../app/src/androidTest/java'
+            java.include 'dev/k770/nativeui/**', 'dev/k770/launcher/FilesProviderSmokeTest.java', 'dev/k770/launcher/FixtureDocumentsProvider.java'
+        }
+    }
+    buildTypes { release { minifyEnabled false } }
+}
+layout.buildDirectory = file('../../artifacts/android-launcher/native-shell')

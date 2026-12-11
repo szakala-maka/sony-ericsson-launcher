@@ -1,0 +1,10 @@
+{
+  "source": "downloads/firmware/HB1-06_Gen_CDA102568_209_R2A_GENERIC_C_ASIA.zip",
+  "source_sha256": "eb19fe671ccf24d259375ca6a9bf9b77d1e59a90af61db09fd0faeedc3c2a3a4",
+  "zip_member": "tpa/preset/custom/Theme_Sony Ericsson_6024.1.thm",
+  "zip_header_offset": 123497,
+  "zip_crc": 3948984631,
+  "bytes": 748032,
+  "sha256": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+  "emulator": false
+}

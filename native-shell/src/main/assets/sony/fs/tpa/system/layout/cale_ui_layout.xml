@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout version="1.0">
+
+<!-- When debuging, please note that if the Font you set is not support, there will be no changes in the disp-->
+
+<object name="MonthView">
+  <settings>
+    <sett name="FontType" value="FontE_18R"/> 
+    <!-- Impact the week number in the title of the monthview gui-->
+    <sett name="RowHeight" value="25"/>
+    <sett name="TopOffset" value="3"/>
+    <sett name="TitleFontType" value="FontE_22R"/>
+    <sett name="TitleHeight" value="70"/>  
+    <sett name="TitleTopOffset" value="9"/> 
+    <sett name="TitleMode" value="2"/>
+    <sett name="YPos" value="32766"/>
+  </settings>
+  <settings layout="1">
+    <sett name="FontType" value="FontE_18R"/> 
+    <!-- Impact the week number in the title of the monthview gui-->
+    <sett name="RowHeight" value="25"/>
+    <sett name="TopOffset" value="3"/>
+    <sett name="TitleFontType" value="FontE_18R"/>
+    <sett name="TitleHeight" value="10"/>
+    <sett name="TitleTopOffset" value="9"/>
+    <sett name="TitleMode" value="3"/>
+  </settings>
+  <attributes count="9">
+    <!-- This attributes table mainly impacts the English verison -->
+    <attr index="0" value="1"/>         <!-- Show week -->
+    <attr index="1" value="4"/>         <!-- Title date format -->
+    <attr index="2" value="FontE_22B"/> <!-- Occ.font -->
+    <attr index="3" value="FontE_16B"/> <!-- Impact the weekday display as Mo, Tu, etc,. -->
+    <attr index="4" value="2"/>         <!-- Title text align -->
+    <attr index="5" value="FontE_22R"/> <!-- This attribute will affect the day displayed in the grids -->
+    <attr index="6" value="32767"/>     <!-- Day grid hight -->
+    <attr index="7" value="1"/>         <!-- Day nbr top offs -->
+    <attr index="8" value="0"/>         <!-- Icon right offset -->
+  </attributes>
+  <attributes count="9" layout="1">
+    <!-- This attributes table mainly impacts the Chinese verison -->
+    <attr index="0" value="1"/>         <!-- Show week -->
+    <attr index="1" value="8"/>         <!-- Title date format -->
+    <attr index="2" value="FontE_22B"/> <!-- Occ.font, impacts the day, displayed as the bold font which has an appointment -->
+    <attr index="3" value="FontE_14R"/> 
+    <!-- China font, impacts the Chinese Lunar date display, also impacts the Lunar festival display  -->
+    <attr index="4" value="2"/>         <!-- Title text align -->
+    <attr index="5" value="FontE_22R"/>       <!-- Day nbr font -->
+    <attr index="6" value="32767"/>       <!-- Day grid hight -->
+    <attr index="7" value="1"/>         <!-- Day nbr top offs -->
+    <attr index="8" value="0"/>         <!-- Icon right offset -->
+  </attributes>
+</object>
+
+<object name="WeekView">
+  <settings>
+    <sett name="FontType" value="FontE_18R"/>
+    <!-- This attribute only impact the weekday displayed in weekview, such as Mo, Tu and etc,. -->
+    <sett name="RowHeight" value="23"/>
+    <sett name="TopOffset" value="2"/>
+    <sett name="TitleFontType" value="FontE_22R"/>
+    <sett name="TitleHeight" value="70"/> 
+    <sett name="TitleTopOffset" value="9"/> 
+    <sett name="TitleMode" value="2"/>
+    <sett name="YPos" value="32766"/>
+  </settings>
+  <settings layout="1">
+    <sett name="FontType" value="FontE_18R"/>
+    <sett name="RowHeight" value="23"/>
+    <sett name="TopOffset" value="2"/>
+    <sett name="TitleFontType" value="FontE_18R"/>
+    <sett name="TitleHeight" value="10"/>
+    <sett name="TitleTopOffset" value="9"/> 
+    <sett name="TitleMode" value="3"/>
+    <sett name="ScrollBarMode" value="0"/>
+    <sett name="OverlayStyle" value="2"/>
+  </settings>
+  <attributes count="7">
+    <attr index="0" value="1"/>
+    <attr index="1" value="4"/>
+    <attr index="2" value="40"/>
+    <attr index="3" value="3"/>
+    <attr index="4" value="1"/>
+    <attr index="5" value="FontE_16B"/>
+    <attr index="6" value="2"/>
+  </attributes>
+  <attributes count="7" layout="1">
+    <attr index="0" value="1"/>
+    <attr index="1" value="8"/>
+    <attr index="2" value="40"/>
+    <attr index="3" value="3"/>
+    <attr index="4" value="1"/>
+    <attr index="5" value="FontE_14R"/>
+    <attr index="6" value="2"/>
+  </attributes>
+</object>
+
+</layout>

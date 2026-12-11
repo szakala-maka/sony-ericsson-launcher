@@ -1,0 +1,238 @@
+package dev.k770.nativeui;
+
+import android.content.Context;
+import android.graphics.*;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.text.format.DateFormat;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.IOException;
+import java.util.*;
+
+/** Original LCD-coordinate native UI. No Android widgets or firmware execution in Sony screens. */
+public final class NativeLauncherView extends View {
+    public interface Host {
+        NativeNavigation navigation();
+        List<NativeAndroidBridge.App> apps();
+        int appSelection();
+        String appFilter();
+        List<String> options();
+        int optionSelection();
+        String number();
+        String helpText();String helpTitle();int helpScroll();
+        void left(); void right(); void activate(); void back();
+        void touchEntry(int index);
+    }
+    public final NativeArtwork artwork;
+    public final NativeChrome chrome;
+    private final Host host;
+    private final Bitmap frame=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+    private final Canvas lcd=new Canvas(frame);
+    private final Paint pixels=new Paint(),text=new Paint();
+    private final int[] quantized=new int[240*320];
+    private final long started=SystemClock.uptimeMillis();
+    private long frozenAnimation=-1, frozenTime=-1;
+    private boolean running;
+    private String renderError;
+    private float scale=1,left,top;
+    private int firstRow;
+    private final Runnable tick=new Runnable(){@Override public void run(){if(running){invalidate();postDelayed(this,50);}}};
+
+    public NativeLauncherView(Context context,Host host)throws IOException{
+        this(context,host,new NativeArtwork(context),null);
+    }
+    public NativeLauncherView(Context context,Host host,NativeArtwork artwork,NativeChrome chrome)throws IOException{
+        super(context);this.host=host;this.artwork=artwork;this.chrome=chrome==null?new NativeChrome(context,artwork):chrome;
+        pixels.setFilterBitmap(false);pixels.setDither(false);text.setTypeface(artwork.regular);
+        text.setAntiAlias(true);text.setSubpixelText(false);text.setDither(false);
+        text.setFontFeatureSettings("kern=0,liga=0");
+        setFocusable(true);setFocusableInTouchMode(true);setContentDescription("Sony Ericsson native launcher");
+    }
+    public void start(){running=true;removeCallbacks(tick);post(tick);}
+    public void stop(){running=false;removeCallbacks(tick);}
+    /** Development comparison hook; normal operation uses actual Android time and original GIF. */
+    public void freezeComparison(long nowMillis,long animationMillis){frozenTime=nowMillis;frozenAnimation=animationMillis;invalidate();}
+    public String renderError(){return renderError;}
+    public Bitmap copyNativeFrame(){compose();return frame.copy(Bitmap.Config.ARGB_8888,false);}
+    public String original(String exact)throws IOException{return chrome.text(exact);}
+    public String entryName(OriginalMenu.Entry entry)throws IOException{
+        for(OriginalMenu.Label label:entry.labels())if("name".equals(label.type()))return label.requireText(artwork.resources);
+        throw new IOException("Original named entry is unavailable: "+entry.id());
+    }
+    private String title()throws IOException{
+        NativeNavigation nav=host.navigation();
+        if(nav.screen()==NativeNavigation.Screen.MAIN)return entryName(nav.selectedEntry());
+        String symbol=nav.currentTitleSymbol();if(symbol!=null&&!symbol.isEmpty())return artwork.resources.text(symbol);
+        if(nav.currentOwner()!=null)return entryName(nav.currentOwner());
+        return "";
+    }
+    private void font(int size,int color,Paint.Align align){text.setTextSize(size);text.setColor(color);text.setTextAlign(align);text.setStyle(Paint.Style.FILL);text.clearShadowLayer();}
+    private void centered(String value,float y,int size,int color){font(size,color,Paint.Align.CENTER);lcd.drawText(value,120,y,text);}
+    private void compose(){
+        long now=frozenTime>=0?frozenTime:System.currentTimeMillis();
+        long elapsed=frozenAnimation>=0?frozenAnimation:SystemClock.uptimeMillis()-started;
+        NativeNavigation nav=host.navigation();
+        boolean standby=nav.screen()==NativeNavigation.Screen.HOME&&host.options()==null&&host.number().isEmpty();
+        renderError=null;
+        try{
+            lcd.drawColor(Color.BLACK,PorterDuff.Mode.SRC);
+            if(nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
+                lcd.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);
+            else artwork.drawBackground(lcd,standby,elapsed);
+            chrome.drawStatus(lcd,standby,now);
+            if(!host.helpText().isEmpty())drawHelp();
+            else if(!host.number().isEmpty())drawNumber();
+            else if(host.options()!=null)drawOptions();
+            else switch(nav.screen()){
+                case HOME:drawHome(now);break;
+                case MAIN:drawMain();break;
+                case LIST:drawOriginalList();break;
+                case APPS:drawApps();break;
+            }
+            // Same RGB565 integer expansion used by the original LCD reference.
+            frame.getPixels(quantized,0,240,0,0,240,320);
+            for(int i=0;i<quantized.length;i++){
+                int p=quantized[i];quantized[i]=0xff000000|(((p>>>19)&31)*255/31<<16)|(((p>>>10)&63)*255/63<<8)|((p>>>3)&31)*255/31;
+            }
+            frame.setPixels(quantized,0,240,0,0,240,320);
+        }catch(IOException failure){
+            renderError=failure.getMessage();
+            android.util.Log.e("K770Native","Original resource rendering failed",failure);
+            lcd.drawColor(0xff09000d);centered("Resource error",130,22,Color.WHITE);
+            centered("See Android app info",160,18,Color.WHITE);
+        }
+    }
+    private void drawHome(long now)throws IOException{
+        String operator;
+        if(Settings.Global.getInt(getContext().getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0)!=0)operator=original("Flight mode");
+        else{
+            android.telephony.TelephonyManager phone=(android.telephony.TelephonyManager)getContext().getSystemService(Context.TELEPHONY_SERVICE);
+            operator=phone==null?"":phone.getNetworkOperatorName();
+        }
+        font(24,artwork.color("Standby_operatorname_text"),Paint.Align.CENTER);
+        text.setShadowLayer(1,1,1,artwork.color("Standby_operatorname_outline"));
+        lcd.drawText(operator,120,54,text);text.clearShadowLayer();
+        font(22,artwork.color("Standby_time"),Paint.Align.RIGHT);
+        String pattern=DateFormat.is24HourFormat(getContext())?"HH:mm":"h:mm";
+        lcd.drawText(DateFormat.format(pattern,new Date(now)).toString(),235,255,text);
+        font(18,artwork.color("Standby_time"),Paint.Align.RIGHT);
+        lcd.drawText(new java.text.SimpleDateFormat("dd-MMM-yyyy",Locale.getDefault()).format(new Date(now)),235,281,text);
+        chrome.drawSoftkeys(lcd,original("Calls"),null,original("Menu"));
+    }
+    private Bitmap entryIcon(OriginalMenu.Entry entry,String pos)throws IOException{
+        for(OriginalMenu.Icon icon:entry.icons())if(pos.equals(icon.position()))return artwork.icon(icon.identifier());
+        return null;
+    }
+    private void drawMain()throws IOException{
+        NativeNavigation nav=host.navigation();
+        // Original Messaging ink bounds y37..56; Android TTF baseline52 matches them.
+        centered(title(),52,22,artwork.color("Desktop_title_text"));
+        for(int i=0;i<nav.entries().size();i++)if(i!=nav.selectedIndex())drawDesktopIcon(i,false);
+        OriginalDesktopGeometry.Box selection=OriginalDesktopGeometry.selectedBox(nav.selectedIndex());
+        lcd.drawBitmap(artwork.themeImage("Desktop_higlight_image"),selection.left,selection.top,pixels);
+        drawDesktopIcon(nav.selectedIndex(),true);
+        chrome.drawSoftkeys(lcd,original("Select"),null,null);
+    }
+    private void drawDesktopIcon(int index,boolean selected)throws IOException{
+        Bitmap icon=entryIcon(host.navigation().entries().get(index),selected?"selected":"unselected");
+        if(icon==null)throw new IOException("Original desktop icon missing");
+        OriginalDesktopGeometry.Box rect=OriginalDesktopGeometry.artwork(index,selected,icon.getWidth(),icon.getHeight());
+        lcd.drawBitmap(icon,rect.left,rect.top,pixels);
+    }
+    private void drawOriginalList()throws IOException{
+        NativeNavigation nav=host.navigation();
+        if(host instanceof NativeLauncherActivity){
+            NativeTabs tabs=((NativeLauncherActivity)host).tabs;
+            if(tabs!=null&&tabs.isTabPage(nav)){tabs.draw(lcd,nav);return;}
+        }
+        chrome.drawTitle(lcd,title());
+        int selected=nav.selectedIndex(),count=nav.entries().size();firstRow=Math.max(0,selected-6);
+        int saved=lcd.save();lcd.clipRect(0,62,240,290);
+        for(int row=0;row<7&&row+firstRow<count;row++){
+            int index=firstRow+row;OriginalMenu.Entry entry=nav.entries().get(index);int y=63+row*32;
+            if(index==selected)selection(y,32);
+            Bitmap icon=entryIcon(entry,"left");int x=4;
+            if(icon!=null){lcd.drawBitmap(icon,4,y+(32-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
+            font(22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            int clip=lcd.save();lcd.clipRect(x,y,232,y+32);lcd.drawText(entryName(entry),x,y+24,text);lcd.restoreToCount(clip);
+        }
+        lcd.restoreToCount(saved);
+        chrome.drawSoftkeys(lcd,original("Select"),null,original("Back"));
+    }
+    private void selection(int y,int height)throws IOException{
+        Bitmap highlight=artwork.themeImage("Highlight_small_image");
+        // Original source art retained; list-type row metrics still require recovery.
+        lcd.drawBitmap(highlight,null,new Rect(0,y,highlight.getWidth(),y+height),pixels);
+    }
+    private void drawApps()throws IOException{
+        // Explicit Android extension: original shell list art/font around Android app metadata.
+        chrome.drawTitle(lcd,"Android apps");
+        List<NativeAndroidBridge.App> entries=host.apps();int selected=host.appSelection();firstRow=Math.max(0,selected-5);
+        int saved=lcd.save();lcd.clipRect(0,62,240,289);
+        if(entries.isEmpty())centered("No Android apps found",143,18,artwork.color("Text"));
+        for(int row=0;row<6&&firstRow+row<entries.size();row++){
+            int index=firstRow+row,y=64+row*36;NativeAndroidBridge.App app=entries.get(index);
+            if(index==selected)selection(y,36);
+            Drawable icon=app.icon();if(icon!=null){icon.setBounds(4,y+3,34,y+33);icon.draw(lcd);}
+            font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            int clip=lcd.save();lcd.clipRect(38,y,236,y+36);lcd.drawText(app.label,38,y+25,text);lcd.restoreToCount(clip);
+        }
+        lcd.restoreToCount(saved);
+        if(!host.appFilter().isEmpty()){font(16,artwork.color("Title_text"),Paint.Align.LEFT);lcd.drawText(host.appFilter(),3,61,text);}
+        chrome.drawSoftkeys(lcd,original("Open"),null,original("More"));
+    }
+    private void drawOptions()throws IOException{
+        chrome.drawTitle(lcd,"Android launcher");
+        List<String> options=host.options();int selected=host.optionSelection();firstRow=Math.max(0,selected-5);
+        for(int row=0;row<6&&firstRow+row<options.size();row++){
+            int index=firstRow+row,y=65+row*36;if(index==selected)selection(y,36);
+            font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);lcd.drawText(options.get(index),5,y+25,text);
+        }
+        chrome.drawSoftkeys(lcd,original("Select"),null,original("Back"));
+    }
+    private void drawNumber()throws IOException{
+        chrome.drawTitle(lcd,original("Calls"));font(26,artwork.color("Text"),Paint.Align.RIGHT);
+        String n=host.number();int end=n.length();for(int y=110;end>0&&y<275;y+=32){int begin=Math.max(0,end-14);lcd.drawText(n.substring(begin,end),234,y,text);end=begin;}
+        chrome.drawSoftkeys(lcd,original("Call"),null,original("Clear"));
+    }
+    private void drawHelp()throws IOException{
+        chrome.drawTitle(lcd,host.helpTitle());font(20,artwork.color("Text"),Paint.Align.LEFT);
+        List<String> lines=new ArrayList<>();String remaining=host.helpText();
+        for(String paragraph:remaining.split("\n",-1)){
+            String rest=paragraph;
+            while(!rest.isEmpty()){
+                int count=text.breakText(rest,true,230,null);if(count<1)count=1;
+                if(count<rest.length()){int space=rest.lastIndexOf(' ',count);if(space>0)count=space;}
+                lines.add(rest.substring(0,count));rest=rest.substring(count);if(rest.startsWith(" "))rest=rest.substring(1);
+            }
+            lines.add("");
+        }
+        int first=Math.min(host.helpScroll(),Math.max(0,lines.size()-9));
+        for(int i=0;i<9&&first+i<lines.size();i++)lcd.drawText(lines.get(first+i),4,84+i*23,text);
+        chrome.drawSoftkeys(lcd,null,null,original("Back"));
+    }
+    @Override protected void onDraw(Canvas canvas){
+        super.onDraw(canvas);compose();canvas.drawColor(Color.BLACK);
+        scale=Math.min(getWidth()/240f,getHeight()/320f);left=(getWidth()-240*scale)/2;top=(getHeight()-320*scale)/2;
+        if(scale>0)canvas.drawBitmap(frame,null,new RectF(left,top,left+240*scale,top+320*scale),pixels);
+    }
+    @Override public boolean onTouchEvent(MotionEvent event){
+        if(event.getAction()!=MotionEvent.ACTION_UP)return true;
+        if(scale<=0)return true;float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
+        if(x<0||x>=240||y<0||y>=320)return true;
+        if(y>=290){if(x<120)host.left();else host.right();}
+        else if(host instanceof NativeLauncherActivity&&host.options()==null&&host.helpText().isEmpty()&&((NativeLauncherActivity)host).tabs.isTabPage(host.navigation())){
+            NativeLauncherActivity activity=(NativeLauncherActivity)host;
+            if(y>=28&&y<68)activity.touchTab(Math.min(4,(int)x/48));
+            else if(y>=NativeTabs.BODY_TOP){int first=Math.max(0,host.navigation().selectedIndex()-NativeTabs.VISIBLE_ROWS+1);host.touchEntry(first+((int)y-NativeTabs.BODY_TOP)/NativeTabs.ROW_HEIGHT);}
+        }
+        else if(host.navigation().screen()==NativeNavigation.Screen.MAIN&&host.options()==null&&y>=64){int c=Math.min(2,(int)x/80),r=Math.min(3,((int)y-64)/55);host.touchEntry(r*3+c);}
+        else if(y>=64&&(host.options()!=null||host.navigation().screen()==NativeNavigation.Screen.LIST||host.navigation().screen()==NativeNavigation.Screen.APPS)){
+            int row=(int)(y-64)/(host.navigation().screen()==NativeNavigation.Screen.LIST&&host.options()==null?32:36);host.touchEntry(firstRow+row);
+        }else host.activate();
+        performClick();return true;
+    }
+    @Override public boolean performClick(){super.performClick();return true;}
+}

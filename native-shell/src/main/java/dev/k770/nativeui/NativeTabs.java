@@ -1,0 +1,213 @@
+package dev.k770.nativeui;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Original menu.ml TabMenu branches in native LCD coordinates. UI thread only.
+ * Navigation remains owned by NativeNavigation, including saved row/tab focus.
+ * Source geometry and measured original-frame placements are documented in
+ * fidelity/native-tabs/README.md; this is not a recovered firmware hook engine.
+ */
+public final class NativeTabs {
+    public static final int TAB_TOP = 28, TAB_HEIGHT = 68;
+    public static final int BODY_TOP = 97, ROW_HEIGHT = 31, VISIBLE_ROWS = 6;
+    private static final int TAB_WIDTH = 48, TAB_OVERLAP = 11;
+
+    private static final class Page {
+        final OriginalMenu.Menu root;
+        final OriginalMenu.Entry tab;
+        final int index;
+        Page(OriginalMenu.Menu root, OriginalMenu.Entry tab, int index) {
+            this.root = root;
+            this.tab = tab;
+            this.index = index;
+        }
+    }
+
+    private final Map<String, OriginalMenu.Menu> roots = new HashMap<>();
+    private final Map<String, Page> pages = new HashMap<>();
+    private final NativeArtwork artwork;
+    private final NativeChrome chrome;
+    private final Paint pixels = new Paint();
+    private final Paint text = new Paint();
+    private final Paint scroll = new Paint();
+
+    public NativeTabs(OriginalMenu original, NativeArtwork artwork, NativeChrome chrome) {
+        if (original == null || artwork == null || chrome == null)
+            throw new IllegalArgumentException("Original menu, artwork and chrome required");
+        this.artwork = artwork;
+        this.chrome = chrome;
+        for (OriginalMenu.Menu menu : original.menus()) {
+            if (!"TabMenu".equals(menu.layout())) continue;
+            roots.put(menu.xml.path, menu);
+            List<OriginalMenu.Entry> entries = menu.entries();
+            for (int i = 0; i < entries.size(); i++) {
+                OriginalMenu.Entry entry = entries.get(i);
+                for (OriginalMenu.Menu child : entry.menus())
+                    pages.put(child.xml.path, new Page(menu, entry, i));
+            }
+        }
+        pixels.setAntiAlias(false);
+        pixels.setFilterBitmap(false);
+        pixels.setDither(false);
+        text.setTypeface(artwork.regular);
+        text.setAntiAlias(true);
+        text.setSubpixelText(false);
+        text.setDither(false);
+        text.setFontFeatureSettings("kern=0,liga=0");
+        text.setTextAlign(Paint.Align.LEFT);
+        text.setTextSize(24);
+        scroll.setAntiAlias(false);
+    }
+
+    public boolean isTabRoot(NativeNavigation navigation) {
+        OriginalMenu.Menu menu = navigation.currentMenu();
+        return navigation.screen() == NativeNavigation.Screen.LIST && menu != null
+                && roots.containsKey(menu.xml.path);
+    }
+
+    /** Only an immediate tab child; nested settings use ordinary list behavior. */
+    public boolean isTabPage(NativeNavigation navigation) {
+        return page(navigation) != null;
+    }
+
+    /** Called after menu activation (and after restoring a route at a tab root). */
+    public void enter(NativeNavigation navigation) {
+        if (!isTabRoot(navigation)) return;
+        OriginalMenu.Entry selected = navigation.selectedEntry();
+        if (selected != null && selected.menus().size() == 1) navigation.activate();
+    }
+
+    /** D-pad left/right; false means the caller should apply ordinary handling. */
+    public boolean switchTab(NativeNavigation navigation, int delta) {
+        if (page(navigation) == null || delta == 0) return false;
+        navigation.back();
+        navigation.move(delta);
+        enter(navigation);
+        return true;
+    }
+
+    /** The tab container is not a list screen in the user-visible route. */
+    public boolean backToParent(NativeNavigation navigation) {
+        if (page(navigation) == null) return false;
+        navigation.back();
+        navigation.back();
+        return true;
+    }
+
+    private Page page(NativeNavigation navigation) {
+        OriginalMenu.Menu menu = navigation.currentMenu();
+        OriginalMenu.Entry owner = navigation.currentOwner();
+        if (navigation.screen() != NativeNavigation.Screen.LIST || menu == null || owner == null) return null;
+        Page page = pages.get(menu.xml.path);
+        return page != null && page.tab.xml.path.equals(owner.xml.path) ? page : null;
+    }
+
+    /** Caller draws Background_image and status first; no navigation side effects. */
+    public void draw(Canvas canvas, NativeNavigation navigation) throws IOException {
+        if (canvas == null) throw new IllegalArgumentException("Canvas required");
+        Page page = page(navigation);
+        if (page == null) throw new IllegalArgumentException("Immediate original TabMenu page required");
+        int saved = canvas.save();
+        try {
+            canvas.clipRect(0, TAB_TOP, 240, NativeChrome.SOFTKEY_TOP);
+            canvas.drawBitmap(artwork.themeImage("Tab_image"), 0, TAB_TOP, pixels);
+            List<OriginalMenu.Entry> tabs = page.root.entries();
+            for (int i = 0; i < tabs.size(); i++) if (i != page.index) drawTab(canvas, tabs, i, false);
+            drawTab(canvas, tabs, page.index, true);
+            // NativeChrome's shared title baseline is 51; the tab title is 32px lower.
+            int title = canvas.save();
+            try {
+                canvas.translate(0, 32);
+                chrome.drawTitle(canvas, name(page.tab));
+            } finally { canvas.restoreToCount(title); }
+            drawBody(canvas, navigation);
+        } finally { canvas.restoreToCount(saved); }
+        // The physical Back key owns navigation. The observed right softkey is Info.
+        chrome.drawSoftkeys(canvas, chrome.text("Select"), null,
+                hasHelp(navigation.selectedEntry()) ? chrome.text("Info") : null);
+    }
+
+    private void drawTab(Canvas canvas, List<OriginalMenu.Entry> tabs, int index, boolean selected)
+            throws IOException {
+        Bitmap background = artwork.themeImage(selected ? "Tab_selected_image" : "Tab_unselected_image");
+        int x = index * TAB_WIDTH;
+        // Logical selected width is 48 + 2*11 = 70; the original art is 69px.
+        if (selected) x = Math.max(0, Math.min(240 - TAB_WIDTH - 2 * TAB_OVERLAP, x - TAB_OVERLAP));
+        int y = TAB_TOP;
+        canvas.drawBitmap(background, x, y, pixels);
+        Bitmap icon = icon(tabs.get(index), selected ? "selected" : "unselected");
+        if (icon == null) throw new IOException("Original tab icon missing: " + tabs.get(index).xml.path);
+        // Both icon variants start at y30 in all measured original frames.
+        canvas.drawBitmap(icon, x + (background.getWidth() - icon.getWidth()) / 2, y + 2, pixels);
+    }
+
+    private void drawBody(Canvas canvas, NativeNavigation navigation) throws IOException {
+        List<OriginalMenu.Entry> entries = navigation.entries();
+        int selected = navigation.selectedIndex();
+        int first = Math.max(0, selected - VISIBLE_ROWS + 1);
+        int saved = canvas.save();
+        try {
+            canvas.clipRect(0, BODY_TOP, 231, NativeChrome.SOFTKEY_TOP);
+            for (int row = 0; row < VISIBLE_ROWS && first + row < entries.size(); row++) {
+                int index = first + row;
+                int y = BODY_TOP + row * ROW_HEIGHT;
+                OriginalMenu.Entry entry = entries.get(index);
+                if (index == selected) {
+                    Bitmap highlight = artwork.themeImage("Highlight_small_image");
+                    canvas.drawBitmap(highlight, null, new Rect(0, y, 231, y + ROW_HEIGHT), pixels);
+                }
+                Bitmap icon = icon(entry, "left");
+                int x = 3;
+                if (icon != null) {
+                    canvas.drawBitmap(icon, 3, y + (ROW_HEIGHT - icon.getHeight()) / 2, pixels);
+                    x = icon.getWidth() + 7;
+                }
+                text.setColor(artwork.color(index == selected ? "Highlight_text" : "Text"));
+                int label = canvas.save();
+                try {
+                    canvas.clipRect(x, y, 231, y + ROW_HEIGHT);
+                    canvas.drawText(name(entry), x, y + 23, text);
+                } finally { canvas.restoreToCount(label); }
+            }
+        } finally { canvas.restoreToCount(saved); }
+        if (entries.size() > VISIBLE_ROWS) drawScrollbar(canvas, first, entries.size());
+    }
+
+    private void drawScrollbar(Canvas canvas, int first, int count) throws IOException {
+        scroll.setColor(artwork.color("Scrollbar_background"));
+        canvas.drawRect(234, 59, 239, NativeChrome.SOFTKEY_TOP, scroll);
+        int track = NativeChrome.SOFTKEY_TOP - BODY_TOP;
+        int height = Math.max(6, track * VISIBLE_ROWS / count);
+        int y = BODY_TOP + (track - height) * first / (count - VISIBLE_ROWS);
+        scroll.setColor(artwork.color("Scrollbar_slider"));
+        canvas.drawRect(233, y, 239, y + height, scroll);
+    }
+
+    private Bitmap icon(OriginalMenu.Entry entry, String position) throws IOException {
+        for (OriginalMenu.Icon icon : entry.icons()) if (position.equals(icon.position())) {
+            if (!"internal".equals(icon.source())) throw new IOException("External tab/list artwork unresolved: " + icon.xml.path);
+            return artwork.icon(icon.identifier());
+        }
+        return null;
+    }
+
+    private String name(OriginalMenu.Entry entry) throws IOException {
+        for (OriginalMenu.Label label : entry.labels())
+            if ("name".equals(label.type())) return label.requireText(artwork.resources);
+        throw new IOException("Original tab/list label missing: " + entry.xml.path);
+    }
+
+    private static boolean hasHelp(OriginalMenu.Entry entry) {
+        if (entry != null) for (OriginalMenu.Label label : entry.labels())
+            if ("helptext".equals(label.type())) return true;
+        return false;
+    }
+}

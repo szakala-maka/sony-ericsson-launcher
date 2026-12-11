@@ -1,4 +1,4 @@
-param([string[]]$Tasks = @('assembleDebug', 'assembleDebugAndroidTest', 'lintDebug'))
+param([string[]]$Tasks = @(':native-shell:assembleDebug', ':native-shell:assembleDebugAndroidTest', ':native-shell:lintDebug'))
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
@@ -11,5 +11,6 @@ else {
     if (-not $distribution) { throw 'Gradle 9.5 is required. Install its official distribution or add gradle to PATH.' }
     $gradlePath = $distribution.FullName
 }
-& $gradlePath -p $PSScriptRoot --project-cache-dir (Join-Path $projectRoot 'artifacts\android-launcher\gradle-cache') --console=plain @Tasks
+$resolvedTasks = @($Tasks | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+& $gradlePath -p $PSScriptRoot --project-cache-dir (Join-Path $projectRoot 'artifacts\android-launcher\gradle-cache') --console=plain @resolvedTasks
 if ($LASTEXITCODE -ne 0) { throw "Gradle failed with exit code $LASTEXITCODE" }

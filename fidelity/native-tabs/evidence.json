@@ -1,0 +1,517 @@
+{
+  "layout_attributes": [
+    "68",
+    "4",
+    "33",
+    "39",
+    "48",
+    "10",
+    "240",
+    "68",
+    "5",
+    "33",
+    "39",
+    "48",
+    "11",
+    "55"
+  ],
+  "theme_images": {
+    "Highlight_image": {
+      "source": "tabs+AF8-Highlight.png",
+      "width": 231,
+      "height": 69
+    },
+    "Highlight_small_image": {
+      "source": "Navigation+AF8-HighLightSmall.png",
+      "width": 231,
+      "height": 38
+    },
+    "Tab_image": {
+      "source": "tabs+AF8-tab.png",
+      "width": 240,
+      "height": 71
+    },
+    "Tab_selected_image": {
+      "source": "tabs+AF8-TabSelected.png",
+      "width": 69,
+      "height": 39
+    },
+    "Tab_unselected_image": {
+      "source": "tabs+AF8-Unselected.png",
+      "width": 48,
+      "height": 33
+    }
+  },
+  "pins": {
+    "android-launcher/native-shell/src/main/assets/sony/fs/tpa/system/layout/layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+    "android-launcher/native-shell/src/main/assets/sony/fs/tpa/preset/system/menu/menu.ml": "9f2e48dba3ae8f08dcf7337bdf2b00444c9a32975c079a32bbe79f3cc8e2f35c",
+    "android-launcher/native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a"
+  },
+  "tab_roots": [
+    {
+      "id": "Messaging_UnifiedSettingsTabMenuId",
+      "tabs": [
+        {
+          "id": "Messaging_GeneralSettingsTab_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_MSG_MESSAGE_SETTINGS_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MSG_UI_MESSAGE_SETTINGS_HIGHLIGHT_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MSG_UI_MESSAGE_SETTINGS_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Messaging_Settings_General_Id",
+              "layout": "TwoRowHighlight"
+            }
+          ]
+        },
+        {
+          "id": "Messaging_CBSettingsTab_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_MSG_CB_SETTINGS_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MSG_UI_CB_SETTINGS_HIGHLIGHT_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MSG_UI_CB_SETTINGS_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Messaging_Settings_CB_Id",
+              "layout": "TwoRowHighlight"
+            }
+          ]
+        },
+        {
+          "id": "Messaging_PushSettingsTab_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_MSG_WAP_PUSH_SETTINGS_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MSG_UI_WAP_PUSH_SETTINGS_HIGHLIGHT_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MSG_UI_WAP_PUSH_SETTINGS_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Messaging_Settings_Push_Id",
+              "layout": "TwoRowHighlight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SettingsTabMenuId",
+      "tabs": [
+        {
+          "id": "SettingsTabGeneral_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_GENERAL_SETTINGS_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MENU_GENERAL_SETTINGS_TAB_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MENU_GENERAL_SETTINGS_TAB_INACTIVE_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Settings_General_Id"
+            }
+          ]
+        },
+        {
+          "id": "SettingsTabSounds_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_SOUNDS_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MENU_SOUNDS_TAB_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Settings_Sounds_Id",
+              "layout": "TwoRowHighlight"
+            }
+          ]
+        },
+        {
+          "id": "SettingsTabDisplay_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_DISPLAY_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MENU_DISPLAY_TAB_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MENU_DISPLAY_TAB_INACTIVE_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Settings_Display_Id",
+              "layout": "TwoRowHighlight"
+            }
+          ]
+        },
+        {
+          "id": "SettingsCallInfo_Id",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_CALL_INFO_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MENU_CALL_INFO_TAB_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Settings_CallInfo_Id"
+            }
+          ]
+        },
+        {
+          "id": "Connectivity",
+          "labels": [
+            {
+              "type": "name",
+              "textid": "MENU_CONNECT_TXT"
+            }
+          ],
+          "icons": [
+            {
+              "pos": "selected",
+              "source": "internal",
+              "symbol": "MENU_CONNECTIVITY_TAB_ICN"
+            },
+            {
+              "pos": "unselected",
+              "source": "internal",
+              "symbol": "MENU_CONNECTIVITY_TAB_INACTIVE_ICN"
+            },
+            {
+              "pos": "shortcut",
+              "source": "internal",
+              "symbol": "RN_SHORTCUT_LIST_CONNECT_ICN"
+            }
+          ],
+          "children": [
+            {
+              "id": "Menu_Connectivity"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "source": "artifacts/native-home/gui-first-settings.ppm",
+      "source_sha256": "a9f8f662ad525136fdb444cd9d26b59bfd2078a806c59e82aaa40b36bff53896",
+      "focus": 0,
+      "matches": [
+        {
+          "x": 2,
+          "y": 30,
+          "width": 65,
+          "height": 35,
+          "channels": "BGRA",
+          "opaque": 269,
+          "within8": 269,
+          "mean_absolute_channel_error": 0.540272614622057,
+          "index": 0,
+          "symbol": "MENU_GENERAL_SETTINGS_TAB_ICN",
+          "original_id": 60496,
+          "source_sha256": "f255737167a2ca84c57db1c0ca5f82fde30e14f4d3e3fde210e29cd0bd0316d0"
+        },
+        {
+          "x": 50,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 88,
+          "within8": 70,
+          "mean_absolute_channel_error": 18.178030303030305,
+          "index": 1,
+          "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN",
+          "original_id": 60503,
+          "source_sha256": "94c2603bf8090407a02e1dbb5f7d33daa21ade9ad7721fc4f27771acc62e1d6d"
+        },
+        {
+          "x": 98,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 251,
+          "within8": 251,
+          "mean_absolute_channel_error": 0.22177954847277556,
+          "index": 2,
+          "symbol": "MENU_DISPLAY_TAB_INACTIVE_ICN",
+          "original_id": 60495,
+          "source_sha256": "1f5bbb2416943e27113ffa0b6cd367933ffedc6ff465279eae4716bb44447212"
+        },
+        {
+          "x": 146,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 290,
+          "within8": 290,
+          "mean_absolute_channel_error": 0.5459770114942529,
+          "index": 3,
+          "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN",
+          "original_id": 60491,
+          "source_sha256": "4f1c8d037042f1cfc968efac8c704aba05313c1b205b3341c0ee3a7c84547af9"
+        },
+        {
+          "x": 194,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 136,
+          "within8": 136,
+          "mean_absolute_channel_error": 0.29411764705882354,
+          "index": 4,
+          "symbol": "MENU_CONNECTIVITY_TAB_INACTIVE_ICN",
+          "original_id": 60493,
+          "source_sha256": "7962bc6e325844d0e3f9501acee73b0104df78831993306274f434ba05c1dc96"
+        }
+      ]
+    },
+    {
+      "source": "artifacts/native-offline-settings/third/011-display.ppm",
+      "source_sha256": "11ed22a4aaf617a4381835662e506e1dbbcd80a3978fa605221ac78dfc2765b3",
+      "focus": 2,
+      "matches": [
+        {
+          "x": 2,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 117,
+          "within8": 117,
+          "mean_absolute_channel_error": 0.5868945868945868,
+          "index": 0,
+          "symbol": "MENU_GENERAL_SETTINGS_TAB_INACTIVE_ICN",
+          "original_id": 60497,
+          "source_sha256": "764a3465e6257c127240380d3a7a3d8e74a459ff0d061306eb2bb6e34398340e"
+        },
+        {
+          "x": 50,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 88,
+          "within8": 88,
+          "mean_absolute_channel_error": 0.3560606060606061,
+          "index": 1,
+          "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN",
+          "original_id": 60503,
+          "source_sha256": "94c2603bf8090407a02e1dbb5f7d33daa21ade9ad7721fc4f27771acc62e1d6d"
+        },
+        {
+          "x": 87,
+          "y": 30,
+          "width": 65,
+          "height": 35,
+          "channels": "BGRA",
+          "opaque": 456,
+          "within8": 456,
+          "mean_absolute_channel_error": 0.4473684210526316,
+          "index": 2,
+          "symbol": "MENU_DISPLAY_TAB_ICN",
+          "original_id": 60494,
+          "source_sha256": "c60c50fee24ff26723660729b87e0a9a832ce3f677081b7256fe7dabb852b78a"
+        },
+        {
+          "x": 146,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 290,
+          "within8": 290,
+          "mean_absolute_channel_error": 0.5459770114942529,
+          "index": 3,
+          "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN",
+          "original_id": 60491,
+          "source_sha256": "4f1c8d037042f1cfc968efac8c704aba05313c1b205b3341c0ee3a7c84547af9"
+        },
+        {
+          "x": 194,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 136,
+          "within8": 136,
+          "mean_absolute_channel_error": 0.29411764705882354,
+          "index": 4,
+          "symbol": "MENU_CONNECTIVITY_TAB_INACTIVE_ICN",
+          "original_id": 60493,
+          "source_sha256": "7962bc6e325844d0e3f9501acee73b0104df78831993306274f434ba05c1dc96"
+        }
+      ]
+    },
+    {
+      "source": "artifacts/native-offline-settings/third/055-connectivity-actual.ppm",
+      "source_sha256": "929fea05e5b7697fe75c7c78e5f197f16ac2bec6c67ee7f4e6120fe8594c0916",
+      "focus": 4,
+      "matches": [
+        {
+          "x": 2,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 117,
+          "within8": 117,
+          "mean_absolute_channel_error": 0.5868945868945868,
+          "index": 0,
+          "symbol": "MENU_GENERAL_SETTINGS_TAB_INACTIVE_ICN",
+          "original_id": 60497,
+          "source_sha256": "764a3465e6257c127240380d3a7a3d8e74a459ff0d061306eb2bb6e34398340e"
+        },
+        {
+          "x": 50,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 88,
+          "within8": 88,
+          "mean_absolute_channel_error": 0.3560606060606061,
+          "index": 1,
+          "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN",
+          "original_id": 60503,
+          "source_sha256": "94c2603bf8090407a02e1dbb5f7d33daa21ade9ad7721fc4f27771acc62e1d6d"
+        },
+        {
+          "x": 98,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 251,
+          "within8": 251,
+          "mean_absolute_channel_error": 0.22177954847277556,
+          "index": 2,
+          "symbol": "MENU_DISPLAY_TAB_INACTIVE_ICN",
+          "original_id": 60495,
+          "source_sha256": "1f5bbb2416943e27113ffa0b6cd367933ffedc6ff465279eae4716bb44447212"
+        },
+        {
+          "x": 146,
+          "y": 30,
+          "width": 44,
+          "height": 29,
+          "channels": "BGRA",
+          "opaque": 290,
+          "within8": 183,
+          "mean_absolute_channel_error": 29.029885057471265,
+          "index": 3,
+          "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN",
+          "original_id": 60491,
+          "source_sha256": "4f1c8d037042f1cfc968efac8c704aba05313c1b205b3341c0ee3a7c84547af9"
+        },
+        {
+          "x": 172,
+          "y": 30,
+          "width": 65,
+          "height": 35,
+          "channels": "BGRA",
+          "opaque": 269,
+          "within8": 269,
+          "mean_absolute_channel_error": 0.27633209417596033,
+          "index": 4,
+          "symbol": "MENU_CONNECTIVITY_TAB_ICN",
+          "original_id": 60492,
+          "source_sha256": "2b75acb0df7ed4743b66c7428e38233a546aeb857a9aa251cf56e8dfbbf22410"
+        }
+      ]
+    }
+  ],
+  "status": "pass",
+  "placements": 15,
+  "selected_opaque_pixels": 994,
+  "qualification": "Original-frame icon location/bytes only. No Android bitmap/font equivalence assertion."
+}

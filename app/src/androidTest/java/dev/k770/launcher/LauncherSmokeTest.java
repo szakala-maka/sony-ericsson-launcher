@@ -11,6 +11,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.graphics.Bitmap;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +34,16 @@ public final class LauncherSmokeTest extends Instrumentation {
     }
     private void collect(View v,StringBuilder b){if(v instanceof TextView)b.append(((TextView)v).getText()).append('\n');if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)collect(g.getChildAt(i),b);}}
     private void finishActivity(Activity a){runOnMainSync(a::finish);waitForIdleSync();}
+    private void capture(String name) throws Exception {
+        getUiAutomation().waitForIdle(500,5000);
+        android.os.SystemClock.sleep(500);
+        Bitmap frame=getUiAutomation().takeScreenshot();
+        if(frame==null)throw new AssertionError("Screenshot unavailable: "+name);
+        File directory=new File(getTargetContext().getExternalFilesDir(null),"verification");
+        if(!directory.isDirectory()&&!directory.mkdirs())throw new AssertionError("Cannot create screenshot directory");
+        try(FileOutputStream output=new FileOutputStream(new File(directory,name+".png"))){frame.compress(Bitmap.CompressFormat.PNG,100,output);}
+        frame.recycle();
+    }
     private AlertDialog dialog(Activity a) throws Exception {java.lang.reflect.Field field=LauncherActivity.class.getDeclaredField("activeDialog");field.setAccessible(true);return (AlertDialog)field.get(a);}
     private List<EditText> editors(AlertDialog d){List<EditText> result=new ArrayList<>();runOnMainSync(()->findEditors(d.getWindow().getDecorView(),result));return result;}
     private void findEditors(View v,List<EditText> result){if(v instanceof EditText)result.add((EditText)v);if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)findEditors(g.getChildAt(i),result);}}
@@ -42,8 +55,10 @@ public final class LauncherSmokeTest extends Instrumentation {
             check(home,"registered as Android HOME handler");
             Activity a=launch(LauncherActivity.class,null);
             check(visible(a).contains("K770"),"standby renders");
+            capture("standby");
             key(KeyEvent.KEYCODE_DPAD_CENTER);
             check(visible(a).contains("Entertainment")&&visible(a).contains("File manager"),"centre opens twelve-icon menu");
+            capture("main-menu");
             key(KeyEvent.KEYCODE_DPAD_UP);key(KeyEvent.KEYCODE_DPAD_LEFT);key(KeyEvent.KEYCODE_DPAD_CENTER);
             check(visible(a).contains("Appearance"),"wrapped D-pad navigation reaches Settings");
             key(KeyEvent.KEYCODE_BACK);
@@ -53,9 +68,16 @@ public final class LauncherSmokeTest extends Instrumentation {
             check(visible(a).contains("K770"),"left softkey returns standby from menu");
             key(KeyEvent.KEYCODE_DPAD_RIGHT);
             check(visible(a).contains("Find app")||visible(a).contains("Applications"),"standby right opens Applications");
+            capture("applications");
             key(KeyEvent.KEYCODE_BACK);key(KeyEvent.KEYCODE_DPAD_DOWN);
             check(visible(a).contains("Contact list"),"standby down opens Contacts");
             finishActivity(a);
+
+            // A remapped OEM Menu key must take precedence over its default left-softkey action.
+            getTargetContext().getSharedPreferences("launcher",0).edit().putInt("keyRight",KeyEvent.KEYCODE_MENU).commit();
+            a=launch(LauncherActivity.class,null);key(KeyEvent.KEYCODE_MENU);
+            check(visible(a).contains("Contact list"),"remapped Menu key performs the right-softkey action");
+            getTargetContext().getSharedPreferences("launcher",0).edit().remove("keyRight").commit();finishActivity(a);
 
             a=launch(LauncherActivity.class,null);key(KeyEvent.KEYCODE_DPAD_RIGHT);key(KeyEvent.KEYCODE_MENU);
             AlertDialog stale=dialog(a);check(stale!=null&&stale.isShowing(),"hardware Menu opens app options");

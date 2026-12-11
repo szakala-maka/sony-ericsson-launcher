@@ -134,6 +134,11 @@ MIME type, a read URI grant and `ClipData`. Actions provides:
   warning that a folder's contents may also be removed. There is no app undo.
 - Share a regular file using `ACTION_SEND`, `EXTRA_STREAM`, `ClipData` and a read
   URI grant. Directory sharing is not offered.
+- Copy or Cut a complete, nonvirtual regular file, navigate to the destination
+  folder (including another granted tree/provider), then explicitly Paste with
+  a destination name. Clear file clipboard cancels a queued selection without
+  changing either location. These are native popup actions accessible by D-pad;
+  a clipboard label keeps the source and known size visible while navigating.
 
 Folder creation uses `FLAG_DIR_SUPPORTS_CREATE`; provider flags are hints and a
 provider may still refuse an operation. Virtual documents are identified and
@@ -144,6 +149,70 @@ crashing the activity. Operations refresh the listing even after failure because
 providers can partially complete a request. If creation succeeds but writing
 text fails, the new document is deliberately left visible with a warning so the
 user can inspect or remove it.
+
+### Copy, Cut and Paste safety
+
+Copy and Cut queue only a URI and metadata in the retained browser session;
+neither changes the source until Paste. Paste asks for a name and identifies the
+destination folder. It requires `FLAG_DIR_SUPPORTS_CREATE`; Cut also requires
+`FLAG_SUPPORTS_DELETE`. Directories, virtual documents and `FLAG_PARTIAL` source
+documents are excluded. There is no recursive folder transfer or native
+provider move/copy shortcut. A provider can still refuse opening a regular
+file's raw stream; that failure is reported rather than converted to another
+representation.
+
+The serial worker rechecks provider metadata and scans destination names before
+creation. Case-insensitive name collisions or an incomplete/loading directory
+listing are refused; choose another name and retry. Paste creates a new document
+with `DocumentsContract.createDocument` and streams through `ContentResolver`
+file descriptors using a fixed 64 KiB buffer off the UI thread. It never opens
+a known existing destination for writing: returned document identities are
+checked against the source and preexisting destination children, including URI
+aliases for the same provider document. Providers may adjust the new file's
+name; results report the returned name. This relies on providers honoring the
+SAF create-new-document contract; it is not an atomic filesystem reservation
+against another app creating a colliding name at the same time.
+
+During transfer, the Actions button becomes **Cancel transfer**. Byte counts
+and a known total (or total unknown) update without rebuilding the list.
+Cancellation is cooperative between provider calls and chunks; a blocked
+provider read, query or close can delay it. Cancellation before source deletion
+keeps the original. Once the source deletion call starts, cancellation is
+disabled and the result of that call must be awaited. Back explains how to
+cancel instead of closing a running mutation.
+
+Cut implements copy-then-delete. Reads, writes, flushes, reliable-descriptor
+error checks and both stream/descriptor closes must succeed first. Known source
+sizes must match the bytes streamed. Before deletion it rechecks the completed
+destination's regular-file state and reported size, plus the source's name,
+type, size, last-modified time and delete capability. Changed metadata or
+unknown source size/modification time leaves the completed destination and the
+source in place, with a specific explanation. Source metadata checks cannot
+prevent a concurrent edit immediately before deletion, or detect changes a
+provider does not expose; avoid editing the source during a Cut. Successful
+close is not a guarantee of remote cloud durability.
+
+Read, write, flush, close or cancellation failures never trigger source deletion.
+Any created destination is deliberately left visible; the result warns that it
+may be incomplete and must be inspected or removed before retrying. Creation
+with a lost/null reply may have produced a document even without a returned URI;
+the result also calls this out. If deletion returns false or throws after a
+completed copy, the result says **source deletion was not confirmed**, since a
+provider can perform deletion and then lose its reply. It does not claim the
+source was retained in that case. No automatic cleanup or rollback deletes the
+new destination.
+
+**Last transfer result** retains the full outcome for inspection after the
+short status/toast. During a folder reload, the **Transfer result** button opens
+it even if the provider query stalls. Copy remains queued for another explicit
+Paste; Cut clears after every attempt, so retry requires selecting it afresh.
+Clipboard, progress and result survive configuration changes with the retained
+session, and a pending Paste name is restored on rotation. Clipboard and result
+are intentionally discarded after process death or closing the activity; a
+recreated Paste dialog without a clipboard does nothing. There is no persisted
+transfer queue, foreground service, process-death recovery or all-or-nothing
+transaction across providers. An operation already submitted to the serial
+worker may finish after the activity closes.
 
 Directory queries and mutations run on a serial worker using application
 context; independent file-picker MIME lookup uses a separate worker so a stalled
@@ -184,3 +253,19 @@ editing/timing/loading/writing, font scaling and system insets, plus a real SAF
 provider's create/open/rename/share/delete, read-only/revoked access, picker
 cancellation and missing handler behavior. No device or provider test was run
 by the utility implementation sub-agent.
+
+The Copy/Cut/Paste update also compiled `FilesActivity.java` directly against
+the installed API 35 `android.jar` with Java 8 source/target compatibility.
+An isolated temporary JVM harness invoked the actual compiled private transfer
+method with simulated Android/provider interfaces: **94 assertions across 38
+scenarios passed**. It checked byte-for-byte copying and Cut close-before-delete
+ordering; name collisions, loading/error listings, read-only/virtual/partial/
+directory guards; failed or null creation/open replies; read/write/flush/close
+and reliable-descriptor errors; short reads; cancellation before/during copy or
+after destination close; URI aliases; changed/unknown source metadata;
+unconfirmed destination state; uncertain deletion replies; and provider-adjusted
+names. This is Java control-flow/failure-injection evidence, not an Android SAF
+provider or device test. Root device qualification still needs D-pad paste
+dialogs, cross-provider grants, real pipe/close errors, full storage, rotation
+during copying, and interrupted-process behavior. The harness lives only in the
+system temporary directory; no dependencies were added.

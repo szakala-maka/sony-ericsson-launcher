@@ -1,0 +1,458 @@
+{
+  "status": "pass",
+  "original_main_sha256": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+  "assets": [
+    {
+      "id": 58771,
+      "address": "0x458fb8b5",
+      "bytes": 411,
+      "sha256": "7b3e81e1288bb890a736f09f27fd2cea729dce458033efbe71da3ad745c64b77",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b9a4c",
+          "name_hash": "0x65ef0d"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58772,
+      "address": "0x458fba50",
+      "bytes": 151,
+      "sha256": "2494fadf52782aec77380091e51cf32be9b443524e63f9af44f526bc1e88da27",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b92ac",
+          "name_hash": "0x413f86"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58773,
+      "address": "0x458fbae7",
+      "bytes": 194,
+      "sha256": "b99cca903890a8948c1d88a11b351fb24988c0f495dd07df08584158802a2030",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b92b4",
+          "name_hash": "0x413f87"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58774,
+      "address": "0x458fbba9",
+      "bytes": 185,
+      "sha256": "f225b24fc903957819f35d19f0a15bcf079463dc4aa4256bd961a7c8ba6a9521",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458ba5e4",
+          "name_hash": "0x960723"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58775,
+      "address": "0x458fbc62",
+      "bytes": 207,
+      "sha256": "0262b73761947bff57c0f60b5aeddbf5d4c18a79c6a948e3a45d7e0135c0facd",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b929c",
+          "name_hash": "0x413f84"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58776,
+      "address": "0x458fbd31",
+      "bytes": 190,
+      "sha256": "b35b5faeab9a554c02d06ee70cd0c6e68fa1ee25f968b98276dd1d3187055569",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b92a4",
+          "name_hash": "0x413f85"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58777,
+      "address": "0x458fbdef",
+      "bytes": 190,
+      "sha256": "90cec06f2eccbb178880e18be5283f6c0f3443a11463ea7b93bd165a8bb0f5d5",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b928c",
+          "name_hash": "0x413f82"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58778,
+      "address": "0x458fbead",
+      "bytes": 190,
+      "sha256": "cbdd6b8d604824c7d3041d82c1aeae711ec2b147439017be792cd5a8e14722f4",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b9294",
+          "name_hash": "0x413f83"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58779,
+      "address": "0x458fbf6b",
+      "bytes": 190,
+      "sha256": "41b3786447db4de89481f02a031570405683fe329c895138353e136c699b49c9",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b927c",
+          "name_hash": "0x413f80"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58780,
+      "address": "0x458fc029",
+      "bytes": 190,
+      "sha256": "1d50d7557d427493efd7d8159c520a52ab099b8aa9b5639469442ccc48f0e1ed",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b9284",
+          "name_hash": "0x413f81"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58781,
+      "address": "0x458fc0e7",
+      "bytes": 190,
+      "sha256": "c03b636f736222669fbdc7fff68a805a8baa282df431285347ad89660cf1f456",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b92bc",
+          "name_hash": "0x413f8e"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58782,
+      "address": "0x458fc1a5",
+      "bytes": 189,
+      "sha256": "69e08935c6ac8ce6d8b32967cce02028d53d0d8c008fe404e6fec2ee65d841b9",
+      "size": [
+        39,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b92c4",
+          "name_hash": "0x413f8f"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58807,
+      "address": "0x458fd20f",
+      "bytes": 75,
+      "sha256": "d6f76fc822dbb6c7f0f61e8d52101642609569e25caae61422a816d185a6937f",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb6a4",
+          "name_hash": "0xcd2a4c"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58808,
+      "address": "0x458fd25a",
+      "bytes": 103,
+      "sha256": "7367478a7dd209c2650be4ae22f2402956fb231a1f79746c5677ce9b3609e47e",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb6ac",
+          "name_hash": "0xcd2a4d"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58809,
+      "address": "0x458fd2c1",
+      "bytes": 130,
+      "sha256": "3046f961942a197cd3c750a8a47e685f1e031a646c29e005e33d4c0ab6d30e02",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb6b4",
+          "name_hash": "0xcd2a4e"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58810,
+      "address": "0x458fd343",
+      "bytes": 157,
+      "sha256": "465c9fe532532c4df41808f437d09da9291c2140fe8c20e87a50bc0356be0603",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb6bc",
+          "name_hash": "0xcd2a4f"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58811,
+      "address": "0x458fd3e0",
+      "bytes": 180,
+      "sha256": "16467c76213e4d36bb5d94e7d2b8b2369009ce31b2cd47818fe09ac1f6d9f63b",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb694",
+          "name_hash": "0xcd2a48"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 58812,
+      "address": "0x458fd494",
+      "bytes": 187,
+      "sha256": "18f545bb2833daf86a6d6d2560b4271591fb8c2eb8a204274937945dc4486368",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458bb69c",
+          "name_hash": "0xcd2a49"
+        }
+      ],
+      "literal_symbol_name": null
+    },
+    {
+      "id": 60171,
+      "address": "0x4596bd48",
+      "bytes": 604,
+      "sha256": "85062b5d4914cd7917a8d3ad5aa91f211317625e4974568f6869682635914520",
+      "size": [
+        29,
+        24
+      ],
+      "original_hash_records": [
+        {
+          "address": "0x458b95ec",
+          "name_hash": "0x5356c0"
+        }
+      ],
+      "literal_symbol_name": null
+    }
+  ],
+  "layout_sha256": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+  "source_frame_matches": [
+    {
+      "path": "artifacts/android-launcher/fidelity-reference-01/0006-main-menu-visible.ppm",
+      "sha256": "c71b1330a53f74f00bb8a4d863ed09013259746181ca39cce42c663e0d1f983a",
+      "measurements": [
+        {
+          "id": 58774,
+          "x": 200,
+          "y": 2,
+          "opaque_pixels": 666,
+          "within8": 666,
+          "mae": 0.4169169169169169
+        },
+        {
+          "id": 60171,
+          "x": 1,
+          "y": 2,
+          "opaque_pixels": 300,
+          "within8": 300,
+          "mae": 0.24888888888888888
+        }
+      ]
+    },
+    {
+      "path": "artifacts/android-launcher/fidelity-reference-01/0007-menu-after-wake.ppm",
+      "sha256": "988dc1497eea3cb486496ca15de328e822d52c8bb097694d67e0282443b60840",
+      "measurements": [
+        {
+          "id": 58774,
+          "x": 200,
+          "y": 2,
+          "opaque_pixels": 666,
+          "within8": 666,
+          "mae": 0.4169169169169169
+        },
+        {
+          "id": 60171,
+          "x": 1,
+          "y": 2,
+          "opaque_pixels": 300,
+          "within8": 300,
+          "mae": 0.24888888888888888
+        }
+      ]
+    },
+    {
+      "path": "artifacts/android-launcher/fidelity-reference-01/0008-settings.ppm",
+      "sha256": "bc0d570a56151eb5921ae2f7e75ecaa8fc858ee129df60a1d2a7569a27155742",
+      "measurements": [
+        {
+          "id": 58774,
+          "x": 200,
+          "y": 2,
+          "opaque_pixels": 666,
+          "within8": 666,
+          "mae": 0.4169169169169169
+        },
+        {
+          "id": 60171,
+          "x": 1,
+          "y": 2,
+          "opaque_pixels": 300,
+          "within8": 300,
+          "mae": 0.24888888888888888
+        }
+      ]
+    }
+  ],
+  "english_duplicate_slots": {
+    "Calls": [
+      2164,
+      3519,
+      3529,
+      4013,
+      5380
+    ],
+    "Menu": [
+      2223,
+      3087,
+      6425
+    ],
+    "Select": [
+      2270,
+      3117,
+      6895,
+      7771,
+      7773,
+      7777
+    ],
+    "More": [
+      2232,
+      2233,
+      3100
+    ]
+  },
+  "english_lookup_policy": "exact text; lowest matching original slot",
+  "fonts": {
+    "Sans-Serif_Europe_Reg.ttf": {
+      "sha256": "a30e2289ea0c694121e211eaf95a4a5f97ce4479825b25393db089d2ec7fceaa",
+      "units_per_em": 2048,
+      "hhea_ascent_descent_linegap": [
+        1660,
+        -388,
+        0
+      ],
+      "raster_metrics_verified": false
+    },
+    "Sans-Serif_Europe_Bd.ttf": {
+      "sha256": "449eecf2e9d21c630f1f75e73e9383aed6cff61ffe2c75141113025196d630f2",
+      "units_per_em": 2048,
+      "hhea_ascent_descent_linegap": [
+        1660,
+        -388,
+        0
+      ],
+      "raster_metrics_verified": false
+    }
+  },
+  "guest_execution": false,
+  "device_used": false,
+  "android_state_runtime_verified": false,
+  "font_raster_metrics_verified": false,
+  "literal_status_symbol_names_recovered": false,
+  "limits": [
+    "opaque pixels only; no partial-alpha blend qualification",
+    "battery decile and signal-level mapping are Android adaptations",
+    "charging overlay original state/animation policy is not recovered"
+  ]
+}

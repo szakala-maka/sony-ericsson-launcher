@@ -1,0 +1,3120 @@
+{
+  "icons": [
+    {
+      "symbol": "CALC_CALCULATOR_MENU_ICN",
+      "id": 58819,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "0a59ae1d21cae4ec476456282a10e34ea978d91cb65a8a65504e4d7a22fb90e3"
+    },
+    {
+      "symbol": "CALE_CALENDAR_MENU_ICN",
+      "id": 58826,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "61dc92455d6ba70235514ed9bcf826bf2add49245559ee7a28e19bd2d7fe03bc"
+    },
+    {
+      "symbol": "CALE_TODOS_MENU_ICN",
+      "id": 58858,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "d3e3e9022ecaefb344499d5f971e9c2de0a65325fa1a3746811dc8926402b86a"
+    },
+    {
+      "symbol": "CODEWALLET_CODE_MEMO_MENU_ICN",
+      "id": 58921,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "c48227efffbcf16a6705aafa4daffed5430cb3572f0c05dd602dfd5745b6583c"
+    },
+    {
+      "symbol": "DB_DESKTOP_ICN",
+      "id": 58931,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "de32e89a0c37485b9f2bcaa40923e1aaa04c8c386ea1d4625efb39cce07ab916"
+    },
+    {
+      "symbol": "DB_DESKTOP_SELECTED_ICN",
+      "id": 58932,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "e4787e66a67c49439b1912169530f28a58939c2d7af25d1e08ad9847dad83c5c"
+    },
+    {
+      "symbol": "DESKTOP_ALARMS_ICN",
+      "id": 60024,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "3b351958ed6074ff147649a6d7efee865be2c2d6d8f8992a29fd2e5749949e89"
+    },
+    {
+      "symbol": "DESKTOP_ALARMS_SELECTED_ICN",
+      "id": 60025,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "2a4e01f485a091ba60e90d6a253e68d524764177a858a14093da2c9a63cbbad7"
+    },
+    {
+      "symbol": "DESKTOP_CALLS_ICN",
+      "id": 60028,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "14eacf76291246330d5b229a9df2b6c608d36d91f0e8ea7ec2a72b382593685e"
+    },
+    {
+      "symbol": "DESKTOP_CALLS_SELECTED_ICN",
+      "id": 60029,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "162e28d059eb45eda35eb2aad34a39755e55a30febd337a161fc9661da0de4e8"
+    },
+    {
+      "symbol": "DESKTOP_CAMERA_ICN",
+      "id": 60030,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "41dd69fd83f2e11e7bed83fc045388042439a7cfa808b093aed779091d887e23"
+    },
+    {
+      "symbol": "DESKTOP_CAMERA_SELECTED_ICN",
+      "id": 60031,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "ef87ffb5a8a1629be31bb7cb1048dfab1b2d7ae032ad9cb83b21f5bd9086f8b6"
+    },
+    {
+      "symbol": "DESKTOP_ENTERTAINMENT_ICN",
+      "id": 60032,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "47c66b694c159a51885ecf6819a7275434be2165e03055c9e04a78431fe87106"
+    },
+    {
+      "symbol": "DESKTOP_ENTERTAINMENT_SELECTED_ICN",
+      "id": 60033,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "7cb03869f100e7abb058771ececf10ae6e36d282398ad977c7797b60eaae2bc3"
+    },
+    {
+      "symbol": "DESKTOP_MESSAGING_ICN",
+      "id": 60035,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "2249a31f61e998159862380cf15e460720603346bf7bd181bba98256da8eba3d"
+    },
+    {
+      "symbol": "DESKTOP_MESSAGING_SELECTED_ICN",
+      "id": 60036,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "7c9179d4d16b73ec6232028905fa992c293eb2fa9617dc37ab83c7c9c2cd1fb5"
+    },
+    {
+      "symbol": "DESKTOP_OPERATOR_ICN",
+      "id": 60039,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "7bcff821547c56a3c8f6c459bdd554e61f6f84292d7d141fac0072bb7783294d"
+    },
+    {
+      "symbol": "DESKTOP_OPERATOR_SELECTED_ICN",
+      "id": 60040,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "13d140f69aef842c347c089672937f13e8ca9e7a04b68232c98e86db9fe8c0dc"
+    },
+    {
+      "symbol": "DESKTOP_ORGANIZER_ICN",
+      "id": 60043,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "cbd5548eb5f59a03a9fce25123bc95ab622aa1e437a45a3bf600a08c39c66fff"
+    },
+    {
+      "symbol": "DESKTOP_ORGANIZER_SELECTED_ICN",
+      "id": 60044,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "c906d014c04e863f9e8a23c94e03c937df81cf0ba6fff0e891e1f9f99281a867"
+    },
+    {
+      "symbol": "DESKTOP_PHONEBOOK_ICN",
+      "id": 60045,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "d1706b8d11317dedcede608df0f17e75083ca8f7bdb6248e79a1d66179bd3ea1"
+    },
+    {
+      "symbol": "DESKTOP_PHONEBOOK_SELECTED_ICN",
+      "id": 60046,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "4a69ea5c88b16394377533229ddbedf4d8b23a0e578f9a3499abfd72c271d263"
+    },
+    {
+      "symbol": "DESKTOP_SETTINGS_ICN",
+      "id": 60049,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "238b604c9ea14ba44dd9d05ce5e465d129a3f3e50bca13b584d1ce3a7f1125d4"
+    },
+    {
+      "symbol": "DESKTOP_SETTINGS_SELECTED_ICN",
+      "id": 60050,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "31521c0197d3527bb6f518fcd470d03c8643da13a4d097849235c7e109075322"
+    },
+    {
+      "symbol": "DESKTOP_WAP_ICN",
+      "id": 60053,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "1052c0d92664a079c6af187eb65d94e01ddadc8f9043c410eab9a62f1d0c6fa4"
+    },
+    {
+      "symbol": "DESKTOP_WAP_SELECTED_ICN",
+      "id": 60054,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "9d52af645d4ddfdc290d604b56c982d2707bf3872c201ea42cab825882bdaa3c"
+    },
+    {
+      "symbol": "EMAIL_MENU_DRAFTS_ICN",
+      "id": 60071,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "1b10e64356ac879449848e3958d0e695ca5d748699b4423ac246e7bf46f3ecf2"
+    },
+    {
+      "symbol": "EMAIL_MENU_INBOX_ICN",
+      "id": 60072,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e64448928a1329bcf9ec2cff840afd85c85591c2f574921da337a078e1bdef8e"
+    },
+    {
+      "symbol": "EMAIL_MENU_OUTBOX_ICN",
+      "id": 60074,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "5874446319e101a591affaff58e9bf82eb5c3b2157d72cee2f8a00ac6456cde3"
+    },
+    {
+      "symbol": "EMAIL_MENU_SAVED_EMAIL_ICN",
+      "id": 60075,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "01f4e2f4cfa738c6b9455d2352d69522b46e4f057dd3a03490c9b0955730d2b3"
+    },
+    {
+      "symbol": "EMAIL_MENU_SENT_EMAIL_ICN",
+      "id": 60076,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "d217cdc8a7d0cc3f4b45b0778553713270a2b2d985079132ae6a20a6cc43d243"
+    },
+    {
+      "symbol": "EMAIL_MENU_SETTINGS_ICN",
+      "id": 60077,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "a0624d2117c1d603e02395de5b8afb237cc86c65414c538b407f106e43f34d33"
+    },
+    {
+      "symbol": "EMAIL_MENU_WRITE_NEW_ICN",
+      "id": 60078,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "5d475c65fdffc63fb375265146d8317c0189db878588c21f3d48a7dafce8497e"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_DEMOTOUR_ICN",
+      "id": 60111,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "f3494d10d526bf9e520bdc80d629a2a753e6aa2e033f8113c2154408d0092fb2"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_GAMES_ICN",
+      "id": 60112,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "5bdae9666ac744bbf9f2d7104d5de58f4862ab54abbdc7a97f0d881d80a07eb0"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_MIDI_COMP_ICN",
+      "id": 60114,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "9c5da6e046775a7aff4bc13561c9e050ad47b96394ae2a7f87690b48225437e0"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_PICTUREEDITOR_ICN",
+      "id": 60115,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "a6fbfa32dec6ed744e0e00cb1a067321fb7ccbe64d529d2878f8ed28e1e515da"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_RADIO_ICN",
+      "id": 60117,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "62e980620e39022d0bb741e67b35d3614d628848a65ffbfcdab887102c4e996f"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_SOUNDRECORDER_ICN",
+      "id": 60118,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "3883c769a1600727d4ce5536f83ffb76b80dd43a3e45e359980fe99148d4bfbd"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_VIDEOEDITOR_ICN",
+      "id": 60120,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "ba5b151d94f3a310904fe786e2fe27d4cb0b71a3509bb6ed797cb54764bb642f"
+    },
+    {
+      "symbol": "ENTERTAINMENT_MENU_VIDEO_PLAYER_ICN",
+      "id": 60119,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "ab3c59e1f7c113f399b032a4df24efb5dd101836afc85ad622066d8267f7f956"
+    },
+    {
+      "symbol": "FLASH_LIGHT_MENU_ICN",
+      "id": 60122,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "64984289a8b37311dd14c509544428708988e8aa135b32cd7b09054a7ed1db39"
+    },
+    {
+      "symbol": "LIST_MENU_VIDEO_CALL_ICN",
+      "id": 60455,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "77974869bb40e29f268d2cf88e087f933e3d399f02bd8bda8f94aea50f23eaee"
+    },
+    {
+      "symbol": "MEDIAPLAYER_DESKTOP_ICN",
+      "id": 60463,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "62f9222b28532b1aaad2464bdca9ecbc4ee5193922d6c2559d4fdf63156772f1"
+    },
+    {
+      "symbol": "MEDIAPLAYER_DESKTOP_SELECTED_ICN",
+      "id": 60464,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "da8e0fb2efbf4df860a53b732c6f31d8d5054041959cd9166235acab76782c15"
+    },
+    {
+      "symbol": "MENU_BT_REMOTE_CONTROL_ICN",
+      "id": 60489,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "3bb5cccddeea16c36d2ab0623ec7283c4444332d8fce34a4b0ef91a57593f883"
+    },
+    {
+      "symbol": "MENU_CALL_INFO_TAB_ICN",
+      "id": 60490,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "fafee37d30a73ff31827952cf2f21a1f186982332fb44b1ec1b94113d06f9936"
+    },
+    {
+      "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN",
+      "id": 60491,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "3fb84ec9e41c1701bbd2e28f9ee10b39592799bccc6090bd05e493cc7516cd45"
+    },
+    {
+      "symbol": "MENU_CONNECTIVITY_TAB_ICN",
+      "id": 60492,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "cffcaa7631a38065170398b61095c3842092c628e6c6163113fc131af98d7562"
+    },
+    {
+      "symbol": "MENU_CONNECTIVITY_TAB_INACTIVE_ICN",
+      "id": 60493,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "cfc421987ec7b9f29a7516c1c4ea5bad7e4525d82459dfdf1f182de061466865"
+    },
+    {
+      "symbol": "MENU_DISPLAY_TAB_ICN",
+      "id": 60494,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "bb76a5f3af5deed0656937712bd59239305c3f2a16730d8bc1b21152e752c939"
+    },
+    {
+      "symbol": "MENU_DISPLAY_TAB_INACTIVE_ICN",
+      "id": 60495,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "645ac491465a5c39cd38ee256c015bed1e3a858402a0845fbce586e85cb8673a"
+    },
+    {
+      "symbol": "MENU_GENERAL_SETTINGS_TAB_ICN",
+      "id": 60496,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "f812b2da49bbe9c23a7bffefd333ea4bf36553a18920f8e66df6c1d64174a824"
+    },
+    {
+      "symbol": "MENU_GENERAL_SETTINGS_TAB_INACTIVE_ICN",
+      "id": 60497,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "8e052f41bffaaba282bebba63373cbac9e9af93e5937791ffa3403b48f06fd9f"
+    },
+    {
+      "symbol": "MENU_SAT_ICN",
+      "id": 60499,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "aac235604a40f0d56a8bfc38bc6f903ee9ecc294760d715102577900b1116656"
+    },
+    {
+      "symbol": "MENU_SOUNDS_TAB_ICN",
+      "id": 60502,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "62488fd505dd43eb8534522fc7d99fc070f32271b4a89d853d9efe9f4360eea6"
+    },
+    {
+      "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN",
+      "id": 60503,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "b5f24e4232c3dbe7f0809c160f1f3f14707d270f8c43ce759892e13fc1eae6ad"
+    },
+    {
+      "symbol": "MESSAGING_MENU_ADV_OPTIONS_ICN",
+      "id": 60508,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "1e55415075c80e4f2575da7fefabe77b4ad8f77938f3272f0a7b17f003c3e0b2"
+    },
+    {
+      "symbol": "MESSAGING_MENU_EMAIL_ICN",
+      "id": 60509,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "90ddd091d5ff80e4d726ea5729148c8d6a0dac8ad314aa9f8839c15260b3455c"
+    },
+    {
+      "symbol": "MESSAGING_MENU_NEW_MESSAGE_ICN",
+      "id": 60510,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e35454206999fd9f161148d1166d44c88901854d885360bea51557ed05a48b3e"
+    },
+    {
+      "symbol": "MESSAGING_MENU_OUTBOX_ICN",
+      "id": 60511,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "75f02742589ae071fa379a85314660d285ebb5b3d334871d3915d661934a6782"
+    },
+    {
+      "symbol": "MESSAGING_MENU_SAVED_ICN",
+      "id": 60512,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "01f4e2f4cfa738c6b9455d2352d69522b46e4f057dd3a03490c9b0955730d2b3"
+    },
+    {
+      "symbol": "MESSAGING_MENU_SENT_ICN",
+      "id": 60513,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "ac118c549288f1c9483d54074e2e6dcf250fb23468d898202b3367076c9c7e7d"
+    },
+    {
+      "symbol": "MESSAGING_MENU_TEMPLATES_ICN",
+      "id": 60514,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e1be96dc9ee0aab538032653e88027548c0f3e0f383dc1ead8155cc8c18f7156"
+    },
+    {
+      "symbol": "MESSAGING_MENU_UNIFIED_INBOX_ICN",
+      "id": 60515,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "d445118af0c18f8e0170a20becb0450e028ff148e4c04b2aa690011342036cf0"
+    },
+    {
+      "symbol": "MESSAGING_MENU_UNSENT_ICN",
+      "id": 60516,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "cf3db08cda3a1ff7182b4e78466f57372a84b460b9a5db7fb678eda91d581a82"
+    },
+    {
+      "symbol": "MESSAGING_MENU_VOICEMAIL_ICN",
+      "id": 60517,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e4522dbff048c35414e462a56be373c2ad1c0228f0a40dc412a89d62cd9447c5"
+    },
+    {
+      "symbol": "MESSAGING_MENU_WV_ICN",
+      "id": 60520,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "c449a99f3faa1aa411efe5fbc2beaf8add780c3c8feb6a257bd277155471f0eb"
+    },
+    {
+      "symbol": "MSG_UI_CB_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60729,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "35ed00c373b64958bd361d42cfe622c6bcf574e2713804316e95d685af4f3ddb"
+    },
+    {
+      "symbol": "MSG_UI_CB_SETTINGS_ICN",
+      "id": 60730,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "efd88ae0de53761099c64a68886ebe40cd2b4331d124b14edeca2d82e9425909"
+    },
+    {
+      "symbol": "MSG_UI_MESSAGE_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60771,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "d10effba7eb4f183a4ec9d842f16f3e84c3c4e712017131c9e625c6f541c8bfc"
+    },
+    {
+      "symbol": "MSG_UI_MESSAGE_SETTINGS_ICN",
+      "id": 60772,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "fafcc292bf74bff553d48a37753a0b126b02046de572c236277b51af2cc89f71"
+    },
+    {
+      "symbol": "MSG_UI_WAP_PUSH_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60853,
+      "width": 65,
+      "height": 35,
+      "rgba_sha256": "0f876c3e1283e17d2d857739f1c9b8d3f832afee0cae89244230efdbccbe603c"
+    },
+    {
+      "symbol": "MSG_UI_WAP_PUSH_SETTINGS_ICN",
+      "id": 60854,
+      "width": 44,
+      "height": 29,
+      "rgba_sha256": "d9738f0a05a81968f2bf5ab0664bd352f80189d920954fe01d169b4172aa2588"
+    },
+    {
+      "symbol": "NT_NOTES_MENU_ICN",
+      "id": 60878,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "5a7717c48160ab6f6429008917d831fa7d6be383bc1fdb70adbd1959d137ee02"
+    },
+    {
+      "symbol": "ORGANIZER_MENU_APPLICATIONS_ICN",
+      "id": 60885,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "3e35ea6859f550a9cd31f0b8d6c838e052517272f2331a7ce865316e20b4f4a7"
+    },
+    {
+      "symbol": "PREPLAY_DESKTOP_ICN",
+      "id": 60943,
+      "width": 73,
+      "height": 53,
+      "rgba_sha256": "1e0e722782569621b51f79659bd0e4d5e67e1081648613d8b9dbca2d9c2b1505"
+    },
+    {
+      "symbol": "PREPLAY_DESKTOP_SELECTED_ICN",
+      "id": 60944,
+      "width": 91,
+      "height": 67,
+      "rgba_sha256": "f95f177b6e3a40648a222950aa9811ae11dc5e8bad78abbf7cff3cc70989f112"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_BT_ICN",
+      "id": 61016,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "1c22cf117f74547152f548c5fbcbbec2ea40d323c7d11051ec33889c643a01fd"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_CALENDAR_ICN",
+      "id": 61017,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "22cd1e0074c1dd3122ebee2aafc7bed3a7ec361e485ca7a58daa7f501632ed95"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_CALL_LIST_ICN",
+      "id": 61018,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e948f7a110ac2dea1b607c8a39985e719ad930e488f027576ea2bb8808978a08"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_CAMERA_ICN",
+      "id": 61019,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "8e3b38563aa8c39f555cdb3aefd0b6842818fed6b9471cd214cb5b699ac40481"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_CONNECT_ICN",
+      "id": 61020,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "1a65ffff08b13aa5275b74553f7fbfbc0e1eeec745dd07db8adb08dcb40b84e1"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_DB_ICN",
+      "id": 61021,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "cf6b0f835f0f51059df3ce56f171ce0fc2fad253b998584b1cd1e7e79cac2590"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_ENTERTAINMENT_ICN",
+      "id": 61022,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "a337d8c75a8943a1215b9caf2d89c1ae740f0b877a460123178a2dc99c38fd24"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_MEDIAPLAYER_ICN",
+      "id": 61025,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "a9b919287fd81ef839cebc9a584a1ea430f6118b119652e915f049551fa97db7"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_MESSAGING_ICN",
+      "id": 61027,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "ffde3cc418b11575c9c18d6c48d0b7f5d93f22e93257197b71448a67d421615f"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_OPERATOR_ICN",
+      "id": 61029,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "089ebd33efe185484a352ded78ca6917769c1cd8ae39076a9a86d97da5d2252f"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_PHONEBOOK_ICN",
+      "id": 61031,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "78d2ff52cd818bcb61def1f92ba17bc4ea33e3f2ce6ca8a738436a92d945dd60"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_PREPLAY_ICN",
+      "id": 61032,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "b2b11a4779419f818f631b5bef21991370a267c45a2a91dd7ec17a502752a5cb"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_RADIO_ICN",
+      "id": 61033,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "1ba2906d75b846b0f8989cdf2179ca5d22a2f9a856ccb451c8d59900ab7f39c9"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_SETTINGS_ICN",
+      "id": 61034,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "aa432d7767bd49ac2baf84dc46a071f6d935727a2af69f2fa940834cb64f8388"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_SILENT_ICN",
+      "id": 61035,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "4c4d25ea515ad1da67fc6239f5f22f927c7cdb830fecd396dff1a1a8d917f72a"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_SPEED_DIAL_ICN",
+      "id": 61036,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "f9c7b984f90d620a007f05500a704588c999b67a8abf2ac17604f22751585097"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_VT_ICN",
+      "id": 61038,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "77974869bb40e29f268d2cf88e087f933e3d399f02bd8bda8f94aea50f23eaee"
+    },
+    {
+      "symbol": "RN_SHORTCUT_LIST_WAP_ICN",
+      "id": 61039,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "8ac0922e84d837bc808c26e26c0907b51fc263b94f57d7ad33d13105bc33afe6"
+    },
+    {
+      "symbol": "RSS_READER_MENU_ICN",
+      "id": 61077,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "2c3c19b32e54db9e93e2568533f0509c9428d23181fd68774f9b239a6358ea3f"
+    },
+    {
+      "symbol": "STOPWATCH_STOPWATCH_MENU_ICN",
+      "id": 62177,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "eb0ee0cea5844c816a294bf17369c889072b669314bd8ddc0125db90f66adb08"
+    },
+    {
+      "symbol": "SYNC_MENU_ICN",
+      "id": 62194,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "e2db287cc25de5172c17408d5a6a061eab8e501cbd9242497c15811c885565ba"
+    },
+    {
+      "symbol": "TID_LIST_ICN",
+      "id": 62207,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "6d786ecc8ead8fb1a4205e419551232c603c9b0ed7a4c4daba67a69c143bee37"
+    },
+    {
+      "symbol": "TR_ALARMS_MENU_ICN",
+      "id": 62222,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "ac1d22bc1182c6f283f1d471608797137f0864d715337b253488243ac34873a6"
+    },
+    {
+      "symbol": "TR_TIMER_MENU_ICN",
+      "id": 62225,
+      "width": 25,
+      "height": 25,
+      "rgba_sha256": "53fc360d07e8fdd69d5ae1ff7dc8b0f9f2682a49a55fe942d017d4dba93e5c6d"
+    }
+  ],
+  "labels": [
+    {
+      "symbol": "BT_ACTIVATION_HLP",
+      "hash": 15160835,
+      "id": 95,
+      "table_record_address": 1167012236,
+      "lookup": "primary",
+      "english": "Turn on Bluetooth to connect other devices to your phone."
+    },
+    {
+      "symbol": "BT_HANDSFREE_MENU_HLP",
+      "hash": 9404525,
+      "id": 164,
+      "table_record_address": 1166984356,
+      "lookup": "primary",
+      "english": "Add new and manage existing Bluetooth handsfree devices."
+    },
+    {
+      "symbol": "BT_HANDSFREE_TXT",
+      "hash": 11059614,
+      "id": 166,
+      "table_record_address": 1166992484,
+      "lookup": "primary",
+      "english": "Handsfree"
+    },
+    {
+      "symbol": "BT_LIST_OF_CON_DEVICES_HLP",
+      "hash": 4117251,
+      "id": 182,
+      "table_record_address": 1166964500,
+      "lookup": "primary",
+      "english": "List of currently connected Bluetooth devices."
+    },
+    {
+      "symbol": "BT_LIST_OF_CON_DEVICES_TXT",
+      "hash": 4070919,
+      "id": 183,
+      "table_record_address": 1166964388,
+      "lookup": "primary",
+      "english": "Connected devices"
+    },
+    {
+      "symbol": "BT_MY_DEVICES_HLP",
+      "hash": 4145395,
+      "id": 188,
+      "table_record_address": 1166964596,
+      "lookup": "primary",
+      "english": "Add Bluetooth devices that can then connect to your phone without you needing to enter the passcode again. The default passcode is \"0000\"."
+    },
+    {
+      "symbol": "BT_MY_DEVICES_TXT",
+      "hash": 4165111,
+      "id": 189,
+      "table_record_address": 1166964660,
+      "lookup": "primary",
+      "english": "My devices"
+    },
+    {
+      "symbol": "BT_PHONE_NAME_HLP",
+      "hash": 14320937,
+      "id": 221,
+      "table_record_address": 1167008068,
+      "lookup": "primary",
+      "english": "Enter a name\nfor your phone.\nThe name is\nshown in other\nBluetooth devices\nwhen your phone\nis found."
+    },
+    {
+      "symbol": "BT_PHONE_NAME_TXT",
+      "hash": 14305325,
+      "id": 222,
+      "table_record_address": 1167008012,
+      "lookup": "primary",
+      "english": "Phone name"
+    },
+    {
+      "symbol": "BT_POWERSAVE_HLP",
+      "hash": 11429909,
+      "id": 229,
+      "table_record_address": 1166994764,
+      "lookup": "primary",
+      "english": "Power save On will reduce power consumption by optimizing your phone for use with a single Bluetooth device. Connection with more than one device is not possible when Power save is On."
+    },
+    {
+      "symbol": "BT_POWER_SAVE_TXT",
+      "hash": 1564452,
+      "id": 228,
+      "table_record_address": 1166954940,
+      "lookup": "primary",
+      "english": "Powersave"
+    },
+    {
+      "symbol": "BT_VISIBILITY_HLP",
+      "hash": 12801840,
+      "id": 290,
+      "table_record_address": 1167000860,
+      "lookup": "primary",
+      "english": "When Bluetooth is\non, you can show\nyour phone, or hide\nit, from other\ndevices. Hide your\nphone to save\npower and avoid\nunwanted info\n(spam)."
+    },
+    {
+      "symbol": "BT_VISIBILITY_TXT",
+      "hash": 12818996,
+      "id": 291,
+      "table_record_address": 1167000948,
+      "lookup": "primary",
+      "english": "Visibility"
+    },
+    {
+      "symbol": "CB_UI_CELL_INFO_RECEPTION_HLP",
+      "hash": 637264,
+      "id": 817,
+      "table_record_address": 1166951644,
+      "lookup": "primary",
+      "english": "Receive messages\nsent out by your\nnetwork operator."
+    },
+    {
+      "symbol": "CB_UI_CELL_INFO_RECEPTION_TXT",
+      "hash": 619604,
+      "id": 818,
+      "table_record_address": 1166951564,
+      "lookup": "primary",
+      "english": "Cell information"
+    },
+    {
+      "symbol": "CB_UI_LANGUAGE_HLP",
+      "hash": 2945832,
+      "id": 833,
+      "table_record_address": 1166960036,
+      "lookup": "primary",
+      "english": "Select in what\nlanguage you want\nto receive the\narea information\nmessages."
+    },
+    {
+      "symbol": "CB_UI_LANGUAGE_SETTING_TXT",
+      "hash": 13162593,
+      "id": 834,
+      "table_record_address": 1167002588,
+      "lookup": "primary",
+      "english": "Language"
+    },
+    {
+      "symbol": "CB_UI_MODE_HLP",
+      "hash": 5861816,
+      "id": 836,
+      "table_record_address": 1166970916,
+      "lookup": "primary",
+      "english": "Receive area\ninfo messages sent\nout by your network\noperator."
+    },
+    {
+      "symbol": "CB_UI_RECEPTION_TXT",
+      "hash": 10868268,
+      "id": 838,
+      "table_record_address": 1166991476,
+      "lookup": "primary",
+      "english": "Reception"
+    },
+    {
+      "symbol": "CB_UI_SETTINGS_HLP",
+      "hash": 3760567,
+      "id": 839,
+      "table_record_address": 1166963092,
+      "lookup": "primary",
+      "english": "View and define\nsettings and codes\nfor the types of\nmessage that you\nwant to receive."
+    },
+    {
+      "symbol": "CB_UI_SUBSCRIPTIONS_TXT",
+      "hash": 11806504,
+      "id": 844,
+      "table_record_address": 1166996436,
+      "lookup": "primary",
+      "english": "Subscriptions"
+    },
+    {
+      "symbol": "CF_CONDITIONAL_TXT",
+      "hash": 5589122,
+      "id": 846,
+      "table_record_address": 1166969796,
+      "lookup": "primary",
+      "english": "Unanswered"
+    },
+    {
+      "symbol": "CM_CLOSE_CONNECTIONS_TXT",
+      "hash": 7378569,
+      "id": 1004,
+      "table_record_address": 1166976428,
+      "lookup": "primary",
+      "english": "Close connection"
+    },
+    {
+      "symbol": "DB_APPLICATIONS_TXT",
+      "hash": 12180397,
+      "id": 1077,
+      "table_record_address": 1166997980,
+      "lookup": "primary",
+      "english": "Applications"
+    },
+    {
+      "symbol": "DB_DATABROWSER_TXT",
+      "hash": 11041992,
+      "id": 1126,
+      "table_record_address": 1166992356,
+      "lookup": "primary",
+      "english": "File manager"
+    },
+    {
+      "symbol": "DB_GAMES_TXT",
+      "hash": 9175761,
+      "id": 1180,
+      "table_record_address": 1166983444,
+      "lookup": "primary",
+      "english": "Games"
+    },
+    {
+      "symbol": "DEACTIVATE_ALL_TXT",
+      "hash": 5578330,
+      "id": 1504,
+      "table_record_address": 1166969756,
+      "lookup": "primary",
+      "english": "Deactivate all"
+    },
+    {
+      "symbol": "DIL_PRE_PLAY_LINK_TXT",
+      "hash": 11920672,
+      "id": 1535,
+      "table_record_address": 1166996964,
+      "lookup": "primary",
+      "english": "PlayNow\u2122"
+    },
+    {
+      "symbol": "EC_ARCHIVE_HLP",
+      "hash": 4495319,
+      "id": 1706,
+      "table_record_address": 1166965732,
+      "lookup": "primary",
+      "english": "View saved email\nmessages."
+    },
+    {
+      "symbol": "EC_AUTO_CONFIGURE_TXT",
+      "hash": 16156381,
+      "id": 1710,
+      "table_record_address": 1167017020,
+      "lookup": "primary",
+      "english": "Auto configure"
+    },
+    {
+      "symbol": "EC_DRAFTS_HLP",
+      "hash": 9150800,
+      "id": 1752,
+      "table_record_address": 1166983324,
+      "lookup": "primary",
+      "english": "View the\nemail messages\nthat you have\nnot finished\nwriting."
+    },
+    {
+      "symbol": "EC_INBOX_HLP",
+      "hash": 16083562,
+      "id": 1777,
+      "table_record_address": 1167016652,
+      "lookup": "primary",
+      "english": "Received email\nmessages can be\nread, saved or\nmarked for deletion."
+    },
+    {
+      "symbol": "EC_OPTIONS_HLP",
+      "hash": 4789588,
+      "id": 1809,
+      "table_record_address": 1166967092,
+      "lookup": "primary",
+      "english": "Settings for email. Contact your email provider for required settings information. Press Info on each setting for more information."
+    },
+    {
+      "symbol": "EC_OUTBOX_HLP",
+      "hash": 14148968,
+      "id": 1810,
+      "table_record_address": 1167007052,
+      "lookup": "primary",
+      "english": "View the list of email messages that have not yet been sent."
+    },
+    {
+      "symbol": "EC_SENT_EMAIL_HLP",
+      "hash": 10891202,
+      "id": 1836,
+      "table_record_address": 1166991644,
+      "lookup": "primary",
+      "english": "View sent email messages."
+    },
+    {
+      "symbol": "EC_WRITE_NEW_HLP",
+      "hash": 5605527,
+      "id": 1870,
+      "table_record_address": 1166969892,
+      "lookup": "primary",
+      "english": "Create a new email message. Add recipients, subject, text and attachments before sending."
+    },
+    {
+      "symbol": "EDIT_LIST_TXT",
+      "hash": 15849514,
+      "id": 1872,
+      "table_record_address": 1167015492,
+      "lookup": "primary",
+      "english": "Edit list"
+    },
+    {
+      "symbol": "EDIT_PROFILE_HLP",
+      "hash": 356946,
+      "id": 1873,
+      "table_record_address": 1166950620,
+      "lookup": "primary",
+      "english": "Change settings in\ncurrent profile."
+    },
+    {
+      "symbol": "EDIT_PROFILE_TXT",
+      "hash": 376662,
+      "id": 1874,
+      "table_record_address": 1166950708,
+      "lookup": "primary",
+      "english": "Edit profile"
+    },
+    {
+      "symbol": "EMLPP_DEFAULT_PRIORITY_TXT",
+      "hash": 8481531,
+      "id": 1885,
+      "table_record_address": 1166980324,
+      "lookup": "primary",
+      "english": "Default priority"
+    },
+    {
+      "symbol": "ENVIRONMENTS_HLP",
+      "hash": 16551937,
+      "id": 1912,
+      "table_record_address": 1167018804,
+      "lookup": "primary",
+      "english": "Edit the accessories\nlist associated with\nthis profile."
+    },
+    {
+      "symbol": "ENVIRONMENTS_NOT_AVAILABLE_TXT",
+      "hash": 15834947,
+      "id": 1913,
+      "table_record_address": 1167015412,
+      "lookup": "primary",
+      "english": "Accessories cannot be added to this profile"
+    },
+    {
+      "symbol": "ENVIRONMENTS_TXT",
+      "hash": 16538885,
+      "id": 1914,
+      "table_record_address": 1167018748,
+      "lookup": "primary",
+      "english": "Accessories"
+    },
+    {
+      "symbol": "FMODE_TITLE_POWER_ON_QUESTION_SETTING_HLP",
+      "hash": 396837,
+      "id": 2015,
+      "table_record_address": 1166950772,
+      "lookup": "primary",
+      "english": "Show Flight mode menu at start-up or not. Flight mode limits phone functionality for use in places where mobile transmitters must be turned off, e.g. in an airplane."
+    },
+    {
+      "symbol": "FMODE_TITLE_POWER_ON_QUESTION_SETTING_TXT",
+      "hash": 443169,
+      "id": 2016,
+      "table_record_address": 1166950916,
+      "lookup": "primary",
+      "english": "Flight mode"
+    },
+    {
+      "symbol": "FMR_FM_RADIO_TXT",
+      "hash": 12124986,
+      "id": 2037,
+      "table_record_address": 1166997740,
+      "lookup": "primary",
+      "english": "Radio"
+    },
+    {
+      "symbol": "GPRS_DATA_COUNTERS_TXT",
+      "hash": 9479846,
+      "id": 2143,
+      "table_record_address": 1166984836,
+      "lookup": "primary",
+      "english": "Data counters"
+    },
+    {
+      "symbol": "GPRS_PREF_SERVICE_TXT",
+      "hash": 8207475,
+      "id": 2148,
+      "table_record_address": 1166979164,
+      "lookup": "primary",
+      "english": "Preferred service"
+    },
+    {
+      "symbol": "GPRS_SMS_PREFERENCE_TXT",
+      "hash": 9527262,
+      "id": 2153,
+      "table_record_address": 1166985236,
+      "lookup": "primary",
+      "english": "SMS access"
+    },
+    {
+      "symbol": "HPB_SPEED_DIAL_HLP",
+      "hash": 11704296,
+      "id": 2680,
+      "table_record_address": 1166996012,
+      "lookup": "primary",
+      "english": "Use keys as shortcuts to call frequently used contact numbers. Add contact numbers to the speed dial list (1 to 9). You can then press a corresponding number key from standby and Call to speed dial."
+    },
+    {
+      "symbol": "HPB_SPEED_DIAL_TXT",
+      "hash": 11688684,
+      "id": 2681,
+      "table_record_address": 1166995964,
+      "lookup": "primary",
+      "english": "Speed dial"
+    },
+    {
+      "symbol": "IA_INTERNET_ACCOUNTS_TXT",
+      "hash": 9040372,
+      "id": 2743,
+      "table_record_address": 1166982964,
+      "lookup": "primary",
+      "english": "Data accounts"
+    },
+    {
+      "symbol": "LS_BRIGHTNESS_TXT",
+      "hash": 16153042,
+      "id": 3403,
+      "table_record_address": 1167017004,
+      "lookup": "primary",
+      "english": "Brightness"
+    },
+    {
+      "symbol": "LS_CLOCK_SIZE_TXT",
+      "hash": 15890103,
+      "id": 3405,
+      "table_record_address": 1167015692,
+      "lookup": "primary",
+      "english": "Clock size"
+    },
+    {
+      "symbol": "LS_LIGHT_INFO_HLP",
+      "hash": 15414434,
+      "id": 3414,
+      "table_record_address": 1167013356,
+      "lookup": "primary",
+      "english": "Settings for display light."
+    },
+    {
+      "symbol": "LS_WALLPAPER_TXT",
+      "hash": 12900287,
+      "id": 3451,
+      "table_record_address": 1167001348,
+      "lookup": "primary",
+      "english": "Wallpaper"
+    },
+    {
+      "symbol": "MENU_ACCESSORIES_HLP",
+      "hash": 898831,
+      "id": 3489,
+      "table_record_address": 1166952420,
+      "lookup": "primary",
+      "english": "View the selections\nfor accessories\ncurrently connected\nto your phone."
+    },
+    {
+      "symbol": "MENU_ACCESSORIES_NOT_AVAILABLE_TXT",
+      "hash": 8482897,
+      "id": 3490,
+      "table_record_address": 1166980340,
+      "lookup": "primary",
+      "english": "There is no\naccessory\nattached to\nthe phone"
+    },
+    {
+      "symbol": "MENU_ACCESSORIES_TXT",
+      "hash": 883211,
+      "id": 3491,
+      "table_record_address": 1166952348,
+      "lookup": "primary",
+      "english": "Accessories"
+    },
+    {
+      "symbol": "MENU_ALLOWED_CALLERS_TXT",
+      "hash": 16760594,
+      "id": 3493,
+      "table_record_address": 1167019716,
+      "lookup": "primary",
+      "english": "Accept calls"
+    },
+    {
+      "symbol": "MENU_ANSWERING_MODE_TXT",
+      "hash": 8916396,
+      "id": 3495,
+      "table_record_address": 1166982348,
+      "lookup": "primary",
+      "english": "Answering mode"
+    },
+    {
+      "symbol": "MENU_BAIC_ROAM_TXT",
+      "hash": 8951146,
+      "id": 3504,
+      "table_record_address": 1166982524,
+      "lookup": "primary",
+      "english": "Inc. when roaming"
+    },
+    {
+      "symbol": "MENU_BAIC_TXT",
+      "hash": 8653667,
+      "id": 3505,
+      "table_record_address": 1166981212,
+      "lookup": "primary",
+      "english": "All incoming"
+    },
+    {
+      "symbol": "MENU_BAIOC_EX_HOME_TXT",
+      "hash": 3178302,
+      "id": 3506,
+      "table_record_address": 1166960836,
+      "lookup": "primary",
+      "english": "Outgoing intl roam."
+    },
+    {
+      "symbol": "MENU_BAIOC_TXT",
+      "hash": 15012564,
+      "id": 3507,
+      "table_record_address": 1167011460,
+      "lookup": "primary",
+      "english": "Outgoing intl"
+    },
+    {
+      "symbol": "MENU_BAOC_TXT",
+      "hash": 8653283,
+      "id": 3508,
+      "table_record_address": 1166981204,
+      "lookup": "primary",
+      "english": "All outgoing"
+    },
+    {
+      "symbol": "MENU_BATTERY_TXT",
+      "hash": 2976252,
+      "id": 3509,
+      "table_record_address": 1166960212,
+      "lookup": "primary",
+      "english": "Battery"
+    },
+    {
+      "symbol": "MENU_BLUETOOTH_HLP",
+      "hash": 16293136,
+      "id": 3510,
+      "table_record_address": 1167017668,
+      "lookup": "primary",
+      "english": "Use the Bluetooth\nwireless technology\nto communicate\nwirelessly with\nother Bluetooth\ndevices."
+    },
+    {
+      "symbol": "MENU_BLUETOOTH_TXT",
+      "hash": 16273428,
+      "id": 3511,
+      "table_record_address": 1167017604,
+      "lookup": "primary",
+      "english": "Bluetooth"
+    },
+    {
+      "symbol": "MENU_BT_REMOTE_CONTROL_HLP",
+      "hash": 411742,
+      "id": 3512,
+      "table_record_address": 1166950820,
+      "lookup": "primary",
+      "english": "Connect your phone\nto, for example, a\nPC and use your\nphone as a remote\ncontrol device."
+    },
+    {
+      "symbol": "MENU_BT_REMOTE_CONTROL_TXT",
+      "hash": 427354,
+      "id": 3513,
+      "table_record_address": 1166950876,
+      "lookup": "primary",
+      "english": "Remote control"
+    },
+    {
+      "symbol": "MENU_CALCULATOR_HLP",
+      "hash": 9905226,
+      "id": 3514,
+      "table_record_address": 1166987188,
+      "lookup": "primary",
+      "english": "Enter a number. Use\nthe navigation key\nto select \u00f7, x, -, +, .\nor %. Enter another\nnumber. Select = to\ncalculate. Press the\nC key to delete\ndigits."
+    },
+    {
+      "symbol": "MENU_CALCULATOR_TXT",
+      "hash": 9955662,
+      "id": 3515,
+      "table_record_address": 1166987420,
+      "lookup": "primary",
+      "english": "Calculator"
+    },
+    {
+      "symbol": "MENU_CALE_CALENDAR_TXT",
+      "hash": 8982702,
+      "id": 3516,
+      "table_record_address": 1166982740,
+      "lookup": "primary",
+      "english": "Calendar"
+    },
+    {
+      "symbol": "MENU_CALE_TODOS_TXT",
+      "hash": 14600129,
+      "id": 3517,
+      "table_record_address": 1167009516,
+      "lookup": "primary",
+      "english": "Tasks"
+    },
+    {
+      "symbol": "MENU_CALLER_ID_HLP",
+      "hash": 9168920,
+      "id": 3526,
+      "table_record_address": 1166983404,
+      "lookup": "primary",
+      "english": "Select to show your\nphone number to, or\nhide it from the\nperson you are\ncalling. These functions require that your network operator and subscription support the service."
+    },
+    {
+      "symbol": "MENU_CALLER_ID_TXT",
+      "hash": 9119004,
+      "id": 3527,
+      "table_record_address": 1166983180,
+      "lookup": "primary",
+      "english": "Show/hide my no."
+    },
+    {
+      "symbol": "MENU_CALLS_TXT",
+      "hash": 15032707,
+      "id": 3529,
+      "table_record_address": 1167011580,
+      "lookup": "primary",
+      "english": "Calls"
+    },
+    {
+      "symbol": "MENU_CALL_COSTS_TXT",
+      "hash": 14575248,
+      "id": 3518,
+      "table_record_address": 1167009372,
+      "lookup": "primary",
+      "english": "Call costs"
+    },
+    {
+      "symbol": "MENU_CALL_INFO_TXT",
+      "hash": 11276899,
+      "id": 3519,
+      "table_record_address": 1166993756,
+      "lookup": "primary",
+      "english": "Calls"
+    },
+    {
+      "symbol": "MENU_CALL_TIMERS_TXT",
+      "hash": 5725848,
+      "id": 3523,
+      "table_record_address": 1166970324,
+      "lookup": "primary",
+      "english": "Call timers"
+    },
+    {
+      "symbol": "MENU_CALL_WAITING_HLP",
+      "hash": 8380668,
+      "id": 3524,
+      "table_record_address": 1166979804,
+      "lookup": "primary",
+      "english": "Choose to be\nnotified of a\nsecond\nincoming call."
+    },
+    {
+      "symbol": "MENU_CALL_WAITING_TXT",
+      "hash": 8334840,
+      "id": 3525,
+      "table_record_address": 1166979588,
+      "lookup": "primary",
+      "english": "Call waiting"
+    },
+    {
+      "symbol": "MENU_CFB_TXT",
+      "hash": 5897800,
+      "id": 3538,
+      "table_record_address": 1166971052,
+      "lookup": "primary",
+      "english": "When busy"
+    },
+    {
+      "symbol": "MENU_CFNRCH_TXT",
+      "hash": 12012500,
+      "id": 3539,
+      "table_record_address": 1166997236,
+      "lookup": "primary",
+      "english": "Not reachable"
+    },
+    {
+      "symbol": "MENU_CFNRY_TXT",
+      "hash": 15811133,
+      "id": 3540,
+      "table_record_address": 1167015316,
+      "lookup": "primary",
+      "english": "No reply"
+    },
+    {
+      "symbol": "MENU_CFU_TXT",
+      "hash": 5897821,
+      "id": 3541,
+      "table_record_address": 1166971060,
+      "lookup": "primary",
+      "english": "Divert always"
+    },
+    {
+      "symbol": "MENU_CF_CHECK_ALL_TXT",
+      "hash": 4984994,
+      "id": 3533,
+      "table_record_address": 1166967692,
+      "lookup": "primary",
+      "english": "Check all"
+    },
+    {
+      "symbol": "MENU_CF_DATA_TXT",
+      "hash": 7166253,
+      "id": 3534,
+      "table_record_address": 1166975572,
+      "lookup": "primary",
+      "english": "Data calls"
+    },
+    {
+      "symbol": "MENU_CF_FAX_TXT",
+      "hash": 7998052,
+      "id": 3535,
+      "table_record_address": 1166978620,
+      "lookup": "primary",
+      "english": "Fax calls"
+    },
+    {
+      "symbol": "MENU_CF_L1_TXT",
+      "hash": 15888798,
+      "id": 3536,
+      "table_record_address": 1167015684,
+      "lookup": "primary",
+      "english": "All line 1 calls"
+    },
+    {
+      "symbol": "MENU_CF_L2_TXT",
+      "hash": 15888797,
+      "id": 3537,
+      "table_record_address": 1167015676,
+      "lookup": "primary",
+      "english": "All line 2 calls"
+    },
+    {
+      "symbol": "MENU_CHANGE_PWD_TXT",
+      "hash": 5379288,
+      "id": 3545,
+      "table_record_address": 1166969076,
+      "lookup": "primary",
+      "english": "Change password"
+    },
+    {
+      "symbol": "MENU_CHANGE_TO_L1_TXT",
+      "hash": 12259620,
+      "id": 3547,
+      "table_record_address": 1166998380,
+      "lookup": "primary",
+      "english": "Switch to line 1"
+    },
+    {
+      "symbol": "MENU_CHECK_VOICE_MAIL_TXT",
+      "hash": 14392458,
+      "id": 3551,
+      "table_record_address": 1167008308,
+      "lookup": "primary",
+      "english": "Call voicemail"
+    },
+    {
+      "symbol": "MENU_CODEWALLET_HLP",
+      "hash": 9145921,
+      "id": 3555,
+      "table_record_address": 1166983300,
+      "lookup": "primary",
+      "english": "Use the code memo\nfor safe storage of\npersonal info, e.g.\nyour credit card\ncodes, passwords\netc."
+    },
+    {
+      "symbol": "MENU_CODEWALLET_TXT",
+      "hash": 9126725,
+      "id": 3556,
+      "table_record_address": 1166983220,
+      "lookup": "primary",
+      "english": "Code memo"
+    },
+    {
+      "symbol": "MENU_CONNECT_TXT",
+      "hash": 333961,
+      "id": 3557,
+      "table_record_address": 1166950484,
+      "lookup": "primary",
+      "english": "Connectivity"
+    },
+    {
+      "symbol": "MENU_CUG_HLP",
+      "hash": 5846807,
+      "id": 3560,
+      "table_record_address": 1166970828,
+      "lookup": "primary",
+      "english": "With this service,\nyou can make calls\nat a lower rate\nwithin a group of\nnumbers that you\nhave specified.\nContact your\nnetwork operator\nfor more\ninformation."
+    },
+    {
+      "symbol": "MENU_CUG_TXT",
+      "hash": 5896723,
+      "id": 3561,
+      "table_record_address": 1166971036,
+      "lookup": "primary",
+      "english": "Closed groups"
+    },
+    {
+      "symbol": "MENU_CYBERSHOT_TXT",
+      "hash": 3510617,
+      "id": 3562,
+      "table_record_address": 1166962156,
+      "lookup": "primary",
+      "english": "Cyber-shot\u2122"
+    },
+    {
+      "symbol": "MENU_DATACOM_SETTINGS_TXT",
+      "hash": 9707072,
+      "id": 3563,
+      "table_record_address": 1166986212,
+      "lookup": "primary",
+      "english": "Data comm."
+    },
+    {
+      "symbol": "MENU_DISPLAY_TXT",
+      "hash": 3980221,
+      "id": 3565,
+      "table_record_address": 1166963948,
+      "lookup": "primary",
+      "english": "Display"
+    },
+    {
+      "symbol": "MENU_DIVERT_TXT",
+      "hash": 9838149,
+      "id": 3567,
+      "table_record_address": 1166986844,
+      "lookup": "primary",
+      "english": "Divert calls"
+    },
+    {
+      "symbol": "MENU_ENTERTAINMENT_TXT",
+      "hash": 12428812,
+      "id": 3569,
+      "table_record_address": 1166999236,
+      "lookup": "primary",
+      "english": "Entertainment"
+    },
+    {
+      "symbol": "MENU_FLASH_LIGHT_TXT",
+      "hash": 6411649,
+      "id": 3571,
+      "table_record_address": 1166973004,
+      "lookup": "primary",
+      "english": "Light"
+    },
+    {
+      "symbol": "MENU_FOTA_DISCOVERY_TITLE_HLP",
+      "hash": 1264288,
+      "id": 3577,
+      "table_record_address": 1166953900,
+      "lookup": "primary",
+      "english": "Use the Update service to get new software over the air, without affecting the user data in your phone."
+    },
+    {
+      "symbol": "MENU_FOTA_DISCOVERY_TITLE_TXT",
+      "hash": 1279908,
+      "id": 3578,
+      "table_record_address": 1166954012,
+      "lookup": "primary",
+      "english": "Update service"
+    },
+    {
+      "symbol": "MENU_GENERAL_SETTINGS_TXT",
+      "hash": 12418052,
+      "id": 3583,
+      "table_record_address": 1166999180,
+      "lookup": "primary",
+      "english": "General"
+    },
+    {
+      "symbol": "MENU_GREETING_HLP",
+      "hash": 10286261,
+      "id": 3584,
+      "table_record_address": 1166988828,
+      "lookup": "primary",
+      "english": "Select a picture or animation\nto be displayed\nwhen you turn on\nyour phone."
+    },
+    {
+      "symbol": "MENU_GREETING_TXT",
+      "hash": 10238385,
+      "id": 3585,
+      "table_record_address": 1166988596,
+      "lookup": "primary",
+      "english": "Start-up screen"
+    },
+    {
+      "symbol": "MENU_HANDSFREE_TXT",
+      "hash": 14218256,
+      "id": 3587,
+      "table_record_address": 1167007428,
+      "lookup": "primary",
+      "english": "Handsfree"
+    },
+    {
+      "symbol": "MENU_HOME_SCREEN_HLP",
+      "hash": 934410,
+      "id": 3591,
+      "table_record_address": 1166952524,
+      "lookup": "primary",
+      "english": "Defines in what way you want to be notified when a new event occurs, for example when you receive a new message."
+    },
+    {
+      "symbol": "MENU_HOME_SCREEN_TXT",
+      "hash": 954126,
+      "id": 3593,
+      "table_record_address": 1166952628,
+      "lookup": "primary",
+      "english": "New events"
+    },
+    {
+      "symbol": "MENU_INCREASING_RING_HLP",
+      "hash": 1074723,
+      "id": 3597,
+      "table_record_address": 1166953036,
+      "lookup": "primary",
+      "english": "Set the ringtone to\nstart at the lowest\nvolume and get\nprogressively\nlouder until it\nreaches the loudest\npossible volume."
+    },
+    {
+      "symbol": "MENU_INCREASING_RING_TXT",
+      "hash": 1092391,
+      "id": 3599,
+      "table_record_address": 1166953132,
+      "lookup": "primary",
+      "english": "Increasing ring"
+    },
+    {
+      "symbol": "MENU_JAVA_SETTINGS_HLP",
+      "hash": 14456865,
+      "id": 3602,
+      "table_record_address": 1167008660,
+      "lookup": "primary",
+      "english": "Options related to\nconnectivity for\nJava applications, e.g. Internet\nprofile."
+    },
+    {
+      "symbol": "MENU_JAVA_SETTINGS_TXT",
+      "hash": 14439717,
+      "id": 3603,
+      "table_record_address": 1167008508,
+      "lookup": "primary",
+      "english": "Settings for Java"
+    },
+    {
+      "symbol": "MENU_KEYSOUND_TXT",
+      "hash": 10068670,
+      "id": 3604,
+      "table_record_address": 1166987972,
+      "lookup": "primary",
+      "english": "Key sound"
+    },
+    {
+      "symbol": "MENU_LANGUAGE_HLP",
+      "hash": 8676149,
+      "id": 3605,
+      "table_record_address": 1166981316,
+      "lookup": "primary",
+      "english": "Select the phone language\nto be used for menus\nand the languages\nto be used for writing."
+    },
+    {
+      "symbol": "MENU_LANGUAGE_TXT",
+      "hash": 8695345,
+      "id": 3606,
+      "table_record_address": 1166981428,
+      "lookup": "primary",
+      "english": "Language"
+    },
+    {
+      "symbol": "MENU_LC_BT_INTERNET_HLP",
+      "hash": 6193205,
+      "id": 3607,
+      "table_record_address": 1166972156,
+      "lookup": "primary",
+      "english": "Use this function to connect your computer to the Internet, via your phone, using the Bluetooth Personal Area Networking function. Please see phone user guide for more info."
+    },
+    {
+      "symbol": "MENU_LC_BT_INTERNET_TXT",
+      "hash": 6180145,
+      "id": 3608,
+      "table_record_address": 1166972116,
+      "lookup": "primary",
+      "english": "Bluetooth Internet"
+    },
+    {
+      "symbol": "MENU_LC_USB_DATA_ACCOUNTS_TXT",
+      "hash": 16038172,
+      "id": 3609,
+      "table_record_address": 1167016388,
+      "lookup": "primary",
+      "english": "USB data accounts"
+    },
+    {
+      "symbol": "MENU_LC_USB_HLP",
+      "hash": 8115337,
+      "id": 3610,
+      "table_record_address": 1166978932,
+      "lookup": "primary",
+      "english": "Use a USB cable to transfer music and pictures, to synchronize with your computer, or to access the Internet from your computer."
+    },
+    {
+      "symbol": "MENU_LC_USB_INTERNET_HLP",
+      "hash": 353684,
+      "id": 3611,
+      "table_record_address": 1166950588,
+      "lookup": "primary",
+      "english": "Use this function to connect your computer to the Internet, via your phone, using the USB cable. Please see phone user guide for more info."
+    },
+    {
+      "symbol": "MENU_LC_USB_INTERNET_TXT",
+      "hash": 370832,
+      "id": 3612,
+      "table_record_address": 1166950692,
+      "lookup": "primary",
+      "english": "USB Internet"
+    },
+    {
+      "symbol": "MENU_LC_USB_TURN_ON_TXT",
+      "hash": 11831297,
+      "id": 3619,
+      "table_record_address": 1166996532,
+      "lookup": "primary",
+      "english": "Turn on"
+    },
+    {
+      "symbol": "MENU_LC_USB_TXT",
+      "hash": 8067469,
+      "id": 3620,
+      "table_record_address": 1166978820,
+      "lookup": "primary",
+      "english": "USB"
+    },
+    {
+      "symbol": "MENU_LINETAGS_HLP",
+      "hash": 9036601,
+      "id": 3625,
+      "table_record_address": 1166982948,
+      "lookup": "primary",
+      "english": "Enter or edit the\nname of your line\n1 and line 2."
+    },
+    {
+      "symbol": "MENU_LINETAGS_TXT",
+      "hash": 8990269,
+      "id": 3626,
+      "table_record_address": 1166982788,
+      "lookup": "primary",
+      "english": "Edit line names"
+    },
+    {
+      "symbol": "MENU_MANAGE_CALLS_TXT",
+      "hash": 10073717,
+      "id": 3631,
+      "table_record_address": 1166988004,
+      "lookup": "primary",
+      "english": "Manage calls"
+    },
+    {
+      "symbol": "MENU_MASTER_RESET_HLP",
+      "hash": 15777648,
+      "id": 3632,
+      "table_record_address": 1167015100,
+      "lookup": "primary",
+      "english": "Restore all settings to factory default. The SIM card is unaffected. Note that you may lose content that was in the phone at purchase."
+    },
+    {
+      "symbol": "MENU_MASTER_RESET_TXT",
+      "hash": 15757940,
+      "id": 3633,
+      "table_record_address": 1167014988,
+      "lookup": "primary",
+      "english": "Master reset"
+    },
+    {
+      "symbol": "MENU_MEDIAPLAYER_TXT",
+      "hash": 3857344,
+      "id": 3635,
+      "table_record_address": 1166963588,
+      "lookup": "primary",
+      "english": "Music player"
+    },
+    {
+      "symbol": "MENU_MESSAGES_TXT",
+      "hash": 14240623,
+      "id": 3638,
+      "table_record_address": 1167007612,
+      "lookup": "primary",
+      "english": "Messaging"
+    },
+    {
+      "symbol": "MENU_MESSAGE_ALERT_TXT",
+      "hash": 14810136,
+      "id": 3636,
+      "table_record_address": 1167010588,
+      "lookup": "primary",
+      "english": "Message alert"
+    },
+    {
+      "symbol": "MENU_MMT_TXT",
+      "hash": 5789726,
+      "id": 3642,
+      "table_record_address": 1166970556,
+      "lookup": "primary",
+      "english": "Video call"
+    },
+    {
+      "symbol": "MENU_MOBILE_NETWORKS_TXT",
+      "hash": 2906704,
+      "id": 3643,
+      "table_record_address": 1166959764,
+      "lookup": "primary",
+      "english": "Mobile networks"
+    },
+    {
+      "symbol": "MENU_MSG_CB_SETTINGS_TXT",
+      "hash": 15797046,
+      "id": 3644,
+      "table_record_address": 1167015236,
+      "lookup": "primary",
+      "english": "Area info"
+    },
+    {
+      "symbol": "MENU_MSG_DRAFTS_TXT",
+      "hash": 8407633,
+      "id": 3645,
+      "table_record_address": 1166979908,
+      "lookup": "primary",
+      "english": "Drafts"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_DRAFTS_TXT",
+      "hash": 11976030,
+      "id": 3646,
+      "table_record_address": 1166997116,
+      "lookup": "primary",
+      "english": "Drafts"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_INBOX_TXT",
+      "hash": 14503978,
+      "id": 3647,
+      "table_record_address": 1167008996,
+      "lookup": "primary",
+      "english": "Inbox"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_OUTBOX_TXT",
+      "hash": 15399270,
+      "id": 3649,
+      "table_record_address": 1167013276,
+      "lookup": "primary",
+      "english": "Outbox"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_SAVED_EMAILS_TXT",
+      "hash": 15620512,
+      "id": 3650,
+      "table_record_address": 1167014372,
+      "lookup": "primary",
+      "english": "Saved email"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_SENT_EMAILS_TXT",
+      "hash": 2833411,
+      "id": 3651,
+      "table_record_address": 1166959516,
+      "lookup": "primary",
+      "english": "Sent email"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_SETTINGS_TXT",
+      "hash": 12061669,
+      "id": 3652,
+      "table_record_address": 1166997340,
+      "lookup": "primary",
+      "english": "Settings"
+    },
+    {
+      "symbol": "MENU_MSG_EMAIL_TXT",
+      "hash": 15047006,
+      "id": 3653,
+      "table_record_address": 1167011652,
+      "lookup": "primary",
+      "english": "Email"
+    },
+    {
+      "symbol": "MENU_MSG_INBOX_TXT",
+      "hash": 14781430,
+      "id": 3655,
+      "table_record_address": 1167010372,
+      "lookup": "primary",
+      "english": "Inbox"
+    },
+    {
+      "symbol": "MENU_MSG_MESSAGE_ALERT_TXT",
+      "hash": 9499918,
+      "id": 3656,
+      "table_record_address": 1166985052,
+      "lookup": "primary",
+      "english": "Message alert"
+    },
+    {
+      "symbol": "MENU_MSG_MESSAGE_SETTINGS_TXT",
+      "hash": 12131378,
+      "id": 3657,
+      "table_record_address": 1166997788,
+      "lookup": "primary",
+      "english": "Message settings"
+    },
+    {
+      "symbol": "MENU_MSG_MMS_SETTINGS_TXT",
+      "hash": 9543598,
+      "id": 3659,
+      "table_record_address": 1166985332,
+      "lookup": "primary",
+      "english": "Picture message"
+    },
+    {
+      "symbol": "MENU_MSG_OUTBOX_TXT",
+      "hash": 14421609,
+      "id": 3660,
+      "table_record_address": 1167008404,
+      "lookup": "primary",
+      "english": "Outbox"
+    },
+    {
+      "symbol": "MENU_MSG_SAVED_ITEMS_TXT",
+      "hash": 8758402,
+      "id": 3661,
+      "table_record_address": 1166981708,
+      "lookup": "primary",
+      "english": "Saved messages"
+    },
+    {
+      "symbol": "MENU_MSG_SENT_ITEMS_TXT",
+      "hash": 8488406,
+      "id": 3662,
+      "table_record_address": 1166980372,
+      "lookup": "primary",
+      "english": "Sent messages"
+    },
+    {
+      "symbol": "MENU_MSG_SETTINGS_TXT",
+      "hash": 13170826,
+      "id": 3663,
+      "table_record_address": 1167002684,
+      "lookup": "primary",
+      "english": "Settings"
+    },
+    {
+      "symbol": "MENU_MSG_SMS_SETTINGS_TXT",
+      "hash": 12165038,
+      "id": 3664,
+      "table_record_address": 1166997964,
+      "lookup": "primary",
+      "english": "Text message"
+    },
+    {
+      "symbol": "MENU_MSG_TEMPLATES_TXT",
+      "hash": 11372561,
+      "id": 3666,
+      "table_record_address": 1166994420,
+      "lookup": "primary",
+      "english": "Templates"
+    },
+    {
+      "symbol": "MENU_MSG_WAP_PUSH_SETTINGS_TXT",
+      "hash": 13956057,
+      "id": 3667,
+      "table_record_address": 1167006196,
+      "lookup": "primary",
+      "english": "Push"
+    },
+    {
+      "symbol": "MENU_MSG_WRITE_NEW_MESSAGE_TXT",
+      "hash": 10530457,
+      "id": 3668,
+      "table_record_address": 1166989900,
+      "lookup": "primary",
+      "english": "Write new"
+    },
+    {
+      "symbol": "MENU_NETWORKS_HLP",
+      "hash": 9777303,
+      "id": 3674,
+      "table_record_address": 1166986508,
+      "lookup": "primary",
+      "english": "Select from\navailable networks\nor edit the list of\npreferred networks."
+    },
+    {
+      "symbol": "MENU_NEW_SEARCH_TXT",
+      "hash": 4262427,
+      "id": 3675,
+      "table_record_address": 1166965132,
+      "lookup": "primary",
+      "english": "New search"
+    },
+    {
+      "symbol": "MENU_NT_NOTES_HLP",
+      "hash": 9726048,
+      "id": 3678,
+      "table_record_address": 1166986308,
+      "lookup": "primary",
+      "english": "Make notes of\nthings you need to\nremember. Tip: You\ncan show a note in\nstandby."
+    },
+    {
+      "symbol": "MENU_NT_NOTES_TXT",
+      "hash": 9741668,
+      "id": 3679,
+      "table_record_address": 1166986396,
+      "lookup": "primary",
+      "english": "Notes"
+    },
+    {
+      "symbol": "MENU_OPEN_CALLS_TXT",
+      "hash": 16437635,
+      "id": 3681,
+      "table_record_address": 1167018396,
+      "lookup": "primary",
+      "english": "Open calls"
+    },
+    {
+      "symbol": "MENU_ORGANIZER_TXT",
+      "hash": 15402439,
+      "id": 3685,
+      "table_record_address": 1167013292,
+      "lookup": "primary",
+      "english": "Organizer"
+    },
+    {
+      "symbol": "MENU_PHONEBOOK_TXT",
+      "hash": 10762000,
+      "id": 3694,
+      "table_record_address": 1166990964,
+      "lookup": "primary",
+      "english": "Contacts"
+    },
+    {
+      "symbol": "MENU_PHONE_MGMT_HLP",
+      "hash": 13780646,
+      "id": 3691,
+      "table_record_address": 1167005340,
+      "lookup": "primary",
+      "english": "Start device management and view or edit your device management account settings."
+    },
+    {
+      "symbol": "MENU_PHONE_MGMT_TXT",
+      "hash": 13798306,
+      "id": 3692,
+      "table_record_address": 1167005372,
+      "lookup": "primary",
+      "english": "Device mgmt."
+    },
+    {
+      "symbol": "MENU_PHONE_STATUS_TXT",
+      "hash": 14559609,
+      "id": 3693,
+      "table_record_address": 1167009276,
+      "lookup": "primary",
+      "english": "Phone status"
+    },
+    {
+      "symbol": "MENU_PICTURE_EDITOR_TXT",
+      "hash": 11059093,
+      "id": 3696,
+      "table_record_address": 1166992476,
+      "lookup": "primary",
+      "english": "PhotoDJ\u2122"
+    },
+    {
+      "symbol": "MENU_PREF_LIST_HLP",
+      "hash": 16071991,
+      "id": 3705,
+      "table_record_address": 1167016596,
+      "lookup": "primary",
+      "english": "View or edit the list\nof preferred\nnetworks."
+    },
+    {
+      "symbol": "MENU_PREF_LIST_TXT",
+      "hash": 16117811,
+      "id": 3706,
+      "table_record_address": 1167016836,
+      "lookup": "primary",
+      "english": "Preferred network"
+    },
+    {
+      "symbol": "MENU_PROFILES_HLP",
+      "hash": 8685432,
+      "id": 3707,
+      "table_record_address": 1166981388,
+      "lookup": "primary",
+      "english": "Profiles automatically adapt your phone to different situations, e.g. when in a meeting or while driving. Ring volume and vibrating alert are settings that are regulated by profiles."
+    },
+    {
+      "symbol": "MENU_PROFILES_TXT",
+      "hash": 8669820,
+      "id": 3708,
+      "table_record_address": 1166981292,
+      "lookup": "primary",
+      "english": "Profiles"
+    },
+    {
+      "symbol": "MENU_PROMOTION_VIDEO_HLP",
+      "hash": 2640778,
+      "id": 3709,
+      "table_record_address": 1166958508,
+      "lookup": "primary",
+      "english": "The Demo tour video will give you an overview of the features and functions of this phone. The video can be deleted in the File manager."
+    },
+    {
+      "symbol": "MENU_PROMOTION_VIDEO_NOT_AVAILABLE_TXT",
+      "hash": 4792846,
+      "id": 3710,
+      "table_record_address": 1166967108,
+      "lookup": "primary",
+      "english": "The Demo tour video has been deleted from your phone."
+    },
+    {
+      "symbol": "MENU_PROMOTION_VIDEO_TXT",
+      "hash": 2655886,
+      "id": 3711,
+      "table_record_address": 1166958580,
+      "lookup": "primary",
+      "english": "Demo tour"
+    },
+    {
+      "symbol": "MENU_RESTRICT_CALLS_HLP",
+      "hash": 8612482,
+      "id": 3715,
+      "table_record_address": 1166981028,
+      "lookup": "primary",
+      "english": "Restrict certain\ntypes of calls from\nbeing made and\nreceived."
+    },
+    {
+      "symbol": "MENU_RESTRICT_CALLS_TXT",
+      "hash": 8628102,
+      "id": 3716,
+      "table_record_address": 1166981108,
+      "lookup": "primary",
+      "english": "Restrict calls"
+    },
+    {
+      "symbol": "MENU_RING_SIGNALS_TXT",
+      "hash": 584691,
+      "id": 3717,
+      "table_record_address": 1166951436,
+      "lookup": "primary",
+      "english": "Ringtone"
+    },
+    {
+      "symbol": "MENU_RING_VOLUME_TXT",
+      "hash": 5188418,
+      "id": 3718,
+      "table_record_address": 1166968388,
+      "lookup": "primary",
+      "english": "Ring volume"
+    },
+    {
+      "symbol": "MENU_SAT_DEFAULT_MAIN_MENU_HEADER_HLP",
+      "hash": 926196,
+      "id": 3719,
+      "table_record_address": 1166952500,
+      "lookup": "primary",
+      "english": "Access the\nmenus for your\nonline services."
+    },
+    {
+      "symbol": "MENU_SAT_DEFAULT_MAIN_MENU_HEADER_TXT",
+      "hash": 978160,
+      "id": 3720,
+      "table_record_address": 1166952700,
+      "lookup": "primary",
+      "english": "Online services"
+    },
+    {
+      "symbol": "MENU_SCEEEN_SAVER_TXT",
+      "hash": 13166310,
+      "id": 3722,
+      "table_record_address": 1167002652,
+      "lookup": "primary",
+      "english": "Screen saver"
+    },
+    {
+      "symbol": "MENU_SCREENING_TXT",
+      "hash": 10527377,
+      "id": 3724,
+      "table_record_address": 1166989860,
+      "lookup": "primary",
+      "english": "Accept calls"
+    },
+    {
+      "symbol": "MENU_SEARCH_MODE_TXT",
+      "hash": 7190819,
+      "id": 3727,
+      "table_record_address": 1166975676,
+      "lookup": "primary",
+      "english": "Search mode"
+    },
+    {
+      "symbol": "MENU_SELECT_NET_TXT",
+      "hash": 3107908,
+      "id": 3728,
+      "table_record_address": 1166960644,
+      "lookup": "primary",
+      "english": "Select network"
+    },
+    {
+      "symbol": "MENU_SETTINGS_TXT",
+      "hash": 9518254,
+      "id": 3741,
+      "table_record_address": 1166985172,
+      "lookup": "primary",
+      "english": "Settings"
+    },
+    {
+      "symbol": "MENU_SET_LANGUAGE_TXT",
+      "hash": 16009557,
+      "id": 3736,
+      "table_record_address": 1167016188,
+      "lookup": "primary",
+      "english": "Phone language"
+    },
+    {
+      "symbol": "MENU_SILENT_TXT",
+      "hash": 12458245,
+      "id": 3744,
+      "table_record_address": 1166999388,
+      "lookup": "primary",
+      "english": "Silent mode"
+    },
+    {
+      "symbol": "MENU_SOUNDS_TXT",
+      "hash": 9670542,
+      "id": 3748,
+      "table_record_address": 1166986044,
+      "lookup": "primary",
+      "english": "Sounds & alerts"
+    },
+    {
+      "symbol": "MENU_SPEECH_CALLS_TXT",
+      "hash": 12677169,
+      "id": 3749,
+      "table_record_address": 1167000340,
+      "lookup": "primary",
+      "english": "Voice calls"
+    },
+    {
+      "symbol": "MENU_STOP_WATCH_TXT",
+      "hash": 10663654,
+      "id": 3752,
+      "table_record_address": 1166990444,
+      "lookup": "primary",
+      "english": "Stopwatch"
+    },
+    {
+      "symbol": "MENU_STREAMING_SETTINGS_TXT",
+      "hash": 16185636,
+      "id": 3753,
+      "table_record_address": 1167017212,
+      "lookup": "primary",
+      "english": "Streaming settings"
+    },
+    {
+      "symbol": "MENU_SUBPROJECT_MIDI_COMPOSER_TXT",
+      "hash": 10322504,
+      "id": 3755,
+      "table_record_address": 1166988988,
+      "lookup": "primary",
+      "english": "MusicDJ\u2122"
+    },
+    {
+      "symbol": "MENU_SUG_HLP",
+      "hash": 5781271,
+      "id": 3756,
+      "table_record_address": 1166970516,
+      "lookup": "primary",
+      "english": "Guides you through basic settings and provides you with some valuable tips."
+    },
+    {
+      "symbol": "MENU_SUG_TXT",
+      "hash": 5831187,
+      "id": 3757,
+      "table_record_address": 1166970740,
+      "lookup": "primary",
+      "english": "Setup wizard"
+    },
+    {
+      "symbol": "MENU_SYNCH_SYNCHRONISATION_HLP",
+      "hash": 13456776,
+      "id": 3763,
+      "table_record_address": 1167004108,
+      "lookup": "primary",
+      "english": "Start\nsynchronization and\nview or edit your remote\nsynchronization\naccount settings."
+    },
+    {
+      "symbol": "MENU_SYNCH_SYNCHRONISATION_TXT",
+      "hash": 13473932,
+      "id": 3764,
+      "table_record_address": 1167004204,
+      "lookup": "primary",
+      "english": "Synchronization"
+    },
+    {
+      "symbol": "MENU_TECHMODE_TXT",
+      "hash": 8769456,
+      "id": 3766,
+      "table_record_address": 1166981764,
+      "lookup": "primary",
+      "english": "TechMode"
+    },
+    {
+      "symbol": "MENU_TID_TRACKID_TXT",
+      "hash": 16284489,
+      "id": 3770,
+      "table_record_address": 1167017652,
+      "lookup": "primary",
+      "english": "TrackID\u2122"
+    },
+    {
+      "symbol": "MENU_TIME_AND_COST_TXT",
+      "hash": 10330899,
+      "id": 3771,
+      "table_record_address": 1166989044,
+      "lookup": "primary",
+      "english": "Time & cost"
+    },
+    {
+      "symbol": "MENU_TR_ALARMS_TXT",
+      "hash": 9159623,
+      "id": 3777,
+      "table_record_address": 1166983364,
+      "lookup": "primary",
+      "english": "Alarms"
+    },
+    {
+      "symbol": "MENU_TR_AUTO_TIME_ZONE_HLP",
+      "hash": 1299491,
+      "id": 3778,
+      "table_record_address": 1166954092,
+      "lookup": "primary",
+      "english": "Select whether\nyou want the clock\nto be automatically\nupdated when you\nenter a new time\nzone."
+    },
+    {
+      "symbol": "MENU_TR_AUTO_TIME_ZONE_TXT",
+      "hash": 1251623,
+      "id": 3779,
+      "table_record_address": 1166953852,
+      "lookup": "primary",
+      "english": "Auto time zone"
+    },
+    {
+      "symbol": "MENU_TR_CLOCK_TXT",
+      "hash": 8951287,
+      "id": 3780,
+      "table_record_address": 1166982532,
+      "lookup": "primary",
+      "english": "Time & date"
+    },
+    {
+      "symbol": "MENU_TR_DAYLIGHT_SAVING_TXT",
+      "hash": 2386168,
+      "id": 3781,
+      "table_record_address": 1166957716,
+      "lookup": "primary",
+      "english": "Daylight saving"
+    },
+    {
+      "symbol": "MENU_TR_SET_DATE_TXT",
+      "hash": 1878861,
+      "id": 3784,
+      "table_record_address": 1166956156,
+      "lookup": "primary",
+      "english": "Date"
+    },
+    {
+      "symbol": "MENU_TR_SET_TIME_TXT",
+      "hash": 6105485,
+      "id": 3785,
+      "table_record_address": 1166971812,
+      "lookup": "primary",
+      "english": "Time"
+    },
+    {
+      "symbol": "MENU_TR_SET_TIME_ZONE_TXT",
+      "hash": 2107780,
+      "id": 3786,
+      "table_record_address": 1166956780,
+      "lookup": "primary",
+      "english": "Time zone"
+    },
+    {
+      "symbol": "MENU_TR_TIMER_TXT",
+      "hash": 9729385,
+      "id": 3787,
+      "table_record_address": 1166986316,
+      "lookup": "primary",
+      "english": "Timer"
+    },
+    {
+      "symbol": "MENU_TT_TXT",
+      "hash": 15400087,
+      "id": 3790,
+      "table_record_address": 1167013284,
+      "lookup": "primary",
+      "english": "Tips and tricks"
+    },
+    {
+      "symbol": "MENU_USB_MASS_STORAGE_HLP",
+      "hash": 7627845,
+      "id": 3793,
+      "table_record_address": 1166977212,
+      "lookup": "primary",
+      "english": "Select between different USB modes"
+    },
+    {
+      "symbol": "MENU_USB_MASS_STORAGE_TXT",
+      "hash": 7645505,
+      "id": 3794,
+      "table_record_address": 1166977316,
+      "lookup": "primary",
+      "english": "USB connection"
+    },
+    {
+      "symbol": "MENU_VIBRATOR_TXT",
+      "hash": 16538415,
+      "id": 3800,
+      "table_record_address": 1167018740,
+      "lookup": "primary",
+      "english": "Vibrating alert"
+    },
+    {
+      "symbol": "MENU_VIDEO_CALLS_TXT",
+      "hash": 4724062,
+      "id": 3801,
+      "table_record_address": 1166966756,
+      "lookup": "primary",
+      "english": "Video calls"
+    },
+    {
+      "symbol": "MENU_VIDEO_EDITOR_TXT",
+      "hash": 16652599,
+      "id": 3803,
+      "table_record_address": 1167019260,
+      "lookup": "primary",
+      "english": "VideoDJ\u2122"
+    },
+    {
+      "symbol": "MENU_VIDEO_PLAYER_TXT",
+      "hash": 10348911,
+      "id": 3804,
+      "table_record_address": 1166989140,
+      "lookup": "primary",
+      "english": "Video player"
+    },
+    {
+      "symbol": "MENU_VOICE_CONTROL_HLP",
+      "hash": 4762308,
+      "id": 3805,
+      "table_record_address": 1166966916,
+      "lookup": "primary",
+      "english": "Control functions\nthat allow you to\ne.g. answer and\nmake calls by using\nyour voice."
+    },
+    {
+      "symbol": "MENU_VOICE_CONTROL_TXT",
+      "hash": 4745152,
+      "id": 3806,
+      "table_record_address": 1166966804,
+      "lookup": "primary",
+      "english": "Voice control"
+    },
+    {
+      "symbol": "MENU_VOICE_MEMO_HLP",
+      "hash": 16389930,
+      "id": 3807,
+      "table_record_address": 1167018212,
+      "lookup": "primary",
+      "english": "Make recordings and save them in your phone. When you want to stop the\nrecording, press Save to save it, or press the Back key to stop without saving."
+    },
+    {
+      "symbol": "MENU_VOICE_MEMO_TXT",
+      "hash": 16439854,
+      "id": 3808,
+      "table_record_address": 1167018412,
+      "lookup": "primary",
+      "english": "Record sound"
+    },
+    {
+      "symbol": "MENU_WAP_OPTIONS_HLP",
+      "hash": 8647071,
+      "id": 3798,
+      "table_record_address": 1166981172,
+      "lookup": "primary",
+      "english": "Settings related to\nyour Internet\nservices, e.g.\nInternet profiles,\nsecurity and\npasswords."
+    },
+    {
+      "symbol": "MENU_WAP_OPTIONS_TXT",
+      "hash": 8600731,
+      "id": 3799,
+      "table_record_address": 1166980900,
+      "lookup": "primary",
+      "english": "Internet settings"
+    },
+    {
+      "symbol": "MESSAGES_COUNTER_TXT",
+      "hash": 2959704,
+      "id": 3810,
+      "table_record_address": 1166960084,
+      "lookup": "primary",
+      "english": "Messages counter"
+    },
+    {
+      "symbol": "MMS_UI_ACCEPT_MESSAGES_HLP",
+      "hash": 3901365,
+      "id": 3845,
+      "table_record_address": 1166963700,
+      "lookup": "primary",
+      "english": "Select which\nmessages to accept\nand download."
+    },
+    {
+      "symbol": "MMS_UI_ACCEPT_MESSAGES_TXT",
+      "hash": 3885745,
+      "id": 3846,
+      "table_record_address": 1166963652,
+      "lookup": "primary",
+      "english": "Accept messages"
+    },
+    {
+      "symbol": "MMS_UI_AUTO_DOWNLOAD_HLP",
+      "hash": 11044809,
+      "id": 3855,
+      "table_record_address": 1166992380,
+      "lookup": "primary",
+      "english": "Automatically\nreceive messages\nto your phone."
+    },
+    {
+      "symbol": "MMS_UI_AUTO_DOWNLOAD_TXT",
+      "hash": 11029197,
+      "id": 3858,
+      "table_record_address": 1166992292,
+      "lookup": "primary",
+      "english": "Auto download"
+    },
+    {
+      "symbol": "MMS_UI_CREATION_MODE_HLP",
+      "hash": 13483846,
+      "id": 3873,
+      "table_record_address": 1167004236,
+      "lookup": "primary",
+      "english": "Select settings that\ndetermine what sort\nof content can be\nincluded in a picture\nmessage."
+    },
+    {
+      "symbol": "MMS_UI_CREATION_MODE_TXT",
+      "hash": 13464130,
+      "id": 3876,
+      "table_record_address": 1167004140,
+      "lookup": "primary",
+      "english": "Creation mode"
+    },
+    {
+      "symbol": "MMS_UI_MMS_PROFILE_HLP",
+      "hash": 14582103,
+      "id": 3925,
+      "table_record_address": 1167009412,
+      "lookup": "primary",
+      "english": "Create an MMS profile for picture messaging. An MMS profile includes an Internet profile and message server settings."
+    },
+    {
+      "symbol": "MMS_UI_RESIZE_MODE_TXT",
+      "hash": 6396207,
+      "id": 3959,
+      "table_record_address": 1166972900,
+      "lookup": "primary",
+      "english": "Picture scaling"
+    },
+    {
+      "symbol": "MMS_UI_TEXT_LAYOUT_TXT",
+      "hash": 9276207,
+      "id": 3984,
+      "table_record_address": 1166983796,
+      "lookup": "primary",
+      "english": "Text layout"
+    },
+    {
+      "symbol": "MSG_UI_DELIVERY_REPORT_TXT",
+      "hash": 15039054,
+      "id": 4455,
+      "table_record_address": 1167011604,
+      "lookup": "primary",
+      "english": "Delivery report"
+    },
+    {
+      "symbol": "MSG_UI_MESSAGE_ALERT_HLP",
+      "hash": 10236086,
+      "id": 4600,
+      "table_record_address": 1166988580,
+      "lookup": "primary",
+      "english": "Set a sound\nthat alerts you\nwhen a message\nis received."
+    },
+    {
+      "symbol": "MSG_UI_NO_MESSAGES_TXT",
+      "hash": 3344631,
+      "id": 4667,
+      "table_record_address": 1166961428,
+      "lookup": "primary",
+      "english": "No messages"
+    },
+    {
+      "symbol": "MSG_UI_NO_TEMPLATES_TXT",
+      "hash": 5007165,
+      "id": 4675,
+      "table_record_address": 1166967772,
+      "lookup": "primary",
+      "english": "No templates"
+    },
+    {
+      "symbol": "MSG_UI_PICTURE_SCALING_HLP",
+      "hash": 15975375,
+      "id": 4684,
+      "table_record_address": 1167015988,
+      "lookup": "primary",
+      "english": "Scale pictures automatically when adding to picture messages. Not all pictures can be scaled."
+    },
+    {
+      "symbol": "MSG_UI_REQUEST_DELIVERY_REPORT_HLP",
+      "hash": 844749,
+      "id": 4726,
+      "table_record_address": 1166952204,
+      "lookup": "primary",
+      "english": "Receive\nconfirmation\nthat your\nmessage has\nbeen delivered."
+    },
+    {
+      "symbol": "MSG_UI_SIGNATURE_TXT",
+      "hash": 9295457,
+      "id": 4883,
+      "table_record_address": 1166983948,
+      "lookup": "primary",
+      "english": "Signature"
+    },
+    {
+      "symbol": "MSG_UI_TEMPLATES_HLP",
+      "hash": 10571177,
+      "id": 4905,
+      "table_record_address": 1166990044,
+      "lookup": "primary",
+      "english": "Base a message on\none of the pre-defined templates,\nor prepare a\nmessage and save it\nas a template for\nfuture use."
+    },
+    {
+      "symbol": "MSG_UI_VALIDITY_PERIOD_HLP",
+      "hash": 15536412,
+      "id": 4926,
+      "table_record_address": 1167013900,
+      "lookup": "primary",
+      "english": "Set how long the network should try\nto deliver a message."
+    },
+    {
+      "symbol": "MSG_UI_VALIDITY_PERIOD_TXT",
+      "hash": 15588376,
+      "id": 4928,
+      "table_record_address": 1167014260,
+      "lookup": "primary",
+      "english": "Validity period"
+    },
+    {
+      "symbol": "MSG_UI_WEBSTORAGE_TITLE_TXT",
+      "hash": 16581548,
+      "id": 4941,
+      "table_record_address": 1167018980,
+      "lookup": "primary",
+      "english": "Web services"
+    },
+    {
+      "symbol": "NET_GSM_3G_NETWORKS_HLP",
+      "hash": 11274122,
+      "id": 5068,
+      "table_record_address": 1166993708,
+      "lookup": "primary",
+      "english": "Deselect a network, if unavailable. Searching for unavailable networks consumes battery power."
+    },
+    {
+      "symbol": "NET_GSM_3G_NETWORKS_TXT",
+      "hash": 11324046,
+      "id": 5070,
+      "table_record_address": 1166994108,
+      "lookup": "primary",
+      "english": "GSM/3G networks"
+    },
+    {
+      "symbol": "OLP_TITLE_TXT",
+      "hash": 9278486,
+      "id": 5459,
+      "table_record_address": 1166983836,
+      "lookup": "primary",
+      "english": "Internet"
+    },
+    {
+      "symbol": "PROFILE_NAME_NOT_AVAILABLE_TXT",
+      "hash": 10899103,
+      "id": 5672,
+      "table_record_address": 1166991660,
+      "lookup": "primary",
+      "english": "The profile name\ncannot be\nchanged in this\nprofile"
+    },
+    {
+      "symbol": "PROFILE_NAME_TXT",
+      "hash": 14784632,
+      "id": 5673,
+      "table_record_address": 1167010396,
+      "lookup": "primary",
+      "english": "Profile name"
+    },
+    {
+      "symbol": "RESET_ALL_HLP",
+      "hash": 3699594,
+      "id": 6165,
+      "table_record_address": 1166962724,
+      "lookup": "primary",
+      "english": "Deletes all settings and user data, e.g. contacts, messages, pictures, sounds and games. Note that you may lose content that was in the phone at purchase."
+    },
+    {
+      "symbol": "RESET_ALL_TXT",
+      "hash": 3718798,
+      "id": 6167,
+      "table_record_address": 1166962828,
+      "lookup": "primary",
+      "english": "Reset all"
+    },
+    {
+      "symbol": "RESET_SETTINGS_HLP",
+      "hash": 14182322,
+      "id": 6173,
+      "table_record_address": 1167007236,
+      "lookup": "primary",
+      "english": "Resets settings\nonly. User data e.g.\ncontacts, messages,\npictures, sounds\nand downloaded\ngames will not be\ndeleted."
+    },
+    {
+      "symbol": "RESET_SETTINGS_TXT",
+      "hash": 14199478,
+      "id": 6175,
+      "table_record_address": 1167007348,
+      "lookup": "primary",
+      "english": "Reset settings"
+    },
+    {
+      "symbol": "RSS_HELP_HLP",
+      "hash": 12072740,
+      "id": 6217,
+      "table_record_address": 1166997388,
+      "lookup": "primary",
+      "english": "Choose to have frequently updated content, e.g. news headlines, delivered as feeds via a Web site. Add feeds of your choice when browsing the Internet or by selecting the Add new feed option."
+    },
+    {
+      "symbol": "RSS_READER_MENU_TXT",
+      "hash": 7200753,
+      "id": 6230,
+      "table_record_address": 1166975764,
+      "lookup": "primary",
+      "english": "RSS reader"
+    },
+    {
+      "symbol": "SEC_CERTIFICATES_MENU_HLP",
+      "hash": 8473323,
+      "id": 6277,
+      "table_record_address": 1166980292,
+      "lookup": "primary",
+      "english": "View a list of certificates that provide you with secure Internet connections and verify application publishers."
+    },
+    {
+      "symbol": "SEC_CERTIFICATES_MENU_TXT",
+      "hash": 8488943,
+      "id": 6278,
+      "table_record_address": 1166980388,
+      "lookup": "primary",
+      "english": "Certificates"
+    },
+    {
+      "symbol": "SEC_DEMO_SK",
+      "hash": 15947534,
+      "id": 6284,
+      "table_record_address": 1167015916,
+      "lookup": "primary",
+      "english": "Demo"
+    },
+    {
+      "symbol": "SEC_KEY_LOCK_MENU_HLP",
+      "hash": 11261374,
+      "id": 6286,
+      "table_record_address": 1166993612,
+      "lookup": "primary",
+      "english": "Prevent dialling a number by accident when the phone is not used by selecting Automatic keylock on."
+    },
+    {
+      "symbol": "SEC_KEY_LOCK_MENU_TXT",
+      "hash": 11212986,
+      "id": 6287,
+      "table_record_address": 1166993348,
+      "lookup": "primary",
+      "english": "Automatic keylock"
+    },
+    {
+      "symbol": "SEC_LOCKS_MENU_HLP",
+      "hash": 13301237,
+      "id": 6288,
+      "table_record_address": 1167003164,
+      "lookup": "primary",
+      "english": "View functions to protect your phone and your subscription from accidental or unauthorized use."
+    },
+    {
+      "symbol": "SEC_LOCKS_MENU_TXT",
+      "hash": 13252849,
+      "id": 6289,
+      "table_record_address": 1167002980,
+      "lookup": "primary",
+      "english": "Locks"
+    },
+    {
+      "symbol": "SEC_MAIN_MENU_HLP",
+      "hash": 14163049,
+      "id": 6290,
+      "table_record_address": 1167007100,
+      "lookup": "primary",
+      "english": "Protect your phone and your subscription or view security-related information."
+    },
+    {
+      "symbol": "SEC_MAIN_MENU_TXT",
+      "hash": 14209389,
+      "id": 6291,
+      "table_record_address": 1167007388,
+      "lookup": "primary",
+      "english": "Security"
+    },
+    {
+      "symbol": "SEC_PHONE_LOCK_MENU_HLP",
+      "hash": 6654818,
+      "id": 6293,
+      "table_record_address": 1166974012,
+      "lookup": "primary",
+      "english": "This code protects your phone and your personal data from being used with another SIM card."
+    },
+    {
+      "symbol": "SEC_PHONE_LOCK_MENU_TXT",
+      "hash": 6637158,
+      "id": 6295,
+      "table_record_address": 1166973900,
+      "lookup": "primary",
+      "english": "Phone protection"
+    },
+    {
+      "symbol": "SEC_SIM_LOCK_MENU_HLP",
+      "hash": 14194102,
+      "id": 6298,
+      "table_record_address": 1167007300,
+      "lookup": "primary",
+      "english": "This PIN code protects your subscription from unauthorized use. Select Protection on to activate the code."
+    },
+    {
+      "symbol": "SEC_SIM_LOCK_MENU_TXT",
+      "hash": 14178482,
+      "id": 6300,
+      "table_record_address": 1167007212,
+      "lookup": "primary",
+      "english": "SIM protection"
+    },
+    {
+      "symbol": "SEC_WIM_LOCK_MENU_HLP",
+      "hash": 14194058,
+      "id": 6301,
+      "table_record_address": 1167007292,
+      "lookup": "primary",
+      "english": "PIN codes protecting your SWIM (WAP Identity Module) card from unauthorized use. Contact your operator for more information."
+    },
+    {
+      "symbol": "SEC_WIM_LOCK_MENU_TXT",
+      "hash": 14178446,
+      "id": 6307,
+      "table_record_address": 1167007204,
+      "lookup": "primary",
+      "english": "WIM protection"
+    },
+    {
+      "symbol": "SET_DEFAULT_INPUT_LANGUAGE_HLP",
+      "hash": 14963873,
+      "id": 6327,
+      "table_record_address": 1167011196,
+      "lookup": "primary",
+      "english": "Select languages to be used for writing."
+    },
+    {
+      "symbol": "SET_DEFAULT_INPUT_LANGUAGE_TXT",
+      "hash": 14981541,
+      "id": 6328,
+      "table_record_address": 1167011324,
+      "lookup": "primary",
+      "english": "Writing language"
+    },
+    {
+      "symbol": "SHC_EDIT_SHORTCUT_TXT",
+      "hash": 15067053,
+      "id": 6339,
+      "table_record_address": 1167011780,
+      "lookup": "primary",
+      "english": "Shortcuts"
+    },
+    {
+      "symbol": "SMS_UI_SERVICE_CENTRE_HLP",
+      "hash": 8976921,
+      "id": 6712,
+      "table_record_address": 1166982708,
+      "lookup": "primary",
+      "english": "View or edit\nsettings for\nyour network\noperator\nmessage centre."
+    },
+    {
+      "symbol": "SMS_UI_VOICEMAIL_MENU_SET_VM_NO_TXT",
+      "hash": 2961198,
+      "id": 6736,
+      "table_record_address": 1166960100,
+      "lookup": "primary",
+      "english": "Voicemail number"
+    },
+    {
+      "symbol": "SONYERICSSON_TXT",
+      "hash": 11022116,
+      "id": 6746,
+      "table_record_address": 1166992244,
+      "lookup": "primary",
+      "english": "Sony Ericsson"
+    },
+    {
+      "symbol": "SUG_BASICSETUP_TITLE_TXT",
+      "hash": 13440165,
+      "id": 7014,
+      "table_record_address": 1167003988,
+      "lookup": "primary",
+      "english": "Basic setup"
+    },
+    {
+      "symbol": "SUG_SETTINGSDOWNLOAD_TITLE_TXT",
+      "hash": 521865,
+      "id": 7063,
+      "table_record_address": 1166951220,
+      "lookup": "primary",
+      "english": "Settings download"
+    },
+    {
+      "symbol": "SUG_SETTINGS_HLP_TXT",
+      "hash": 4766305,
+      "id": 7062,
+      "table_record_address": 1166966940,
+      "lookup": "primary",
+      "english": "Download settings for picture messaging and Internet services."
+    },
+    {
+      "symbol": "THM_TITLE_HLP",
+      "hash": 10332439,
+      "id": 7216,
+      "table_record_address": 1166989052,
+      "lookup": "primary",
+      "english": "Change the\nappearance of\nyour phone\ndisplay, e.g.\ncolours and\nwallpaper."
+    },
+    {
+      "symbol": "THM_TITLE_TXT",
+      "hash": 10314771,
+      "id": 7217,
+      "table_record_address": 1166988956,
+      "lookup": "primary",
+      "english": "Themes"
+    },
+    {
+      "symbol": "TID_START_MUSIC_RECOGNITION_HLP",
+      "hash": 9472845,
+      "id": 7229,
+      "table_record_address": 1166984780,
+      "lookup": "primary",
+      "english": "The TrackID\u2122 music recognition service is a free service (data transmission charges may apply). The TrackID\u2122 service records a short music clip from the FM radio (if available) or an external music source, and sends it over the Internet. You will then receive the song title, artist and album name, if available."
+    },
+    {
+      "symbol": "VC_CALLER_ID_PLAYBACK_HLP",
+      "hash": 3069701,
+      "id": 7897,
+      "table_record_address": 1166960500,
+      "lookup": "primary",
+      "english": "Select On to\nhear the name\nof the caller\nwhen the phone\nrings, if you have\nsaved a voice\ncommand for\nthat caller."
+    },
+    {
+      "symbol": "VC_CALLER_ID_PLAYBACK_TXT",
+      "hash": 3021313,
+      "id": 7898,
+      "table_record_address": 1166960364,
+      "lookup": "primary",
+      "english": "Play caller name"
+    },
+    {
+      "symbol": "VC_ERASE_ALL_TXT",
+      "hash": 1118984,
+      "id": 7905,
+      "table_record_address": 1166953284,
+      "lookup": "primary",
+      "english": "Delete all"
+    },
+    {
+      "symbol": "VC_MAGIC_HLP",
+      "hash": 12900547,
+      "id": 7913,
+      "table_record_address": 1167001356,
+      "lookup": "primary",
+      "english": "You can activate\nvoice control\nby saying a word\nor phrase instead\nof pressing and\nholding the\nvolume button\nwhen using certain\naccessories.\nSelect which\naccessories you\nwant to use\nwith your magic\nword by marking\nthe checkboxes,\nand confirm."
+    },
+    {
+      "symbol": "VC_MAGIC_TXT",
+      "hash": 12850631,
+      "id": 7915,
+      "table_record_address": 1167001108,
+      "lookup": "primary",
+      "english": "Magic word"
+    },
+    {
+      "symbol": "VC_VAA_HLP",
+      "hash": 57375,
+      "id": 7964,
+      "table_record_address": 1166949140,
+      "lookup": "primary",
+      "english": "Select Activate to\nbe able to answer\nand reject calls\nwith your voice\nwhen using a\nhandsfree kit."
+    },
+    {
+      "symbol": "VC_VAA_TXT",
+      "hash": 11547,
+      "id": 7967,
+      "table_record_address": 1166948708,
+      "lookup": "primary",
+      "english": "Voice answer"
+    },
+    {
+      "symbol": "VC_VAD_TXT",
+      "hash": 11548,
+      "id": 7970,
+      "table_record_address": 1166948716,
+      "lookup": "primary",
+      "english": "Voice dialling"
+    },
+    {
+      "symbol": "VC_VAND_HLP",
+      "hash": 15483824,
+      "id": 7971,
+      "table_record_address": 1167013644,
+      "lookup": "primary",
+      "english": "Select Activate to\nbe able to make a\ncall by saying a\nname."
+    },
+    {
+      "symbol": "VM_UI_SET_NUMBER_HLP",
+      "hash": 8965388,
+      "id": 8162,
+      "table_record_address": 1166982628,
+      "lookup": "primary",
+      "english": "Enter the number\nfor your voicemail\nservice. Contact\nyour network\noperator for more\ninformation."
+    },
+    {
+      "symbol": "WAP_ACCEPT_FROM_TXT",
+      "hash": 481466,
+      "id": 7429,
+      "table_record_address": 1166951020,
+      "lookup": "primary",
+      "english": "Accept msg from"
+    },
+    {
+      "symbol": "WAP_ALLOW_PUSH_TXT",
+      "hash": 13106679,
+      "id": 7447,
+      "table_record_address": 1167002252,
+      "lookup": "primary",
+      "english": "Allow push msg"
+    },
+    {
+      "symbol": "WAP_PROFILES_HLP",
+      "hash": 4019886,
+      "id": 7714,
+      "table_record_address": 1166964172,
+      "lookup": "primary",
+      "english": "Select or edit\nan Internet profile.\nAn Internet profile\nincludes settings\nfor Web browsing."
+    },
+    {
+      "symbol": "WAP_PROFILES_TXT",
+      "hash": 4037546,
+      "id": 7715,
+      "table_record_address": 1166964252,
+      "lookup": "primary",
+      "english": "Internet profiles"
+    },
+    {
+      "symbol": "WAP_PUSH_HLP",
+      "hash": 7623724,
+      "id": 7721,
+      "table_record_address": 1166977188,
+      "lookup": "primary",
+      "english": "Select when to\nallow push messages,\nsent out by your\nservice provider,\nto be received."
+    },
+    {
+      "symbol": "WV_APPLICATION_NAME_TXT",
+      "hash": 15182619,
+      "id": 8323,
+      "table_record_address": 1167012412,
+      "lookup": "primary",
+      "english": "My friends"
+    }
+  ]
+}

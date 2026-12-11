@@ -1,0 +1,850 @@
+{
+  "kind": "source-backed-original-resource-linkage",
+  "original_main_sha256": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+  "files": [
+    {
+      "path": "icons.tbl",
+      "bytes": 16040,
+      "sha256": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+      "original_address": 1166771396,
+      "count": 2005
+    },
+    {
+      "path": "text.tbl",
+      "bytes": 71184,
+      "sha256": "2a7aede9f7830eb5574ec9278c254f961b7d1211b44c14cb65ef3f84b12c9858",
+      "original_address": 1166948596,
+      "count": 8898
+    },
+    {
+      "path": "icons/58819.icn",
+      "bytes": 522,
+      "sha256": "39aae3b8b11d00850ab667d9c4f5697f1e9a1fd5d560cf88a584c27ea00e2ac8",
+      "original_address": 1167055807,
+      "symbol": "CALC_CALCULATOR_MENU_ICN",
+      "id": 58819
+    },
+    {
+      "path": "icons/58826.icn",
+      "bytes": 351,
+      "sha256": "3269e8b9cefdf08c6ab3aebee687ff7c232f47890dca09102821747b161c1edf",
+      "original_address": 1167066752,
+      "symbol": "CALE_CALENDAR_MENU_ICN",
+      "id": 58826
+    },
+    {
+      "path": "icons/58858.icn",
+      "bytes": 340,
+      "sha256": "01f7b92872aef8fedcf50858b2a5fa2faabc023f9435a1f61eff802fe4f6bbf4",
+      "original_address": 1167105578,
+      "symbol": "CALE_TODOS_MENU_ICN",
+      "id": 58858
+    },
+    {
+      "path": "icons/58921.icn",
+      "bytes": 643,
+      "sha256": "96da66f5c72c0a8a8172e5ee4d06458e3471ad040def8ed9547beafc6c95299e",
+      "original_address": 1167167529,
+      "symbol": "CODEWALLET_CODE_MEMO_MENU_ICN",
+      "id": 58921
+    },
+    {
+      "path": "icons/58931.icn",
+      "bytes": 2573,
+      "sha256": "97349b5e9b54563085a8afd39cb67bb5ebcadbed37d2ba86b231b52ecb48334c",
+      "original_address": 1167175502,
+      "symbol": "DB_DESKTOP_ICN",
+      "id": 58931
+    },
+    {
+      "path": "icons/58932.icn",
+      "bytes": 7193,
+      "sha256": "3799e3cc5b97aa1681b1af02e6614a1077d04b44b803cf0d743f9e102359faee",
+      "original_address": 1167178075,
+      "symbol": "DB_DESKTOP_SELECTED_ICN",
+      "id": 58932
+    },
+    {
+      "path": "icons/60024.icn",
+      "bytes": 3063,
+      "sha256": "a4d97a4fb2e4407335334841750d1793976788762e633b93d1d1109ea37b09c8",
+      "original_address": 1167295777,
+      "symbol": "DESKTOP_ALARMS_ICN",
+      "id": 60024
+    },
+    {
+      "path": "icons/60025.icn",
+      "bytes": 6545,
+      "sha256": "752aff14b18dc91542b96d6946c3851bb9608585d639d7b4f8090a5e6daeec33",
+      "original_address": 1167298840,
+      "symbol": "DESKTOP_ALARMS_SELECTED_ICN",
+      "id": 60025
+    },
+    {
+      "path": "icons/60028.icn",
+      "bytes": 3681,
+      "sha256": "3381657e740a53c43100045fddafc2c61cf30bda0eb90a321ff6bdfb0e3e0f08",
+      "original_address": 1167315451,
+      "symbol": "DESKTOP_CALLS_ICN",
+      "id": 60028
+    },
+    {
+      "path": "icons/60029.icn",
+      "bytes": 5768,
+      "sha256": "7a174b54bde34419382e9343bfe6e108b568bbb8f6dd20e843b387a6d860a43f",
+      "original_address": 1167319132,
+      "symbol": "DESKTOP_CALLS_SELECTED_ICN",
+      "id": 60029
+    },
+    {
+      "path": "icons/60030.icn",
+      "bytes": 3752,
+      "sha256": "1cbff86ec4803d665cf0e3a86e2053cfcddc01e68e61b110be58a6323c5fc8ff",
+      "original_address": 1167324900,
+      "symbol": "DESKTOP_CAMERA_ICN",
+      "id": 60030
+    },
+    {
+      "path": "icons/60031.icn",
+      "bytes": 7594,
+      "sha256": "64c872613bc1277b41da858199fd3bf9621b026fb3c2d0392010ba692fda17d9",
+      "original_address": 1167328652,
+      "symbol": "DESKTOP_CAMERA_SELECTED_ICN",
+      "id": 60031
+    },
+    {
+      "path": "icons/60032.icn",
+      "bytes": 2983,
+      "sha256": "20ce6ac1cdf7520e564bece32921f84041b91c84d15e2a056d443aa07362794c",
+      "original_address": 1167336246,
+      "symbol": "DESKTOP_ENTERTAINMENT_ICN",
+      "id": 60032
+    },
+    {
+      "path": "icons/60033.icn",
+      "bytes": 5505,
+      "sha256": "dfc0094455416b1707b593a51a8d7783bd0c1c65049844bd1865db152fbef0e5",
+      "original_address": 1167339229,
+      "symbol": "DESKTOP_ENTERTAINMENT_SELECTED_ICN",
+      "id": 60033
+    },
+    {
+      "path": "icons/60035.icn",
+      "bytes": 2791,
+      "sha256": "470a7659536a4fd67d8d141975d72b45dad6ed8ab9c1ffc5c55b3e9057f37c5f",
+      "original_address": 1167346853,
+      "symbol": "DESKTOP_MESSAGING_ICN",
+      "id": 60035
+    },
+    {
+      "path": "icons/60036.icn",
+      "bytes": 5086,
+      "sha256": "59ead6e2aad784a3ee9d888934b1c09c4de783e256f83d6a8539a7b68bd47e2e",
+      "original_address": 1167349644,
+      "symbol": "DESKTOP_MESSAGING_SELECTED_ICN",
+      "id": 60036
+    },
+    {
+      "path": "icons/60039.icn",
+      "bytes": 2702,
+      "sha256": "659ffd09a2788be3ae401aaa31e250589c316c42a40d7024b7c66571e68aee44",
+      "original_address": 1167361508,
+      "symbol": "DESKTOP_OPERATOR_ICN",
+      "id": 60039
+    },
+    {
+      "path": "icons/60040.icn",
+      "bytes": 5899,
+      "sha256": "bc6756154159328ada2657e2d732025c3b290ef40a42d1c67557de991af7d5d5",
+      "original_address": 1167364210,
+      "symbol": "DESKTOP_OPERATOR_SELECTED_ICN",
+      "id": 60040
+    },
+    {
+      "path": "icons/60043.icn",
+      "bytes": 4448,
+      "sha256": "3be2e87b43c31b59ad7e6f3038e3a4eca8ba81c866d57beb45bd027a1c137975",
+      "original_address": 1167377605,
+      "symbol": "DESKTOP_ORGANIZER_ICN",
+      "id": 60043
+    },
+    {
+      "path": "icons/60044.icn",
+      "bytes": 7071,
+      "sha256": "da2e16328771e51785999c31e9458990fcfd0ecf587c80686715b30510c516e6",
+      "original_address": 1167382053,
+      "symbol": "DESKTOP_ORGANIZER_SELECTED_ICN",
+      "id": 60044
+    },
+    {
+      "path": "icons/60045.icn",
+      "bytes": 2344,
+      "sha256": "89fee883f5900f41b9d34dba309637debb99dafd4f2d15c8eaa0e1d1063db14a",
+      "original_address": 1167389124,
+      "symbol": "DESKTOP_PHONEBOOK_ICN",
+      "id": 60045
+    },
+    {
+      "path": "icons/60046.icn",
+      "bytes": 5841,
+      "sha256": "8fe3cba6e2263ed270b6c398cb924b4f9fc514fe3c338679c03580cc753a4b8d",
+      "original_address": 1167391468,
+      "symbol": "DESKTOP_PHONEBOOK_SELECTED_ICN",
+      "id": 60046
+    },
+    {
+      "path": "icons/60049.icn",
+      "bytes": 2493,
+      "sha256": "0c9040b776995cc95caa5cad95b1bd7f8978007fe87dd7c226b9fba078ccc65d",
+      "original_address": 1167404871,
+      "symbol": "DESKTOP_SETTINGS_ICN",
+      "id": 60049
+    },
+    {
+      "path": "icons/60050.icn",
+      "bytes": 6388,
+      "sha256": "b643090d9793b0c976e6f0071d340a72a91bbb766acd5c6ad322c826e1a3c746",
+      "original_address": 1167407364,
+      "symbol": "DESKTOP_SETTINGS_SELECTED_ICN",
+      "id": 60050
+    },
+    {
+      "path": "icons/60053.icn",
+      "bytes": 3308,
+      "sha256": "4fec9c46413e67bcb0425707189f6f266f1f0b934de42005a250cb77b363575c",
+      "original_address": 1167424071,
+      "symbol": "DESKTOP_WAP_ICN",
+      "id": 60053
+    },
+    {
+      "path": "icons/60054.icn",
+      "bytes": 7102,
+      "sha256": "a39c052ceb9238832ff2ee59bdf349286092b115bca307f29511b20cadae7eb6",
+      "original_address": 1167427379,
+      "symbol": "DESKTOP_WAP_SELECTED_ICN",
+      "id": 60054
+    },
+    {
+      "path": "icons/60071.icn",
+      "bytes": 634,
+      "sha256": "b4e0b955600251ec65d18867de9c313b7e4a2b8e78f57aff31e46b1f827434f0",
+      "original_address": 1167444348,
+      "symbol": "EMAIL_MENU_DRAFTS_ICN",
+      "id": 60071
+    },
+    {
+      "path": "icons/60072.icn",
+      "bytes": 268,
+      "sha256": "102643e18399c29dbba508ddb94e397bedf9ed7b76eb8060f1bf5a5537af5b16",
+      "original_address": 1167444982,
+      "symbol": "EMAIL_MENU_INBOX_ICN",
+      "id": 60072
+    },
+    {
+      "path": "icons/60074.icn",
+      "bytes": 259,
+      "sha256": "4e0f12340b6ad7eac82c1ea8943650fe33f4815ffc18f07d622460272d3a6ee6",
+      "original_address": 1167445924,
+      "symbol": "EMAIL_MENU_OUTBOX_ICN",
+      "id": 60074
+    },
+    {
+      "path": "icons/60075.icn",
+      "bytes": 409,
+      "sha256": "83cdf827cee3254a3afbe5f5278694cb209aebf46a2b403491df5de7436b2479",
+      "original_address": 1167446183,
+      "symbol": "EMAIL_MENU_SAVED_EMAIL_ICN",
+      "id": 60075
+    },
+    {
+      "path": "icons/60076.icn",
+      "bytes": 385,
+      "sha256": "e204b7f825fe5b46d35f05f14eb2eec8327ef577cf42bf051537c074185c9e6c",
+      "original_address": 1167446592,
+      "symbol": "EMAIL_MENU_SENT_EMAIL_ICN",
+      "id": 60076
+    },
+    {
+      "path": "icons/60077.icn",
+      "bytes": 167,
+      "sha256": "5309d269b6aeeeda9f02f809453996507f46fad8209ede8d83daa9bf02f3cf9f",
+      "original_address": 1167446977,
+      "symbol": "EMAIL_MENU_SETTINGS_ICN",
+      "id": 60077
+    },
+    {
+      "path": "icons/60078.icn",
+      "bytes": 770,
+      "sha256": "5962774c4828b88f19f33f9764c1978706afb4103600400f85644fca3992113d",
+      "original_address": 1167447144,
+      "symbol": "EMAIL_MENU_WRITE_NEW_ICN",
+      "id": 60078
+    },
+    {
+      "path": "icons/60111.icn",
+      "bytes": 424,
+      "sha256": "42ff410b3d6f25271beb4eaf01dfb5d83de275f6975fd5f6d223f40b0ce52264",
+      "original_address": 1167465711,
+      "symbol": "ENTERTAINMENT_MENU_DEMOTOUR_ICN",
+      "id": 60111
+    },
+    {
+      "path": "icons/60112.icn",
+      "bytes": 920,
+      "sha256": "242315d5b21c5248194ee49eae30c9de58add17db655c652aaf2daf3e1a93622",
+      "original_address": 1167466135,
+      "symbol": "ENTERTAINMENT_MENU_GAMES_ICN",
+      "id": 60112
+    },
+    {
+      "path": "icons/60114.icn",
+      "bytes": 525,
+      "sha256": "2a767c0000b6a7d9eeb7d96e746af545da1f595c3034022de3d076c5ce940b66",
+      "original_address": 1167467580,
+      "symbol": "ENTERTAINMENT_MENU_MIDI_COMP_ICN",
+      "id": 60114
+    },
+    {
+      "path": "icons/60115.icn",
+      "bytes": 429,
+      "sha256": "7ee277f64755b968cca23d4af4974e4d996ce16f41983e5d4a4e07bb9a55caeb",
+      "original_address": 1167468105,
+      "symbol": "ENTERTAINMENT_MENU_PICTUREEDITOR_ICN",
+      "id": 60115
+    },
+    {
+      "path": "icons/60117.icn",
+      "bytes": 597,
+      "sha256": "f1e0e84c8cb94c1f80df4d8814fb8ae8683b1d24a6870bba7be324edaa7d5d5d",
+      "original_address": 1167468873,
+      "symbol": "ENTERTAINMENT_MENU_RADIO_ICN",
+      "id": 60117
+    },
+    {
+      "path": "icons/60118.icn",
+      "bytes": 724,
+      "sha256": "df594e61333a681fc13bff5da1331d44a4c7d5cbccbd91e89888bd6b9c4d4cb6",
+      "original_address": 1167469470,
+      "symbol": "ENTERTAINMENT_MENU_SOUNDRECORDER_ICN",
+      "id": 60118
+    },
+    {
+      "path": "icons/60120.icn",
+      "bytes": 809,
+      "sha256": "9025f5fe869f8c1c441374499ccaa7ea0bae37139934e6beac0fe23a5e53e45d",
+      "original_address": 1167470648,
+      "symbol": "ENTERTAINMENT_MENU_VIDEOEDITOR_ICN",
+      "id": 60120
+    },
+    {
+      "path": "icons/60119.icn",
+      "bytes": 454,
+      "sha256": "7b9c8b5b92ec2546145d3fba9ba69000e3339c2456960f7570b63e4fd1361fb2",
+      "original_address": 1167470194,
+      "symbol": "ENTERTAINMENT_MENU_VIDEO_PLAYER_ICN",
+      "id": 60119
+    },
+    {
+      "path": "icons/60122.icn",
+      "bytes": 568,
+      "sha256": "d7ca055476c98d405d4ef04e20d265389c06162790c02a5bcf1baddd5f978630",
+      "original_address": 1167471865,
+      "symbol": "FLASH_LIGHT_MENU_ICN",
+      "id": 60122
+    },
+    {
+      "path": "icons/60455.icn",
+      "bytes": 616,
+      "sha256": "299c2b22d1dfa6c2f6cb30880e62f2d60148c81d3e5c052fceb26cf39b556060",
+      "original_address": 1168036602,
+      "symbol": "LIST_MENU_VIDEO_CALL_ICN",
+      "id": 60455
+    },
+    {
+      "path": "icons/60463.icn",
+      "bytes": 2429,
+      "sha256": "5be6f5b76358d1b7d179c671ac59c5d1d07a65276ba7ffd2130637071d87cd15",
+      "original_address": 1168041585,
+      "symbol": "MEDIAPLAYER_DESKTOP_ICN",
+      "id": 60463
+    },
+    {
+      "path": "icons/60464.icn",
+      "bytes": 4368,
+      "sha256": "cc453e62de2c338151783c68153fb77b5beca70cdd32b8900636278fc72f6fd4",
+      "original_address": 1167357140,
+      "symbol": "MEDIAPLAYER_DESKTOP_SELECTED_ICN",
+      "id": 60464
+    },
+    {
+      "path": "icons/60489.icn",
+      "bytes": 649,
+      "sha256": "dc82241482b734e118737157ab09639f0decd8351bed847e85db447b2326656a",
+      "original_address": 1168057994,
+      "symbol": "MENU_BT_REMOTE_CONTROL_ICN",
+      "id": 60489
+    },
+    {
+      "path": "icons/60490.icn",
+      "bytes": 1178,
+      "sha256": "ee47e0db0d8c03abd287e69f5788db4013a4efa4dc2d9e78efb14cbc18fb6fef",
+      "original_address": 1168058643,
+      "symbol": "MENU_CALL_INFO_TAB_ICN",
+      "id": 60490
+    },
+    {
+      "path": "icons/60491.icn",
+      "bytes": 908,
+      "sha256": "67660da19f1753aceab2f8be9bf4edfc3cd2bfbc116cf08fb78c70ac8b00e7e1",
+      "original_address": 1168059821,
+      "symbol": "MENU_CALL_INFO_TAB_INACTIVE_ICN",
+      "id": 60491
+    },
+    {
+      "path": "icons/60492.icn",
+      "bytes": 1200,
+      "sha256": "2efd045df398bcc33df5bfbadeb3ea32b65478f4f883027b612c9f955eb1e093",
+      "original_address": 1168060729,
+      "symbol": "MENU_CONNECTIVITY_TAB_ICN",
+      "id": 60492
+    },
+    {
+      "path": "icons/60493.icn",
+      "bytes": 697,
+      "sha256": "925d7c09d9147fd0bc8f6dd2fb8882584bd7c8a839e21d3417682095b06be027",
+      "original_address": 1168061929,
+      "symbol": "MENU_CONNECTIVITY_TAB_INACTIVE_ICN",
+      "id": 60493
+    },
+    {
+      "path": "icons/60494.icn",
+      "bytes": 702,
+      "sha256": "54b3465f0e278f84d2f2bd8a5c49a87a36f70b0a34f213d449f1e843637c7a13",
+      "original_address": 1168062626,
+      "symbol": "MENU_DISPLAY_TAB_ICN",
+      "id": 60494
+    },
+    {
+      "path": "icons/60495.icn",
+      "bytes": 542,
+      "sha256": "61d4eb93783e7723f6a21d868e0103abc4934c5f7c8335ea5874c765f165a2dc",
+      "original_address": 1168063328,
+      "symbol": "MENU_DISPLAY_TAB_INACTIVE_ICN",
+      "id": 60495
+    },
+    {
+      "path": "icons/60496.icn",
+      "bytes": 511,
+      "sha256": "9cefd8f67382d02ef00266b4f0e04a46fa509569ebe08d10b6fa0b9e7575e507",
+      "original_address": 1168063870,
+      "symbol": "MENU_GENERAL_SETTINGS_TAB_ICN",
+      "id": 60496
+    },
+    {
+      "path": "icons/60497.icn",
+      "bytes": 422,
+      "sha256": "0f802030a3a05a30ea616b93d76f9ccfa97a1ee3ad376810821ec89c81db54a1",
+      "original_address": 1168064381,
+      "symbol": "MENU_GENERAL_SETTINGS_TAB_INACTIVE_ICN",
+      "id": 60497
+    },
+    {
+      "path": "icons/60499.icn",
+      "bytes": 314,
+      "sha256": "bd51f2dd4937a8f6dcb2959303543a64adea92a39db61b5e0b54f425fb492bcb",
+      "original_address": 1168065923,
+      "symbol": "MENU_SAT_ICN",
+      "id": 60499
+    },
+    {
+      "path": "icons/60502.icn",
+      "bytes": 657,
+      "sha256": "703e1fe037986a2d092452558f8ff503e5851c724173edca01e90f548b641d03",
+      "original_address": 1168066777,
+      "symbol": "MENU_SOUNDS_TAB_ICN",
+      "id": 60502
+    },
+    {
+      "path": "icons/60503.icn",
+      "bytes": 509,
+      "sha256": "815ea6fb3d76029c7f571028a7f887ac9823d75692506eaf2748a5f91e003bce",
+      "original_address": 1168067434,
+      "symbol": "MENU_SOUNDS_TAB_INACTIVE_ICN",
+      "id": 60503
+    },
+    {
+      "path": "icons/60508.icn",
+      "bytes": 229,
+      "sha256": "804002f185b4674f72d84baf0d6d4173008effb7eff7569c58478e66444217cd",
+      "original_address": 1168066548,
+      "symbol": "MESSAGING_MENU_ADV_OPTIONS_ICN",
+      "id": 60508
+    },
+    {
+      "path": "icons/60509.icn",
+      "bytes": 626,
+      "sha256": "d0b985a5fc8b0a9792c83da2fd467b0efb41c61f44bbcc0df0f9da0777226718",
+      "original_address": 1168069372,
+      "symbol": "MESSAGING_MENU_EMAIL_ICN",
+      "id": 60509
+    },
+    {
+      "path": "icons/60510.icn",
+      "bytes": 489,
+      "sha256": "dfaa3dd1c1912867d31ef95315b55780d9c9324a7feee2159b219852b61f0c10",
+      "original_address": 1168069998,
+      "symbol": "MESSAGING_MENU_NEW_MESSAGE_ICN",
+      "id": 60510
+    },
+    {
+      "path": "icons/60511.icn",
+      "bytes": 453,
+      "sha256": "3fd85fec68d020d7b4f83b6e0856499a378e92199b8a7ceb9de3a251094a55bf",
+      "original_address": 1168070487,
+      "symbol": "MESSAGING_MENU_OUTBOX_ICN",
+      "id": 60511
+    },
+    {
+      "path": "icons/60512.icn",
+      "bytes": 409,
+      "sha256": "83cdf827cee3254a3afbe5f5278694cb209aebf46a2b403491df5de7436b2479",
+      "original_address": 1167446183,
+      "symbol": "MESSAGING_MENU_SAVED_ICN",
+      "id": 60512
+    },
+    {
+      "path": "icons/60513.icn",
+      "bytes": 380,
+      "sha256": "4aa74d5020b3498f9bbde3bf2b7a602e61a315f88fea82b9128135234e8167e6",
+      "original_address": 1168070940,
+      "symbol": "MESSAGING_MENU_SENT_ICN",
+      "id": 60513
+    },
+    {
+      "path": "icons/60514.icn",
+      "bytes": 308,
+      "sha256": "88e2e300a002cca7d52308b73cb97e712793ccba3e2bc936e2bf402431f74ecb",
+      "original_address": 1168071320,
+      "symbol": "MESSAGING_MENU_TEMPLATES_ICN",
+      "id": 60514
+    },
+    {
+      "path": "icons/60515.icn",
+      "bytes": 474,
+      "sha256": "e9581f37f3bd3a78edc22587c47c4bf98e7b9dd64c9ae8ec155a6c32a2fde089",
+      "original_address": 1168071628,
+      "symbol": "MESSAGING_MENU_UNIFIED_INBOX_ICN",
+      "id": 60515
+    },
+    {
+      "path": "icons/60516.icn",
+      "bytes": 405,
+      "sha256": "670d1acc1a28533230db91fb21d0b94e3577f3929aa4be4f7a7878872b5c0b6f",
+      "original_address": 1168072102,
+      "symbol": "MESSAGING_MENU_UNSENT_ICN",
+      "id": 60516
+    },
+    {
+      "path": "icons/60517.icn",
+      "bytes": 457,
+      "sha256": "cc731f4cba2621c0e2c2565398aaab8229bc70738e07f1e89bf56f3230008672",
+      "original_address": 1168072507,
+      "symbol": "MESSAGING_MENU_VOICEMAIL_ICN",
+      "id": 60517
+    },
+    {
+      "path": "icons/60520.icn",
+      "bytes": 999,
+      "sha256": "1ea62eb0e9532d1392834051d51268f8bb39658a4524b5133def9a4906a8164b",
+      "original_address": 1168074530,
+      "symbol": "MESSAGING_MENU_WV_ICN",
+      "id": 60520
+    },
+    {
+      "path": "icons/60729.icn",
+      "bytes": 972,
+      "sha256": "2ad4cc8e7dd2a861703426876c19a75f7d6067ed019fff697bd5bcea27c15453",
+      "original_address": 1168216724,
+      "symbol": "MSG_UI_CB_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60729
+    },
+    {
+      "path": "icons/60730.icn",
+      "bytes": 829,
+      "sha256": "ded22ad10e4c603e9b3ba8b80658e4e9347d1a2f260c1746da3403872673bc31",
+      "original_address": 1168217696,
+      "symbol": "MSG_UI_CB_SETTINGS_ICN",
+      "id": 60730
+    },
+    {
+      "path": "icons/60771.icn",
+      "bytes": 973,
+      "sha256": "2cc1888fc37aba237a77c03e301a2d54786b8580d2252844fc00ca8612d55c3e",
+      "original_address": 1168283943,
+      "symbol": "MSG_UI_MESSAGE_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60771
+    },
+    {
+      "path": "icons/60772.icn",
+      "bytes": 702,
+      "sha256": "08d4e6abf721799d0e932d58c80796027e4200d8aa6e396128a51150f2f90ab3",
+      "original_address": 1168284916,
+      "symbol": "MSG_UI_MESSAGE_SETTINGS_ICN",
+      "id": 60772
+    },
+    {
+      "path": "icons/60853.icn",
+      "bytes": 1108,
+      "sha256": "e78b99fb0be4fbea106e70e6d4aa610cb5be6bc69f8293ec0cb307700965e057",
+      "original_address": 1168440865,
+      "symbol": "MSG_UI_WAP_PUSH_SETTINGS_HIGHLIGHT_ICN",
+      "id": 60853
+    },
+    {
+      "path": "icons/60854.icn",
+      "bytes": 872,
+      "sha256": "1e4ea81f188690461ba17d178c81818f7ee643d3b2823fd8c5847487ce48affd",
+      "original_address": 1168441973,
+      "symbol": "MSG_UI_WAP_PUSH_SETTINGS_ICN",
+      "id": 60854
+    },
+    {
+      "path": "icons/60878.icn",
+      "bytes": 541,
+      "sha256": "d99cb34ec9011a7561fd208356293c640caa841e91fc308a074de0dc866f78cd",
+      "original_address": 1168469521,
+      "symbol": "NT_NOTES_MENU_ICN",
+      "id": 60878
+    },
+    {
+      "path": "icons/60885.icn",
+      "bytes": 274,
+      "sha256": "5fac0570b896c33f7217b9c447a10299e11c14f08fad4269489bf8d377a625a9",
+      "original_address": 1168477969,
+      "symbol": "ORGANIZER_MENU_APPLICATIONS_ICN",
+      "id": 60885
+    },
+    {
+      "path": "icons/60943.icn",
+      "bytes": 1968,
+      "sha256": "867820ca2aa6721fc81228ab990616f33cf0f5e690057b7328173b1e0a051f26",
+      "original_address": 1168752872,
+      "symbol": "PREPLAY_DESKTOP_ICN",
+      "id": 60943
+    },
+    {
+      "path": "icons/60944.icn",
+      "bytes": 4247,
+      "sha256": "a0be39e25a04031c23710155d243a154405a8e1f12badb920cc161f616245c13",
+      "original_address": 1168754840,
+      "symbol": "PREPLAY_DESKTOP_SELECTED_ICN",
+      "id": 60944
+    },
+    {
+      "path": "icons/61016.icn",
+      "bytes": 411,
+      "sha256": "395cfb15aca05b581b8e7084d385f70607cdb3c7dd718bcdd41e1906bceb6207",
+      "original_address": 1168867519,
+      "symbol": "RN_SHORTCUT_LIST_BT_ICN",
+      "id": 61016
+    },
+    {
+      "path": "icons/61017.icn",
+      "bytes": 538,
+      "sha256": "be116ffb9d00defefa0d44ab47eb87793603a1814ea8fe75acf928408d189635",
+      "original_address": 1168867930,
+      "symbol": "RN_SHORTCUT_LIST_CALENDAR_ICN",
+      "id": 61017
+    },
+    {
+      "path": "icons/61018.icn",
+      "bytes": 360,
+      "sha256": "5e0d3acaa39e7c4fec100732ba30e6276fc44d957fd0a6dff8414bc7acf0c715",
+      "original_address": 1168868468,
+      "symbol": "RN_SHORTCUT_LIST_CALL_LIST_ICN",
+      "id": 61018
+    },
+    {
+      "path": "icons/61019.icn",
+      "bytes": 587,
+      "sha256": "13676372dcbe6041abd636ac3eca8720d7fff94da8719be640e94ff74d284be5",
+      "original_address": 1168868828,
+      "symbol": "RN_SHORTCUT_LIST_CAMERA_ICN",
+      "id": 61019
+    },
+    {
+      "path": "icons/61020.icn",
+      "bytes": 679,
+      "sha256": "a2e90a5dd4f802567626c1408fb376b56cce6928b4c19769c0ad8e7373b9beb5",
+      "original_address": 1168869415,
+      "symbol": "RN_SHORTCUT_LIST_CONNECT_ICN",
+      "id": 61020
+    },
+    {
+      "path": "icons/61021.icn",
+      "bytes": 263,
+      "sha256": "3e48e1379394cdfabf92b90c426c810a9449a3f974f3b1a3cf24dd90f2696fd8",
+      "original_address": 1168870094,
+      "symbol": "RN_SHORTCUT_LIST_DB_ICN",
+      "id": 61021
+    },
+    {
+      "path": "icons/61022.icn",
+      "bytes": 866,
+      "sha256": "707a956224eeaa1ec9b7cc6526056c68f272ccbeac600898219eecd4df8b70ef",
+      "original_address": 1168870357,
+      "symbol": "RN_SHORTCUT_LIST_ENTERTAINMENT_ICN",
+      "id": 61022
+    },
+    {
+      "path": "icons/61025.icn",
+      "bytes": 433,
+      "sha256": "a8d9b1e5450116dc9569513fd9dd328a95861fc1b498c8a79429ccad57511d11",
+      "original_address": 1168872288,
+      "symbol": "RN_SHORTCUT_LIST_MEDIAPLAYER_ICN",
+      "id": 61025
+    },
+    {
+      "path": "icons/61027.icn",
+      "bytes": 424,
+      "sha256": "277a16652bdf87578fd1f2e5f05dbcb11dd4d6649a5baa23885309240e0f0b7c",
+      "original_address": 1168873217,
+      "symbol": "RN_SHORTCUT_LIST_MESSAGING_ICN",
+      "id": 61027
+    },
+    {
+      "path": "icons/61029.icn",
+      "bytes": 676,
+      "sha256": "e87cafd4532a0d9b20e38bd39edfaa3e36483f5e0989c3404807435277c46ce9",
+      "original_address": 1168873847,
+      "symbol": "RN_SHORTCUT_LIST_OPERATOR_ICN",
+      "id": 61029
+    },
+    {
+      "path": "icons/61031.icn",
+      "bytes": 460,
+      "sha256": "269578c3d2a347f8c6ad3776b1d719b7934d48589d3b5e93aec9aaaae4feeac8",
+      "original_address": 1168874523,
+      "symbol": "RN_SHORTCUT_LIST_PHONEBOOK_ICN",
+      "id": 61031
+    },
+    {
+      "path": "icons/61032.icn",
+      "bytes": 239,
+      "sha256": "6f3d5eced5694f4b3a30e0b62707a7c9301f5c4ecc8a7f43b66b7f8da50a38b9",
+      "original_address": 1168874983,
+      "symbol": "RN_SHORTCUT_LIST_PREPLAY_ICN",
+      "id": 61032
+    },
+    {
+      "path": "icons/61033.icn",
+      "bytes": 437,
+      "sha256": "5a2b0a530a99fe2a36cf06b863909bf88198afbe6369e0ce122e381f2826ae45",
+      "original_address": 1168875222,
+      "symbol": "RN_SHORTCUT_LIST_RADIO_ICN",
+      "id": 61033
+    },
+    {
+      "path": "icons/61034.icn",
+      "bytes": 277,
+      "sha256": "f32b5e9c3f3b579c5aa99b92dcddb2d1658ad856db78fc39473538436391c00d",
+      "original_address": 1168875659,
+      "symbol": "RN_SHORTCUT_LIST_SETTINGS_ICN",
+      "id": 61034
+    },
+    {
+      "path": "icons/61035.icn",
+      "bytes": 719,
+      "sha256": "083666b83521e8e7c82920161ab88fbd1ea60a66a3980a942f03459c9af1adfd",
+      "original_address": 1168875936,
+      "symbol": "RN_SHORTCUT_LIST_SILENT_ICN",
+      "id": 61035
+    },
+    {
+      "path": "icons/61036.icn",
+      "bytes": 1149,
+      "sha256": "5020e8e732431bddc1826b8cfcb44657a7f3c7579a4e0362fc8382af9e1f37d2",
+      "original_address": 1168876655,
+      "symbol": "RN_SHORTCUT_LIST_SPEED_DIAL_ICN",
+      "id": 61036
+    },
+    {
+      "path": "icons/61038.icn",
+      "bytes": 616,
+      "sha256": "299c2b22d1dfa6c2f6cb30880e62f2d60148c81d3e5c052fceb26cf39b556060",
+      "original_address": 1168036602,
+      "symbol": "RN_SHORTCUT_LIST_VT_ICN",
+      "id": 61038
+    },
+    {
+      "path": "icons/61039.icn",
+      "bytes": 681,
+      "sha256": "e10dd1d510bc21064a1db026bcbdc52f21a539fc6c3a5699d6c2d15c88399c65",
+      "original_address": 1168878350,
+      "symbol": "RN_SHORTCUT_LIST_WAP_ICN",
+      "id": 61039
+    },
+    {
+      "path": "icons/61077.icn",
+      "bytes": 922,
+      "sha256": "e1d9c8d950d328ab45775bd9d0461f272ce239186f9e0d88b040ee4d970a2aff",
+      "original_address": 1168895718,
+      "symbol": "RSS_READER_MENU_ICN",
+      "id": 61077
+    },
+    {
+      "path": "icons/62177.icn",
+      "bytes": 992,
+      "sha256": "ef65efdc88f4450638524ae654156d5048f313a54c499731e68ca5b204d8d1db",
+      "original_address": 1168965128,
+      "symbol": "STOPWATCH_STOPWATCH_MENU_ICN",
+      "id": 62177
+    },
+    {
+      "path": "icons/62194.icn",
+      "bytes": 378,
+      "sha256": "26a58bf3010c8a751900f3c4e27a8caa11913fe2ed4ecd7924dbd17dfc4cee11",
+      "original_address": 1168992135,
+      "symbol": "SYNC_MENU_ICN",
+      "id": 62194
+    },
+    {
+      "path": "icons/62207.icn",
+      "bytes": 546,
+      "sha256": "a08268ecad0daa397b3c699fec887b352eaa25b2d21d5216e80f0b932c176f6d",
+      "original_address": 1168877804,
+      "symbol": "TID_LIST_ICN",
+      "id": 62207
+    },
+    {
+      "path": "icons/62222.icn",
+      "bytes": 609,
+      "sha256": "779f02b8ac9c38bc80f9ce3ac6cc72217c8963c4bdd3f956fd138635e091e267",
+      "original_address": 1167031750,
+      "symbol": "TR_ALARMS_MENU_ICN",
+      "id": 62222
+    },
+    {
+      "path": "icons/62225.icn",
+      "bytes": 762,
+      "sha256": "785fc405bcd3e4f4e3ebf2b52718d1274df215d55df339af454069b834d69f1d",
+      "original_address": 1169075446,
+      "symbol": "TR_TIMER_MENU_ICN",
+      "id": 62225
+    },
+    {
+      "path": "menu-links.json",
+      "bytes": 91305,
+      "sha256": "af26841d8629a0c7f8d283913d04bcdc01eb1cd47db2f26e33eae8507fb6e1b2",
+      "kind": "derived exact original table linkage"
+    },
+    {
+      "path": "symbol-descriptors.json",
+      "bytes": 519923,
+      "sha256": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+      "kind": "derived original descriptors/collision names"
+    }
+  ],
+  "emulator_included": false,
+  "firmware_executable_included": false
+}

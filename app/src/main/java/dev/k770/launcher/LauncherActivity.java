@@ -236,7 +236,7 @@ public final class LauncherActivity extends Activity {
             case "radio": bridge("Music & audio apps","music");bridge("Sound recorder","recorder");add("FM radio applications","radio",()->go("apps"));add("About FM radio","radio",()->info("FM radio","FM radio requires the handset's tuner and a compatible Android app. Open that app from Applications; this launcher cannot add radio hardware."));break;
             case "organizer": bridge("Alarms","alarms");bridge("Calendar","calendar");tool("Notes","notes");tool("Calculator","calculator");tool("Stopwatch","stopwatch");bridge("Timer","timer");tool("Unit converter","converter");add("File manager","files",()->startActivity(new Intent(this,FilesActivity.class)));break;
             case "entertainment": add("Applications & games","apps",()->go("apps"));bridge("Music player","music");bridge("Videos","video");bridge("Camera","camera");break;
-            case "settings": add("Appearance","settings",()->go("appearance"));add("Connectivity","bluetooth",()->go("connectivity"));bridge("Sound & vibration","sound");bridge("Display","display");add("Hardware softkeys","settings",()->keySettings());bridge("Set as home launcher","home_settings");bridge("Android settings","settings");tool("Keypad guide","help");add("About K770 Launcher","settings",()->info("K770 Launcher 0.1.0","A native Android shell inspired by the Sony Ericsson K770. Original interface code and artwork. Calls, SMS, contacts, camera and media open Android apps. Physical D-pad, centre, back and keypad shortcuts supported. No telephony service or Sony firmware runs inside this app."));break;
+            case "settings": add("Appearance","settings",()->go("appearance"));add("Connectivity","bluetooth",()->go("connectivity"));bridge("Sound & vibration","sound");bridge("Display","display");add("Hardware softkeys","settings",()->keySettings());bridge("Set as home launcher","home_settings");bridge("Android settings","settings");tool("Keypad guide","help");add("About K770 Launcher","settings",()->info("K770 Launcher 0.2.0","A native Android shell inspired by the Sony Ericsson K770. Original interface code and artwork. Calls, SMS, contacts, camera and media open Android apps. Physical D-pad, centre, back and keypad shortcuts supported. No telephony service or Sony firmware runs inside this app."));break;
             case "connectivity":bridge("Wi-Fi","wifi");bridge("Bluetooth","bluetooth");bridge("Mobile network","network");bridge("Storage","storage");break;
             case "appearance":add("Theme: "+(green?"Emerald":"Classic blue"),"settings",()->{green=!green;prefs.edit().putBoolean("green",green).apply();render();});add("Text: "+(large?"Large":"Standard"),"settings",()->{large=!large;prefs.edit().putBoolean("large",large).apply();render();});add("Standby greeting","notes",()->greeting());add("Clock: "+(prefs.getBoolean("clock24",true)?"24 hour":"12 hour"),"alarm",()->{prefs.edit().putBoolean("clock24",!prefs.getBoolean("clock24",true)).apply();render();});break;
         }
@@ -272,16 +272,36 @@ public final class LauncherActivity extends Activity {
             else {if(value.isEmpty())return;String url=value.contains(":")?value:"https://"+value;android.net.Uri uri=android.net.Uri.parse(url);if(!"https".equalsIgnoreCase(uri.getScheme())&&!"http".equalsIgnoreCase(uri.getScheme())){Toast.makeText(this,"Enter an http or https address",Toast.LENGTH_SHORT).show();return;}try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}catch(RuntimeException ex){Toast.makeText(this,"No browser available",Toast.LENGTH_SHORT).show();}}
         }).setNegativeButton("Back",null).create());
     }
-    private void keySettings(){new AlertDialog.Builder(this).setTitle("Hardware softkeys").setItems(new String[]{"Map left softkey","Map right softkey","Reset mappings"},(d,w)->{if(w==2){prefs.edit().remove("keyLeft").remove("keyRight").apply();return;}captureKey=w+1;keyDialog=new AlertDialog.Builder(this).setTitle(w==0?"Left softkey":"Right softkey").setMessage("Press the hardware key to assign. Back cancels. D-pad, digits and system keys stay reserved.").setNegativeButton("Cancel",(dlg,x)->captureKey=0).create();keyDialog.setOnCancelListener(dlg->captureKey=0);keyDialog.setOnKeyListener((dlg,key,event)->{if(event.getAction()==KeyEvent.ACTION_UP)return false;if(key==KeyEvent.KEYCODE_BACK){captureKey=0;return false;}if(reserved(key)){Toast.makeText(this,"This key is reserved",Toast.LENGTH_SHORT).show();return true;}String pref=captureKey==1?"keyLeft":"keyRight";String other=captureKey==1?"keyRight":"keyLeft";if(prefs.getInt(other,-1)==key)prefs.edit().remove(other).apply();prefs.edit().putInt(pref,key).apply();captureKey=0;keyDialog.dismiss();return true;});keyDialog.show();}).setNegativeButton("Back",null).show();}
+    private void keySettings(){
+        managed(new AlertDialog.Builder(this).setTitle("Hardware softkeys")
+                .setItems(new String[]{"Map left softkey","Map right softkey","Reset mappings"},(d,w)->{
+            if(w==2){prefs.edit().remove("keyLeft").remove("keyRight").apply();return;}
+            captureKey=w+1;
+            keyDialog=new AlertDialog.Builder(this).setTitle(w==0?"Left softkey":"Right softkey")
+                    .setMessage("Press the hardware key to assign. Back cancels. D-pad, digits and system keys stay reserved.")
+                    .setNegativeButton("Cancel",(dlg,x)->captureKey=0).create();
+            keyDialog.setOnCancelListener(dlg->captureKey=0);
+            keyDialog.setOnKeyListener((dlg,key,event)->{
+                if(event.getAction()==KeyEvent.ACTION_UP)return false;
+                if(key==KeyEvent.KEYCODE_BACK){captureKey=0;return false;}
+                if(reserved(key)){Toast.makeText(this,"This key is reserved",Toast.LENGTH_SHORT).show();return true;}
+                String pref=captureKey==1?"keyLeft":"keyRight";
+                String other=captureKey==1?"keyRight":"keyLeft";
+                if(prefs.getInt(other,-1)==key)prefs.edit().remove(other).apply();
+                prefs.edit().putInt(pref,key).apply();captureKey=0;keyDialog.dismiss();return true;
+            });
+            keyDialog.show();
+        }).setNegativeButton("Back",null).create());
+    }
     private boolean reserved(int key){return key==KeyEvent.KEYCODE_HOME||key==KeyEvent.KEYCODE_POWER||key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_CALL||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_ENTER||(key>=KeyEvent.KEYCODE_DPAD_UP&&key<=KeyEvent.KEYCODE_DPAD_CENTER)||(key>=KeyEvent.KEYCODE_0&&key<=KeyEvent.KEYCODE_9)||key==KeyEvent.KEYCODE_STAR||key==KeyEvent.KEYCODE_POUND||key==KeyEvent.KEYCODE_VOLUME_UP||key==KeyEvent.KEYCODE_VOLUME_DOWN;}
     private void leftAction(){if(screen.equals("home"))PhoneBridge.open(this,"calls");else if(screen.equals("apps")||screen.equals("favourites"))appOptions();else home();}
     private void activate(){if(screen.equals("home")){go("menu");return;}rememberSelection();if(grid!=null){openMenu(selection);return;}if(list!=null){if(screen.equals("apps")||screen.equals("favourites")){if(selection>=0&&selection<shownApps.size())shownApps.get(selection).launch(this);}else if(selection>=0&&selection<rows.size())rows.get(selection).action.run();}}
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int key=event.getKeyCode();
         if(getWindow().getDecorView().getWindowToken()==null)return super.dispatchKeyEvent(event);
-        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0)leftAction();return true;}
         if(key==KeyEvent.KEYCODE_SOFT_LEFT||key==prefs.getInt("keyLeft",-100)){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0)leftAction();return true;}
         if(key==KeyEvent.KEYCODE_SOFT_RIGHT||key==prefs.getInt("keyRight",-100)){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){if(screen.equals("home"))go("contacts");else onBackPressed();}return true;}
+        if(key==KeyEvent.KEYCODE_MENU){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0)leftAction();return true;}
         if(key==KeyEvent.KEYCODE_CALL){if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0)PhoneBridge.open(this,"dial");return true;}
         if(key==KeyEvent.KEYCODE_ENDCALL){if(event.getAction()==KeyEvent.ACTION_DOWN)home();return true;}
         if(screen.equals("home")) {

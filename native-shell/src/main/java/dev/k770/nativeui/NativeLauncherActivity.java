@@ -1,0 +1,254 @@
+package dev.k770.nativeui;
+
+import android.app.Activity;
+import android.content.*;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import android.view.*;
+import android.widget.Toast;
+import java.io.*;
+import java.util.*;
+
+/** Native Android HOME host. Sony UI is rendered from original formats by Canvas. */
+public final class NativeLauncherActivity extends Activity implements NativeLauncherView.Host {
+    public volatile NativeLauncherView originalView;
+    private NativeNavigation nav;
+    private NativeAndroidBridge bridge;
+    public NativeTabs tabs;
+    private List<NativeAndroidBridge.App> allApps=Collections.emptyList(),shownApps=Collections.emptyList();
+    private int appIndex,optionIndex;
+    private String filter="",number="",optionMode="";
+    private String helpText="",helpTitle="";
+    private int helpScroll;
+    private List<String> options;
+    private SharedPreferences prefs;
+    private boolean favouritesOnly;
+    private int captureSoftkey;
+    private final Set<String> favourites=new HashSet<>();
+    private Bundle pendingState;
+    private boolean homeWhileLoading;
+    private final List<KeyEvent> pendingKeys=new ArrayList<>();
+    private static volatile Loaded loaded;
+    private static final java.util.concurrent.ExecutorService RESOURCE_LOADER=java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final class Loaded {
+        final OriginalMenu menu;final NativeArtwork artwork;final NativeChrome chrome;
+        Loaded(Context context)throws IOException{
+            try(InputStream input=context.getAssets().open("sony/fs/tpa/preset/system/menu/menu.ml")){menu=OriginalMenu.parse(input);}
+            artwork=new NativeArtwork(context);chrome=new NativeChrome(context,artwork);
+        }
+    }
+    private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","Android settings","Map left softkey","Map right softkey","Key help"};
+    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options"};
+
+    @Override public void onCreate(Bundle state){
+        super.onCreate(state);prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
+        favourites.addAll(prefs.getStringSet("favourites",Collections.emptySet()));
+        bridge=new NativeAndroidBridge(this);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        immersive();
+        pendingState=state==null?null:new Bundle(state);
+        // Publish a window before decoding original fonts, LNG and all GIF frames.
+        View startup=new View(this);startup.setBackgroundColor(android.graphics.Color.BLACK);setContentView(startup);
+        if(loaded!=null)attachOriginal(loaded);
+        else{
+            Context application=getApplicationContext();Handler main=new Handler(Looper.getMainLooper());
+            RESOURCE_LOADER.execute(()->{
+                try{
+                    Loaded result=loaded;if(result==null){result=new Loaded(application);loaded=result;}
+                    final Loaded ready=result;main.post(()->{if(!isDestroyed()&&!isFinishing())attachOriginal(ready);});
+                }catch(IOException|RuntimeException failure){main.post(()->{if(!isDestroyed()&&!isFinishing())throw new IllegalStateException("Original Sony native launcher resources failed validation",failure);});}
+            });
+        }
+    }
+    private void attachOriginal(Loaded ready){
+        try{
+            Bundle state=pendingState;OriginalMenu original=ready.menu;nav=new NativeNavigation(original);
+            if(state!=null){
+                nav.restoreState(state.getString("navigation",nav.saveState()));
+                appIndex=state.getInt("app-index",0);filter=state.getString("filter","");number=state.getString("number","");
+                favouritesOnly=state.getBoolean("favourites-only",false);
+                helpText=state.getString("help-text","");helpTitle=state.getString("help-title","");helpScroll=state.getInt("help-scroll",0);
+                optionMode=state.getString("options","");optionIndex=state.getInt("option-index",0);
+                if(!optionMode.isEmpty())options=Arrays.asList("apps".equals(optionMode)?APP_OPTIONS:MAIN_OPTIONS);
+            }
+            NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
+            if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
+            if(homeWhileLoading)home();
+            pendingState=null;if(hasWindowFocus())view.start();
+            List<KeyEvent> keys=new ArrayList<>(pendingKeys);pendingKeys.clear();for(KeyEvent key:keys)dispatchKeyEvent(key);
+        }catch(IOException|IllegalArgumentException failure){throw new IllegalStateException("Original Sony native launcher resources failed validation",failure);}
+    }
+    private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
+    @Override protected void onResume(){super.onResume();immersive();if(originalView!=null)originalView.start();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
+    @Override protected void onPause(){if(originalView!=null)originalView.stop();super.onPause();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();}
+    @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(Intent.ACTION_MAIN.equals(intent.getAction()))home();}
+    @Override protected void onSaveInstanceState(Bundle out){
+        if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
+        out.putString("navigation",nav.saveState());out.putInt("app-index",appIndex);out.putString("filter",filter);out.putString("number",number);
+        out.putBoolean("favourites-only",favouritesOnly);out.putString("options",optionMode);out.putInt("option-index",optionIndex);super.onSaveInstanceState(out);
+        out.putString("help-text",helpText);out.putString("help-title",helpTitle);out.putInt("help-scroll",helpScroll);
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);bridge.handleActivityResult(request,result,data);}
+    @Override public NativeNavigation navigation(){return nav;}
+    @Override public List<NativeAndroidBridge.App> apps(){return shownApps;}
+    @Override public int appSelection(){return appIndex;}
+    @Override public String appFilter(){return filter;}
+    @Override public List<String> options(){return options;}
+    @Override public int optionSelection(){return optionIndex;}
+    @Override public String number(){return number;}
+    @Override public String helpText(){return helpText;}
+    @Override public String helpTitle(){return helpTitle;}
+    @Override public int helpScroll(){return helpScroll;}
+    private void redraw(){if(originalView!=null)originalView.invalidate();}
+    public void home(){options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();redraw();}
+    public void openApps(){options=null;optionMode="";number="";helpText="";nav.openApps();filter="";appIndex=0;refreshApps();redraw();}
+    public void refreshApps(){
+        String component=appIndex>=0&&appIndex<shownApps.size()?shownApps.get(appIndex).componentId:null;
+        allApps=bridge.apps();filterApps();
+        if(component!=null)for(int i=0;i<shownApps.size();i++)if(component.equals(shownApps.get(i).componentId))appIndex=i;
+        redraw();
+    }
+    private void filterApps(){
+        List<NativeAndroidBridge.App> result=new ArrayList<>();String query=filter.toLowerCase(Locale.ROOT);
+        for(NativeAndroidBridge.App app:allApps)if((!favouritesOnly||favourites.contains(app.componentId))
+                &&(app.label.toLowerCase(Locale.ROOT).contains(query)||t9(app.label).contains(query)))result.add(app);
+        shownApps=Collections.unmodifiableList(result);appIndex=Math.min(Math.max(0,appIndex),Math.max(0,result.size()-1));
+    }
+    private static String t9(String value){StringBuilder n=new StringBuilder();for(char c:value.toLowerCase(Locale.ROOT).toCharArray()){
+        if(c>='a'&&c<='z')n.append(c<='c'?'2':c<='f'?'3':c<='i'?'4':c<='l'?'5':c<='o'?'6':c<='s'?'7':c<='v'?'8':'9');else if(c>='0'&&c<='9')n.append(c);
+    }return n.toString();}
+    @Override public void left(){
+        if(!helpText.isEmpty()){back();return;}
+        if(!number.isEmpty()){bridge.dial(number);return;}
+        if(options!=null){activate();return;}
+        if(nav.screen()==NativeNavigation.Screen.HOME){bridge.open("Calls","");return;}
+        activate();
+    }
+    @Override public void right(){
+        if(!helpText.isEmpty()){back();return;}
+        if(!number.isEmpty()){clear();return;}
+        if(options!=null){back();return;}
+        if(nav.screen()==NativeNavigation.Screen.HOME){nav.openMain();redraw();}
+        else if(nav.screen()==NativeNavigation.Screen.APPS)showOptions(true);
+        else if(tabs.isTabPage(nav)){
+            OriginalMenu.Entry entry=nav.selectedEntry();
+            if(entry!=null)for(OriginalMenu.Label label:entry.labels())if("helptext".equals(label.type())){
+                try{helpText=label.requireText(originalView.artwork.resources);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
+                catch(IOException ex){toast("The original information text is unavailable");}return;
+            }
+        }else back();
+    }
+    @Override public void activate(){
+        if(!helpText.isEmpty()){back();return;}
+        if(captureSoftkey!=0)return;
+        if(!number.isEmpty()){bridge.dial(number);return;}
+        if(options!=null){activateOption();return;}
+        if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty())shownApps.get(appIndex).launch();return;}
+        NativeNavigation.Action action=nav.activate();
+        tabs.enter(nav);
+        if(action.kind==NativeNavigation.Kind.APPS)openApps();
+        else if(action.kind==NativeNavigation.Kind.HANDOFF||action.kind==NativeNavigation.Kind.UNRESOLVED){
+            if("Applications".equals(action.entryId)||"Games".equals(action.entryId))openApps();
+            else if(action.entryId!=null)bridge.open(action.entryId,action.internalHook);
+        }
+        redraw();
+    }
+    @Override public void back(){
+        if(captureSoftkey!=0){captureSoftkey=0;toast("Key mapping cancelled");}
+        else if(!helpText.isEmpty())helpText="";
+        else if(options!=null){options=null;optionMode="";}
+        else if(!number.isEmpty())number="";
+        else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter="";filterApps();}
+        else if(!tabs.backToParent(nav))nav.back();redraw();
+    }
+    private void clear(){if(!number.isEmpty())number=number.substring(0,number.length()-1);else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter=filter.substring(0,filter.length()-1);filterApps();}else back();redraw();}
+    @Override public void touchEntry(int index){
+        int count=options!=null?options.size():nav.screen()==NativeNavigation.Screen.APPS?shownApps.size():nav.entries().size();
+        if(index<0||index>=count)return;
+        if(options!=null)optionIndex=index;else if(nav.screen()==NativeNavigation.Screen.APPS)appIndex=index;else nav.selectIndex(index);activate();
+    }
+    private void move(int delta){
+        if(!helpText.isEmpty())helpScroll=Math.max(0,helpScroll+delta);
+        else if(options!=null)optionIndex=(optionIndex+delta+options.size())%options.size();
+        else if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty())appIndex=(appIndex+delta+shownApps.size())%shownApps.size();}
+        else nav.move(delta);redraw();
+    }
+    private void showOptions(boolean apps){number="";helpText="";options=Arrays.asList(apps?APP_OPTIONS:MAIN_OPTIONS);optionMode=apps?"apps":"launcher";optionIndex=0;redraw();}
+    private void activateOption(){
+        int selected=optionIndex;boolean appOptions="apps".equals(optionMode);options=null;optionMode="";
+        if(appOptions){
+            NativeAndroidBridge.App app=shownApps.isEmpty()?null:shownApps.get(appIndex);
+            switch(selected){
+                case 0:if(app!=null)app.launch();break;
+                case 1:if(app!=null){if(!favourites.add(app.componentId))favourites.remove(app.componentId);prefs.edit().putStringSet("favourites",new HashSet<>(favourites)).apply();filterApps();}break;
+                case 2:if(app!=null)startAndroid(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.fromParts("package",app.packageName,null)));break;
+                case 3:favouritesOnly=!favouritesOnly;filterApps();toast(favouritesOnly?"Favourite Android apps":"All Android apps");break;
+                case 4:refreshApps();break;
+                case 5:showOptions(false);break;
+            }
+        }else switch(selected){
+            case 0:openApps();break;
+            case 1:startAndroid(new Intent(Settings.ACTION_HOME_SETTINGS));break;
+            case 2:startAndroid(new Intent(Settings.ACTION_SETTINGS));break;
+            case 3:case 4:captureSoftkey=selected-2;toast("Press the physical "+(captureSoftkey==1?"left":"right")+" softkey. Back cancels.");break;
+            case 5:toast("D-pad moves; centre selects; Back returns. Menu opens Android apps/settings. F1/F2 or mapped keys are softkeys. Number keys dial at standby and select main-menu icons. Type to filter Android apps.");break;
+        }
+        redraw();
+    }
+    private void startAndroid(Intent intent){try{startActivity(intent);}catch(ActivityNotFoundException|SecurityException ex){toast("This Android settings screen is unavailable");}}
+    private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
+    private static boolean reserved(int key){return key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_HOME||key==KeyEvent.KEYCODE_POWER||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_CALL||key==KeyEvent.KEYCODE_MENU||key>=KeyEvent.KEYCODE_0&&key<=KeyEvent.KEYCODE_9||key>=KeyEvent.KEYCODE_DPAD_UP&&key<=KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_DEL||key==KeyEvent.KEYCODE_STAR||key==KeyEvent.KEYCODE_POUND;}
+    @Override public boolean dispatchKeyEvent(KeyEvent event){
+        int code=event.getKeyCode();
+        if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
+        if(event.getAction()==KeyEvent.ACTION_UP){
+            if(handled(code,event))return true;return super.dispatchKeyEvent(event);
+        }
+        if(event.getAction()!=KeyEvent.ACTION_DOWN)return super.dispatchKeyEvent(event);
+        if(captureSoftkey!=0){
+            if(code==KeyEvent.KEYCODE_BACK){back();return true;}
+            if(reserved(code)){toast("That key is reserved for navigation/input");return true;}
+            int other=prefs.getInt(captureSoftkey==1?"right-key":"left-key",captureSoftkey==1?KeyEvent.KEYCODE_F2:KeyEvent.KEYCODE_F1);
+            if(code==other){toast("That key is already assigned to the other softkey");return true;}
+            prefs.edit().putInt(captureSoftkey==1?"left-key":"right-key",code).apply();captureSoftkey=0;toast("Physical softkey saved");return true;
+        }
+        if(code==KeyEvent.KEYCODE_BACK){back();return true;}
+        if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}
+        if(code==KeyEvent.KEYCODE_CALL){bridge.dial(number);return true;}
+        if(code==KeyEvent.KEYCODE_MENU){if(event.getRepeatCount()==0)showOptions(nav.screen()==NativeNavigation.Screen.APPS);return true;}
+        if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)){if(event.getRepeatCount()==0)left();return true;}
+        if(code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){if(event.getRepeatCount()==0)right();return true;}
+        if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){clear();return true;}
+        if(code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER){if(event.getRepeatCount()==0)activate();return true;}
+        if(code>=KeyEvent.KEYCODE_DPAD_UP&&code<=KeyEvent.KEYCODE_DPAD_RIGHT){
+            if(nav.screen()==NativeNavigation.Screen.HOME&&options==null&&number.isEmpty()){
+                if(code==KeyEvent.KEYCODE_DPAD_RIGHT)openApps();else if(code==KeyEvent.KEYCODE_DPAD_LEFT)bridge.open("Msg_Inbox","");
+                else if(code==KeyEvent.KEYCODE_DPAD_DOWN)bridge.open("Phonebook","");else showOptions(false);
+            }else{
+                if(options==null&&number.isEmpty()&&helpText.isEmpty()&&(code==KeyEvent.KEYCODE_DPAD_LEFT||code==KeyEvent.KEYCODE_DPAD_RIGHT)
+                        &&tabs.switchTab(nav,code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1)){redraw();return true;}
+                int stride=nav.screen()==NativeNavigation.Screen.MAIN&&options==null?3:1;
+                move(code==KeyEvent.KEYCODE_DPAD_UP?-stride:code==KeyEvent.KEYCODE_DPAD_DOWN?stride:code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1);
+            }return true;
+        }
+        char ch=(char)event.getUnicodeChar();
+        if(code==KeyEvent.KEYCODE_STAR)ch='*';else if(code==KeyEvent.KEYCODE_POUND)ch='#';
+        if(options==null&&nav.screen()==NativeNavigation.Screen.MAIN&&("123456789*0#".indexOf(ch)>=0&&ch!=0)){
+            int index=ch>='1'&&ch<='9'?ch-'1':ch=='*'?9:ch=='0'?10:11;nav.selectIndex(index);if(event.getRepeatCount()==0)activate();redraw();return true;
+        }
+        if(options==null&&nav.screen()==NativeNavigation.Screen.HOME&&("0123456789*#+".indexOf(ch)>=0&&ch!=0)){
+            if(number.length()<128)number+=ch;redraw();return true;
+        }
+        if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&ch>=32&&Character.isLetterOrDigit(ch)){
+            if(filter.length()<80)filter+=ch;appIndex=0;filterApps();redraw();return true;
+        }
+        return super.dispatchKeyEvent(event);
+    }
+    private boolean handled(int code,KeyEvent event){return reserved(code)||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)||code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_NUMPAD_ENTER||nav.screen()==NativeNavigation.Screen.APPS&&event.getUnicodeChar()>=32;}
+    public void touchTab(int index){if(!tabs.isTabPage(nav))return;nav.back();if(index>=0&&index<nav.entries().size())nav.selectIndex(index);tabs.enter(nav);redraw();}
+    @Override public void onBackPressed(){back();}
+}

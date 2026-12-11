@@ -1,14 +1,17 @@
-# Android launcher task graph
+﻿# Native launcher task graph
 
-Acceptance: installable native Android HOME launcher, K770-inspired standby and twelve-icon menu, complete D-pad/centre/back/softkey navigation, installed-app launching, Android phone-service redirects, usable scoped file management and local utilities. No software numeric keypad or phone bezel. Android 8+ baseline; physical Qin device validation remains separate from emulator validation.
+Acceptance follows `../fidelity/README.md`: actual native Android UI using original Sony resources/formats/recovered behavior, physical keys, Android handoffs and installed apps. Original firmware execution and the old invented-art/widget prototype are rejected.
 
-| ID | Dependencies | Owner / files | Validation | Status |
-| --- | --- | --- | --- | --- |
-| A | none | root: Gradle, manifest, LauncherActivity, NavigationModel, CalculatorEngine, scripts | APK build and 2,869 host checks pass | implemented |
-| B | API contract A | service worker: PhoneBridge, AppCatalog, DeviceStatus | integrated build/lint pass; runtime intents unverified | complete |
-| C | API contract A | utility worker: ToolsActivity, FilesActivity, utilities docs | integrated build/lint; root calculator checks pass; providers unverified | complete |
-| D | API contract A | visual worker: RetroTheme, launcher_icon, design docs | retry completed; source/resource compilation pass; visible layout unverified | complete |
-| R | A B D | independent read-only review | three findings addressed by root; device regression cases compiled | complete |
-| E | A B C D R | root: integration, regression verification, README, memory, private release | assemble/lint/signature pass; Android package service boot blocked runtime | preview packaged; handset/runtime qualification remains |
+| Work | Owner/output | Result |
+| --- | --- | --- |
+| Original assets, symbol/language/icon formats | resource/linker/theme workers | complete, independently verified |
+| Original menu/layout/SWF/mono models | format workers | source-preserving native models; runtime limits documented |
+| Main-menu geometry/key contract | desktop worker | recovered enum13 WFX positions and all48 arrows |
+| Original theme/GIF and status | artwork/chrome workers; root integration | all51GIFframes exact; native battery/signal/original fonts |
+| Native menu stack and Android boundary | navigation/bridge workers |38inline menus,12-cell main,57service mappings, apps |
+| Native Canvas/Activity/keys/tabs | root plus tab helper worker | integrated; original resources and Android adapters |
+| Cold launch | root | asynchronous cached resources; proven chrome slots avoid eager whole-language expansion |
+| Device/resource/SAF regression | test workers plus root |1,209native,408resource and56SAF checks; final release notes record latest runs |
+| Private distribution | root | local build/signature and private GitHub Releases; no Actions |
 
-Workers shared the checkout with disjoint ownership and all are settled. The original visual worker failed with a provider 403; the user requested and received a successful restart. Root owns integration and memory. The user subsequently authorized a private GitHub repository and local-build Release uploads, explicitly rejecting GitHub Actions. Only Android source is exported; existing firmware/evidence remains untouched. See validation.md for exact limits.
+All original-source changes remain separate from Android implementation. Full1:1 completion remains open: text raster, translucent compositing, transitions/GIFtiming, original internal actions/editors and dynamic visibility need further recovery and comparisons. A native-resource preview must not be described as fully faithful.

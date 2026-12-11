@@ -1,0 +1,93 @@
+package dev.k770.nativeui;
+
+import android.content.res.AssetManager;
+import org.json.*;
+import java.io.*;
+import java.security.MessageDigest;
+import java.util.*;
+
+/** Native resource resolver backed by actual MAIN tables, compressed LNG and icon records. */
+public final class OriginalResources implements OriginalMenu.OriginalResources {
+    private final AssetManager assets;
+    private final OriginalLanguage language;
+    private final byte[] languageBytes;
+    private final OriginalSymbolTable text,icons;
+    private final JSONObject descriptors;
+    private final Map<String,JSONObject> hashes=new HashMap<>();
+    private final Map<Integer,String> iconProvenance=new HashMap<>();
+    private final Map<Integer,JSONObject> bankHashes=new HashMap<>();
+
+    public OriginalResources(AssetManager assets)throws IOException {
+        this.assets=assets;
+        try{
+            JSONObject manifest=new JSONObject(new String(read("sony/linked/provenance.json",2*1024*1024),java.nio.charset.StandardCharsets.UTF_8));
+            JSONArray files=manifest.getJSONArray("files");
+            for(int i=0;i<files.length();i++){
+                JSONObject record=files.getJSONObject(i);hashes.put(record.getString("path"),record);
+                if(record.has("id"))iconProvenance.put(record.getInt("id"),"MAIN@0x"+Long.toHexString(record.getLong("original_address"))+" SHA256 "+record.getString("sha256"));
+            }
+            descriptors=new JSONObject(new String(verified("symbol-descriptors.json"),java.nio.charset.StandardCharsets.UTF_8));
+            text=new OriginalSymbolTable(verified("text.tbl"),"MAIN original text descriptor0x458f4f94");
+            icons=new OriginalSymbolTable(verified("icons.tbl"),"MAIN original icon descriptor0x458bc36c");
+            languageBytes=read("sony/fs/tpa/preset/system/language/en.lng",1024*1024);
+            if(!sha(languageBytes).equals("f6ad4f76546461c451d80c7e34ed957c8b1328ce2e284ffd29b9e8117056108c"))throw new IOException("Original compressed English bytes changed");
+            language=OriginalLanguage.parse(languageBytes);
+            JSONObject bank=new JSONObject(new String(read("sony/bank/provenance.json",2*1024*1024),java.nio.charset.StandardCharsets.UTF_8));
+            JSONArray records=bank.getJSONArray("records");
+            for(int i=0;i<records.length();i++)bankHashes.put(records.getJSONObject(i).getInt("id"),records.getJSONObject(i));
+        }catch(JSONException ex){throw new IOException("Invalid original-resource provenance pack",ex);}
+    }
+    private byte[] read(String asset,int maximum)throws IOException{
+        try(InputStream input=assets.open(asset)){
+            ByteArrayOutputStream data=new ByteArrayOutputStream();byte[] buffer=new byte[4096];int n;
+            while((n=input.read(buffer))!=-1){if(data.size()+n>maximum)throw new IOException("Original asset exceeds bounds");data.write(buffer,0,n);}return data.toByteArray();
+        }
+    }
+    private static String sha(byte[] data)throws IOException{
+        try{StringBuilder out=new StringBuilder();for(byte b:MessageDigest.getInstance("SHA-256").digest(data))out.append(String.format(java.util.Locale.ROOT,"%02x",b&255));return out.toString();}
+        catch(java.security.NoSuchAlgorithmException ex){throw new IOException(ex);}
+    }
+    private byte[] verified(String name)throws IOException{
+        JSONObject expected=hashes.get(name);if(expected==null)throw new FileNotFoundException("Original packed resource unavailable: "+name);
+        byte[] value=read("sony/linked/"+name,4*1024*1024);
+        try{if(value.length!=expected.getInt("bytes")||!sha(value).equals(expected.getString("sha256")))throw new IOException("Original packed bytes changed: "+name);}
+        catch(JSONException ex){throw new IOException("Invalid source resource hash record",ex);}return value;
+    }
+    private long resolve(String symbol,String group,OriginalSymbolTable table)throws IOException{
+        try{
+            JSONArray collisions=descriptors.getJSONObject(group).getJSONArray("collisions");
+            for(int i=0;i<collisions.length();i++){
+                JSONObject collision=collisions.getJSONObject(i);
+                if(symbol.equals(collision.getString("symbol"))) {
+                    if(collision.getInt("hash")!=OriginalSymbolTable.nameHash(symbol))throw new IOException("Original collision record hash mismatch");
+                    return collision.getLong("id");
+                }
+            }
+        }catch(JSONException ex){throw new IOException("Invalid original collision lookup",ex);}
+        return table.primaryId(symbol);
+    }
+    public int textId(String originalSymbol)throws IOException{return (int)resolve(originalSymbol,"text",text);}
+    public int iconId(String originalSymbol)throws IOException{return (int)resolve(originalSymbol,"icons",icons);}
+    public String text(String originalSymbol)throws IOException{return language.slot(textId(originalSymbol)).text;}
+    public OriginalLanguage language(){return language;}
+    public String textSlot(int originalId)throws IOException{return language.slot(originalId).text;}
+    /** Actual original numeric ID; no substitute image if it is absent. */
+    public byte[] iconOriginalBytes(int originalId)throws IOException{
+        JSONObject expected=bankHashes.get(originalId);
+        if(expected==null)throw new FileNotFoundException("Original icon ID unavailable: "+originalId);
+        byte[] value=read("sony/bank/"+originalId+".icn",4*1024*1024);
+        try{if(value.length!=expected.getInt("bytes")||!sha(value).equals(expected.getString("sha256")))throw new IOException("Original icon bytes changed: "+originalId);}
+        catch(JSONException ex){throw new IOException(ex);}return value;
+    }
+    public OriginalIcon icon(int originalId)throws IOException{return OriginalIcon.decode(iconOriginalBytes(originalId));}
+    public OriginalIcon icon(String originalSymbol)throws IOException{return OriginalIcon.decode(verified("icons/"+iconId(originalSymbol)+".icn"));}
+    @Override public OriginalMenu.ResourceData findText(String textId)throws IOException{
+        int id=textId(textId);OriginalLanguage.Slot slot=language.slot(id);
+        return new OriginalMenu.ResourceData(languageBytes,"/tpa/preset/system/language/en.lng resource "+id+" bits "+slot.bitStart+".."+slot.bitEnd,slot.text);
+    }
+    @Override public OriginalMenu.ResourceData findIcon(String source,String identifier,String position)throws IOException{
+        if(!"internal".equals(source))throw new IOException("Original external icon resolution requires its recovered path: "+source);
+        int id=iconId(identifier);byte[] record=verified("icons/"+id+".icn");
+        return new OriginalMenu.ResourceData(record,iconProvenance.get(id)+" symbol "+identifier+" pos="+position,null);
+    }
+}

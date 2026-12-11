@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test APK only. The control call grants temporary access to private fixture data. -->
+        <provider
+            android:name="dev.k770.launcher.FixtureDocumentsProvider"
+            android:authorities="dev.k770.launcher.test.documents"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <!-- Allows initial authority acquisition before the fixture can issue a tree grant.
+                 The target already requests this normal permission. Document paths remain protected;
+                 the control call independently checks the caller UID/package. -->
+            <path-permission
+                android:path="/fixture-control"
+                android:readPermission="android.permission.ACCESS_NETWORK_STATE" />
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+    </application>
+    <!-- AGP applies testInstrumentationRunner to the first instrumentation element. -->
+    <instrumentation
+        android:name="dev.k770.launcher.LauncherSmokeTest"
+        android:targetPackage="dev.k770.launcher" />
+    <!-- Separate selectable runner; the existing default remains intact. -->
+    <instrumentation
+        android:name="dev.k770.launcher.FilesProviderSmokeTest"
+        android:targetPackage="dev.k770.launcher"
+        android:label="K770 disposable SAF regression" />
+</manifest>
