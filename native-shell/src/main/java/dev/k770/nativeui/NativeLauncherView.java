@@ -112,7 +112,7 @@ public final class NativeLauncherView extends View {
             else if(!host.helpText().isEmpty())drawHelp();
             else if(!host.number().isEmpty())drawNumber();
             else switch(nav.screen()){
-                case HOME:drawHome(now);break;
+                case HOME:drawHome(lcd,now);break;
                 case MAIN:drawMain();break;
                 case LIST:drawOriginalList();break;
                 case APPS:drawApps();break;
@@ -131,7 +131,7 @@ public final class NativeLauncherView extends View {
             centered("See Android app info",160,18,Color.WHITE);
         }
     }
-    private void drawHome(long now)throws IOException{
+    void drawHome(Canvas lcd,long now)throws IOException{
         String operator;
         if(Settings.Global.getInt(getContext().getContentResolver(),Settings.Global.AIRPLANE_MODE_ON,0)!=0)operator=original("Flight mode");
         else{
@@ -169,7 +169,7 @@ public final class NativeLauncherView extends View {
         artwork.overlay(canvas,"Softkey_image",0,290);
         chrome.drawSoftkeys(canvas,"Select",null,"Shortcut");
     }
-    private void drawDesktop(Canvas canvas,NativeNavigation nav,boolean flash)throws IOException{
+    void drawDesktop(Canvas canvas,NativeNavigation nav,boolean flash)throws IOException{
         if(!flash||nav.selectedIndex()!=3){
             font(22,artwork.color("Desktop_title_text"),Paint.Align.CENTER);
             canvas.drawText(entryName(nav.selectedEntry()),120,52,text);

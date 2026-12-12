@@ -72,6 +72,20 @@ interpretation was unsupported and must not be used as evidence. The opt-in
 now been observed in the recorded English T9-Off state. The implementation's
 900ms cycle window is not qualified against original timing. Literal
 physical-keyboard # remains a literal character.
+The transient short-# strip follows the character just edited, without a
+second tap counter. In settings-finish-ui-reference-05, sms-case-one and
+sms-case-three show a 46x24 strip at (184,32). Its black frame matches
+`Input_popup_frame`. The two main colors (8,0,8) and (255,255,255) match
+the default THM's `Background` and `Text` after RGB565 conversion. The grey
+`Input_popup` and `Input_popup_highlight` do not match these samples.
+The selected space occupies x=[190,199), LF x=[196,213), y=[33,55).
+The paragraph selection bounds are inferred. In Sans-Serif_Europe_Reg.ttf
+the cmap entries for LF and U+2029 reference composite glyphs 716 and 719,
+each with one unshifted component (692 and 136). Drawing the components
+via U+21B2 and U+00B6 avoids control handling and leaves the body untouched.
+These are font mappings, without proof of firmware draw calls, exact Android
+rasterization or behavior under alternate themes. The preview expires with
+the native 900ms cycle window, another key or pause and is never saved.
 T9 prediction and the original
 long-# writing-language menu are not implemented. One recipient and
 1–4000 UTF-16 code units are supported; pause/wait, group, URI and alphanumeric
@@ -113,9 +127,14 @@ and Paste use a private buffer for this Messages controller only. Mark sets
 the anchor, arrows move the other end, Copy takes the exact range and Back
 cancels. Paste inserts at the cursor and journals the body. Android clipboard
 access is never requested. Recreation discards the buffer and selection.
-The shared renderer uses display-only brackets for the range, a blank Select
-softkey for disabled actions, a single More panel and an acknowledged Copied
-notice. These differ from the original highlight, nested panel and toast.
+The renderer clips the original line to the marked range on each visible
+row, preserving wrapping, case artwork and source offsets. Frame 589 shows
+the final four letters over a band at [77,119) x [68,100). Its dominant
+RGB565 colors (24,0,24) and (238,234,238) match `Input_text` for the
+background and `Input_marked_text` for the letters. The 32px pitch is
+applied across wrapped rows. A separator alone has no visible text advance.
+Blank disabled softkeys, a single More panel and an acknowledged Copied
+notice still differ from the original disabled ink, nested panel and toast.
 Add item follows frame 682. Templates inserts My signature or a saved text
 template at the caret only on explicit selection. Unsupported EMS items
 show a notice. Info explains the supported keys. Short * cycles Aa, A and a
@@ -399,7 +418,10 @@ native navigation, explicit setting saves, draft isolation, unsaved editor
 restore without side effects, actual saved voicemail → Dial arguments, and
 cancellation of stale voicemail navigation. MessageCopyTest covers empty
 Back, explicit reset, lookup isolation, private copy/paste, mark cancellation,
-draft preservation and recreation. These stubs are confined to
+forward and reverse source offsets, a supplementary character and both line
+separators, draft preservation, recreation and short-# preview state. The
+controller spy checks arguments only. It cannot verify Canvas pixels or the
+delayed callback timing. These stubs are confined to
 `fidelity/messages-native/host-stubs`, outside the Android source sets.
 The runner also validates original IDs, duplicate declarations and labels against
 menu.ml and the linked source text, the pre-goAsync result capture, and the
@@ -435,3 +457,8 @@ Gradle, lint, device/emulator execution, role enrollment, provider permissions,
 inbound injection and end-to-end send/delivery are owned by the root integration
 task and are not claimed passed by this document. No real-number send test was
 performed.
+
+
+## API 36 editor comparison in v0.11.0
+
+ShellImprovementsDeviceTest renders the isolated message body after 2 and #, then exercises Mark & copy on the text A space a. Back returns to the editor with the text unchanged. The candidate strip at [184,32,230,56) matched 977 of 1,104 pixels in the original sms-case-one capture. The line break and paragraph glyphs still differ. The marked span uses actual theme colors without inserting delimiters into the message.

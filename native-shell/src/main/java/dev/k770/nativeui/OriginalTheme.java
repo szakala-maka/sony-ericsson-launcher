@@ -3,6 +3,10 @@ package dev.k770.nativeui;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.zip.CRC32;
+import java.util.zip.CheckedInputStream;
+import java.util.zip.Inflater;
+import java.util.zip.InflaterInputStream;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.*;
 import org.xml.sax.InputSource;
@@ -71,7 +75,71 @@ public final class OriginalTheme {
     }
     /** Accept repacked themes and the pinned factory Aperture XML correction. */
     public static OriginalTheme forDisplay(InputStream input)throws IOException {
-        return parse(input,true);
+        PushbackInputStream source=new PushbackInputStream(input,2);
+        byte[] magic=new byte[2];
+        fully(source,magic);
+        source.unread(magic);
+        if((magic[0]&255)!=0x1f||(magic[1]&255)!=0x8b)return parse(source,true);
+        // Bound the compressed input separately from the expanded TAR budget in parse().
+        // The caller still owns input, including when decompression fails.
+        InputStream bounded=new FilterInputStream(source){
+            private int remaining=LIMIT;
+            @Override public int read()throws IOException {
+                int b=super.read();
+                if(b!=-1&&--remaining<0)throw new IOException("Compressed THM exceeds bounds");
+                return b;
+            }
+            @Override public int read(byte[] b,int off,int len)throws IOException {
+                int n=super.read(b,off,Math.min(len,remaining+1));
+                if(n>0&&(remaining-=n)<0)throw new IOException("Compressed THM exceeds bounds");
+                return n;
+            }
+        };
+        return gzipTheme(new PushbackInputStream(bounded,8192));
+    }
+
+    // Exactly one RFC 1952 member. GZIPInputStream can silently consume trailing
+    // garbage or concatenate streams, depending on how much it read ahead.
+    private static OriginalTheme gzipTheme(PushbackInputStream input)throws IOException {
+        CRC32 crc=new CRC32();
+        DataInputStream header=new DataInputStream(new CheckedInputStream(input,crc));
+        if(header.readUnsignedShort()!=0x1f8b||header.readUnsignedByte()!=8)
+            throw new IOException("Unsupported gzip method");
+        int flags=header.readUnsignedByte();
+        if((flags&0xe0)!=0)throw new IOException("Reserved gzip flags");
+        header.readFully(new byte[6]); // timestamp, extra flags, OS
+        if((flags&4)!=0){
+            int length=header.readUnsignedByte()|(header.readUnsignedByte()<<8);
+            header.readFully(new byte[length]);
+        }
+        for(int flag:new int[]{8,16})if((flags&flag)!=0){
+            while(header.readUnsignedByte()!=0){ /* ignore original name and comment */ }
+        }
+        if((flags&2)!=0){
+            int expected=(int)crc.getValue()&65535;
+            if((header.readUnsignedByte()|(header.readUnsignedByte()<<8))!=expected)
+                throw new IOException("Bad gzip header checksum");
+        }
+        crc.reset();
+        Inflater inflater=new Inflater(true);
+        try{
+            class Payload extends InflaterInputStream {
+                Payload(){super(input,inflater,8192);}
+                void restoreTrailer()throws IOException {
+                    if(!inf.finished())throw new IOException("Incomplete compressed THM");
+                    int remaining=inf.getRemaining();
+                    input.unread(buf,len-remaining,remaining);
+                }
+            }
+            Payload payload=new Payload();
+            OriginalTheme theme=parse(new CheckedInputStream(payload,crc),true);
+            payload.restoreTrailer();
+            DataInputStream trailer=new DataInputStream(input);
+            if(Integer.reverseBytes(trailer.readInt())!=(int)crc.getValue()
+                    ||Integer.reverseBytes(trailer.readInt())!=inflater.getBytesWritten()
+                    ||trailer.read()!=-1)throw new IOException("Invalid gzip trailer");
+            return theme;
+        }finally{inflater.end();}
     }
     private static String path(String name,boolean display,boolean directory)throws IOException {
         if(name.isEmpty()||name.startsWith("/")||name.indexOf('\\')>=0||name.indexOf(':')>=0)
@@ -140,6 +208,48 @@ public final class OriginalTheme {
         return path;
     }
 
+    private static String gnuPath(byte[] data)throws IOException {
+        int length=data.length-1;
+        if(length<1||data[length]!=0)throw new IOException("Missing GNU long name or terminator");
+        for(int i=0;i<length;i++)if(data[i]==0)throw new IOException("Embedded NUL in GNU long name");
+        return text(data,0,length);
+    }
+
+    private static String headerName(byte[] header,boolean display,boolean directory,String pendingPath)throws IOException {
+        // Old GNU headers store timestamps at the USTAR prefix offset.
+        boolean gnu=display&&"ustar  \0".equals(new String(header,257,8,StandardCharsets.US_ASCII));
+        String prefix=gnu?"":text(header,345,155);
+        String effective=null;
+        if(pendingPath!=null&&!pendingPath.isEmpty()){
+            effective=path(pendingPath,true,directory);
+            // A 100-byte placeholder may end inside a UTF-8 character or at a slash.
+            // Accept that only when it is the literal prefix of the validated path.
+            byte[] encoded=pendingPath.getBytes(StandardCharsets.UTF_8);
+            if(prefix.isEmpty()&&encoded.length>100&&Arrays.equals(Arrays.copyOf(encoded,100),Arrays.copyOf(header,100)))
+                return effective;
+        }
+        String name=text(header,0,100);
+        String literal=path(prefix.isEmpty()?name:prefix+"/"+name,display,directory);
+        return effective==null?literal:effective;
+    }
+
+    private static void normalizeAttribute(Map<String,String> attrs,String canonical)throws IOException {
+        String match=null;
+        for(String key:attrs.keySet()){
+            if(!key.equalsIgnoreCase(canonical))continue;
+            if(match!=null)throw new IOException("Ambiguous theme attribute: "+canonical);
+            match=key;
+        }
+        if(match!=null&&!match.equals(canonical))attrs.put(canonical,attrs.remove(match));
+    }
+
+    private static Map<String,String> attributes(Element element){
+        NamedNodeMap nodes=element.getAttributes();
+        Map<String,String> result=new LinkedHashMap<>();
+        for(int i=0;i<nodes.getLength();i++)result.put(nodes.item(i).getNodeName(),nodes.item(i).getNodeValue());
+        return result;
+    }
+
     private static OriginalTheme parse(InputStream input,boolean display)throws IOException {
         Map<String,byte[]> members=new LinkedHashMap<>();int total=0;
         String pendingPath=null;
@@ -150,30 +260,27 @@ public final class OriginalTheme {
             long expected=octal(header,148,8),actual=0;
             for(int i=0;i<512;i++)actual+=(i>=148&&i<156)?32:(header[i]&255);
             if(expected!=actual)throw new IOException("Original THM TAR checksum mismatch");
-            String name=text(header,0,100),prefix=text(header,345,155);
-            if(!prefix.isEmpty())name=prefix+"/"+name;
             int type=header[156]&255;int size=(int)octal(header,124,12);
             boolean directory=display&&type=='5'&&size==0;
-            name=path(name,display,directory);
             boolean pax=display&&type=='x'&&size>0&&size<=4096;
-            if(pendingPath!=null){
-                if(pax)throw new IOException("Chained PAX headers");
-                if(!pendingPath.isEmpty())name=path(pendingPath,true,directory);
-                pendingPath=null;
-            }
+            boolean longName=display&&type=='L'&&size>0&&size<=257;
+            boolean metadata=pax||longName;
+            if(metadata&&pendingPath!=null)throw new IOException("Chained TAR metadata");
+            String name=headerName(header,display,directory,pendingPath);
+            pendingPath=null;
             if(directory)continue;
-            if(!pax&&members.size()>=512)throw new IOException("Too many theme members");
-            if(!pax&&type!=0&&type!='0')throw new IOException("Unsupported nonregular original THM member");
+            if(!metadata&&members.size()>=512)throw new IOException("Too many theme members");
+            if(!metadata&&type!=0&&type!='0')throw new IOException("Unsupported nonregular original THM member");
             if(size>LIMIT-total)throw new IOException("Original THM member exceeds bounded archive");
             byte[] data=new byte[size];fully(input,data);total+=size;
             int padding=(512-size%512)%512;byte[] pad=new byte[padding];fully(input,pad);total+=padding;
-            if(pax){
-                pendingPath=paxPath(data);
+            if(metadata){
+                pendingPath=pax?paxPath(data):gnuPath(data);
                 continue;
             }
             if(members.put(name,data)!=null)throw new IOException("Duplicate original THM member: "+name);
         }
-        if(pendingPath!=null)throw new IOException("Orphan PAX header");
+        if(pendingPath!=null)throw new IOException("Orphan TAR metadata");
         byte[] tail=new byte[512];int count;
         while((count=input.read(tail))!=-1){total+=count;if(total>LIMIT)throw new IOException("Original THM trailer exceeds bounds");for(int i=0;i<count;i++)if(tail[i]!=0)throw new IOException("Nonzero original THM trailer");}
         String descriptor=display?displayDescriptor(members.keySet()):"Theme.xml";
@@ -209,8 +316,17 @@ public final class OriginalTheme {
             Map<String,List<Map<String,String>>> properties=new LinkedHashMap<>();
             NodeList children=root.getChildNodes();
             for(int i=0;i<children.getLength();i++)if(children.item(i) instanceof Element){
-                Element e=(Element)children.item(i);Map<String,String> attributes=new LinkedHashMap<>();
-                NamedNodeMap attrs=e.getAttributes();for(int j=0;j<attrs.getLength();j++)attributes.put(attrs.item(j).getNodeName(),attrs.item(j).getNodeValue());
+                Element e=(Element)children.item(i);
+                Map<String,String> attributes=attributes(e);
+                if(display){
+                    normalizeAttribute(attributes,"Source");
+                    normalizeAttribute(attributes,"Color");
+                    String color=attributes.get("Color");
+                    if(color!=null){
+                        color=color.trim();
+                        attributes.put("Color",color.matches("[0-9a-fA-F]{6}")?"#"+color:color);
+                    }
+                }
                 // Desktop_style names are external firmware bindings, never image aliases.
                 String source=attributes.get("Source");
                 if(display&&e.getTagName().endsWith("_image")&&source!=null&&!source.isEmpty())
@@ -218,7 +334,13 @@ public final class OriginalTheme {
                 properties.computeIfAbsent(e.getTagName(),key->new ArrayList<>()).add(Collections.unmodifiableMap(attributes));
             }
             for(Map.Entry<String,List<Map<String,String>>> entry:properties.entrySet())entry.setValue(Collections.unmodifiableList(entry.getValue()));
-            return new OriginalTheme(members,root.getAttribute("version"),properties);
+            String version=root.getAttribute("version");
+            if(display){
+                Map<String,String> attrs=attributes(root);
+                normalizeAttribute(attrs,"version");
+                if(attrs.containsKey("version"))version=attrs.get("version");
+            }
+            return new OriginalTheme(members,version,properties);
         } catch(IOException ex){throw ex;}catch(Exception ex){throw new IOException("Original theme XML requires format recovery; no silent repair applied",ex);}
     }
     private static void feature(DocumentBuilderFactory factory,String name,boolean value){

@@ -114,6 +114,11 @@ public final class NativeTabs {
 
     /** Caller draws Background_image and status first; no navigation side effects. */
     public void draw(Canvas canvas, NativeNavigation navigation) throws IOException {
+        String detail=summary==null||navigation.selectedEntry()==null?"":summary.apply(navigation.selectedEntry().id());
+        draw(canvas,navigation,detail);
+    }
+
+    void draw(Canvas canvas, NativeNavigation navigation, String detail) throws IOException {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
         Page page = page(navigation);
         if (page == null) throw new IllegalArgumentException("Immediate original TabMenu page required");
@@ -130,7 +135,7 @@ public final class NativeTabs {
                 canvas.translate(0, 32);
                 chrome.drawTabTitle(canvas, name(page.tab));
             } finally { canvas.restoreToCount(title); }
-            drawBody(canvas, navigation);
+            drawBody(canvas, navigation, detail);
         } finally { canvas.restoreToCount(saved); }
         // The physical Back key owns navigation. The observed right softkey is Info.
         chrome.drawSoftkeys(canvas, chrome.text("Select"), null,
@@ -151,10 +156,9 @@ public final class NativeTabs {
         canvas.drawBitmap(icon, x + (background.getWidth() - icon.getWidth()) / 2, y + 2, pixels);
     }
 
-    private void drawBody(Canvas canvas, NativeNavigation navigation) throws IOException {
+    private void drawBody(Canvas canvas, NativeNavigation navigation, String detail) throws IOException {
         List<OriginalMenu.Entry> entries = navigation.entries();
         int selected = navigation.selectedIndex();
-        String detail=summary==null||navigation.selectedEntry()==null?"":summary.apply(navigation.selectedEntry().id());
         int rows=detail.isEmpty()?VISIBLE_ROWS:VISIBLE_ROWS-1;
         int first = Math.max(0, selected - rows + 1);
         int saved = canvas.save();
@@ -186,7 +190,7 @@ public final class NativeTabs {
                 } finally { canvas.restoreToCount(label); }
             }
         } finally { canvas.restoreToCount(saved); }
-        if (entries.size() > VISIBLE_ROWS) drawScrollbar(canvas, first, entries.size());
+        if (entries.size() > rows) drawScrollbar(canvas, first, entries.size(), rows);
     }
 
     int indexAt(NativeNavigation nav,int y){
@@ -197,14 +201,27 @@ public final class NativeTabs {
         return pair&&index>selected?index-1:index;
     }
 
-    private void drawScrollbar(Canvas canvas, int first, int count) throws IOException {
-        scroll.setColor(artwork.color("Scrollbar_background"));
-        canvas.drawRect(234, 59, 239, NativeChrome.SOFTKEY_TOP, scroll);
+    private void drawScrollbar(Canvas canvas, int first, int count, int rows) throws IOException {
+        // Original Display 011 and 021 have a transparent track. The expanded
+        // setting uses another line, but the body can scroll by whole entries.
         int track = NativeChrome.SOFTKEY_TOP - BODY_TOP;
-        int height = Math.max(6, track * VISIBLE_ROWS / count);
-        int y = BODY_TOP + (track - height) * first / (count - VISIBLE_ROWS);
-        scroll.setColor(artwork.color("Scrollbar_slider"));
-        canvas.drawRect(233, y, 239, y + height, scroll);
+        // The 159-pixel thumb is measured on the two-row Display page.
+        // Use proportional sizing on the other tab pages.
+        int height = rows==5 && count==7 ? 159 : Math.max(6,track*rows/count);
+        int y = BODY_TOP + (track - height) * first / (count - rows);
+        int color=artwork.color("Scrollbar_slider");
+        scroll.setColor(bevel(color,0.70f));
+        canvas.drawRect(232, y, 239, y+height, scroll);
+        scroll.setColor(bevel(color,1.11f));
+        canvas.drawRect(232, y, 238, y+height-1, scroll);
+        scroll.setColor(color);
+        canvas.drawRect(233, y+1, 238, y+height-1, scroll);
+    }
+
+    private static int bevel(int rgb, float scale) {
+        return android.graphics.Color.rgb(Math.min(255,Math.round(android.graphics.Color.red(rgb)*scale)),
+                Math.min(255,Math.round(android.graphics.Color.green(rgb)*scale)),
+                Math.min(255,Math.round(android.graphics.Color.blue(rgb)*scale)));
     }
 
     private Bitmap icon(OriginalMenu.Entry entry, String position) throws IOException {

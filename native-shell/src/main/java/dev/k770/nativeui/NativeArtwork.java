@@ -23,6 +23,15 @@ public final class NativeArtwork {
     private dev.k770.nativeui.display.ThemeSkin skin;
     private int revision;
     public void install(dev.k770.nativeui.display.ThemeSkin prepared){skin=prepared;revision++;}
+    // UI thread only. Preview has its own SonyUi bitmap cache. Never invalidate the
+    // installed theme or publish the candidate to settings or the wallpaper service.
+    void preview(dev.k770.nativeui.display.ThemeSkin candidate, Canvas canvas,
+                 SonyUi.Backdrop renderer) throws IOException {
+        dev.k770.nativeui.display.ThemeSkin installed=skin;
+        int saved=canvas.save();
+        try { skin=candidate; renderer.draw(canvas); }
+        finally { skin=installed; canvas.restoreToCount(saved); }
+    }
     public int revision(){return revision;}
     public dev.k770.nativeui.display.ThemeSkin skin(){return skin;}
     public Bitmap optional(String key){return skin==null?null:skin.image(key);}

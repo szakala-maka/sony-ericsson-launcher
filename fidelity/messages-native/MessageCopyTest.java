@@ -38,8 +38,10 @@ public final class MessageCopyTest {
         app.open("Msg_WriteNew",input);copyMenu(app);app.draw(null);
         check(ui.rows.equals(Arrays.asList("Copy all","Mark & copy","Paste")),"583 choices");
         press(app,DOWN,SELECT);app.draw(null);check("Mark".equals(ui.left),"585 mark");
-        press(app,LSK,LEFT,LEFT,LEFT,LEFT);app.draw(null);
-        check("Test2 [test]".equals(ui.editor)&&"Copy".equals(ui.left),"589 marked range");
+        press(app,LSK);app.draw(null);
+        check(ui.anchor==10&&ui.cursor==10&&ui.left.isEmpty(),"collapsed mark disables Copy");
+        press(app,LEFT,LEFT,LEFT,LEFT);app.draw(null);
+        check("Test2 test".equals(ui.editor)&&ui.anchor==10&&ui.cursor==6&&"Copy".equals(ui.left),"589 reverse selection over original text");
         press(app,LSK);app.draw(null);check("Copied".equals(ui.body),"591 copied");
         press(app,LSK);copyMenu(app);press(app,UP,SELECT);app.draw(null);
         String result="Test2 testtest";check(result.equals(ui.editor)&&result.equals(file.disk.get("draft.body")),"597 paste");
@@ -52,6 +54,18 @@ public final class MessageCopyTest {
         copyMenu(app);press(app,UP,SELECT);app.draw(null);check(ui.left.isEmpty(),"clipboard not persisted");
         app.open(route,null);press(app,RSK,RSK,UP,SELECT);
         check(settings.voicemail().isEmpty(),"explicit SIM/default remains reachable");
+        String multiline="a\ud83d\ude00\nb\u2029c";
+        input.putString("body",multiline);app.open("Msg_WriteNew",input);copyMenu(app);
+        press(app,DOWN,SELECT,LEFT,LEFT,LEFT,LEFT,LEFT,LSK,RIGHT,RIGHT,RIGHT,RIGHT);app.draw(null);
+        check(ui.anchor==1&&ui.cursor==6&&multiline.equals(ui.editor),"forward range spans surrogate pair and separators");
+        press(app,LSK,LSK);copyMenu(app);press(app,UP,SELECT);app.draw(null);
+        check(ui.anchor==-1&&(multiline.substring(0,6)+multiline.substring(1)).equals(ui.editor),"literal range pasted before last letter");
+        for(char symbol:new char[]{' ','\n','\u2029',' '}){
+            app.key(18,'#',0);app.draw(null);
+            check(ui.separator==symbol&&ui.editor.charAt(ui.cursor-1)==symbol,"hash preview follows actual edit");
+        }
+        press(app,LEFT);app.draw(null);check(ui.separator==0,"movement dismisses preview");
+        app.key(0,'#',0);app.draw(null);check(ui.separator==0,"literal # has no preview");
         check(MessageRepository.sends==0&&ui.opened.isEmpty(),"no dial or send");
         System.out.println("PASS voicemail cancellation, contact lookup, private copy, SMS range and draft lifecycle");
     }

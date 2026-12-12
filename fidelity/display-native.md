@@ -2,6 +2,16 @@
 
 The seven named Display entries are handled by SonyDisplayApp, SonyIdleApp and SonySettingsApp. Original menu order and tab focus remain in NativeNavigation. The second row shows the focused setting where available. Hardware Back is independent from RSK.
 
+## Preview and settings artwork in v0.11.0
+
+Left and Right cycle through six samples. Press 0 to hide controls. In full screen the softkeys, Centre and Back restore controls. The normal preview still requires Set to commit, and Back cancels. Restoring a saved activity returns to the list. The samples share the launcher's standby, menu, tab and SMS renderers. They use independent navigation and a temporary editor containing "Sony Ericsson". The editor has no address, message store or send operation. Drawing restores the installed artwork in a finally block and uses a separate popup cache. This six-screen browser is a launcher feature.
+
+Original Display captures 011 and 021 show a seven-pixel scrollbar thumb at x232 and y97 through 255. Its track leaves the underlying artwork visible. Other list lengths use proportional sizing. The thumb follows Scrollbar_slider, which produces a lighter result for Clarity than the retained frame after switching themes. Tab headings now read Tab_text independently of Title_text. Themes uses the small title backing when present.
+
+Brightness follows original settings/third 030. The bars begin at x26 with pitch 38, use Volume_staples inside the measured one-pixel borders, and rise by 19 pixels each. The dimmed opacity below maximum brightness is inferred. The API 36 test changes the draft and backs out without writing Android brightness.
+
+API 36 DisplayDeviceTest passed 593 checks, including a gzip repack of Clarity that was applied through an isolated wallpaper callback and reloaded. In the 240 by 320 LCD export, the five maximum-brightness bar rectangles at x26 + 38i, y247 - 19i, width 36 and bottom 266 matched all 10,260 pixels of frame 030. The panel from y64 through 170 matched 25,458 of 25,680. The scrollbar rectangle [232,97,239,256) matched 1,113 of 1,113 pixels for VanillaGlow against frame 011 and 0 of 1,113 for Clarity against frame 021. The Clarity slider is white in the descriptor and grey in this original frame. These counts apply to the stated regions only.
+
 ## Feedback and clock in v0.10.0
 
 The launcher uses Softkey_text_left_pressed and Softkey_text_right_pressed while a mapped physical softkey is down. Clarity and Grid line also provide original pressed strips. A canceled Menu release clears the visual without activating an action. Pause and loss of focus clear the state too. The four bundled themes were exercised with Menu down and canceled release on API 36. Physical handset button latency remains unmeasured.

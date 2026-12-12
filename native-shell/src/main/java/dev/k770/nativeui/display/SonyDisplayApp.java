@@ -24,6 +24,9 @@ public final class SonyDisplayApp implements SonyApp {
     private Page page,base;
     private boolean closed;
     private int row,request,generation,preview;
+    private ThemePreview samples;
+    private boolean fullPreview;
+    private static final ThemePreview.Screen[] SCREENS=ThemePreview.Screen.values();
     private boolean includeLock,fromFiles,adjusting;
     private int previousFrame;
     private boolean canFrame(){
@@ -59,7 +62,7 @@ public final class SonyDisplayApp implements SonyApp {
     @Override public boolean open(String id,Bundle args){
         boolean theme="Display_SetTheme_Id".equals(id)||"DisplayImportTheme".equals(id);
         if(!theme&&!"Settings_Background_Id".equals(id)&&!"DisplayImportWallpaper".equals(id))return false;
-        generation++;request=0;choice=null;fromFiles=args!=null&&args.getBoolean("fromFiles");
+        generation++;request=0;choice=null;samples=null;fromFiles=args!=null&&args.getBoolean("fromFiles");
         show(theme?Page.THEMES:Page.WALLPAPER);
         if(id.startsWith("DisplayImport")){
             String uri=args==null?null:args.getString("uri");
@@ -74,7 +77,7 @@ public final class SonyDisplayApp implements SonyApp {
     }
     private void show(Page target){
         thumbPage=-1;thumbRequest++;
-        page=base=target;row=0;choice=null;keys=Collections.emptyList();
+        page=base=target;row=0;choice=null;samples=null;keys=Collections.emptyList();
         if(target==Page.THEMES||target==Page.PICTURES){
             boolean theme=target==Page.THEMES;
             keys=store.library(theme);
@@ -85,7 +88,7 @@ public final class SonyDisplayApp implements SonyApp {
     private String heading(){
         return base==Page.THEMES?"Themes":base==Page.PICTURES?"Pictures":"Wallpaper";
     }
-    private void message(String text){choice=null;notice=text;page=Page.NOTICE;ui.invalidate();}
+    private void message(String text){choice=null;samples=null;notice=text;page=Page.NOTICE;ui.invalidate();}
     private static String label(String s,boolean theme){
         if(s==null||s.trim().isEmpty())return theme?"Imported theme":"Picture";
         s=s.replaceAll("[\\p{Cc}\\p{Cf}]"," ").trim();
@@ -107,7 +110,10 @@ public final class SonyDisplayApp implements SonyApp {
                 main.post(()->{
                     if(closed||token!=generation)return;
                     name=ThemeStore.FROM.equals(key)?"From theme":ThemeStore.NONE.equals(key)?"None":title;
-                    choice=candidate;adjusting=false;includeLock=true;started=SystemClock.uptimeMillis();preview=0;page=Page.PREVIEW;ui.invalidate();
+                    choice=candidate;adjusting=false;fullPreview=false;
+                    samples=base==Page.THEMES&&ui.activity instanceof NativeLauncherActivity
+                            ?new ThemePreview((NativeLauncherActivity)ui.activity):null;
+                    includeLock=true;started=SystemClock.uptimeMillis();preview=0;page=Page.PREVIEW;ui.invalidate();
                 });
             }catch(IOException|RuntimeException e){
                 main.post(()->{if(!closed&&token==generation)message("Cannot open file. "+e.getMessage());});
@@ -160,7 +166,7 @@ public final class SonyDisplayApp implements SonyApp {
     }
     private void cancel(){
         if(page==Page.APPLYING)return;
-        generation++;choice=null;
+        generation++;choice=null;samples=null;
         if(fromFiles){ui.open("FileManager",new Bundle());return;}
         if(page!=base)page=base;
         else if(page==Page.PICTURES||page==Page.APPLICATION)show(Page.WALLPAPER);
@@ -168,6 +174,18 @@ public final class SonyDisplayApp implements SonyApp {
         ui.invalidate();
     }
     @Override public boolean key(int key,int unicode,int repeat){
+        if(page==Page.PREVIEW&&samples!=null){
+            if(key==LEFT||key==RIGHT){
+                preview=(preview+(key==RIGHT?1:SCREENS.length-1))%SCREENS.length;
+                ui.invalidate();return true;
+            }
+            // In an unobstructed sample, even the apparent Send/Save softkeys
+            // only return to the controls. Applying needs a separate fresh press.
+            if(fullPreview||unicode=='0'){
+                if(repeat==0){fullPreview=!fullPreview;ui.invalidate();}
+                return true;
+            }
+        }
         if(page==Page.PREVIEW&&canFrame()){
             WallpaperArt art=choice.skin.wallpaper;
             if(adjusting){
@@ -189,8 +207,6 @@ public final class SonyDisplayApp implements SonyApp {
         if(page==Page.LOADING||page==Page.APPLYING)return true;
         if(page==Page.PREVIEW&&choice.sync&&(key==UP||key==DOWN)&&repeat==0){
             includeLock=!includeLock;
-        }else if(page==Page.PREVIEW&&(key==LEFT||key==RIGHT)&&base==Page.THEMES){
-            preview=(preview+(key==RIGHT?1:2))%3;
         }else if(page==Page.PICTURES&&(key==UP||key==DOWN||key==LEFT||key==RIGHT)){
             int count=keys.size()+1;
             if(key==RIGHT||key==LEFT)row=(row+(key==RIGHT?1:count-1))%count;
@@ -230,49 +246,30 @@ public final class SonyDisplayApp implements SonyApp {
     private void preview(Canvas c)throws IOException{
         ThemeSkin skin=choice.skin;
         long elapsed=SystemClock.uptimeMillis()-started;
-        if(preview==0)skin.wallpaper.draw(c,elapsed);
-        else if(preview==1&&skin.desktop!=null)skin.desktop.draw(c,elapsed,4);
-        else{
-            String id=preview==1?"Desktop_image":"Background_image";
-            Bitmap b=skin.image(id);
-            c.drawBitmap(b!=null?b:ui.artwork.themeImage(id),0,0,null);
-            if(preview==1&&ui.activity instanceof NativeLauncherActivity){
-                List<OriginalMenu.Entry> main=((NativeLauncherActivity)ui.activity).navigation().desktopEntries();
-                for(int i=0;i<main.size();i++){
-                    if(i==4&&skin.image("Desktop_higlight_image")!=null){
-                        OriginalDesktopGeometry.Box r=OriginalDesktopGeometry.selectedBox(i);
-                        c.drawBitmap(skin.image("Desktop_higlight_image"),r.left,r.top,null);
-                    }
-                    for(OriginalMenu.Icon icon:main.get(i).icons())if((i==4?"selected":"unselected").equals(icon.position())){
-                        Bitmap glyph=ui.artwork.icon(icon.identifier());
-                        OriginalDesktopGeometry.Box pos=OriginalDesktopGeometry.artwork(i,i==4,glyph.getWidth(),glyph.getHeight());
-                        c.drawBitmap(glyph,pos.left,pos.top,null);break;
-                    }
-                }
-            }
-            if(preview==2){
-                String[] labels={"Wallpaper","Themes","Start-up screen","Screen saver","Clock size","Brightness"};
-                ui.centered(c,"Display",52,22,skin.color("Title_text",Color.WHITE));
-                for(int i=0;i<labels.length;i++){
-                    int y=64+i*31;
-                    if(i==1&&skin.image("Highlight_small_image")!=null)
-                        c.drawBitmap(skin.image("Highlight_small_image"),null,new Rect(0,y,231,y+32),null);
-                    ui.text(c,labels[i],3,y+24,24,skin.color(i==1?"Highlight_text":"Text",Color.WHITE));
-                }
-            }
-        }
-        paint.setColor(0xb0000000);c.drawRect(0,0,240,28,paint);c.drawRect(0,264,240,320,paint);
+        if(samples!=null){
+            boolean vanilla=ThemeStore.DEFAULT.equals(choice.theme)&&ThemeStore.FROM.equals(choice.picture);
+            samples.draw(c,vanilla?null:skin,SCREENS[preview],name,elapsed,System.currentTimeMillis());
+            if(fullPreview)return;
+        }else skin.wallpaper.draw(c,elapsed);
+        paint.setColor(samples==null?0xb0000000:0xff15131c);c.drawRect(0,0,240,28,paint);c.drawRect(0,264,240,320,paint);
         if(adjusting){
             ui.centered(c,"Move with D-pad   "+skin.wallpaper.scaleLabel(),21,18,Color.WHITE);
             ui.centered(c,"* / #  Zoom      0  Reset",284,18,Color.WHITE);
             ui.text(c,"Done",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
             return;
         }
-        ui.centered(c,canFrame()?"5  Adjust picture":(base==Page.THEMES?"<  ":"")+name+(base==Page.THEMES?"  >":""),21,18,Color.WHITE);
+        if(samples==null)ui.centered(c,canFrame()?"5  Adjust picture":name,21,18,Color.WHITE);
+        else{
+            ui.text(c,"< "+(preview+1)+"/"+SCREENS.length+" >",4,21,17,Color.WHITE);
+            int saved=c.save();c.clipRect(69,0,237,28);
+            ui.text(c,name,69,21,18,Color.WHITE);c.restoreToCount(saved);
+            ui.text(c,"0 Full",93,312,17,Color.WHITE);
+        }
         ui.centered(c,choice.sync?(includeLock?"Up/down: Home + lock":"Up/down: Home only"):"Keeps current wallpaper",284,16,Color.WHITE);
         ui.text(c,"Set",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
     }
     private void library(Canvas c)throws IOException{
+        ui.artwork.overlay(c,"Title_small_image",0,28);
         c.drawBitmap(ui.artwork.icon(60012),68,35,null);
         ui.text(c,"Themes",99,57,22,ui.artwork.color("Title_text"));
         int first=Math.max(0,row-6),end=Math.min(keys.size()+1,first+7);
@@ -310,6 +307,8 @@ public final class SonyDisplayApp implements SonyApp {
     }
     @Override public Bundle save(){
         Bundle out=new Bundle();out.putString("page",page.name());out.putString("base",base.name());
+        out.putBoolean("fullPreview",page==Page.PREVIEW&&fullPreview);
+        out.putInt("sample",preview);
         out.putBoolean("adjusting",page==Page.PREVIEW&&adjusting);out.putBoolean("fromFiles",fromFiles);out.putInt("row",row);out.putInt("request",request);return out;
     }
     @Override public void restore(Bundle state){
@@ -321,7 +320,7 @@ public final class SonyDisplayApp implements SonyApp {
     @Override public void pause(){
         if(page==Page.LOADING){generation++;page=base;}
         if(page==Page.PREVIEW&&ui.activity instanceof NativeLauncherActivity
-                &&((NativeLauncherActivity)ui.activity).activeApp()!=this){choice=null;page=base;}
+                &&((NativeLauncherActivity)ui.activity).activeApp()!=this){choice=null;samples=null;page=base;}
     }
-    @Override public void destroy(){closed=true;generation++;choice=null;}
+    @Override public void destroy(){closed=true;generation++;choice=null;samples=null;}
 }

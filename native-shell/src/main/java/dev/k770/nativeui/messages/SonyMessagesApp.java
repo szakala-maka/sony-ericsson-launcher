@@ -43,6 +43,12 @@ public final class SonyMessagesApp implements SonyApp {
     private List<String> insertTemplates=Collections.emptyList();
     private final SonyEditor settingNumber=new SonyEditor("",true);
     private final Handler main=new Handler(Looper.getMainLooper());
+    private char separator;
+    private final Runnable expireSeparator=this::hideSeparator;
+    private void hideSeparator(){separator=0;ui.invalidate();}
+    private void clearSeparator(){
+        if(separator!=0){main.removeCallbacks(expireSeparator);separator=0;}
+    }
     private final Map<String,String> labels=new HashMap<>();
     private final List<MessageRepository.Message> all=new ArrayList<>(),visible=new ArrayList<>();
     private List<String> templates=new ArrayList<>();
@@ -90,6 +96,7 @@ public final class SonyMessagesApp implements SonyApp {
     @Override public String appId(){return "messages";}
     @Override public boolean open(String entry,Bundle args){
         if(!handles(entry))return false;
+        clearSeparator();
         saveEditorLocally();body.resetCase();session++;forgetContacts();contactRequested=contactDenied=false;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
         if(MessageSettingsPolicy.handles(entry)){page=settingsPage(entry);
             if(page==Page.VOICE_SETTINGS)editVoicemail();
@@ -116,7 +123,7 @@ public final class SonyMessagesApp implements SonyApp {
         try{return ui.label(symbol);}catch(IOException e){return t("Messages");}
     }
     @Override public void resume(){active=true;resumeContacts();repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();}
-    @Override public void pause(){active=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
+    @Override public void pause(){clearSeparator();active=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
     @Override public void destroy(){destroyed=true;generation++;pause();}
     private void registerObserver(){if(observing||!SmsAccess.canRead(ui.activity))return;try{ui.activity.getContentResolver().registerContentObserver(Telephony.Sms.CONTENT_URI,true,observer);observing=true;}catch(SecurityException ignored){}}
     private void unregisterObserver(){if(observing){ui.activity.getContentResolver().unregisterContentObserver(observer);observing=false;}}
@@ -173,7 +180,10 @@ public final class SonyMessagesApp implements SonyApp {
                 ui.smallEditor(c,t("Phone number"),t("Number:"),number,t("OK"),t("More"),60185);
                 if(page==Page.NUMBER_MORE)ui.messageMore(c,translated(NUMBER_MORE_ROWS),optionIndex,numberOptionEnabled()?t("Select"):"","");
                 break;
-            case BODY:ui.messageEditor(c,body,t("Continue"),t("More"));break;
+            case BODY:
+                ui.messageEditor(c,body,t("Continue"),t("More"));
+                if(separator!=0)ui.separatorPreview(c,separator);
+                break;
             case BODY_ADD:
                 ui.messageEditor(c,body,t("Continue"),t("More"));
                 ui.messageMore(c,translated(ADD_ITEMS),addRow,t("Select"),"");break;
@@ -304,6 +314,7 @@ public final class SonyMessagesApp implements SonyApp {
     }
     @Override public boolean key(int key,int unicode,int repeat){
         if(destroyed)return false;
+        clearSeparator();
         if(page==Page.VOICE_SAVED){
             if(key==BACK||key==END||((key==SELECT||key==LSK)&&repeat==0))ui.exit();
             return true;
@@ -425,7 +436,17 @@ public final class SonyMessagesApp implements SonyApp {
                 else saveTemplate();ui.invalidate();return true;}
             if(key==RSK||key==MENU){editor.commit();if(page==Page.BODY){optionIndex=0;page=Page.BODY_MORE;}else if(page==Page.NUMBER){if(repeat==0){optionIndex=0;page=Page.NUMBER_MORE;}}else{templates=repo.templates();page=Page.TEMPLATES;}ui.invalidate();return true;}
             if(key==BACK||key==END){if(page==Page.NUMBER)page=Page.RECIPIENT_CHOOSER;else if(page==Page.TEMPLATE_EDIT){templates=repo.templates();page=Page.TEMPLATES;}else{body.commit();saveEditorLocally();exitSelection=0;page=Page.EXIT_CHOOSER;}ui.invalidate();return true;}
-            if(editor.key(key,unicode,repeat)){if(page!=Page.TEMPLATE_EDIT)saveEditorLocally();ui.invalidate();return true;}return true;
+            String previous=editor.text;
+            if(editor.key(key,unicode,repeat)){
+                // Follow the actual edit, including cycling at capacity. No second tap counter.
+                if(page==Page.BODY&&key==18&&unicode=='#'&&repeat==0&&editor.hashSeparators
+                        &&editor.cursor>0&&!previous.equals(editor.text)){
+                    separator=editor.text.charAt(editor.cursor-1);
+                    main.postDelayed(expireSeparator,900); // SonyEditor's multi-tap window
+                }
+                if(page!=Page.TEMPLATE_EDIT)saveEditorLocally();ui.invalidate();
+            }
+            return true;
         }
         if(key==UP||key==DOWN){int delta=key==UP?-1:1;if(page==Page.READ||page==Page.NOTICE||page==Page.VOICEMAIL)scroll=Math.max(0,scroll+delta);
             else if(page==Page.OPTIONS)optionIndex=cycle(optionIndex,delta,options.size());else if(page==Page.SETUP)optionIndex=cycle(optionIndex,delta,3);
@@ -505,14 +526,7 @@ public final class SonyMessagesApp implements SonyApp {
         return copyIndex==(voice?1:2)?!copied.isEmpty():!(voice?settingNumber:body).text.isEmpty();
     }
     private void drawMark(Canvas c)throws IOException{
-        SonyEditor view=body;
-        if(mark>=0&&mark!=body.cursor){
-            // Existing renderer has no selection span. Delimit only the display copy.
-            int start=Math.min(mark,body.cursor),end=Math.max(mark,body.cursor);
-            view=new SonyEditor(body.text.substring(0,start)+"["+body.text.substring(start,end)+"]"+body.text.substring(end),false);
-            view.cursor=body.cursor==start?start+1:end+1;
-        }
-        ui.messageEditor(c,view,mark<0?t("Mark"):mark==body.cursor?"":t("Copy"),"");
+        ui.messageEditor(c,body,mark<0?t("Mark"):mark==body.cursor?"":t("Copy"),"",mark);
     }
     private void copyKey(int key,int repeat){
         boolean accept=(key==SELECT||key==LSK)&&repeat==0;
@@ -697,6 +711,7 @@ public final class SonyMessagesApp implements SonyApp {
     }
     @Override public void restore(Bundle state){
         if(state==null)return;session++;forgetContacts();copied="";
+        clearSeparator();
         String origin=state.getString("contact_origin","");
         contactOrigin="NUMBER_MORE".equals(origin)?Page.NUMBER_MORE:"REVIEW_MORE".equals(origin)?Page.REVIEW_MORE:Page.RECIPIENT_CHOOSER;
         contactFilter=state.getString("contact_filter","");contactSelection=state.getInt("contact_position",0);

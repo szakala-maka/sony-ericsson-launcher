@@ -273,10 +273,33 @@ public final class DisplayDeviceTest extends Instrumentation {
             });
             ready("PREVIEW");
             ui(()->{
-                frame("preview");
-                stage.activeApp().key(SonyApp.RIGHT,0,0);frame("preview-desktop");
-                stage.activeApp().key(SonyApp.RIGHT,0,0);frame("preview-list");
-                stage.back();check(stage.originalView.artwork.skin()==original,"preview cancellation");
+                NativeArtwork live=stage.originalView.artwork;
+                String nav=stage.navigation().saveState();
+                int revision=live.revision();
+                Bitmap previous=frame("preview");
+                press(KeyEvent.KEYCODE_0);
+                SonyApp display=stage.activeApp();
+                check(display.save().getBoolean("fullPreview"),"zero hides controls");
+                for(int i=0;i<6;i++){
+                    Bitmap next=frame("sample-"+i);
+                    check(!next.sameAs(previous),"different sample "+i);
+                    check(display.save().getInt("sample")==i,"sample "+i);
+                    check(live.skin()==original&&live.revision()==revision,"preview isolated "+i);
+                    check(stage.navigation().saveState().equals(nav),"no live menu changes "+i);
+                    press(KeyEvent.KEYCODE_DPAD_RIGHT);
+                    previous=next;
+                }
+                check(display.save().getInt("sample")==0,"right wraps to home");
+                press(KeyEvent.KEYCODE_DPAD_LEFT);
+                check(display.save().getInt("sample")==5,"left wraps to exit");
+                stage.left();
+                check(!display.save().getBoolean("fullPreview")&&"PREVIEW".equals(display.save().getString("page")),
+                        "sample softkey cannot apply");
+                press(KeyEvent.KEYCODE_0);stage.back();
+                check(!display.save().getBoolean("fullPreview"),"Back shows controls");
+                stage.back();check(live.skin()==original&&live.revision()==revision,"preview cancellation");
+                check("THEMES".equals(display.save().getString("page")),"Back cancels");
+                log.append("PASS six passive theme screens, isolated menu and softkeys, keypad wrap and cancellation\n");
                 for(String route:new String[]{"Settings_Greeting_Id","Settings_ScreenSaver_Id","Settings_ClockSize_Id","Display_SetLineTags_Id"})open(route,"idle");
                 for(String route:new String[]{"Settings_KeySound_Id","Settings_Sounds_SetRingSignal_Id","Settings_Sounds_SetMessageAlert_Id"})open(route,"sounds");
                 open("FileManager","files");
@@ -298,7 +321,14 @@ public final class DisplayDeviceTest extends Instrumentation {
                 open("Settings_Brightness_Id","settings");
             });
             SystemClock.sleep(1200);
-            ui(()->{frame("brightness");stage.back();stage.home();});
+            ui(()->{
+                frame("brightness");
+                for(int i=0;i<5;i++)press(KeyEvent.KEYCODE_DPAD_UP);
+                Bitmap maximum=frame("brightness-max");
+                for(int i=0;i<5;i++)press(KeyEvent.KEYCODE_DPAD_DOWN);
+                check(!maximum.sameAs(frame("brightness-min")),"brightness draft changes without saving");
+                stage.back();stage.home();
+            });
             clockEditor();
             final int[] writes={0};
             for(String key:ThemeStore.THEMES){
@@ -330,6 +360,11 @@ public final class DisplayDeviceTest extends Instrumentation {
                     }
                     stage.activate();stage.touchTab(2);frame(key+"-display");
                     check("Settings_Background_Id".equals(stage.navigation().selectedEntry().id()),"Display tab focus");
+                    stage.navigation().selectIndex(1);
+                    frame(key+"-focused");
+                    stage.navigation().selectIndex(stage.navigation().entries().size()-1);
+                    frame(key+"-end");
+                    stage.navigation().selectIndex(0);
                 });
                 log.append("PASS ").append(key).append(" LCD, menu, Display and wallpaper callback\n");
             }
@@ -367,7 +402,15 @@ public final class DisplayDeviceTest extends Instrumentation {
             log.append("PASS picture fit, zoom, pan, reset, persistence and system target\n");
             byte[] data;
             try(InputStream in=base.getAssets().open("sony/fs/tpa/user/theme/Clarity.thm")){data=ThemeStore.read(in,ThemeStore.THEME_LIMIT);}
+            ByteArrayOutputStream gz=new ByteArrayOutputStream();
+            try(java.util.zip.GZIPOutputStream stream=new java.util.zip.GZIPOutputStream(gz)){stream.write(data);}
+            ThemeStore.Choice compressed=store.prepare(null,true,gz.toByteArray(),"Compressed.thm");
             ThemeStore.Choice imported=store.prepare(null,true,data,"Custom.thm");
+            check(compressed.skin.wallpaper.systemFrame().sameAs(imported.skin.wallpaper.systemFrame()),"gzip wallpaper");
+            check(compressed.skin.image("Tab_image").sameAs(imported.skin.image("Tab_image")),"gzip tabs");
+            store.apply(compressed,art->check(art.systemFrame().sameAs(imported.skin.wallpaper.systemFrame()),"gzip system target"));
+            check(new ThemeStore(fixture).restore().image("Tab_image").sameAs(imported.skin.image("Tab_image")),"gzip restore");
+            log.append("PASS compressed Clarity archive, tab artwork and wallpaper persistence\n");
             String warning=store.apply(imported,art->{throw new SecurityException("fixture policy");});
             check(warning.contains("unchanged"),"wallpaper denial reported");
             check("Custom".equals(store.themeLabel()),"import saved");

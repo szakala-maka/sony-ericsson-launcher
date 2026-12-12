@@ -49,7 +49,7 @@ public final class ThemeTest {
                     throw new AssertionError("External desktop binding changed");
             }else load(path,false);
         }
-        for(String file:new String[]{"color","utf-16-le","utf-16-be","limit","full"}){
+        for(String file:new String[]{"color","utf-16-le","utf-16-be","limit","gzip-limit","full"}){
             Path path=dir.resolve(file+".thm");
             reject(path,false);
             if(load(path,true).rgb("Text")!=0xff123456)throw new AssertionError(file);
@@ -57,18 +57,36 @@ public final class ThemeTest {
         OriginalTheme exact=load(dir.resolve("windows.thm"),false);
         if(!".\\art\\one.png".equals(exact.unique("Standby_image").get("Source")))
             throw new AssertionError("Strict reader changed the source");
-        for(String file:new String[]{"nested","windows"}){
-            OriginalTheme variant=load(dir.resolve(file+".thm"),true);
+        OriginalTheme literal=load(dir.resolve("attrs.thm"),false);
+        if(!literal.version.isEmpty()||!" 123456 ".equals(literal.unique("Text").get("COLOR"))
+                ||!"./art/./one.png".equals(literal.unique("Standby_image").get("source")))
+            throw new AssertionError("Strict reader normalized attributes");
+        for(String file:new String[]{"nested","windows","gzip","gzip-header","gnu","gnu-gzip","attrs"}){
+            Path path=dir.resolve(file+".thm");
+            if(file.startsWith("gnu")||file.startsWith("gzip"))reject(path,false);
+            OriginalTheme variant=load(path,true);
             if(!Arrays.equals(variant.image("Standby_image"),new byte[]{'r','i','g','h','t'})
+                    ||!"4.5".equals(variant.version)||variant.rgb("Text")!=0xff123456
                     ||!"./Else/Aperture_desktop.swf".equals(variant.unique("Desktop_style").get("Source")))
                 throw new AssertionError(file);
+            if(file.equals("attrs")&&!Arrays.equals(variant.member("Theme.xml"),Files.readAllBytes(dir.resolve("attrs.xml"))))
+                throw new AssertionError("Display reader changed archived XML");
+            if(file.startsWith("gnu")&&variant.unique("Standby_image").get("Source").getBytes("UTF-8").length!=256)
+                throw new AssertionError("GNU path was truncated");
         }
         OriginalTheme missing=load(dir.resolve("missing.thm"),true);
+        byte[] gzip=Files.readAllBytes(dir.resolve("gzip-header.thm"));
+        ByteArrayInputStream fragmented=new ByteArrayInputStream(gzip){
+            @Override public int read(byte[] b,int off,int len){return super.read(b,off,Math.min(3,len));}
+            @Override public void close(){throw new AssertionError("Reader closed the caller's stream");}
+        };
+        if(OriginalTheme.forDisplay(fragmented).rgb("Text")!=0xff123456||fragmented.available()!=0)
+            throw new AssertionError("Fragmented gzip input");
         try{missing.image("Standby_image");throw new AssertionError("Unrelated image fallback");}
         catch(FileNotFoundException expected){ /* correct */ }
         try(DirectoryStream<Path> files=Files.newDirectoryStream(dir,"bad-*.thm")){
             for(Path file:files){reject(file,true);bad++;}
         }
-        System.out.println("PASS four originals and nested PAX repacks, "+images+" image bindings, display variants and "+bad+" invalid imports");
+        System.out.println("PASS four originals and nested PAX repacks, "+images+" image bindings, gzip, GNU, XML variants and "+bad+" invalid imports");
     }
 }

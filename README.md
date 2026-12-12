@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Try a theme before applying it
+
+![Theme preview, Clarity, brightness and SMS selection](docs/display-0.11.0.png)
+
+In **Settings > Display > Themes**, choose a bundled theme or browse for a Sony Ericsson .thm file. Use **Left** and **Right** to preview standby, the main menu, Display and three messaging screens. Press **0** for a full-screen view. In full screen, the arrows keep browsing and a softkey or Back brings back the controls.
+
+If the theme supplies wallpaper, **Up** or **Down** switches between Android home only and home plus lock screen. **Set** applies it. A theme without wallpaper keeps the current picture. [Display controls](fidelity/display-native.md) also cover picture framing and animated wallpaper.
+
 ## Clock, contacts and messaging
 
 ![Time and date editors, phonebook and SMS review options](docs/clock-0.10.0.png)

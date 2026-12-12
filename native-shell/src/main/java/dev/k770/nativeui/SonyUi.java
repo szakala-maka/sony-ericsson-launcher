@@ -112,9 +112,27 @@ public final class SonyUi {
     }
     /** Original full SMS body panel: no title; separate small-input profiles keep their own origins. */
     public void messageEditor(Canvas c,SonyEditor editor,String left,String right)throws IOException{
+        messageEditor(c,editor,left,right,-1);
+    }
+    /** A nonnegative anchor marks the source range between it and the moving cursor. */
+    public void messageEditor(Canvas c,SonyEditor editor,String left,String right,int anchor)throws IOException{
         int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
         if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.caseIcon()),138,32,pixels);
-        drawEditorText(c,editor,11,92,218,7,17,25,32,-7,290,1);c.restoreToCount(save);softkeys(c,left,right);
+        drawEditorText(c,editor,11,92,218,7,17,25,32,-7,290,1,anchor);c.restoreToCount(save);softkeys(c,left,right);
+    }
+    /** Short-# preview, sms-case-one and sms-case-three. The captured strip
+     * inverts Background/Text inside the frame, unlike a grey Input_popup. */
+    public void separatorPreview(Canvas c,char selected)throws IOException{
+        int bg=artwork.color("Background"),fg=artwork.color("Text");
+        pixels.setColor(artwork.color("Input_popup_frame"));c.drawRect(184,32,230,56,pixels);
+        pixels.setColor(bg);c.drawRect(185,33,228,55,pixels);
+        int left=selected==' '?190:selected=='\n'?196:213;
+        int right=selected==' '?199:selected=='\n'?213:228;
+        pixels.setColor(fg);c.drawRect(left,33,right,55,pixels);
+        // Sony regular maps LF and U+2029 to composites of these exact glyphs.
+        // Use the visible bases to avoid Android suppressing control characters.
+        text(c,"\u21b2",199,50,22,selected=='\n'?bg:fg);
+        text(c,"\u00b6",214,50,22,selected=='\u2029'?bg:fg);
     }
     /** Full original account-field profile observed in pim-followup-01/step-041. */
     public void emailFieldEditor(Canvas c,String label,SonyEditor editor,String left,String right,boolean secret)throws IOException{
@@ -333,6 +351,9 @@ public final class SonyUi {
         drawEditorText(c,editor,originX,firstBaseline,width,rows,caretHeight,size,pitch,caretOffset,bottom,0);
     }
     private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight,int size,int pitch,int caretOffset,int bottom,int textInset)throws IOException{
+        drawEditorText(c,editor,originX,firstBaseline,width,rows,caretHeight,size,pitch,caretOffset,bottom,textInset,-1);
+    }
+    private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight,int size,int pitch,int caretOffset,int bottom,int textInset,int anchor)throws IOException{
         font.setTextSize(size);
         // Keep source offsets and whitespace, so moving within a wrapped body
         // never jumps to a different character or hides the editing caret.
@@ -351,10 +372,29 @@ public final class SonyUi {
         }
         int[] firsts=new int[starts.size()],lasts=new int[ends.size()];for(int i=0;i<firsts.length;i++){firsts[i]=starts.get(i);lasts[i]=ends.get(i);}
         editor.visualLines(firsts,lasts);int first=editor.visibleFirstLine(rows),caret=editor.cursorLine();
+        int ink=artwork.color("Input_text");
+        int selectionStart=anchor<0?editor.cursor:Math.min(anchor,editor.cursor);
+        int selectionEnd=Math.max(anchor,editor.cursor);
         int saved=c.save();c.clipRect(originX,firstBaseline-pitch,originX+width+1,bottom);
         for(int i=first;i<first+rows&&i<firsts.length;i++){
-            float baseline=firstBaseline+(i-first)*pitch;text(c,value.substring(firsts[i],lasts[i]),originX+textInset,baseline,size,artwork.color("Input_text"));
-            if(i==caret){font.setTextSize(size);float x=originX+font.measureText(value,firsts[i],Math.min(editor.cursor,lasts[i]));pixels.setColor(artwork.color("Input_text"));c.drawRect(x,baseline+caretOffset-caretHeight,x+1,baseline+caretOffset,pixels);}
+            float baseline=firstBaseline+(i-first)*pitch,top=baseline+caretOffset-caretHeight;
+            String line=value.substring(firsts[i],lasts[i]);
+            text(c,line,originX+textInset,baseline,size,ink);
+            int from=Math.max(firsts[i],selectionStart),to=Math.min(lasts[i],selectionEnd);
+            if(from<to){
+                // Frame 589: full row pitch in normal ink, marked ink over it.
+                // Clip a second pass of the same shaped line to preserve glyph advances.
+                float x1=originX+font.measureText(value,firsts[i],from);
+                float x2=originX+font.measureText(value,firsts[i],to);
+                int span=c.save();c.clipRect(x1,top,x2,top+pitch);
+                c.drawColor(ink);
+                text(c,line,originX+textInset,baseline,size,artwork.color("Input_marked_text"));
+                c.restoreToCount(span);
+            }
+            if(i==caret&&selectionStart==selectionEnd){
+                float x=originX+font.measureText(value,firsts[i],Math.min(editor.cursor,lasts[i]));
+                pixels.setColor(ink);c.drawRect(x,top,x+1,baseline+caretOffset,pixels);
+            }
         }
         c.restoreToCount(saved);
     }

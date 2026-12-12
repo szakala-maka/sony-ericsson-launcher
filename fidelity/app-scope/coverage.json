@@ -3347,7 +3347,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 97,
+          "line": 104,
           "anchor": "\"Msg_WriteNew\""
         },
         {
@@ -3358,7 +3358,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 321,
+          "line": 332,
           "anchor": "ui.open(\"MmsCompose\""
         },
         {
@@ -3378,7 +3378,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 320,
+          "line": 331,
           "anchor": "ui.open(\"Msg_Email_WriteNew\""
         }
       ],
@@ -3448,7 +3448,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 51,
+          "line": 57,
           "anchor": "\"Msg_Inbox\""
         },
         {
@@ -3459,7 +3459,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 623,
+          "line": 637,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4453,7 +4453,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 109,
+          "line": 116,
           "anchor": "\"Msg_Drafts\""
         },
         {
@@ -4464,7 +4464,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 623,
+          "line": 637,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4542,7 +4542,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 109,
+          "line": 116,
           "anchor": "\"Msg_Outbox\""
         },
         {
@@ -4618,7 +4618,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 109,
+          "line": 116,
           "anchor": "\"Msg_SentItems\""
         },
         {
@@ -4694,7 +4694,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 109,
+          "line": 116,
           "anchor": "\"Msg_SavedItems\""
         },
         {
@@ -4820,7 +4820,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 104,
+          "line": 111,
           "anchor": "\"Msg_VoiceMail\""
         },
         {
@@ -4903,7 +4903,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 103,
+          "line": 110,
           "anchor": "\"Msg_Templates\""
         },
         {
@@ -5344,7 +5344,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -5493,7 +5493,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6101,7 +6101,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6795,7 +6795,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6870,7 +6870,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7191,7 +7191,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -12739,7 +12739,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 61,
+          "line": 64,
           "anchor": "\"Settings_Background_Id\""
         },
         {
@@ -12831,7 +12831,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 60,
+          "line": 63,
           "anchor": "\"Display_SetTheme_Id\""
         },
         {
@@ -19237,7 +19237,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 205,
+          "line": 215,
           "anchor": "drawSettings(c)"
         },
         {
@@ -23487,7 +23487,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 400,
+          "line": 411,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -23523,7 +23523,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 400,
+          "line": 411,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -23559,7 +23559,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 400,
+          "line": 411,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -24739,7 +24739,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 365,
+          "line": 376,
           "anchor": "Page.SYMBOLS"
         },
         {
@@ -24815,7 +24815,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 311,
+          "line": 322,
           "anchor": "Page.BODY_COPY"
         },
         {
@@ -24851,7 +24851,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 369,
+          "line": 380,
           "anchor": "Writing tips"
         },
         {
@@ -27307,7 +27307,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 208,
+          "line": 224,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -27358,7 +27358,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 208,
+          "line": 224,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -27409,7 +27409,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 149,
+          "line": 155,
           "anchor": "ACTION_CHANGE_LIVE_WALLPAPER"
         },
         {
@@ -27460,7 +27460,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 208,
+          "line": 224,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -42407,8 +42407,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 28157,
-      "sha256": "a9b7f2b412088afb136319adc70e4a99792c1dabe26a931ecda46eeabaaaa76b"
+      "bytes": 30218,
+      "sha256": "3b35875581b500f59937eb2eec8cdccae4a0105bf670e1109f81dd764e170870"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -42448,7 +42448,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "71589cc784b491d41081057f5339cbb88ebc2dd60547139f59d9048cb249afb4"
+      "sha256": "a49859cc2d02eb386d1e21671a892777e83bb98b3162d01f370f288c192cd7ee"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -42467,13 +42467,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "bytes": 10558,
-      "sha256": "d61cbd439da2435bd86ee09fe45b8c7d5276fc86adb95ec9929f48636dc9438d"
+      "bytes": 11092,
+      "sha256": "9bc9f46bf73d196c0121926b24d2a119e4b779ba4d351cd37d0e3ea4ac76d5ce"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 16796,
-      "sha256": "b754accb214c57562380545a3e7e28ac03f6ec67131d228cd8f6e33bfb2ecec6"
+      "bytes": 16874,
+      "sha256": "6ec0eb6a7e01a2db59391396202f21d84203ca0593de93b755e0efd653db59c8"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -42482,8 +42482,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 20942,
-      "sha256": "44357cfd40b128d7f8ebf4d9cbcf8d8f8f2a6d2dfd697d147628286184155c97"
+      "bytes": 20941,
+      "sha256": "d48ec207f8a21cfba1d3e7572d6be5cb887d61dda5b4134f8263764f70c49f4a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -42492,8 +42492,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
-      "bytes": 11161,
-      "sha256": "a90ffa264ecb540de88ff5a5ac104833422a7ed8ac0ab9fb7747965d4967d390"
+      "bytes": 12057,
+      "sha256": "9d8453edfa465117358fc26d4f08c481f85fc13c7363db2f08d8764d485829d6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -42562,8 +42562,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalTheme.java",
-      "bytes": 13602,
-      "sha256": "d5488143f0a6b31deae101ea1dd969e9fa98179aba3aca36cab596993c63aaec"
+      "bytes": 19780,
+      "sha256": "f7ca9b0de37bb1afcdef149ddf6000abbccd84cee9ca3d3af4c4f144d20821bb"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/ResourceValidationActivity.java",
@@ -42582,8 +42582,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 26599,
-      "sha256": "c4641aafd282f25d8e66f722d2b3b761eb43bef893514a0c5c79948e13911cfd"
+      "bytes": 29055,
+      "sha256": "cb02aa257b259043fdd78215b0db72d6d4bb44b6c2c1782d8a77359055e388dc"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/ThemePreview.java",
+      "bytes": 3005,
+      "sha256": "e654639923f3ca000878efea373ba2f402d4f8bb1e92d5e99a7ff7e76ef601d3"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/activity/ActivityMenu.java",
@@ -42657,8 +42662,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-      "bytes": 17659,
-      "sha256": "57d5a54fac27f273536fd6c981dd7b37813c695ad3c9a0d329f65097d534835b"
+      "bytes": 17354,
+      "sha256": "00adada00d5f54f4d994d1bbfe0525499dc9940118e952b9a53e2fa23b70c042"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyWallpaperService.java",
@@ -43202,8 +43207,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "bytes": 65419,
-      "sha256": "46ab42f2f58cf49de484c4c4ede8cd9f1d3a43326e8a101c20ab2f2f670f541e"
+      "bytes": 65981,
+      "sha256": "be4ed86f32085b59138c9766d355b0da79e730f3a067849473c7d6e23566d194"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
@@ -43487,8 +43492,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-      "bytes": 31608,
-      "sha256": "1cb7328762e5d2919a5a42156a69936d7b3ed06ddd3e3d7d65889b75506bf9c1"
+      "bytes": 32158,
+      "sha256": "0b6648c0be22f7bb712bb8b39556ec7e6446322539bc29f6b2bbff35c3b2e75b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/shortcuts/SonyShortcutsApp.java",

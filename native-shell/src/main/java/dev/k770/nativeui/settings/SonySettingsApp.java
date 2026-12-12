@@ -380,8 +380,16 @@ public final class SonySettingsApp implements SonyApp {
             android.graphics.Paint ink=new android.graphics.Paint();
             canvas.drawBitmap(ui.artwork.themeImage("Input_small_image"),0,64,null);
             for(int i=1;i<=5;i++){
-                ink.setColor(ui.artwork.color("Popup_text"));ink.setAlpha(i<=page.brightness?255:50);
-                int x=26+(i-1)*38;canvas.drawRect(x,266-i*19,x+35,266,ink);
+                // Original settings/third 030. Inactive opacity is an adaptation.
+                int x=26+(i-1)*38,y=266-i*19;
+                int alpha=i<=page.brightness?255:50;
+                ink.setColor(0xff484848);ink.setAlpha(alpha);
+                canvas.drawRect(x,y,x+35,y+1,ink);canvas.drawRect(x,y+1,x+1,266,ink);
+                ink.setColor(0xff282c28);ink.setAlpha(alpha);
+                canvas.drawRect(x+34,y+1,x+35,266,ink);canvas.drawRect(x+1,265,x+34,266,ink);
+                ink.setColor(0xff909090);ink.setAlpha(alpha);canvas.drawRect(x+35,y+1,x+36,266,ink);
+                ink.setColor(ui.artwork.color("Volume_staples"));ink.setAlpha(alpha);
+                canvas.drawRect(x+1,y+1,x+34,265,ink);
             }
             ui.softkeys(canvas,"Save","More");return;
         }

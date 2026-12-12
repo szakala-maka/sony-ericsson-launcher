@@ -35,7 +35,11 @@ public final class SonyUi {
     public void background(Canvas c){}
     public void editor(Canvas c,String title,SonyEditor value,String left,String right){profile="editor";heading=title;editor=value.text;this.left=left;this.right=right;}
     public void smallEditor(Canvas c,String title,String field,SonyEditor value,String left,String right,int context){editor(c,title,value,left,right);profile="smallEditor";body=field;icons=new int[]{context};}
-    public void messageEditor(Canvas c,SonyEditor value,String left,String right){profile="messageEditor";heading="";editor=value.text;this.left=left;this.right=right;}
+    public int anchor,cursor;
+    public char separator;
+    public void messageEditor(Canvas c,SonyEditor value,String left,String right){messageEditor(c,value,left,right,-1);}
+    public void messageEditor(Canvas c,SonyEditor value,String left,String right,int mark){profile="messageEditor";heading="";editor=value.text;this.left=left;this.right=right;anchor=mark;cursor=value.cursor;separator=0;}
+    public void separatorPreview(Canvas c,char selected){separator=selected;}
     public void messageReview(Canvas c,String recipient,String left,String right){profile="messageReview";heading="Send message";body="To: "+recipient;this.left=left;this.right=right;}
     public void messageMore(Canvas c,List<String> rows,int selected,String left,String right){list(c,"",rows,selected,left,right);profile="messageMore";}
     public void messageExit(Canvas c,int selected,String left,String right){list(c,"You are about to exit",java.util.Arrays.asList("Save message","Don't save","Continue writing"),selected,left,right);profile="messageExit";}

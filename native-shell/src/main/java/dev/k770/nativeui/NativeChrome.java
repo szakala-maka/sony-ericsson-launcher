@@ -247,11 +247,11 @@ public final class NativeChrome {
     public void drawMenuTitle(Canvas canvas,String decodedOriginal){
         // Title_small_image is the single-row title strip. Tab pages already supply their own strip.
         artwork.overlay(canvas,"Title_small_image",0,28);
-        drawTabTitle(canvas,decodedOriginal);
+        drawTitle(canvas,decodedOriginal,artwork.themedColor("Title_text",menuTitleColor));
     }
 
     public void drawTabTitle(Canvas canvas,String decodedOriginal){
-        drawTitle(canvas,decodedOriginal,artwork.themedColor("Title_text",menuTitleColor));
+        drawTitle(canvas,decodedOriginal,artwork.themedColor("Tab_text",artwork.themedColor("Title_text",menuTitleColor)));
     }
 
     private void drawTitle(Canvas canvas,String decodedOriginal,int color){

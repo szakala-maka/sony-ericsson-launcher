@@ -52,7 +52,7 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
     private final List<SonyApp> fixtures = new ArrayList<>();
     private final Map<String, Map<String, ?>> personalPrefs = new LinkedHashMap<>();
     private final ArrayList<String> exports = new ArrayList<>();
-    private static final Set<String> EXPORT_NAMES = new HashSet<>(Arrays.asList("chooser.png","blankSMS.png","bodyA.png","bodyAnewlineA.png","bodyMore.png","review.png","smallnote.png","contact-name.png","symbolPalette.png","fontProbe.png","numeric-more.png","review-more.png","phone-jump.png","phone-default.png","phone-share.png"));
+    private static final Set<String> EXPORT_NAMES = new HashSet<>(Arrays.asList("chooser.png","blankSMS.png","bodyA.png","bodyAnewlineA.png","bodyMore.png","review.png","smallnote.png","contact-name.png","symbolPalette.png","fontProbe.png","numeric-more.png","review-more.png","phone-jump.png","phone-default.png","phone-share.png","separator.png","marked.png"));
     private NativeLauncherActivity stage;
     private FixtureActivity storage;
     private SonyUi ui;
@@ -362,7 +362,17 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         exportFrame("blankSMS.png");test("SMS blank panel/caret/mode raster",()->checkSmsFrame(app,"blank"));
         check(app.key(0,'2',0),"actual body receives first multi-tap2");check("A".equals(app.save().getBundle("body").getString("text")),"actual first letter is A");
         exportFrame("bodyA.png");test("SMS first-letter raster",()->checkSmsFrame(app,"A"));
-        app.key(KeyEvent.KEYCODE_POUND,'#',0);app.key(0,'2',0);check("A a".equals(app.save().getBundle("body").getString("text")),"actual firmware sequence2 Pound2 produces same-line A space a");
+        app.key(KeyEvent.KEYCODE_POUND,'#',0);exportFrame("separator.png");
+        app.key(0,'2',0);check("A a".equals(app.save().getBundle("body").getString("text")),"actual firmware sequence2 Pound2 produces same-line A space a");
+        key(app,SonyApp.RSK);
+        for(int i=0;i<4;i++)key(app,SonyApp.DOWN);
+        key(app,SonyApp.SELECT);key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+        check("BODY_MARK".equals(app.save().getString("page")),"Mark & copy opens actual editor");
+        key(app,SonyApp.SELECT);key(app,SonyApp.LEFT);key(app,SonyApp.LEFT);
+        exportFrame("marked.png");
+        check("A a".equals(app.save().getBundle("body").getString("text")),"mark does not edit the body");
+        key(app,SonyApp.BACK);
+        check("BODY".equals(app.save().getString("page")),"mark cancellation returns to editor");
         SonyEditor body=(SonyEditor)field(app,"body");body.set("A\n");test("SMS explicit newline caret raster",()->checkSmsFrame(app,"explicit A newline caret100..116"));
         app.key(0,'2',0);check("A\nA".equals(app.save().getBundle("body").getString("text")),"actual body capitalizes first letter after explicit fixture newline");
         exportFrame("bodyAnewlineA.png");test("SMS explicit two-row text raster",()->checkSmsFrame(app,"A newline A, baseline pitch32"));

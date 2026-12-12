@@ -10,6 +10,15 @@ $java = if ($JavaHome) { Join-Path $JavaHome 'bin\java.exe' } else { 'java' }
 $graphics = Join-Path $stubs 'android\graphics'
 # Tiny host API doubles. They record placement, never claim bitmap equivalence.
 $sources = @{
+    'Color.java' = @'
+package android.graphics;
+public class Color {
+ public static int red(int c){return (c>>>16)&255;}
+ public static int green(int c){return (c>>>8)&255;}
+ public static int blue(int c){return c&255;}
+ public static int rgb(int r,int g,int b){return 0xff000000|(r<<16)|(g<<8)|b;}
+}
+'@
     'Paint.java' = @'
 package android.graphics;
 public class Paint {
@@ -57,6 +66,7 @@ class NativeArtwork {
   public OriginalMenu.ResourceData findText(String s){return new OriginalMenu.ResourceData(new byte[]{1},"HOST TEST DOUBLE",s);}
   public OriginalMenu.ResourceData findIcon(String s,String i,String p){throw new UnsupportedOperationException();}
  };
+ public Bitmap optional(String s){return null;}
  public int color(String s){return 0;}
  public Bitmap icon(String s){boolean inactive=s.contains("INACTIVE");return new Bitmap(s,inactive?44:65,inactive?29:35);}
  public Bitmap themeImage(String s){
@@ -67,7 +77,7 @@ class NativeArtwork {
 }
 class NativeChrome {
  public static final int SOFTKEY_TOP=290;
- public void drawTitle(Canvas c,String s){} public void drawSoftkeys(Canvas c,String a,String b,String d){}
+ public void drawTabTitle(Canvas c,String s){} public void drawSoftkeys(Canvas c,String a,String b,String d){}
  public String text(String s){return s;}
 }
 '@
