@@ -7,6 +7,9 @@ import java.io.*;
 /** One process lock, fresh reads and atomic rollback protect simultaneous UI/receiver updates. */
 public final class OrganizerStore {
     private static final Object LOCK=new Object();
+    // A receiver or the lock-screen activity may have changed a timer while HOME was visible.
+    private static volatile long revision;
+    static long revision(){return revision;}
     private final AtomicFile file;
     public interface Change { void apply(OrganizerData.State state)throws IOException; }
     public OrganizerStore(Context context) { file=new AtomicFile(new File(context.getFilesDir(),"sony-organizer-v1.bin")); }
@@ -15,7 +18,7 @@ public final class OrganizerStore {
         synchronized(LOCK){OrganizerData.State s=load();change.apply(s);
             // Validate before touching the committed file; never silently replace unreadable data.
             ByteArrayOutputStream bytes=new ByteArrayOutputStream();OrganizerData.write(s,bytes);byte[] encoded=bytes.toByteArray();if(encoded.length>8*1024*1024)throw new IOException("Organizer storage limit reached");OrganizerData.read(new ByteArrayInputStream(encoded));
-            FileOutputStream out=null;try{out=file.startWrite();out.write(encoded);file.finishWrite(out);}catch(IOException ex){if(out!=null)file.failWrite(out);throw ex;}return s;
+            FileOutputStream out=null;try{out=file.startWrite();out.write(encoded);file.finishWrite(out);revision++;}catch(IOException ex){if(out!=null)file.failWrite(out);throw ex;}return s;
         }
     }
     private OrganizerData.State load()throws IOException {

@@ -3,6 +3,7 @@ package dev.k770.nativeui.organizer;
 import android.content.*;
 import android.graphics.*;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import dev.k770.nativeui.*;
 import java.io.*;
 import java.util.UUID;
@@ -42,7 +43,8 @@ public final class OrganizerDeviceChecks {
         Bitmap image=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
         Canvas c=new Canvas(image);
         ui.background(c);ui.chrome.drawStatus(c,false,1700000000000L);
-        app.draw(c);
+        int save=c.save();c.clipRect(0,28,240,320);
+        app.draw(c);c.restoreToCount(save);
         export(name,image);
     }
     private void export(String name,Bitmap image)throws Exception{
@@ -153,6 +155,114 @@ public final class OrganizerDeviceChecks {
             last=alarmFrame(tag+i);if(i==0)first=last;
         }
         check(!first.sameAs(last),tag+" motion");
+    }
+    private void calculator()throws Exception{
+        app.open("Application_Calculator_Id",new Bundle());page("calculator");
+        frame("tools-calc");
+        digits("8");key(LEFT,SELECT);digits("3");frame("tools-minus");
+        key(RIGHT,RIGHT,RIGHT,RIGHT,SELECT);frame("tools-five");
+        check("5".equals(app.save().getString("result")),"8-3");
+        key(SELECT);check("5".equals(app.save().getString("result")),"repeat equals");
+        key(RSK);page("memory");
+        FileMotionClock motion=new FileMotionClock(ui);
+        for(int i=0;i<9;i++){motion.begin(1000+i*40);frame("tools-more"+i);}
+        motion.reset();
+        key(SELECT);frame("tools-save");key(CLEAR);frame("tools-clear");
+        create();key(RSK,DOWN,SELECT);frame("tools-recall");
+        check("5".equals(app.save().getString("first")),"memory on reopen");
+        key(RSK,DOWN,DOWN,SELECT);
+        check(app.save().getString("memory").isEmpty(),"memory cleared");
+        key(RSK,DOWN,SELECT);frame("tools-negative");
+        check("-5".equals(app.save().getString("first")),"sign");
+        key(CLEAR);digits("6");key(LEFT,LEFT,LSK);digits("7");key(RIGHT,RIGHT,RIGHT,RIGHT,RIGHT,SELECT);
+        check("42".equals(app.save().getString("result")),"6 times 7");frame("tools-product");
+        key(CLEAR);digits("28");key(LEFT,LEFT,LEFT,SELECT);digits("2");key(LEFT,SELECT);
+        check("14".equals(app.save().getString("result")),"28 divided by 2");frame("tools-quotient");
+        key(CLEAR);digits("1");key(RIGHT,SELECT);digits("5");key(LEFT,SELECT);digits("2");key(RIGHT,RIGHT,RIGHT,SELECT);
+        check("3.5".equals(app.save().getString("result")),"decimal");frame("tools-decimal");
+        key(CLEAR);digits("200");key(SELECT);digits("10");key(RIGHT,RIGHT,SELECT);frame("tools-percent");
+        check(app.save().getInt("button")==6,"percentage advances focus to equals");
+        key(RIGHT,SELECT);frame("tools-chain");
+        check("220".equals(app.save().getString("first"))&&app.save().getInt("operator")==0,"percent addition then divide");
+        digits("0");key(LEFT,SELECT);frame("tools-zero");
+        check(app.save().getString("error").contains("zero"),"division by zero");
+        key(SELECT);digits("1234567890");frame("tools-nine");
+        check("123456789".equals(app.save().getString("first")),"nine digits");
+        key(CLEAR);digits("0");app.key(0,'*',0);digits("9");app.key(0,'=',0);
+        check(app.save().getString("error").contains("large"),"overflow");frame("tools-large");
+        key(SELECT,UP);page("scientific");digits("2");key(UP);digits("3");key(SELECT);
+        check(store.read().answer==5,"expression editor retained");
+        key(RSK);page("calculator");
+    }
+    private void stopwatch()throws Exception{
+        app.open("Menu_StopWatch",new Bundle());frame("tools-watch");
+        key(LSK,RSK,RSK,RSK,LSK);
+        check(store.read().laps.size()==3&&!store.read().watchRunning,"lap keys");
+        store.change(s->{
+            s.laps.clear();s.laps.add(1300L);s.laps.add(2600L);s.laps.add(3900L);
+            s.watchAccumulated=5200;
+        });
+        create();app.open("Menu_StopWatch",new Bundle());frame("tools-lap4");
+        for(int i=3;i>0;i--){
+            key(LEFT);check(app.save().getInt("lapIndex")==i-1,"earlier split");frame("tools-lap"+i);
+        }
+        key(RIGHT,LSK);check(store.read().watchRunning&&app.save().getInt("lapIndex")==3,"restart live");
+        key(BACK);page("watchExit");frame("tools-continue");key(LSK);
+        check(store.read().watchRunning,"continue background");
+        app.open("Menu_ViewNotes",new Bundle());check(app.watchInBackground(),"status icon");
+        create();app.open("Menu_StopWatch",new Bundle());check(store.read().watchRunning,"background cold read");
+        key(BACK,RSK);
+        check(!store.read().watchRunning&&store.read().laps.isEmpty(),"decline clears");
+        key(LSK,RSK,LSK,RSK);check(store.read().laps.isEmpty(),"reset");
+    }
+    private void timer()throws Exception{
+        int left=KeyEvent.KEYCODE_F1,right=KeyEvent.KEYCODE_F2;
+        check(AlarmActivity.alertKey(left,left,right,true)==LSK,"timer OK key");
+        check(AlarmActivity.alertKey(right,left,right,true)==RSK,"timer restart key");
+        check(AlarmActivity.alertKey(KeyEvent.KEYCODE_BACK,left,right,true)==LSK,"timer Back dismisses");
+        check(AlarmActivity.alertKey(KeyEvent.KEYCODE_BACK,left,right,false)==RSK,"alarm Back dismisses");
+        check(AlarmActivity.alertKey(KeyEvent.KEYCODE_F4,left,KeyEvent.KEYCODE_F4,true)==RSK,"custom restart");
+        check(AlarmActivity.alertKey(KeyEvent.KEYCODE_1,left,right,true)==0,"digit never dismisses");
+        app.open("Menu_Timer",new Bundle());frame("tools-timer");
+        digits("006512");frame("tools-partial");check("005120".equals(app.save().getString("timerDigits")),"minutes tens");
+        key(BACK);app.open("Menu_Timer",new Bundle());digits("0000605");
+        check("000005".equals(app.save().getString("timerDigits")),"seconds tens");
+        key(BACK);app.open("Menu_Timer",new Bundle());digits("000003");frame("tools-three");
+        home=false;key(LSK);check(home&&store.read().timerDeadline>0,"start goes home");
+        long old=store.read().timerDeadline;
+        create();app.open("Menu_Timer",new Bundle());
+        check("000003".equals(app.save().getString("timerDigits")),"preset restoration");
+        digits("000200");key(LSK);
+        check(store.read().timerDeadline>old,"longer timer");
+        app.open("Menu_Timer",new Bundle());frame("tools-two");
+        Bitmap base=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+        Canvas c=new Canvas(base);ui.background(c);
+        Bitmap blank=base.copy(Bitmap.Config.ARGB_8888,false);
+        app.drawStandby(c);check(!base.sameAs(blank),"live countdown");
+        for(int i=3;i>=0;i--){
+            ui.background(c);new TimerView(ui).standby(c,1000L*i);export("tools-home"+i,base);
+        }
+        AlarmActivity.timerAlert(c,ui,"");export("tools-alert",base);
+        key(UP,SELECT);check(store.read().timerPaused>0&&store.read().timerDeadline==0,"pause");
+        key(UP,SELECT);check(store.read().timerDeadline>0,"resume");
+        app.open("Menu_Timer",new Bundle());digits("000400");key(SELECT);app.open("Menu_Timer",new Bundle());
+        frame("tools-four");home=false;key(RSK);
+        check(home&&store.read().timerDeadline==0,"turn off");
+        ui.background(c);app.drawStandby(c);check(base.sameAs(blank),"countdown removed");
+        app.open("Menu_Timer",new Bundle());key(LSK);
+        long zero=store.read().timerDeadline;
+        check(zero>0&&"000000".equals(app.save().getString("timerPreset")),"immediate timer");
+        store.change(s->{
+            if(OrganizerLogic.fire(s,-1,old,zero,java.util.TimeZone.getDefault())!=null)throw new AssertionError("stale timer");
+            if(OrganizerLogic.fire(s,-1,zero,zero,java.util.TimeZone.getDefault())==null)throw new AssertionError("timer expiry");
+        });
+        ui.background(c);app.drawStandby(c);check(base.sameAs(blank),"receiver clears standby");
+        store.change(s->OrganizerLogic.finish(s,-1,zero,false,zero,0,0));
+        check(store.read().rings.isEmpty(),"timer dismissed");
+        Bundle restart=new Bundle();restart.putString("id","restart");
+        app.open("Menu_Timer",restart);digits("000003");key(LSK);store.change(OrganizerLogic::resetTimer);
+        create();app.open("Menu_Timer",restart);
+        check("000003".equals(app.save().getString("timerDigits"))&&store.read().timerDeadline==0,"restart returns preset without scheduling");
     }
     private void alarms()throws Exception{
         check(app.open("MenuItem_SetTemporaryAlarm",new Bundle()),"alarm route");
@@ -272,7 +382,7 @@ public final class OrganizerDeviceChecks {
         try{
             stage.home();
             OrganizerDeviceChecks test=new OrganizerDeviceChecks(stage,fixture,session,dir);
-            test.notes();test.tasks();test.calendar();test.alarms();test.alarmPhotos(fixture);return test.checks;
+            test.notes();test.tasks();test.calendar();test.alarms();test.alarmPhotos(fixture);test.calculator();test.stopwatch();test.timer();return test.checks;
         }finally{
             stage.deleteSharedPreferences(id);
             new android.util.AtomicFile(new File(folder,"sony-organizer-v1.bin")).delete();

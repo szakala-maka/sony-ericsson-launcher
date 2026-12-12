@@ -548,6 +548,9 @@ public final class SonyUi {
         messageMore(c,rows,selected,left,right,0);
     }
     public void messageMore(Canvas c,List<String> rows,int selected,String left,String right,int arrowMask)throws IOException{
+        messageMore(c,rows,selected,left,right,arrowMask,0);
+    }
+    public void messageMore(Canvas c,List<String> rows,int selected,String left,String right,int arrowMask,int disabled)throws IOException{
         // Original three-row panel starts at 188, six-row at 95. Keep the final row fixed.
         int box=c.save();
         if(motion!=null&&motion.enabled()){
@@ -567,7 +570,9 @@ public final class SonyUi {
             font.setTextSize(25);
             float width=font.measureText(rows.get(i));
             if(width>168)font.setTextScaleX(168/width);
-            text(c,rows.get(i),45,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+            int ink=artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text");
+            if(i<32&&(disabled&(1<<i))!=0)ink=(ink&0xffffff)|0x80000000;
+            text(c,rows.get(i),45,y+24,25,ink);
             font.setTextScaleX(1);
             if(i<32&&(arrowMask&(1<<i))!=0){
                 pixels.setColor(0xff777777);

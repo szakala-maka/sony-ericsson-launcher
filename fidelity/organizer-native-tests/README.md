@@ -10,6 +10,39 @@ Omit `-Api35` to run only the platform-independent checks. The flag adds a
 Java 8 compilation of the organizer sources against the API 35 platform jar.
 Neither mode registers alarms or posts notifications.
 
+## Utility screens in v0.20.0
+
+Test-Organizer.ps1 runs 4,223 host checks including keypad arithmetic, percent,
+memory, repeated Equals and error recovery. DisplayDeviceTest on API 36 passed
+330 isolated Organizer checks. It uses a disposable private directory and
+preferences with the Android scheduler disconnected. Timer expiry is a
+synthetic occurrence. The split browser uses fixed cumulative lap samples.
+
+For a local capture comparison, export the organizer-tools-*.png files from
+the test application's files/display-checks into
+`artifacts/android-launcher/release-0.20.0/frames` at the emulator project
+root. Run `python android-launcher/fidelity/organizer-native-tests/compare_tools.py`
+with Pillow and the original utilities-live frames available. The comparison
+covers 27 screen bodies, each 240 by 262 with the status and softkey bars
+excluded. It counts pixels within 10 levels per RGB channel of the reference.
+
+| Screen | Original step | Within 10 out of 62,880 |
+| --- | ---: | ---: |
+| Calculator at entry | 006 | 62,186 |
+| More | 009 | 59,294 |
+| Second operand percent | 025 | 61,820 |
+| Continue from 220 | 026 | 62,052 |
+| Timer entry | 048 | 61,665 |
+| Active four-minute preset | 076 | 61,730 |
+| Stopwatch at entry | 078 | 61,602 |
+| Lap 4 | 083 | 61,232 |
+| Continue counting | 090 | 60,676 |
+
+The largest difference was More. Its translucent tint was fitted to the
+reference and the menu uses the shared corner animation. Text edges and
+entry timing differ. These comparisons do not measure scheduling accuracy
+or notification delivery.
+
 ## Storage and reminder contract
 
 The existing store reads v1, v2 and v3 from the same file. The next successful

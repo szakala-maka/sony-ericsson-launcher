@@ -179,6 +179,10 @@
       "sha256": "1e5bb077ef3837606d6db7beed647ab3e6800521ed817bd93f14f2c0a75be13a"
     },
     {
+      "path": "docs/release-0.20.0.md",
+      "sha256": "14698e15d7dc87672327917f084d8b4d92b2d27354a9a6c8b1b25394541c719e"
+    },
+    {
       "path": "docs/release-0.3.0.md",
       "sha256": "6cab000153a5e4f037348d115eaafc85b72ce8f972fd5e371cb996a6539b9bae"
     },
@@ -235,6 +239,10 @@
       "sha256": "590cc18ae80f58e60f882fde76e3bab735d9b09d3f0c580fff58c3eb10768375"
     },
     {
+      "path": "docs/tools-0.20.0.gif",
+      "sha256": "2c4f64939a4a324b9da943f75fce880d91c3aa46d110c0dbcf6f7a6f402e5c07"
+    },
+    {
       "path": "docs/utilities.md",
       "sha256": "540b580dd046ac69954c9a7b2a150b8c0e7e1f1e00b10ebb9bfd5d44e26c5404"
     },
@@ -280,15 +288,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "ce1b01062c77a9c30748c37c90a91f9a2ac2eb7489ed8a8dc7b5d0acf112a8d3"
+      "sha256": "f68681f02483db2f1d8becb2048e545ac702b9a033dcbbeff03de594105c6ae0"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "a9c5bf847ef0e319be60d817edf66141194bfc657e8d4a189d57a09511403458"
+      "sha256": "dc5d4a2c06f01db7a9c3b897e2d3fa470b0cc6f5d907d40f9a1d8f8415bc7c40"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "9d158df58ba665a794c045652f8b5f7d3f154851e93d130892e627c8fa5a591a"
+      "sha256": "e3213087ce5d01cc1c85db92a44aa9d603028c209459055262096fd93ccc5dbb"
     },
     {
       "path": "fidelity/area-native-tests/area-icons.json",
@@ -321,6 +329,30 @@
     {
       "path": "fidelity/build_resource_pack.py",
       "sha256": "002eca817ede3d62a3734d783c39b5dd09ea0144aa3856aca909e69f3f912035"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/CalculatorViewTest.java",
+      "sha256": "138089934b93bb2a39c9c80b93745a1599769c4a02f798527ebeaabcfc078e87"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/Canvas.java",
+      "sha256": "f331a9417be242ea4c614170f90f19dff551523215668cd9f4df71c68a2ed3e7"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/check.py",
+      "sha256": "069d7362b7b114e7a4e3461dd85f88911251799874905e8193e0f7ae38afc9c9"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/Paint.java",
+      "sha256": "856c830c0d44b8f67446befec2a2aa328bcbbb364f284edfea08428558fdd364"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/README.md",
+      "sha256": "705efca936b1bfe17f6a7d6e8ff531d4d360d7ac633da1e224218fe130dd3a8d"
+    },
+    {
+      "path": "fidelity/calculator-view-tests/SonyUi.java",
+      "sha256": "9ca0f2bd14d7f1d997a229555661beca1f2f580f5dc69c7bb34379ca97286482"
     },
     {
       "path": "fidelity/calendar-view-tests/CalendarViewTest.java",
@@ -1111,20 +1143,24 @@
       "sha256": "fa5544010c8e4db069ca1ed4d41cf5b7da1ee132cf8412c0c26ebb61de5ef62b"
     },
     {
+      "path": "fidelity/organizer-native-tests/compare_tools.py",
+      "sha256": "22f8cb662b48f2e65d9954c8c220a129f966d42cc2ca9b25c287a8be4f3cc6be"
+    },
+    {
       "path": "fidelity/organizer-native-tests/OrganizerDataTest.java",
-      "sha256": "19ff9c46e38f1fbd0e2d4585800562486e11ef11583ea91f18878b4c4c1eee32"
+      "sha256": "d53bee203eb9fa73ac6c0a70461d204d3f40ba996cb6b8934eeefb4c43fab260"
     },
     {
       "path": "fidelity/organizer-native-tests/README.md",
-      "sha256": "dc7608db8a15903259327bd451fe3a302ae37c83565f443403556282050e0c29"
+      "sha256": "68751d38545cfea32fa2fcce9679d784a562100e0e89a8395c5031ba2e980eb6"
     },
     {
       "path": "fidelity/organizer-native-tests/Test-Organizer.ps1",
-      "sha256": "31421bdd82dfeaf29cd01cc27e70161979ac645b515ca8a8f4dacb51f69cea0e"
+      "sha256": "387d435d3381d53e6f6c3d6b67e7ebdac5894a11a120b8f2f30b287b2b927d17"
     },
     {
       "path": "fidelity/organizer-native.md",
-      "sha256": "20e07860efa241540347df3e59fb430bc079c70254fcee35b2a3f282ac8b0424"
+      "sha256": "c082f2c28bd0172bb0b1214b32364f20ae688a4d691b44aa31185b7ca1998e1d"
     },
     {
       "path": "fidelity/phone-native.md",
@@ -1455,6 +1491,30 @@
       "sha256": "9c65959bccd3ab19a036a9c14d9ee4f5bce011a86d14b625d6b2750f10fc570b"
     },
     {
+      "path": "fidelity/stopwatch-view-tests/Canvas.java",
+      "sha256": "b6385e1f76d100e7b937777ff3830c07dc09c7285bd1888e2d5114dd8c2d1b19"
+    },
+    {
+      "path": "fidelity/stopwatch-view-tests/Paint.java",
+      "sha256": "d61b4b7d0912a5daa1a30cd05564aaa5c89fdb2b0390ddf996f00821a4e10096"
+    },
+    {
+      "path": "fidelity/stopwatch-view-tests/README.md",
+      "sha256": "18e061f4d4fd2ecabc6d6b6838e0129d2551b4a3596c42af13d46df204571325"
+    },
+    {
+      "path": "fidelity/stopwatch-view-tests/run.py",
+      "sha256": "3f3d90639d47f63e1fa5cade0ab60797ccfd861185de4a5c4df5d6c019e0d94c"
+    },
+    {
+      "path": "fidelity/stopwatch-view-tests/SonyUi.java",
+      "sha256": "f053189307d88ab42202c436da9f20fe6d3f8e69ad45fa0e970c63b211cc39f0"
+    },
+    {
+      "path": "fidelity/stopwatch-view-tests/StopwatchViewTest.java",
+      "sha256": "d7fa37c2c8fb498dffe2fe140415a4b1229584dffed0a6a867e4e34e4ebe823a"
+    },
+    {
       "path": "fidelity/swf/recovery-report.md",
       "sha256": "d024f0f08c1ac7f6ed9c26b78dc5e304fbaa1e367324fef9ce2b0eed9ee7a227"
     },
@@ -1501,6 +1561,14 @@
     {
       "path": "fidelity/thm-import.md",
       "sha256": "7da5f9867377f71290e4371361c8fd598f3383c40fdfe953ec833234b8e1a4f5"
+    },
+    {
+      "path": "fidelity/timer-view-tests/README.md",
+      "sha256": "4719c94829f774997748eac79d6e1b5578568e2c0d4a96a1de55634f0d3b54b3"
+    },
+    {
+      "path": "fidelity/timer-view-tests/verify.py",
+      "sha256": "9062cc2884e5579d7a13580941e7ab3e8751828d4fa6d612c586604188d32a80"
     },
     {
       "path": "fidelity/tips-native-tests/Test-Tips.ps1",
@@ -1604,7 +1672,7 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "d77ea6fe7d3e1241b397352405184868749b004ef9c3e4b99713bc9d2f17e657"
+      "sha256": "94f446768a1b082e2c5866e904327a48b4506033f06fd3e4b0f211364b4bfa2f"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
@@ -1628,7 +1696,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/display/DisplayDeviceTest.java",
-      "sha256": "0f22dfcf866b03d6ac8b89e1f22d07f67f2b5b18c6ccf5bc0da8dcdd9e0eb2f9"
+      "sha256": "e8f0f68e687a6651f94e51efbf6480a4d0021c87edd6071de8b1bb514d1ab667"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/FileMotionClock.java",
@@ -1664,7 +1732,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/organizer/OrganizerDeviceChecks.java",
-      "sha256": "85bdf84bd8cf17dad8c07336deb7f25117d0c38aa89c4b0b334d39208c68c63e"
+      "sha256": "4c5088010da7342c49cc87deded258caa275b67490c949692dcd301d9be2f758"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/OriginalResourceDeviceTest.java",
@@ -11544,7 +11612,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "sha256": "a36a5d7085d4aaa4f49927d78800da772008489680979a64309c67122ecdcc33"
+      "sha256": "abcd77a9cd1314b25f1905ad234c4815b088263c082361fb271da2118d2a3935"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -11552,7 +11620,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "sha256": "49fc83c25f74862a17be9d94efef5f3665314c13d1225651424f4ba3b3c87d3b"
+      "sha256": "44b99ac284518a998fb216315fc17756106af0f1f50fc055c6c3e7bc9bf9cf7c"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -11564,7 +11632,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
-      "sha256": "49212e7f0ccff6d8fda629c5394e9f008313bdf041c3f0e6fa4ab3a4c14a4700"
+      "sha256": "5d560c27cb77dab611a1d59040c952cf62a17e485692ffce6e7694cb45591eba"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java",
@@ -11581,6 +11649,10 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java",
       "sha256": "7ecff0d4aea5ca86507d060fffae7dd1ff1177353b319742dfd2b8fa85b42e9a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java",
+      "sha256": "dd02008ea5d7b5770d663eb7e013d68a916f54e43cdd61b393528965a56b41fe"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java",
@@ -11600,7 +11672,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
-      "sha256": "056eb597002b4f2439828f94eca6c42543d82222bf0ca2d7912c47cd787ea568"
+      "sha256": "c27a211ed5fa8a14f0f9afe79fd17cd5f552cc4dad45657b5668380aa9c8660c"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
@@ -11612,15 +11684,27 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java",
-      "sha256": "aa71dd14b8e8921224f40a46e9a6f20f0b0253235313e49b53a9a4f8e779aacd"
+      "sha256": "8e231dc154f66e9ec22247011b8e5f3eb18e017df9b3da871230152563f5b3a7"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java",
       "sha256": "05e759c78dedb86247e3373ad081d67cd4a7701450e6060ff9a793d3e5e1edc2"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+      "sha256": "4d460834fea4b216f77d4e228c6a48efad85e3be437446b1c9bbbc8f187de8fa"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "sha256": "e745814a3ba69f3d559088cf5620c36cd6be4b8628121265283e0312c014fbe1"
+      "sha256": "3f8fd92bde6f0f54eed0588a421fff15faa8d9048c00643d04ac70b9b2fe4b62"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java",
+      "sha256": "a75f2a53acc07bc523fd9dbe9b60dcc298f6262d18dc82b1907f2ab252b49ee0"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java",
+      "sha256": "8be71c9334890a249815cab59014118c3f5c6b0c4198562576957b5cf33502ad"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -11880,7 +11964,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "sha256": "f9e9bc92155f53adc7ef0e4b221e763d36b6e608a2554c099ad6e89c20c6254c"
+      "sha256": "737dcf2859bfcf67792cb8b544c1fb302b95982b516803c4b1e4a5ded0bea6db"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/AndroidTones.java",
@@ -12072,7 +12156,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b837ef9c03f8e50de011830ba2dffc1ea403ef7b4e94ce4afedac1811c81495d"
+      "sha256": "59963d3b80eec764405e1eeb706c394a97c63cf5219a24899648a46e49ce9aa3"
     },
     {
       "path": "settings.gradle",

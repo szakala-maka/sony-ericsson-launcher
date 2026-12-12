@@ -54,11 +54,11 @@
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
-      "native_functional_backend_implemented": 60,
+      "native_functional_backend_implemented": 67,
       "original_menu_only": 0,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 0,
-      "unverified": 346
+      "unverified": 339
     },
     "current_native_device_function_passes_established_by_this_audit": 0
   },
@@ -525,6 +525,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -7869,7 +7881,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -7881,7 +7893,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 72,
+          "line": 88,
           "anchor": "\"MenuItem_SetTemporaryAlarm\""
         },
         {
@@ -7910,6 +7922,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8295,7 +8319,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8307,7 +8331,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 73,
+          "line": 89,
           "anchor": "\"Menu_CalendarMain\""
         },
         {
@@ -8336,6 +8360,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8400,7 +8436,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8412,7 +8448,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 74,
+          "line": 90,
           "anchor": "\"Menu_ViewAllToDos\""
         },
         {
@@ -8441,6 +8477,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8512,7 +8560,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8524,7 +8572,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 68,
+          "line": 84,
           "anchor": "\"Menu_ViewNotes\""
         },
         {
@@ -8553,6 +8601,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8681,7 +8741,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8693,7 +8753,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 71,
+          "line": 87,
           "anchor": "\"Menu_Timer\""
         },
         {
@@ -8722,6 +8782,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8786,7 +8858,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8798,7 +8870,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 70,
+          "line": 86,
           "anchor": "\"Menu_StopWatch\""
         },
         {
@@ -8827,6 +8899,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -8955,7 +9039,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
-      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+      "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
       "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8967,7 +9051,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 69,
+          "line": 85,
           "anchor": "\"Application_Calculator_Id\""
         },
         {
@@ -8996,6 +9080,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -22804,7 +22900,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 645,
+          "line": 772,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22833,6 +22929,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -22876,7 +22984,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 645,
+          "line": 772,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22905,6 +23013,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -22948,7 +23068,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 645,
+          "line": 772,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22977,6 +23097,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23020,7 +23152,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 645,
+          "line": 772,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -23049,6 +23181,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23092,7 +23236,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23121,6 +23265,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23164,7 +23320,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23193,6 +23349,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23236,7 +23404,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23265,6 +23433,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23308,7 +23488,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23337,6 +23517,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23380,7 +23572,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23409,6 +23601,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23452,7 +23656,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 654,
+          "line": 781,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23481,6 +23685,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23524,7 +23740,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 106,
+          "line": 131,
           "anchor": "new int[]{58853,58856}"
         },
         {
@@ -23553,6 +23769,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23596,7 +23824,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 106,
+          "line": 131,
           "anchor": "new int[]{58853,58856}"
         },
         {
@@ -23625,6 +23853,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23668,7 +23908,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 785,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23697,6 +23937,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23740,7 +23992,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 785,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23769,6 +24021,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23812,7 +24076,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 785,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23841,6 +24105,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23884,7 +24160,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 785,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23913,6 +24189,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -23956,7 +24244,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 785,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23985,6 +24273,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -24028,7 +24328,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -24057,6 +24357,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -24100,7 +24412,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -24129,6 +24441,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -24172,7 +24496,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -24201,6 +24525,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -27977,6 +28313,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -28047,6 +28395,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -28121,6 +28481,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -28191,6 +28563,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -28265,6 +28649,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -28335,6 +28731,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -33298,7 +33706,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 191,
+          "line": 229,
           "anchor": "case \"note\":"
         },
         {
@@ -33327,6 +33735,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -33385,7 +33805,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 518,
+          "line": 563,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -33414,6 +33834,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -33472,7 +33904,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 491,
+          "line": 536,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -33501,6 +33933,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -33559,7 +34003,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -33588,6 +34032,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -34022,6 +34478,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -34073,7 +34541,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 566,
+          "line": 611,
           "anchor": "alarmPanel.label(value)"
         },
         {
@@ -34102,6 +34570,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -34355,13 +34835,13 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 634,
-          "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -34391,6 +34871,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -34416,14 +34908,78 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enter01:00:00, Start shows countdown at Flight home, reopen/Turn off, reopen inactive, clear input.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
           "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Six-digit input, invalid tens rejection, immediate zero, preset replacement, cancellation, standby countdown and Android scheduling.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 704,
+          "anchor": "private void timerKey"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -34462,12 +35018,12 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.",
+      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 619,
+          "line": 664,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -34496,6 +35052,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -35747,7 +36315,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 63,
+          "line": 79,
           "anchor": "notes.standby(c,pinned.text)"
         },
         {
@@ -35776,6 +36344,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -35829,7 +36409,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 191,
+          "line": 229,
           "anchor": "case \"note\":"
         },
         {
@@ -35858,6 +36438,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -35911,7 +36503,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 191,
+          "line": 229,
           "anchor": "case \"note\":"
         },
         {
@@ -35940,6 +36532,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -35998,7 +36602,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 518,
+          "line": 563,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -36027,6 +36631,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36085,7 +36701,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 518,
+          "line": 563,
           "anchor": "a.phone=fields.phone"
         },
         {
@@ -36114,6 +36730,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36172,7 +36800,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 491,
+          "line": 536,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -36201,6 +36829,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36259,7 +36899,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 491,
+          "line": 536,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -36288,6 +36928,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36346,7 +36998,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 518,
+          "line": 563,
           "anchor": "a.phone=fields.phone"
         },
         {
@@ -36375,6 +37027,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36473,7 +37137,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -36502,6 +37166,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36565,7 +37241,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 527,
+          "line": 572,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -36594,6 +37270,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36657,7 +37345,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 527,
+          "line": 572,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -36686,6 +37374,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36749,7 +37449,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 527,
+          "line": 572,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -36778,6 +37478,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36841,7 +37553,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 203,
+          "line": 241,
           "anchor": "calendar.draw(c,date,state,fields.week,fields.sunday)"
         },
         {
@@ -36870,6 +37582,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -36933,7 +37657,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -36962,6 +37686,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -37025,7 +37761,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 491,
+          "line": 536,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -37054,6 +37790,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -37117,7 +37865,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 526,
+          "line": 571,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -37146,6 +37894,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -39815,6 +40575,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -39866,7 +40638,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 566,
+          "line": 611,
           "anchor": "alarmPanel.label(value)"
         },
         {
@@ -39895,6 +40667,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -39979,6 +40763,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -40059,6 +40855,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40143,6 +40951,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -40223,6 +41043,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40307,6 +41139,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -40382,30 +41226,10 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
-      "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
-      "candidate_action": "Requires timer expiry and alert/audio; not covered by start/cancel; defer.",
-      "historical_evidence": [
-        {
-          "path": "docs/k770-offline-entertainment-checks.md",
-          "kind": "audit"
-        }
-      ]
-    },
-    {
-      "operation_id": "op.calculator.subtract",
-      "source_pointer": "research/offline-feature-inventory/registry.json#/operations/146",
-      "original_branch": "Organizer > Calculator > Subtract",
-      "historical_firmware_status": "feasible_untested",
-      "historical_dependency": "offline_local_ui",
-      "historical_qualification": "",
-      "original_resource_ids": [],
-      "linked_declaration_paths": [],
       "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
       "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
-      "candidate_action": "Enter an exact small subtraction and verify expected result and Clear.",
+      "candidate_action": "Requires timer expiry and alert/audio; not covered by start/cancel; defer.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
@@ -40413,13 +41237,13 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.",
+      "implemented_behavior": "Matching timer occurrence, dedicated sound channel, OK and Restart to preset editor. Live notification timing and audible playback unverified.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 634,
-          "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
+          "line": 30,
+          "anchor": "timerAlert(canvas,ui,error)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -40447,6 +41271,102 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
+      ]
+    },
+    {
+      "operation_id": "op.calculator.subtract",
+      "source_pointer": "research/offline-feature-inventory/registry.json#/operations/146",
+      "original_branch": "Organizer > Calculator > Subtract",
+      "historical_firmware_status": "feasible_untested",
+      "historical_dependency": "offline_local_ui",
+      "historical_qualification": "",
+      "original_resource_ids": [],
+      "linked_declaration_paths": [],
+      "classification": "native_functional_backend_implemented",
+      "device_function_verified": false,
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
+      "candidate_action": "Enter an exact small subtraction and verify expected result and Clear.",
+      "historical_evidence": [
+        {
+          "path": "docs/k770-offline-entertainment-checks.md",
+          "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40485,13 +41405,13 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 634,
-          "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -40519,6 +41439,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40557,13 +41489,13 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 634,
-          "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -40591,6 +41523,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40618,30 +41562,10 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
-      "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
-      "candidate_action": "Inspect and use available decimal/sign controls; verify signed decimal result.",
-      "historical_evidence": [
-        {
-          "path": "docs/k770-offline-entertainment-checks.md",
-          "kind": "audit"
-        }
-      ]
-    },
-    {
-      "operation_id": "op.calculator.error",
-      "source_pointer": "research/offline-feature-inventory/registry.json#/operations/150",
-      "original_branch": "Organizer > Calculator > Division by zero",
-      "historical_firmware_status": "feasible_untested",
-      "historical_dependency": "offline_local_ui",
-      "historical_qualification": "",
-      "original_resource_ids": [],
-      "linked_declaration_paths": [],
       "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
       "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
-      "candidate_action": "Observe original error/clear/recovery, return to a valid result.",
+      "candidate_action": "Inspect and use available decimal/sign controls; verify signed decimal result.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
@@ -40649,13 +41573,13 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 634,
-          "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -40685,6 +41609,102 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
+      ]
+    },
+    {
+      "operation_id": "op.calculator.error",
+      "source_pointer": "research/offline-feature-inventory/registry.json#/operations/150",
+      "original_branch": "Organizer > Calculator > Division by zero",
+      "historical_firmware_status": "feasible_untested",
+      "historical_dependency": "offline_local_ui",
+      "historical_qualification": "",
+      "original_resource_ids": [],
+      "linked_declaration_paths": [],
+      "classification": "native_functional_backend_implemented",
+      "device_function_verified": false,
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
+      "candidate_action": "Observe original error/clear/recovery, return to a valid result.",
+      "historical_evidence": [
+        {
+          "path": "docs/k770-offline-entertainment-checks.md",
+          "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+          "line": 50,
+          "anchor": "void select(int index)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -40710,14 +41730,78 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate memory/percent/history/repeated-equals only if present and test independently with exact arithmetic.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
           "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Save, Retrieve, Clear memory and sign change. Repeated Equals keeps the result.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 747,
+          "anchor": "pocket.memory(selected)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -40751,12 +41835,12 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.",
+      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 619,
+          "line": 664,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -40785,6 +41869,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40833,12 +41929,12 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.",
+      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 619,
+          "line": 664,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -40867,6 +41963,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
@@ -40915,12 +42023,12 @@
         }
       ],
       "module": "organizer",
-      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.",
+      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 619,
+          "line": 664,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -40951,6 +42059,18 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
         },
         {
@@ -40976,9 +42096,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate any save/lap list/clear options from observed UI; test only local own results.",
       "historical_evidence": [
         {
@@ -40995,6 +42115,70 @@
           "kind": "native_capture",
           "capture_name": "14-stopwatch-lap"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 664,
+          "anchor": "OrganizerData.watchMillis"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -41006,14 +42190,78 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Observe bounded original validation for zero and invalid minutes/seconds, then cancel without expiry.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
           "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Six-digit input, invalid tens rejection, immediate zero, preset replacement, cancellation, standby countdown and Android scheduling.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 704,
+          "anchor": "private void timerKey"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -41026,14 +42274,78 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Set/edit another non-expiring duration, start/reopen/cancel, verify value or reset behavior.",
       "historical_evidence": [
         {
           "path": "docs/k770-offline-entertainment-checks.md",
           "kind": "audit"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Six-digit input, invalid tens rejection, immediate zero, preset replacement, cancellation, standby countdown and Android scheduling.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 704,
+          "anchor": "private void timerKey"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -48606,8 +49918,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 84658,
-      "sha256": "ce1b01062c77a9c30748c37c90a91f9a2ac2eb7489ed8a8dc7b5d0acf112a8d3"
+      "bytes": 85546,
+      "sha256": "f68681f02483db2f1d8becb2048e545ac702b9a033dcbbeff03de594105c6ae0"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -48656,8 +49968,8 @@
     },
     {
       "path": "android-launcher/fidelity/organizer-native.md",
-      "bytes": 15166,
-      "sha256": "20e07860efa241540347df3e59fb430bc079c70254fcee35b2a3f282ac8b0424"
+      "bytes": 16931,
+      "sha256": "c082f2c28bd0172bb0b1214b32364f20ae688a4d691b44aa31185b7ca1998e1d"
     },
     {
       "path": "android-launcher/fidelity/phone-native.md",
@@ -48687,7 +49999,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "d77ea6fe7d3e1241b397352405184868749b004ef9c3e4b99713bc9d2f17e657"
+      "sha256": "94f446768a1b082e2c5866e904327a48b4506033f06fd3e4b0f211364b4bfa2f"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -48726,8 +50038,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 18325,
-      "sha256": "a36a5d7085d4aaa4f49927d78800da772008489680979a64309c67122ecdcc33"
+      "bytes": 18637,
+      "sha256": "abcd77a9cd1314b25f1905ad234c4815b088263c082361fb271da2118d2a3935"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -48736,8 +50048,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 29393,
-      "sha256": "49fc83c25f74862a17be9d94efef5f3665314c13d1225651424f4ba3b3c87d3b"
+      "bytes": 29615,
+      "sha256": "44b99ac284518a998fb216315fc17756106af0f1f50fc055c6c3e7bc9bf9cf7c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -48846,8 +50158,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 44453,
-      "sha256": "f9e9bc92155f53adc7ef0e4b221e763d36b6e608a2554c099ad6e89c20c6254c"
+      "bytes": 44758,
+      "sha256": "737dcf2859bfcf67792cb8b544c1fb302b95982b516803c4b1e4a5ded0bea6db"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -49606,8 +50918,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
-      "bytes": 5260,
-      "sha256": "49212e7f0ccff6d8fda629c5394e9f008313bdf041c3f0e6fa4ab3a4c14a4700"
+      "bytes": 6572,
+      "sha256": "5d560c27cb77dab611a1d59040c952cf62a17e485692ffce6e7694cb45591eba"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java",
@@ -49628,6 +50940,11 @@
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java",
       "bytes": 12194,
       "sha256": "7ecff0d4aea5ca86507d060fffae7dd1ff1177353b319742dfd2b8fa85b42e9a"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalculatorView.java",
+      "bytes": 2773,
+      "sha256": "dd02008ea5d7b5770d663eb7e013d68a916f54e43cdd61b393528965a56b41fe"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java",
@@ -49651,8 +50968,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
-      "bytes": 12588,
-      "sha256": "056eb597002b4f2439828f94eca6c42543d82222bf0ca2d7912c47cd787ea568"
+      "bytes": 13075,
+      "sha256": "c27a211ed5fa8a14f0f9afe79fd17cd5f552cc4dad45657b5668380aa9c8660c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
@@ -49666,8 +50983,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java",
-      "bytes": 1742,
-      "sha256": "aa71dd14b8e8921224f40a46e9a6f20f0b0253235313e49b53a9a4f8e779aacd"
+      "bytes": 1936,
+      "sha256": "8e231dc154f66e9ec22247011b8e5f3eb18e017df9b3da871230152563f5b3a7"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java",
@@ -49675,9 +50992,24 @@
       "sha256": "05e759c78dedb86247e3373ad081d67cd4a7701450e6060ff9a793d3e5e1edc2"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PocketCalculator.java",
+      "bytes": 3758,
+      "sha256": "4d460834fea4b216f77d4e228c6a48efad85e3be437446b1c9bbbc8f187de8fa"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "bytes": 55856,
-      "sha256": "e745814a3ba69f3d559088cf5620c36cd6be4b8628121265283e0312c014fbe1"
+      "bytes": 62036,
+      "sha256": "3f8fd92bde6f0f54eed0588a421fff15faa8d9048c00643d04ac70b9b2fe4b62"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/StopwatchView.java",
+      "bytes": 4273,
+      "sha256": "a75f2a53acc07bc523fd9dbe9b60dcc298f6262d18dc82b1907f2ab252b49ee0"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/TimerView.java",
+      "bytes": 3032,
+      "sha256": "8be71c9334890a249815cab59014118c3f5c6b0c4198562576957b5cf33502ad"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",

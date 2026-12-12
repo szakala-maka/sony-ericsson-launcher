@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Calculator, Stopwatch and Timer
+
+![K770 utility screens on Android](docs/tools-0.20.0.gif)
+
+Open **Organizer**. In Calculator use Left and Right to pick an operator, then press Select. In Stopwatch press New lap while running, then Stop to browse splits. In Timer type six digits and press Start to see the countdown on standby. See the [key guide and Android alert requirements](docs/release-0.20.0.md).
+
 ## Alarms
 
 ![Alarm list, tab motion and animated alert on Android](docs/alarms-0.19.0.gif)

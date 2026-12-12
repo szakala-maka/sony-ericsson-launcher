@@ -143,6 +143,15 @@ public final class NativeChrome {
     }
 
     /** Draw over the caller's original background; never clears the LCD body. */
+    private boolean frozenStatus;
+    void freezeStatus(boolean freeze){
+        if(freeze&&!frozenStatus)refreshAndroidState();
+        frozenStatus=freeze;
+    }
+    int watchX(boolean locked){
+        if(!airplane&&signalLevel<0)return 88;
+        return 32+(locked?26:0)+(silent?28:0);
+    }
     public void drawStatus(Canvas canvas, boolean standby, long nowMillis) {
         drawStatus(canvas,standby,nowMillis,false);
     }
@@ -151,7 +160,7 @@ public final class NativeChrome {
         if(!standby)artwork.overlay(canvas,"Statusbar_image",0,0);
         clock.setColor(artwork.themedColor("Statusbar_clock",clockColor));
         adaptation.setColor(clock.getColor());
-        refreshAndroidState();
+        if(!frozenStatus)refreshAndroidState();
         int saved = canvas.save();
         try {
             canvas.clipRect(0, 0, 240, STATUS_HEIGHT);
@@ -165,7 +174,7 @@ public final class NativeChrome {
                 // Actual Android transport text is an explicit adaptation, not
                 // an LNG substitution or an invented original signal state.
                 int clipped = canvas.save();
-                canvas.clipRect(1, 2, 112, 26);
+                canvas.clipRect(1, 2, 88, 26);
                 adaptation.setTextAlign(Paint.Align.LEFT);
                 canvas.drawText(networkText, 2, 20, adaptation);
                 canvas.restoreToCount(clipped);

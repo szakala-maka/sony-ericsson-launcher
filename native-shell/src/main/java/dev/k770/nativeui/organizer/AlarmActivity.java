@@ -26,7 +26,9 @@ public final class AlarmActivity extends Activity {
                 int saved=canvas.save();canvas.translate((getWidth()-240*scale)/2,(getHeight()-320*scale)/2);canvas.scale(scale,scale);
                 try{ui.background(canvas);ui.chrome.drawStatus(canvas,false,System.currentTimeMillis());
                     boolean locked=getSystemService(android.app.KeyguardManager.class).isKeyguardLocked();
-                    if(presentation.draw(canvas,ui,original("Alarm"),label+(error.isEmpty()?"":"\n"+error),
+                    if(id==OrganizerData.TIMER_ID){
+                        timerAlert(canvas,ui,error);
+                    }else if(presentation.draw(canvas,ui,original("Alarm"),label+(error.isEmpty()?"":"\n"+error),
                             picture,locked,android.os.SystemClock.uptimeMillis()-started,original("Snooze"),original("Turn off")))
                         postInvalidateDelayed(50);
                     else if(dev.k770.nativeui.idle.AlarmPictures.custom(picture))postInvalidateDelayed(250);
@@ -59,8 +61,35 @@ public final class AlarmActivity extends Activity {
         }catch(IOException ex){error="Cannot read alarm data";}
         if(face!=null)face.invalidate();
     }
-    private void finishAlarm(boolean snooze){try{alarms.finish(id,at,snooze);finish();}catch(IOException ex){error="Could not save. Try again.";face.invalidate();}}
-    @Override public boolean onKeyDown(int key,KeyEvent e){if(e.getRepeatCount()!=0)return true;
-        if(key==KeyEvent.KEYCODE_SOFT_LEFT||key==KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER){finishAlarm(true);return true;}
-        if(key==KeyEvent.KEYCODE_SOFT_RIGHT||key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_ENDCALL){finishAlarm(false);return true;}return super.onKeyDown(key,e);}
+    static void timerAlert(Canvas canvas,SonyUi ui,String error)throws IOException{
+        new AlarmView(ui).popup(canvas,ui.artwork.language.slot(7312)+error,62226,
+                ui.artwork.language.slot(2243),ui.artwork.language.slot(7313));
+    }
+    private void finishAlarm(boolean left){
+        try{
+            boolean timer=id==OrganizerData.TIMER_ID;
+            boolean current=alarms.finish(id,at,left&&!timer);
+            if(timer&&current&&!left){
+                Bundle args=new Bundle();args.putString("id","restart");
+                startActivity(dev.k770.nativeui.messages.MessagesContract.launch(this,"Menu_Timer",args));
+            }
+            finish();
+        }catch(IOException ex){error="Could not save. Try again.";face.invalidate();}
+    }
+    static int alertKey(int key,int left,int right,boolean timer){
+        if(key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_ESCAPE)
+            return timer?SonyApp.LSK:SonyApp.RSK;
+        if(key==KeyEvent.KEYCODE_SOFT_LEFT||key==left||key==KeyEvent.KEYCODE_DPAD_CENTER
+                ||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_NUMPAD_ENTER)return SonyApp.LSK;
+        if(key==KeyEvent.KEYCODE_SOFT_RIGHT||key==right)return SonyApp.RSK;
+        return 0;
+    }
+    @Override public boolean onKeyDown(int key,KeyEvent e){
+        if(e.getRepeatCount()!=0)return true;
+        android.content.SharedPreferences prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
+        int action=alertKey(key,prefs.getInt("left-key",KeyEvent.KEYCODE_F1),
+                prefs.getInt("right-key",KeyEvent.KEYCODE_F2),id==OrganizerData.TIMER_ID);
+        if(action==0)return super.onKeyDown(key,e);
+        finishAlarm(action==SonyApp.LSK);return true;
+    }
 }

@@ -285,6 +285,26 @@ public final class OrganizerDataTest {
         }
         check(new CalculatorEngine("sqrt(81)+ans",42).parse()==51&&new CalculatorEngine("1+2*3",0).parse()==7,"shared calculator answer and precedence");
         for(String invalid:new String[]{"1/0","sqrt(-1)","tan(90)","1;System.exit(0)","((1)","2+"})rejects(()->new CalculatorEngine(invalid,0).parse(),"calculator rejects "+invalid);
+        PocketCalculator pocket=new PocketCalculator();
+        for(String row:new String[]{"2+3=5","8-3=5","6*7=42","28/2=14","1.5+2=3.5","200+10%=220",
+                "200-10%=180","6*50%=3","2+3*4=20","0.1+0.2=0.3","1/3=0.333333333","123456789-9=123456780"}){
+            pocket.reset();
+            for(char c:row.substring(0,row.indexOf('=')+1).toCharArray()){
+                int op="/*-+.%=".indexOf(c);
+                if(op<0)pocket.digit(c);else pocket.select(op);
+            }
+            check(pocket.result.equals(row.substring(row.indexOf('=')+1)),row);
+            String result=pocket.result;pocket.select(6);check(pocket.result.equals(result),"repeated equals "+row);
+        }
+        pocket.reset();pocket.digit('5');pocket.memory(0);pocket.clear();pocket.memory(1);
+        check(pocket.first.equals("5"),"memory recall");
+        pocket.memory(2);pocket.memory(3);check(pocket.memory.isEmpty()&&pocket.first.equals("-5"),"clear memory then negate");
+        pocket.reset();for(char c:"1234567890".toCharArray())pocket.digit(c);
+        check(pocket.first.equals("123456789"),"ninth digit");
+        pocket.clear();pocket.digit('0');pocket.select(1);pocket.digit('9');pocket.select(6);
+        check(pocket.error.contains("large"),"overflow");
+        pocket.reset();pocket.select(0);pocket.digit('0');pocket.select(6);
+        check(pocket.error.contains("zero"),"zero divisor");
         if(args.length>0){OriginalLanguage lng=OriginalLanguage.read(Files.newInputStream(Paths.get(args[0])));Map<String,Integer> slots=new HashMap<>();for(int i=0;i<lng.resourceCount();i++){String v=lng.slot(i).text;if(!slots.containsKey(v))slots.put(v,i);}
             for(String text:new String[]{"Notes","Tasks","Calendar","Timer","Stopwatch","Alarms","Calculator","Code memo","Save","Delete","Edit","Snooze","Turn off","New note","New task","New appointment","Time","Date","Start","Stop"}){
                 Integer slot=slots.get(text);System.out.println("LABEL "+text+": "+(slot==null?"adaptation (exact English absent)":"original LNG slot "+slot));}

@@ -126,6 +126,7 @@ def build(a):
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
             "organizer/AlarmPanel.java","organizer/AlarmView.java","organizer/AlarmFace.java","organizer/AlarmActivity.java",
+            "organizer/PocketCalculator.java","organizer/CalculatorView.java","organizer/StopwatchView.java","organizer/TimerView.java",
             "organizer/AlarmTone.java","idle/AlarmPictures.java","organizer/CalendarView.java","organizer/OrganizerData.java","organizer/OrganizerLogic.java"]),
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/ThemeAnimation.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
@@ -241,7 +242,7 @@ def build(a):
     rule("FMRadio", UNAVAILABLE, "media", "Native unsupported-status screen only.",
          "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
     rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
-         "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+         "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
@@ -475,9 +476,12 @@ def build(a):
     operation_rule("op.notes.text-crud op.notes.multiple op.notes.delete-cancel", "organizer", org, 'case "note":', "Independent persisted notes with text editor and native deletion confirmation/cancel.")
     operation_rule("op.tasks.text-crud op.tasks.done", "organizer", org, 'a.done=draftDone;', "Local task CRUD and done toggle through native form, with saved day/text/status.")
     operation_rule("op.calendar.subject-crud op.calendar.reschedule op.calendar.month-boundaries op.calendar.delete-cancel", "organizer", org, 'a.minute=draftMinute;', "Native local appointments subject/day/minute CRUD, delete cancellation and date/month navigation.")
-    operation_rule("op.calculator.addition op.calculator.subtract op.calculator.multiply op.calculator.divide op.calculator.error", "organizer", org, 'new CalculatorEngine(editor.text,state.answer).parse()', "Native physical expression editor evaluates through actual CalculatorEngine, persists result, reports parse errors and clears input. Exact historical key sequence/layout not requalified.")
+    operation_rule("op.calculator.addition op.calculator.subtract op.calculator.multiply op.calculator.divide op.calculator.decimal op.calculator.error", "organizer", "organizer/PocketCalculator.java", "void select(int index)", "Nine-digit keypad calculator with pending operator, decimals, percent and error recovery. Additional expression editor retained.")
+    operation_rule("op.calculator.menu-discovery","organizer",org,"pocket.memory(selected)", "Save, Retrieve, Clear memory and sign change. Repeated Equals keeps the result.")
+    operation_rule("op.timer.start-cancel op.timer.input-validation op.timer.reconfigure","organizer",org,"private void timerKey", "Six-digit input, invalid tens rejection, immediate zero, preset replacement, cancellation, standby countdown and Android scheduling.")
+    operation_rule("op.timer.expiry","organizer","organizer/AlarmActivity.java","timerAlert(canvas,ui,error)", "Matching timer occurrence, dedicated sound channel, OK and Restart to preset editor. Live notification timing and audible playback unverified.")
     a.read("android-launcher/app/src/main/java/dev/k770/launcher/CalculatorEngine.java")
-    operation_rule("op.stopwatch.sample op.stopwatch.resume op.stopwatch.multilap op.stopwatch.background", "organizer", org, 'OrganizerData.watchMillis', "Stored stopwatch elapsed/boot state, lap list, start/stop/resume/reset and background elapsed calculation. Real timing/device lifecycle still unverified.")
+    operation_rule("op.stopwatch.sample op.stopwatch.resume op.stopwatch.multilap op.stopwatch.background op.stopwatch.options", "organizer", org, 'OrganizerData.watchMillis', "Stored stopwatch elapsed/boot state, lap tabs, split browsing, start/stop/resume/reset, continue prompt and background elapsed calculation. Real timing/device lifecycle still unverified.")
     by_registry_id = {d["registry_declaration_id"]: d["original_occurrence_path"] for d in declarations}
     for index, op in enumerate(registry["operations"]):
         item = {"operation_id": op["id"], "source_pointer": f"{REGISTRY}#/operations/{index}",

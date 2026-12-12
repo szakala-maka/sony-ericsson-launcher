@@ -463,7 +463,7 @@ public final class DisplayDeviceTest extends Instrumentation {
                     KeyEvent release=KeyEvent.changeAction(down,KeyEvent.ACTION_UP);
                     stage.dispatchKeyEvent(KeyEvent.changeFlags(release,release.getFlags()|KeyEvent.FLAG_CANCELED));
                     check(stage.activeApp()==null&&stage.options()==null,key+" canceled Menu never activates");
-                    check(view.copyNativeFrame().sameAs(first),key+" original softkeys after release");
+                    check(frame(key+"-released").sameAs(first),key+" original softkeys after release");
                     stage.activityMenu().show();frame(key+"-activity");stage.activityMenu().hide();
                     view.freezeComparison(1700000000000L,1300);
                     Bitmap second=frame(key+"-next");

@@ -64,7 +64,7 @@ public final class NativeLauncherView extends View {
     public void start(){running=true;removeCallbacks(tick);post(tick);}
     public void stop(){motion.reset();running=false;removeCallbacks(tick);}
     /** Development comparison hook; normal operation uses actual Android time and original GIF. */
-    public void freezeComparison(long nowMillis,long animationMillis){frozenTime=nowMillis;frozenAnimation=animationMillis;invalidate();}
+    public void freezeComparison(long nowMillis,long animationMillis){chrome.freezeStatus(nowMillis>=0);frozenTime=nowMillis;frozenAnimation=animationMillis;invalidate();}
     public String renderError(){return renderError;}
     /** Settled comparison, independent of in-flight decorative motion. */
     public Bitmap copyNativeFrame(){compose(-1);return frame.copy(Bitmap.Config.ARGB_8888,false);}
@@ -116,6 +116,8 @@ public final class NativeLauncherView extends View {
             if(stage!=null&&frozenTime<0)stage.tickGuard(running&&hasWindowFocus(),uptime);
             boolean locked=standby&&stage!=null&&stage.guard.locked();
             if(!fullScreenApp)chrome.drawStatus(lcd,standby||dialing,now,locked);
+            if(!fullScreenApp&&stage!=null&&stage.organizer!=null&&stage.organizer.watchInBackground())
+                lcd.drawBitmap(artwork.icon(62232),chrome.watchX(locked),2,null);
             dev.k770.nativeui.activity.ActivityMenu panel=host instanceof NativeLauncherActivity?
                     ((NativeLauncherActivity)host).activityMenu():null;
             boolean showing=panel!=null&&panel.visible();

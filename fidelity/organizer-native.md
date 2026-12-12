@@ -7,9 +7,9 @@ This module supplies functional local Sony-style organizer tools through `SonyOr
 | Original source entry | Implemented behavior |
 | --- | --- |
 | `Menu_ViewNotes` | Saved notes, standby pin, edit, SMS draft and confirmed delete |
-| `Application_Calculator_Id` | Native expression editor and result; shared public `dev.k770.launcher.CalculatorEngine`, last expression/answer persisted |
+| `Application_Calculator_Id` | K770 keypad, memory, sign and percent. Up opens the expression editor using `dev.k770.launcher.CalculatorEngine`, last expression/answer persisted |
 | `Menu_StopWatch` | Start/stop/resume, numbered laps, reset, running state and laps persisted |
-| `Menu_Timer` | Set duration, start, pause/resume, reset, persistent background alert and snooze |
+| `Menu_Timer` | Six-digit duration, live standby countdown, pause/resume, turn off, alert and restart |
 | `MenuItem_SetTemporaryAlarm` | Five alarm slots, two settings tabs, weekday masks, label, sounds, pictures, silent policy, snooze and dismiss |
 | `Menu_CalendarMain` | Month, week, day agenda, appointments and series, timed reminders and due tasks |
 | `Menu_ViewAllToDos` | Text and phone tasks, due dates, reminders, copies, completion and deletion |
@@ -48,11 +48,16 @@ References are retained offline K770 LCDs in `pim-deep-01`. Step numbers refer t
 - **Reminders**. The app saves one absolute instant per task or appointment, even for a recurring series. Recheck it when changing the start time or date. Choose None to remove it. DST gaps are rejected during planner input. Alerts show a generic label. Snooze creates a new deadline. See [migration and delivery tests](organizer-native-tests/README.md).
 - **Alarms**. Edit a slot, switch tabs with Left or Right and select fields. Save enables the alarm. On the list, the right softkey shows Info for empty slots and toggles configured ones. Clear leaves a saved slot intact. Star provides Android access, additional slots and a confirmed reset. See [controls](../docs/release-0.19.0.md), [artwork and motion](alarm-view-tests/README.md) and [tone policy](alarm-tone-tests/README.md).
 - **Alarm pictures**. Select a bundled picture or import a camera thumbnail or a local document. Personal pictures are LCD-sized app-private copies. Removing an association leaves the source untouched. Stock GIFs can animate on the ringing screen. The layout of this alert is an adaptation. The original configuration captures did not include an expiry.
-- **Timer input** accepts HHMMSS.
-- Calculator: digits are literal numbers; up/down/left/right insert +/âˆ’/Ã—/Ã·; centre evaluates. More supplies decimal, brackets, ans, powers, remainder, trig, logarithm and square root. Angles are degrees. Clear deletes one character.
-- Stopwatch: LSK/centre starts or stops; RSK More offers New lap/Reset; Back exits while preserving operation. Up/down scroll older/newer laps. Clear resets.
-- Timer: LSK/centre sets, starts or pauses; RSK More offers Set time/Reset and Android alarm access actions. Leaving the tool preserves a running countdown.
-- AlarmActivity: left softkey/centre snoozes, right softkey/Back/End turns off this occurrence. The two bottom softkey regions also accept touch. Notification actions use the same persistent transitions.
+### Calculator, Stopwatch and Timer
+
+The reference is the retained K770 utilities-live sequence. See the [walkthrough](../docs/release-0.20.0.md).
+
+* Calculator (006-040, 103-106) uses bank records 58820-58822. Left and Right move along the seven operators. Centre and Select apply the focused operation. More opens Save, Retrieve, Clear memory and +/-. When the memory is empty the two middle rows are dimmed. A second Equals keeps the result. Entering a tenth digit has no effect. Clear removes the last digit or resets a result. The scientific editor is still available with Up or Down. Its directions enter +, -, multiply and divide. More includes brackets, ans, powers, trig in degrees, logarithm and square root. Back returns to the K770 strip.
+* Stopwatch (078-102) shows tenths of a second. Left softkey starts, stops or restarts. Right softkey records a new lap while running and resets while stopped. Left and Right while stopped show total time through the selected split and the individual lap below. Back while running offers to continue. Yes leaves the original watch icon in the status bar and No resets. The hand in the retained reference is static.
+* Timer (048-077) accepts HHMMSS. A 6 through 9 in either tens field for minutes or seconds is ignored. Zero starts an immediate timer, represented by a one-millisecond scheduler interval. Reopening an active timer shows the preset for replacement or Turn off. Up or Down opens the additional pause, resume, reset, information and system access controls. During standby the remaining seconds are truncated and clamped at zero. The preset is part of the private UI session. A pre-upgrade countdown without a preset uses the remaining duration.
+* The Timer alert uses the original picture 62226 and the Timer notification channel. OK, centre and Back dismiss it. Restart dismisses that occurrence and opens its preset for editing. A new Start is required. The Android notification shade keeps Snooze and Turn off. On ordinary alarm screens the left softkey or centre snoozes, and the right softkey or Back dismisses. Configured physical softkeys and touch regions are supported.
+
+See [Calculator](calculator-view-tests/README.md), [Stopwatch](stopwatch-view-tests/README.md) and [Timer](timer-view-tests/README.md) for measurements and limits. More uses the shared corner animation. Animation timing, rounding and arithmetic beyond measured examples, navigation beyond four laps, and Android typography are adaptations. Delivery, screen wake and sound depend on Android.
 
 ## Storage and recovery
 

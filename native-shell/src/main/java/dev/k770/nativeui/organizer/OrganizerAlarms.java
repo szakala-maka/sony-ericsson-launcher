@@ -48,6 +48,12 @@ public final class OrganizerAlarms {
         return allowed(nm,AlarmTone.DEFAULT)&&(signal==AlarmTone.DEFAULT||allowed(nm,signal))
             &&(delivery==signal||allowed(nm,delivery));
     }
+    boolean timerNotificationsAvailable(){return notificationsAvailable(AlarmTone.TIMER,AlarmTone.TIMER);}
+    String timerStatus(){
+        if(!timerNotificationsAvailable())return "Timer notifications are blocked. Check notification access and the Timer channel.";
+        if(!exactAvailable())return "Android may delay the timer. Press Up in Timer and choose Exact alarms.";
+        return status();
+    }
     public boolean fullScreenAvailable() {return Build.VERSION.SDK_INT<34||context.getSystemService(NotificationManager.class).canUseFullScreenIntent();}
     public String status() {return status(null);}
     public String status(OrganizerData.Alarm alarm) {
@@ -111,10 +117,11 @@ public final class OrganizerAlarms {
         }
     }
     public boolean active(int id,long at)throws IOException {for(OrganizerData.Ring r:store.read().rings)if(r.id==id&&r.at==at)return true;return false;}
-    public void finish(int id,long at,boolean snooze)throws IOException {
+    public boolean finish(int id,long at,boolean snooze)throws IOException {
         final boolean[] matched={false};long now=System.currentTimeMillis();
         store.change(s->matched[0]=OrganizerLogic.finish(s,id,at,snooze,now,SystemClock.elapsedRealtime(),boot()));
         if(matched[0]){context.getSystemService(NotificationManager.class).cancel(NOTIFICATION_TAG,notificationId(id));reschedule(false);}
+        return matched[0];
     }
     public void clearRinging(int id)throws IOException {
         store.change(s->{for(Iterator<OrganizerData.Ring> it=s.rings.iterator();it.hasNext();)if(it.next().id==id)it.remove();});
@@ -137,7 +144,7 @@ public final class OrganizerAlarms {
         return nm.getNotificationChannel(tone.channelId());
     }
     private void notifyRing(OrganizerData.Ring ring,OrganizerData.Alarm alarm) {
-        AlarmTone signal=AlarmTone.forSignal(alarm==null?null:alarm.signal);
+        AlarmTone signal=ring.id==OrganizerData.TIMER_ID?AlarmTone.TIMER:AlarmTone.forSignal(alarm==null?null:alarm.signal);
         AlarmTone delivery=deliveryTone(alarm,signal);
         NotificationChannel channel=ensureChannel(delivery);
         if(channel==null||!notificationsAvailable(signal,delivery))return;

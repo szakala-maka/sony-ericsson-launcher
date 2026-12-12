@@ -7,7 +7,7 @@ $classes=Join-Path ([IO.Path]::GetTempPath()) ('sony-organizer-host-'+[Guid]::Ne
 New-Item -ItemType Directory -Path $classes | Out-Null
 $javac=if($JavaHome){Join-Path $JavaHome 'bin\javac.exe'}else{'javac'}
 $java=if($JavaHome){Join-Path $JavaHome 'bin\java.exe'}else{'java'}
-& $javac -encoding UTF-8 --release 8 -Xlint:all -d $classes (Join-Path $source 'dev\k770\nativeui\organizer\OrganizerData.java') (Join-Path $source 'dev\k770\nativeui\organizer\OrganizerLogic.java') (Join-Path $source 'dev\k770\nativeui\OriginalLanguage.java') (Join-Path $appSource 'dev\k770\launcher\CalculatorEngine.java') (Join-Path $PSScriptRoot 'OrganizerDataTest.java')
+& $javac -encoding UTF-8 --release 8 -Xlint:all -d $classes (Join-Path $source 'dev\k770\nativeui\organizer\OrganizerData.java') (Join-Path $source 'dev\k770\nativeui\organizer\OrganizerLogic.java') (Join-Path $source 'dev\k770\nativeui\organizer\PocketCalculator.java') (Join-Path $source 'dev\k770\nativeui\OriginalLanguage.java') (Join-Path $appSource 'dev\k770\launcher\CalculatorEngine.java') (Join-Path $PSScriptRoot 'OrganizerDataTest.java')
 if($LASTEXITCODE -ne 0){throw 'Organizer host Java 8 compilation failed'}
 & $java -cp $classes dev.k770.nativeui.organizer.OrganizerDataTest (Join-Path $source '..\assets\sony\fs\tpa\preset\system\language\en.lng')
 if($LASTEXITCODE -ne 0){throw 'Organizer host checks failed'}
