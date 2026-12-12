@@ -31,26 +31,26 @@
     "internal_leaves": 268,
     "inline_containers": 41,
     "menu_classifications": {
-      "native_functional_backend_implemented": 49,
-      "original_menu_only": 153,
+      "native_functional_backend_implemented": 56,
+      "original_menu_only": 146,
       "explicit_unavailable_or_unsupported": 30,
       "external_android_redirect": 2,
       "unverified": 75
     },
     "leaf_classifications": {
-      "native_functional_backend_implemented": 49,
-      "original_menu_only": 112,
+      "native_functional_backend_implemented": 56,
+      "original_menu_only": 105,
       "explicit_unavailable_or_unsupported": 30,
       "external_android_redirect": 2,
       "unverified": 75
     },
     "observed_internal_option_rows": 293,
     "observed_internal_classifications": {
-      "native_functional_backend_implemented": 24,
-      "original_menu_only": 164,
+      "native_functional_backend_implemented": 38,
+      "original_menu_only": 154,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 2,
-      "unverified": 103
+      "unverified": 99
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
@@ -71,6 +71,7 @@
     "codememo.SonyCodeMemoApp",
     "organizer.SonyOrganizerApp",
     "files.SonyFilesApp",
+    "profiles.SonyProfilesApp",
     "settings.SonySettingsApp"
   ],
   "modules": [
@@ -302,6 +303,38 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/rss/RssCodec.java"
+        }
+      ],
+      "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
+      "device_function_verified": false,
+      "qualification": "Source implementation only; primary Canvas UI and Android backend are adaptations. Constructor success and live operation require runtime evidence."
+    },
+    {
+      "module": "profiles",
+      "registered_in_source": true,
+      "registration_evidence": {
+        "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
+        "line": 84,
+        "anchor": "profiles.Sony"
+      },
+      "frontend": {
+        "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java"
+      },
+      "backends": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -1052,7 +1085,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 50,
+          "line": 70,
           "anchor": "\"FMRadio\""
         },
         {
@@ -1256,7 +1289,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -1267,7 +1300,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 48,
+          "line": 68,
           "anchor": "\"MediaPlayer_Video\""
         },
         {
@@ -1588,7 +1621,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -1599,7 +1632,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 49,
+          "line": 69,
           "anchor": "\"SoundRecorder\""
         },
         {
@@ -2663,7 +2696,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -2675,7 +2708,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 51,
+          "line": 68,
           "anchor": "\"Msg_WriteNew\""
         },
         {
@@ -2739,7 +2772,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -2751,7 +2784,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 37,
+          "line": 43,
           "anchor": "\"Msg_Inbox\""
         },
         {
@@ -3562,7 +3595,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3574,7 +3607,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 63,
+          "line": 79,
           "anchor": "\"Msg_Drafts\""
         },
         {
@@ -3631,7 +3664,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3643,7 +3676,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 63,
+          "line": 79,
           "anchor": "\"Msg_Outbox\""
         },
         {
@@ -3707,7 +3740,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3719,7 +3752,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 63,
+          "line": 79,
           "anchor": "\"Msg_SentItems\""
         },
         {
@@ -3783,7 +3816,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3795,7 +3828,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 63,
+          "line": 79,
           "anchor": "\"Msg_SavedItems\""
         },
         {
@@ -3909,7 +3942,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3921,7 +3954,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 59,
+          "line": 75,
           "anchor": "\"Msg_VoiceMail\""
         },
         {
@@ -3992,7 +4025,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -4004,7 +4037,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 58,
+          "line": 74,
           "anchor": "\"Msg_Templates\""
         },
         {
@@ -4423,20 +4456,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 11,
+          "anchor": "\"Msg_Sett_MessageAlert\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -4555,20 +4605,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 8,
+          "anchor": "\"Msg_Sett_Unified_DeliveryReport\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -5062,20 +5129,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 9,
+          "anchor": "\"Msg_Sett_VoiceMail\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -5667,20 +5751,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 11,
+          "anchor": "\"Msg_Sett_MessageAlert\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -5725,20 +5826,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 7,
+          "anchor": "\"Msg_Sett_SMS\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -5978,20 +6096,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 9,
+          "anchor": "\"Msg_Sett_VoiceMail\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -6096,7 +6231,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -6107,7 +6242,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 31,
+          "line": 32,
           "anchor": "\"MediaPlayer\""
         },
         {
@@ -7653,9 +7788,9 @@
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
-      "module": "settings",
-      "implemented_behavior": "Android normal/vibrate/silent ringer mode and readback.",
-      "remaining_or_runtime_limits": "Seven original named profiles and profile edit/rename/reset semantics are absent; three ringer modes are only a partial profile adaptation.",
+      "module": "profiles",
+      "implemented_behavior": "Seven original named profiles with local volume/silent/vibration edits, non-Normal rename, confirmed reset and explicit Apply with Android readback and rollback attempts.",
+      "remaining_or_runtime_limits": "Initial values are labeled captured Android baseline; full firmware defaults are unknown. Reset clears local edits only. Increasing ring/key sound/call rules/accessory automation remain absent; Android writes are not atomic and require appropriate access.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7665,24 +7800,24 @@
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 35,
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 58,
           "anchor": "\"SelectProfile_Id\""
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -17859,20 +17994,37 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "messages",
+      "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+      "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "line": 232,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+          "line": 7,
+          "anchor": "\"Msg_Sett_SMS_ServiceCentre\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 153,
+          "anchor": "drawSettings(c)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -19926,7 +20078,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -19937,7 +20089,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 51,
+          "line": 71,
           "anchor": "\"LatestPicture\""
         },
         {
@@ -20000,7 +20152,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 245,
+          "line": 249,
           "anchor": "if(feature.equals(\"notes\")){option(labels,\"editNote\",\"Edit\")"
         },
         {
@@ -20056,7 +20208,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 245,
+          "line": 249,
           "anchor": "if(feature.equals(\"notes\")){option(labels,\"editNote\",\"Edit\")"
         },
         {
@@ -20092,7 +20244,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 185,
+          "line": 189,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -20128,7 +20280,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 185,
+          "line": 189,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -20204,7 +20356,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 185,
+          "line": 189,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -20260,7 +20412,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 195,
+          "line": 199,
           "anchor": "case \"taskText\":case \"eventText\""
         },
         {
@@ -20316,7 +20468,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -20352,7 +20504,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -20428,7 +20580,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -20464,7 +20616,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 198,
+          "line": 202,
           "anchor": "case \"eventTime\":draftMinute=OrganizerData.parseTime(value)"
         },
         {
@@ -20500,7 +20652,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 198,
+          "line": 202,
           "anchor": "case \"eventTime\":draftMinute=OrganizerData.parseTime(value)"
         },
         {
@@ -22030,7 +22182,7 @@
       "observed_label": "Save message",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
@@ -22041,12 +22193,12 @@
       ],
       "device_function_verified": false,
       "module": "messages",
-      "implemented_behavior": "Explicit provider draft save and journal recovery exist, but exact original exit-choice semantics have not been compared; retained unverified.",
+      "implemented_behavior": "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 50,
-          "anchor": "saveEditorLocally();"
+          "line": 219,
+          "anchor": "Page.EXIT_CHOOSER"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -22066,27 +22218,7 @@
       "observed_label": "Dont save",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
-      "historical_evidence": [
-        {
-          "path": "artifacts/native-offline-apps/cell24-apps/80-message-exit-dialog.png",
-          "kind": "native_capture",
-          "capture_name": "80-message-exit-dialog"
-        }
-      ],
-      "device_function_verified": false
-    },
-    {
-      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/18/options/2",
-      "observed_menu_id": "observed.sms-exit",
-      "observed_branch": "New message exit",
-      "original_id": null,
-      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
-      "observed_label": "Continue writing",
-      "observed_disabled": false,
-      "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
@@ -22097,12 +22229,48 @@
       ],
       "device_function_verified": false,
       "module": "messages",
-      "implemented_behavior": "Explicit provider draft save and journal recovery exist, but exact original exit-choice semantics have not been compared; retained unverified.",
+      "implemented_behavior": "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 50,
-          "anchor": "saveEditorLocally();"
+          "line": 219,
+          "anchor": "Page.EXIT_CHOOSER"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
+    },
+    {
+      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/18/options/2",
+      "observed_menu_id": "observed.sms-exit",
+      "observed_branch": "New message exit",
+      "original_id": null,
+      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
+      "observed_label": "Continue writing",
+      "observed_disabled": false,
+      "historical_firmware_status": "navigation_only",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
+      "historical_evidence": [
+        {
+          "path": "artifacts/native-offline-apps/cell24-apps/80-message-exit-dialog.png",
+          "kind": "native_capture",
+          "capture_name": "80-message-exit-dialog"
+        }
+      ],
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 219,
+          "anchor": "Page.EXIT_CHOOSER"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -23013,8 +23181,8 @@
       "observed_label": "Add symbol",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/65-text-options.png",
@@ -23022,7 +23190,23 @@
           "capture_name": "65-text-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "Source-backed first49cell symbol page,37 literal UTF16 entries insert at caret;12 private pictograms have original art but remain guarded pending transport conversion evidence. Later pages and control-glyph display are unqualified.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 203,
+          "anchor": "Page.SYMBOLS"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/26/options/1",
@@ -23268,7 +23452,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 171,
+          "line": 175,
           "anchor": "case 2:screen=\"weekdays\""
         },
         {
@@ -23304,7 +23488,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 171,
+          "line": 175,
           "anchor": "case 2:screen=\"weekdays\""
         },
         {
@@ -23360,7 +23544,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 193,
+          "line": 197,
           "anchor": "case \"alarmLabel\":draftAlarm.label=value"
         },
         {
@@ -24584,8 +24768,8 @@
       "observed_label": "Normal",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24594,13 +24778,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/1",
@@ -24611,8 +24813,8 @@
       "observed_label": "Meeting",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24621,13 +24823,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/2",
@@ -24638,8 +24858,8 @@
       "observed_label": "In car",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24648,13 +24868,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/3",
@@ -24665,8 +24903,8 @@
       "observed_label": "Outdoors",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24675,13 +24913,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/4",
@@ -24692,8 +24948,8 @@
       "observed_label": "Handsfree",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24702,13 +24958,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/5",
@@ -24719,8 +24993,8 @@
       "observed_label": "Home",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24729,13 +25003,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/41/options/6",
@@ -24746,8 +25038,8 @@
       "observed_label": "Office",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/second/002-profiles-before.png",
@@ -24756,13 +25048,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 71,
+          "anchor": "review(profile.id)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/42/options/0",
@@ -24773,8 +25083,8 @@
       "observed_label": "View and edit",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/035-rightsoft-cell24.png",
@@ -24783,13 +25093,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Local profile edit/non-Normal rename/confirmed reset. Reset restores captured Android baseline only and never applies it automatically; original complete settings/defaults are unproved.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 114,
+          "anchor": "private void more()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/42/options/1",
@@ -24800,8 +25128,8 @@
       "observed_label": "Rename",
       "observed_disabled": true,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/035-rightsoft-cell24.png",
@@ -24810,13 +25138,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Local profile edit/non-Normal rename/confirmed reset. Reset restores captured Android baseline only and never applies it automatically; original complete settings/defaults are unproved.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 114,
+          "anchor": "private void more()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/42/options/2",
@@ -24827,8 +25173,8 @@
       "observed_label": "Reset profiles",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/035-rightsoft-cell24.png",
@@ -24837,13 +25183,31 @@
         }
       ],
       "device_function_verified": false,
+      "module": "profiles",
+      "implemented_behavior": "Local profile edit/non-Normal rename/confirmed reset. Reset restores captured Android baseline only and never applies it automatically; original complete settings/defaults are unproved.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 239,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+          "line": 114,
+          "anchor": "private void more()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java"
         }
-      ]
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/43/options/0",
@@ -27553,7 +27917,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 114,
+          "line": 118,
           "anchor": "case \"note\":"
         },
         {
@@ -27604,7 +27968,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 185,
+          "line": 189,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -27690,7 +28054,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -28414,7 +28778,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 236,
+          "line": 240,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -28485,7 +28849,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 221,
+          "line": 225,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -29631,7 +29995,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 114,
+          "line": 118,
           "anchor": "case \"note\":"
         },
         {
@@ -29677,7 +30041,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 114,
+          "line": 118,
           "anchor": "case \"note\":"
         },
         {
@@ -29728,7 +30092,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 185,
+          "line": 189,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -29959,7 +30323,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -30175,7 +30539,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -30271,7 +30635,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 186,
+          "line": 190,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -32937,7 +33301,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 236,
+          "line": 240,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -32973,7 +33337,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 236,
+          "line": 240,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -33009,7 +33373,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 236,
+          "line": 240,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -33065,7 +33429,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 236,
+          "line": 240,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -33131,7 +33495,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 221,
+          "line": 225,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -33177,7 +33541,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 221,
+          "line": 225,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -33223,7 +33587,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 221,
+          "line": 225,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -41033,7 +41397,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[14]/menu[1]/element[1]/menu[1]/element[9]/menu[1]/element[2]/menu[1]/element[3]",
         "/mml[1]/menu[1]/element[1]/menu[1]/element[14]/menu[1]/element[3]/menu[1]/element[4]"
       ],
-      "task": "Implement Sony screensaver/keylock and source-backed language/profile selection; retain secure Android credential ownership.",
+      "task": "Implement Sony screensaver/keylock/language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
       "acceptance_evidence_needed": "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -41057,7 +41421,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[6]/menu[1]/element[19]/menu[1]/element[6]",
         "/mml[1]/menu[1]/element[1]/menu[1]/element[14]/menu[1]/element[5]/menu[1]/element[9]/menu[1]/element[1]"
       ],
-      "task": "Route original message settings to native functional controls; distinguish SMSC/carrier capability from app-local draft/settings work.",
+      "task": "Qualify app-local SMS settings and extend missing tone/MMS/carrier settings; distinguish SMSC/carrier capability from the implemented app-local overrides.",
       "acceptance_evidence_needed": "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -41178,7 +41542,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[7]",
         "/mml[1]/menu[1]/element[1]/menu[1]/element[8]"
       ],
-      "task": "Qualify real playback/focus/recording/SAF/capture/edit-export; finish native playlists, image/camera menus and original command gaps.",
+      "task": "Qualify real playback/focus/recording/SAF/capture/edit-export and new local playlists/stopped queue restoration; finish image/camera menus and original command gaps.",
       "acceptance_evidence_needed": "Read/save/reopen bytes, permission/lifecycle/failure paths and own media fixtures. Prior launcher-prototype SAF smoke pass cannot qualify new SonyFilesApp.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -41322,13 +41686,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 13169,
-      "sha256": "2b300759fecc661b069888e81f7bd0dfbaf4a1a9af54d44158feb6e825c474c5"
+      "bytes": 17315,
+      "sha256": "209af40fb12409aea83c7eb5d1ff4c0be62ceeffd3a2258301a7089569489051"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 57200,
-      "sha256": "7cbe1b0afc8efc90b2fba5b105cd5855c27d9afd728f93aeb3e9158d995e6c2b"
+      "bytes": 60909,
+      "sha256": "f1a79380231c8b734fe58f993215352f5b9e169949fd64899dcef1ba12954dfb"
     },
     {
       "path": "android-launcher/fidelity/codememo-native.md",
@@ -41347,13 +41711,13 @@
     },
     {
       "path": "android-launcher/fidelity/media-native.md",
-      "bytes": 7831,
-      "sha256": "d1f5c679847dde4c71590afc1030f238122c01eb2078efbca04e0085602084e3"
+      "bytes": 13586,
+      "sha256": "5aa83c47ddf7a2f556d8426a9e2ebead2248de69efbcd721cf73ad89da6cec12"
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 10266,
-      "sha256": "141898382b5029306e1f44c5e9970f47c2c9645523dd0d4f38dd7eb098531419"
+      "bytes": 24776,
+      "sha256": "c018615cbdff6e2ce8c87a0718e18f00175beb39d407cffdb9f8ff2a5abe831f"
     },
     {
       "path": "android-launcher/fidelity/organizer-native.md",
@@ -41366,14 +41730,19 @@
       "sha256": "c55cf691b386a8e918c0306b56050055435e0dcb689a8039c869d59616a98ba0"
     },
     {
+      "path": "android-launcher/fidelity/profiles-native.md",
+      "bytes": 9226,
+      "sha256": "6b3204a653e81643b683313235e575d51c10542d166f7fbcbcb096f87d786238"
+    },
+    {
       "path": "android-launcher/fidelity/rss-native.md",
       "bytes": 6873,
       "sha256": "76638f35538642aa69ad8ae7a7be81f1273ec0f21c05c7aaaa8ff5b05d238a13"
     },
     {
       "path": "android-launcher/fidelity/settings-native.md",
-      "bytes": 16516,
-      "sha256": "89fc9ba94ba03d2a9c22a539fe6f0afad301ace2483cf05e9631a186fbb47864"
+      "bytes": 16598,
+      "sha256": "9dd4123e5e5c4a7168a4eb4e3964287c0fc422afe8f1a1f1cfea4d624bb238a4"
     },
     {
       "path": "android-launcher/fidelity/shell-device-tests.md",
@@ -41402,23 +41771,23 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "bytes": 8323,
-      "sha256": "f77edaaab30226353786038c71ddcb3a97364d342faad8fae3178b8c6777267f"
+      "bytes": 9053,
+      "sha256": "75f6703eea7481ee1d3c19f1df23a778024891cd7fb0b268e4d21a0a790396a0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 14244,
-      "sha256": "2e236ac6c6744d1ce20a1bbdc6fcffcf485bf02befa4800c8ac12548a92a3160"
+      "bytes": 14768,
+      "sha256": "577425d4b6340d89f73ee41bf2b017441c9079f4d808ae415ffeabb3d7793b4e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "bytes": 25600,
-      "sha256": "bc369bb646e86ffc6eebf547e84d68b7e554978616c951461540136c73584cc1"
+      "bytes": 25627,
+      "sha256": "b82228910443e0998a132507b83df8a10da12d940b119c1c56599f56442a9f9e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 15379,
-      "sha256": "ac14e62f14a696588a7f4540640e5497f4ce4695f033662d3545b3d4095d1e8a"
+      "bytes": 15691,
+      "sha256": "d93780cb6b1c3847d9f7087c4a73d5fa5c49f017fb5a7152e6d9c6c50a8cc288"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -41427,8 +41796,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
-      "bytes": 10073,
-      "sha256": "338e349abef338c6a5d7f01c465667e5a19034a5e798ae42746dcafe2c49e1e8"
+      "bytes": 10077,
+      "sha256": "90dec1f4a87e99ee35bf8f2d95d2cb730d0a3b948ea28724b6e6916e2f2edaca"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -41486,6 +41855,11 @@
       "sha256": "fca2c6016823044495951f479496f91198a9fe82a44645493fd3b31db09ab2af"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolPalette.java",
+      "bytes": 1375,
+      "sha256": "fa1e0fbcdd8d857f8ec7c6ca90f004bbd6e8219998f95b506b2b594609f27240"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolTable.java",
       "bytes": 2483,
       "sha256": "37e9555890b2ef77d08ddf8a4dffd311bbb99a3bfa3a83e7a19d98e0e8cce430"
@@ -41507,13 +41881,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
-      "bytes": 2933,
-      "sha256": "e44db95ac64d2693eb94679c6915fdb02343e7b0be77243221ae1b89c34b1a20"
+      "bytes": 7079,
+      "sha256": "5bcaa0228cf470145a7a822037411a3871101d9702dfaa8488a84fb734411afd"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 4712,
-      "sha256": "21ec7e3407d4054807ab358f207276659f5c8dcc549c45c713e8e3bd7d086b91"
+      "bytes": 15791,
+      "sha256": "a33d7d9d1940a9b0be6b66648c1ea4313492b3860875318bce3f0de2cd593123"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/codememo/AndroidCodeMemoStore.java",
@@ -41602,8 +41976,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaLibrary.java",
-      "bytes": 3945,
-      "sha256": "0b351afc6f8d01b166e943cb5d9007f856ec5ad5e5912140718f51b111a41197"
+      "bytes": 5641,
+      "sha256": "327309a2eb1671627f2616c71273c57c00a40fc8eb4fe78849daaa18edaedd1b"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaPersistence.java",
+      "bytes": 1445,
+      "sha256": "0ec49f7fb2c33e3f7b7e3afc12bafd16bceb4d280df90d03b7855195c66d0fba"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaStateCodec.java",
+      "bytes": 1868,
+      "sha256": "6752d7de9100d5784e855eda8092ac9c0fe511e0df819334b53091a436146df2"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java",
@@ -41612,13 +41996,23 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaybackOrder.java",
-      "bytes": 1971,
-      "sha256": "a7e3177df067f9d7d47487d4fedf6d796283234b373698e8f1fc0776eaa6b4b0"
+      "bytes": 2239,
+      "sha256": "567e95e3fed006aee2e34647e452e331a65d7251c359e96155e575f4ee9286e2"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaybackSnapshot.java",
+      "bytes": 3070,
+      "sha256": "847f706cdff88fe88950a1fb0c450287f3a967054e2633be2bbb308f8ab81948"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaylistModel.java",
+      "bytes": 5090,
+      "sha256": "08ecfc404da33ee9a594f565f35457b13651483c48f7df8559a1f017321bb2bc"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "bytes": 22356,
-      "sha256": "82700fbf4fe3103a303c1708d136bead3fc0ee03708d1cde02a16e4a767160e3"
+      "bytes": 34926,
+      "sha256": "4714c959aab08f64b2c8c3bbd1c0bff00174245a166efc1fb3981b970e15b92a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
@@ -41627,8 +42021,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
-      "bytes": 15801,
-      "sha256": "1506260b3d86c11b9ae470732e5856ed212afcc761ac35f9da7ae30d0a557805"
+      "bytes": 18505,
+      "sha256": "a3ab4d287d1922ca5bbd62ea41e1fef54a7ae5da3f1776ff1d61d5d442005719"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
@@ -41636,19 +42030,39 @@
       "sha256": "bdc9046562f30ca37264c2a46fae5d39fb48e11eea78901c335621c7b6f9058d"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackRef.java",
+      "bytes": 1529,
+      "sha256": "d365b73d0f9fc5d737b3d798f27078cd7b92b55fdfe4f28238d3786d78933ce5"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java",
+      "bytes": 1565,
+      "sha256": "3d4ec38599e356a9c53211f61b8d49a53e6dca266723fc70eec1c4df4332b906"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageNotifications.java",
-      "bytes": 2769,
-      "sha256": "54824b02aa1ff8aaba165e5c34cceb95987eeb40122a44d38a8ed2f000a39d9d"
+      "bytes": 2847,
+      "sha256": "834426a8b788a13b5204641d78032f77ac17ad989bd0aed30ff6271e81e575f6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
-      "bytes": 11256,
-      "sha256": "307eddb07bbbfb60f959ba19d29f093565d67d301bef6eafda1dfcf6661b960c"
+      "bytes": 11791,
+      "sha256": "d676b64451ac01484fa7dd280a4fc2cdf65fa97bfd9f582e85922720476777f9"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
-      "bytes": 2391,
-      "sha256": "4c9ab1149ec13c56d8b7f7a75e93859f1377090260d173ec53818b8b323a1882"
+      "bytes": 2556,
+      "sha256": "877a5c496095ad818832c4af467797175dc26bab256b0f87ded730ffea53dffe"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java",
+      "bytes": 1700,
+      "sha256": "513a34524f0868586b0316fe2fb88fcc94bdaeadfff145af0b24cd3018697283"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+      "bytes": 2418,
+      "sha256": "3dec1742a4a0d5512aba0ee1c58366e4e3f179af1c7e95f638bfc0c58277cf02"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessagesContract.java",
@@ -41677,13 +42091,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsStatusReceiver.java",
-      "bytes": 5499,
-      "sha256": "86980bb5035e55570f6afd9651c36bd38119498d22762533bfda6de490dbbb9a"
+      "bytes": 5821,
+      "sha256": "6d60975e2017d628d3ec140d4119a1f8e42397fa69b65e7c5119ce28e84c384e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "bytes": 27787,
-      "sha256": "7a2ac9bdd5f0697a5db60a6db202680d3262ac518425997bd32f50dd1456517c"
+      "bytes": 45230,
+      "sha256": "b96dac6741305b1b1e061eb8155f7db4efa6e09d93e3c616e2226f0814819591"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
@@ -41717,8 +42131,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "bytes": 34600,
-      "sha256": "12c4367cc82497a2ba9b38de3fd8d991373e4a2b5f590a09816b792cf381d796"
+      "bytes": 34976,
+      "sha256": "a9bf5d2bdecdd66c6c46c1bebb82de6748cb50178119cf1cdf7cb8db212799ba"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
@@ -41752,8 +42166,33 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "bytes": 34321,
-      "sha256": "a7c05d898c6f446884eca65b898ff4aa9b258f306f17e5dcc963f3b1af9f6b31"
+      "bytes": 34581,
+      "sha256": "0e3210a6896af0fee3ac6d303b934107f45f4b196453539754ba2269b8bbf895"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java",
+      "bytes": 2798,
+      "sha256": "26ab99ce9eb1963046b5b4dc4ab1316ce3ea35fd8955f8bdbabce5942f407706"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java",
+      "bytes": 7000,
+      "sha256": "8323a49e565b51e9fa87aa5055ec056e84a90a93ad363c2356f393fa7197ad6e"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java",
+      "bytes": 5730,
+      "sha256": "739486e5a56a9b7ac149e901b686eb669f89175b7e38dc9c47667dac5c29f204"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java",
+      "bytes": 4412,
+      "sha256": "101f19e02092942a78069045837da3a60c13674d1073a3fa6b6c9a42b17f1643"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+      "bytes": 18089,
+      "sha256": "029b8463b7808446178ebafd5fcf4861cfa67a4ae6f304cc466f472365717526"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/rss/RssCodec.java",
@@ -41794,6 +42233,11 @@
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java",
       "bytes": 8122,
       "sha256": "07d94d805c618ba9624f96dbcc80c84da316933672cc3e5140b8f98a54cb7d5b"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java",
+      "bytes": 2240,
+      "sha256": "e24cb8a395bc0f1f6cf0bd5a51f06ff755c70409dfd573abbb7638ce80ffe5fe"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java",

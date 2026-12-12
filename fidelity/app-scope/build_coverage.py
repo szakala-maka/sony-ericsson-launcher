@@ -85,12 +85,12 @@ def build(a):
         raise ValueError("Host module-registration form changed; review routing")
     order = re.findall(r'"([^"]+)"', order_match[1])
     expected_order = ["phone.SonyPhoneApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp",
-                      "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "settings.SonySettingsApp"]
+                      "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
         a.read(rel.relative_to(a.root).as_posix())
-    for name in ["phone", "messages", "settings", "media", "organizer", "files", "imaging", "codememo", "rss"]:
+    for name in ["phone", "messages", "settings", "media", "organizer", "files", "imaging", "codememo", "rss", "profiles"]:
         a.read(f"android-launcher/fidelity/{name}-native.md")
     for rel in [BASE + "AndroidManifest.xml", "docs/k770-offline-functions.md",
                 "docs/k770-offline-feature-inventory.md", "research/offline-feature-inventory/static-app-resources.json",
@@ -111,6 +111,7 @@ def build(a):
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
+        "profiles": ("profiles/SonyProfilesApp.java", ["profiles/ProfileModel.java", "profiles/ProfileStore.java", "profiles/ProfileApply.java", "profiles/AndroidProfileDevice.java", "settings/NativeSettingAccess.java"]),
     }
     module_reports = []
     for key, (front, backs) in MODULES.items():
@@ -137,8 +138,14 @@ def build(a):
     rule("Calls Phonebook", NATIVE, "phone", "Native call-history/contacts lists and details; contact name/number CRUD; explicit native dial/Telecom flow.",
          "Default dialer role, contacts/call-log/call permissions and enabled account/SIM gate operations. No live call, provider mutation or incoming-call qualification established here. SIM contacts, service codes, conference/video UI remain absent.")
     rule("Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", NATIVE, "messages",
-         "Native single-recipient SMS composer, SMS folders/read/reply/forward/delete, provider/local drafts, local saved references/templates; voicemail prefills native Dial without calling.",
+         "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
          "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; no full MMS/Email/voice-message stack or original type chooser. Voicemail number requires phone permission. No real send/delivery established.")
+    for id_ in "Msg_Sett_SMS Msg_Sett_SMS_ServiceCentre Msg_Sett_Unified_DeliveryReport Msg_Sett_VoiceMail Msg_Sett_MessageAlert".split():
+        rules[id_] = {"classification": NATIVE, "module": "messages",
+            "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
+            "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+            "original_function_parity": "partial", "gap_kind": "unfinished_native_port",
+            "evidence": [HOST, E(JAVA + "messages/MessageSettingsPolicy.java", '"' + id_ + '"'), E(JAVA + "messages/MessageSettings.java"), E(JAVA + "messages/SonyMessagesApp.java", 'drawSettings(c)'), E(JAVA + "messages/MessageDispatchPolicy.java")]}
     rule("Camera PictureEditor InternetServices", NATIVE, "imaging",
          "Camera2 still capture/save, sampled PhotoDJ rotate/crop/brightness/contrast/red-eye/undo/save-copy, or own-activity WebView address/bookmark/history browsing, respectively.",
          "Hardware/permission/MediaStore/network/WebView dependent. Camera video and advanced menus absent; PhotoDJ algorithms/layout are adaptations; no full-resolution/decorative editor. PictureEditor reaches imaging before media viewer. No live camera/edit-export/browser qualification here.")
@@ -150,7 +157,7 @@ def build(a):
          "No recognition recording/fingerprint/upload/backend is implemented or verified. Service endpoint availability is separate and unknown.", "not_implemented", "service_backend_unimplemented")
     rule("MediaPlayer MediaPlayer_Video SoundRecorder LatestPicture", NATIVE, "media",
          "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-         "Media/microphone permissions, hardware/codecs/focus/storage apply. Process death does not resurrect playback. Full original playlist/equalizer/skin behavior absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
+         "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
     rule("FMRadio", UNAVAILABLE, "media", "Native unsupported-status screen only.",
          "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
     rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
@@ -166,8 +173,8 @@ def build(a):
     rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_Vibrator_Id Settings_KeySound_Id Settings_Brightness_Id", NATIVE, "settings",
          "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
          "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
-    rule("SelectProfile_Id", NATIVE, "settings", "Android normal/vibrate/silent ringer mode and readback.",
-         "Seven original named profiles and profile edit/rename/reset semantics are absent; three ringer modes are only a partial profile adaptation.")
+    rule("SelectProfile_Id", NATIVE, "profiles", "Seven original named profiles with local volume/silent/vibration edits, non-Normal rename, confirmed reset and explicit Apply with Android readback and rollback attempts.",
+         "Initial values are labeled captured Android baseline; full firmware defaults are unknown. Reset clears local edits only. Increasing ring/key sound/call rules/accessory automation remain absent; Android writes are not atomic and require appropriate access.")
     rule("MenuItem_Clock_SetTime MenuItem_Clock_SetDate MenuItem_Clock_SetTimeZone MenuItem_Clock_Nitz FlightMode_Id MenuItem_Bt_Activation MenuItem_Bt_PhoneName UINW_PS_PREF_SERVICE", NATIVE, "settings",
          "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
          "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
@@ -279,11 +286,15 @@ def build(a):
     internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
     internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")
     internal_rule("observed.sms-exit", ["Save message", "Continue writing"], UNKNOWN, "messages", "messages/SonyMessagesApp.java", 'saveEditorLocally();', "Explicit provider draft save and journal recovery exist, but exact original exit-choice semantics have not been compared; retained unverified.")
+    internal_rule("observed.sms-exit", ["Save message", "Dont save", "Continue writing"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.EXIT_CHOOSER', "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.")
+    internal_rule("observed.text-more", ["Add symbol"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.SYMBOLS', "Source-backed first49cell symbol page,37 literal UTF16 entries insert at caret;12 private pictograms have original art but remain guarded pending transport conversion evidence. Later pages and control-glyph display are unqualified.")
+    internal_rule("observed.profile-list", ["Normal", "Meeting", "In car", "Outdoors", "Handsfree", "Home", "Office"], NATIVE, "profiles", "profiles/SonyProfilesApp.java", 'review(profile.id)', "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.")
+    internal_rule("observed.profile-more", ["View and edit", "Rename", "Reset profiles"], NATIVE, "profiles", "profiles/SonyProfilesApp.java", 'private void more()', "Local profile edit/non-Normal rename/confirmed reset. Reset restores captured Android baseline only and never applies it automatically; original complete settings/defaults are unproved.")
     # Complete absent families are reviewed against the finite Java source census and
     # exact host dispatch. Their observed firmware commands are not native functions.
     absent_menu_prefixes = ("observed.music-", "observed.video-", "observed.solitaire-", "observed.fotoquest-", "observed.photomate-", "observed.java-")
     absent_menu_ids = {"observed.message-settings", "observed.sms-settings", "observed.rss-profile", "observed.message-alert",
-                       "observed.profile-list", "observed.profile-more", "observed.phone-languages", "observed.writing-languages",
+                       "observed.phone-languages", "observed.writing-languages",
                        "observed.date-format", "observed.wallpaper", "observed.themes", "observed.startup-screen", "observed.flight-pref",
                        "observed.update-service", "observed.voice-control", "observed.setup-wizard", "observed.certificates",
                        "observed.usb", "observed.service-root", "observed.service-info", "observed.service-tests"}
@@ -344,9 +355,9 @@ def build(a):
          "Disposable contacts CRUD/recreation, approved role-denied/role-granted flows; authorized isolated incoming/outgoing call with answer/reject/end/hold/mute/speaker/DTMF/account selection. Source tests alone do not close this."),
         ("P0", "messages-sms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", "Qualify SMS provider/role/send/receive/status and draft recovery; add native original message-type chooser.",
          "Authorized isolated subscription; sent/delivery/failure callbacks and received-row/read/delete behavior, Unicode/long messages, activity/process loss, role denial. Keep explicit Send distinct from Open/Select/permission callbacks."),
-        ("P0", "settings-functional-gaps", "Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony screensaver/keylock and source-backed language/profile selection; retain secure Android credential ownership.",
+        ("P0", "settings-functional-gaps", "Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony screensaver/keylock/language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
          "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices."),
-        ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Route original message settings to native functional controls; distinguish SMSC/carrier capability from app-local draft/settings work.",
+        ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Qualify app-local SMS settings and extend missing tone/MMS/carrier settings; distinguish SMSC/carrier capability from the implemented app-local overrides.",
          "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented."),
         ("P1", "mms", "Msg_WriteNew Msg_Sett_MMS Msg_Sett_MMS_Profile", "Implement native picture/voice-message composer, parts/attachment store, PDU decode/download/send through supported Android/carrier APIs.",
          "Current receiver preserving pending push data is not an MMS viewer/download/send backend. Verify content and delivery on authorized isolated service; keep carrier availability separate."),
@@ -358,7 +369,7 @@ def build(a):
          "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification."),
         ("P1", "codememo", "Menu_CodeWallet", "Qualify native keystore/filesystem/lifecycle implementation and original workflow fidelity; module is registered before Organizer.",
          "Original route, own-record create/edit/delete, persistence/recreation and credential/checkword semantics need evidence; no original security equivalence claim."),
-        ("P1", "media-and-files", "MediaPlayer MediaPlayer_Video SoundRecorder FileManager PictureEditor Camera", "Qualify real playback/focus/recording/SAF/capture/edit-export; finish native playlists, image/camera menus and original command gaps.",
+        ("P1", "media-and-files", "MediaPlayer MediaPlayer_Video SoundRecorder FileManager PictureEditor Camera", "Qualify real playback/focus/recording/SAF/capture/edit-export and new local playlists/stopped queue restoration; finish image/camera menus and original command gaps.",
          "Read/save/reopen bytes, permission/lifecycle/failure paths and own media fixtures. Prior launcher-prototype SAF smoke pass cannot qualify new SonyFilesApp."),
         ("P2", "musicdj", "MidiComposer", "Implement native block/track timeline, original pattern/resource decoding, tempo, composition save/open and audio backend.",
          "Existing firmware research establishes silent composition examples, not Android implementation; verify file roundtrip and real output separately."),
@@ -463,14 +474,15 @@ def readme(report):
     lines += ["", "**Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.", "",
         f"The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **{c['observed_internal_classifications'][NATIVE]} internal options** and **{c['historical_operation_classifications'][NATIVE]} operation records** with a matching native functional subset; **{c['observed_internal_classifications'][UNKNOWN]} options / {c['historical_operation_classifications'][UNKNOWN]} operations remain unverified**. Other rows record absent-app/menu-only families or explicit Android redirects. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.", "",
         "Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.", "",
-        "Nine modules are registered in source: phone, messages, RSS, imaging, media, Code memo, organizer, files, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.", "",
+        "Ten modules are registered in source: phone, messages, RSS, imaging, media, Code memo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.", "",
         "Important scope findings:", "",
         "- `PictureEditor` reaches imaging before media, so the native PhotoDJ editing subset exists despite older media documentation describing only a viewer.",
         "- Firmware TrackID `MusicRecognition` now reaches its native service-status page. Recognition/fingerprint/backend remain unimplemented; endpoint availability is a separate unknown.",
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open. MMS pending-push preservation is not an MMS send/download/reader stack. Email has original menus without native account/transport functionality.",
         "- `MidiComposer` (MusicDJ) and `VideoDJ` have no native implementation. Games/Applications substitute Android's app catalog; original Java manager, Photo Mate, FaceWarp, Solitaire and FotoQuest are absent. Photo Mate's six uninstalled guide modules also lack bundled content, separately from its three local modules needing a native runtime/port.",
-        "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Original profiles are only partially adapted as three ringer modes.",
+        "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.",
+        "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
         "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/keylock/screensaver behavior.",

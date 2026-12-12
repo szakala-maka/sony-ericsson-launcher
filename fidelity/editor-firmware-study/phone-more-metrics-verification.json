@@ -1,0 +1,454 @@
+{
+  "status": "pass",
+  "pins": {
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\fs\\tpa\\system\\layout\\layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+    "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+    "artifacts\\android-launcher\\resource-linker\\linked-v2\\icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/phone-number-editor.png": "d9574bcdd3a1a01451f1e1d3fcf967802cc4dc14aa960be7244d05aa6b1c023e",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/smsc-editor.png": "73366942254d1c84e222ce2c768df4341abe995ca655c3c062aa093e6cb21ccf",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/recipient-review-settled.png": "ed5518357bdb20fd48d162445fa795dbacafd432e1c9a818281acfa69962e8c1",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/after-number-ok.png": "08f64770532ee459341f3e338bcfcb05024fb0596f05bc8c0de1c714df2f6006",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png": "eb018aa5e425102317e174628f46750fabe40c5f31f4cc6c4f458ed5cb9e32c7",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png": "8d7830a0d2d03f5afe4390fd5e9ccbe8b2b7968553e570dcecd8e401b933c49d",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png": "c5e6d5368742adbdcb0588254b8ac85b136bb1d2cb5977335db223a78034ef8c",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-more-again.png": "0b356d24118fd3333b4f2c43069b8af20587da0e90df254c7a0c4a2bf5e5989d"
+  },
+  "placements": [
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/phone-number-editor.png",
+      "id": 60185,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 2573,
+      "positive_alpha_bbox": [
+        31,
+        81,
+        106,
+        160
+      ],
+      "record_sha256": "874dc8cfc6ae0f38d2b976494c113fbb50a09b1f34b81d921c523618c5db7b90",
+      "raw_rgba_sha256": "e5c626898f3f462d5495e1cef20a68f0a915ee254df1c9a5f436b0e15a839a29",
+      "record_address": "0x45985045",
+      "bank_id_address": "0x458f5456",
+      "bank_offset_address": "0x458f6577",
+      "symbol_table_rows": [
+        {
+          "hash": "0x4f5e60",
+          "id": 60185,
+          "address": "0x458b957c"
+        },
+        {
+          "hash": "0x521985",
+          "id": 60185,
+          "address": "0x458b95cc"
+        },
+        {
+          "hash": "0xbc1942",
+          "id": 60185,
+          "address": "0x458bb13c"
+        }
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/smsc-editor.png",
+      "id": 60185,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 2573,
+      "positive_alpha_bbox": [
+        31,
+        81,
+        106,
+        160
+      ],
+      "record_sha256": "874dc8cfc6ae0f38d2b976494c113fbb50a09b1f34b81d921c523618c5db7b90",
+      "raw_rgba_sha256": "e5c626898f3f462d5495e1cef20a68f0a915ee254df1c9a5f436b0e15a839a29",
+      "record_address": "0x45985045",
+      "bank_id_address": "0x458f5456",
+      "bank_offset_address": "0x458f6577",
+      "symbol_table_rows": [
+        {
+          "hash": "0x4f5e60",
+          "id": 60185,
+          "address": "0x458b957c"
+        },
+        {
+          "hash": "0x521985",
+          "id": 60185,
+          "address": "0x458b95cc"
+        },
+        {
+          "hash": "0xbc1942",
+          "id": 60185,
+          "address": "0x458bb13c"
+        }
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/phone-number-editor.png",
+      "id": 60314,
+      "x": 128,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 600,
+      "positive_alpha_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "record_sha256": "5522bacc34937cfc8a715fcd4655c8afd8ab47c9f85baeef8f2d2a5266e8e355",
+      "raw_rgba_sha256": "4627037278aba643767727af0e0b6f15a28497f677f5b2eceba6e3d9722f2449",
+      "record_address": "0x459d40eb",
+      "bank_id_address": "0x458f5558",
+      "bank_offset_address": "0x458f66fa",
+      "symbol_table_rows": [
+        {
+          "hash": "0xcda389",
+          "id": 60314,
+          "address": "0x458bb6ec"
+        }
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/smsc-editor.png",
+      "id": 60314,
+      "x": 128,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 600,
+      "positive_alpha_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "record_sha256": "5522bacc34937cfc8a715fcd4655c8afd8ab47c9f85baeef8f2d2a5266e8e355",
+      "raw_rgba_sha256": "4627037278aba643767727af0e0b6f15a28497f677f5b2eceba6e3d9722f2449",
+      "record_address": "0x459d40eb",
+      "bank_id_address": "0x458f5558",
+      "bank_offset_address": "0x458f66fa",
+      "symbol_table_rows": [
+        {
+          "hash": "0xcda389",
+          "id": 60314,
+          "address": "0x458bb6ec"
+        }
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/recipient-review-settled.png",
+      "id": 60816,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 3000,
+      "positive_alpha_bbox": [
+        14,
+        100,
+        120,
+        148
+      ],
+      "record_sha256": "fd32e31b0acf04a05ee7d5023c3e55436ebee0256bd7855c126964dfbeb7ec20",
+      "raw_rgba_sha256": "16c3ff2b94b8ff80302eff1f6029023f25577c66142c416a4671c74149181f81",
+      "record_address": "0x45a39d79",
+      "bank_id_address": "0x458f5944",
+      "bank_offset_address": "0x458f6cdc",
+      "symbol_table_rows": [
+        {
+          "hash": "0x24fe01",
+          "id": 60816,
+          "address": "0x458b8cbc"
+        }
+      ]
+    }
+  ],
+  "small_editors": [
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/phone-number-editor.png",
+      "panel_source": "Input2.png",
+      "x": 0,
+      "y": 64,
+      "width": 240,
+      "height": 226,
+      "panel_clean_pixels": 24755,
+      "panel_within9": 24753,
+      "panel_mae": 0.024722278327610585,
+      "panel_max_error": 16,
+      "panel_above9_box": [
+        8,
+        282,
+        232,
+        283
+      ],
+      "title_ink_box": [
+        52,
+        37,
+        188,
+        52
+      ],
+      "body_ink_runs": [
+        [
+          23,
+          165,
+          114,
+          182
+        ],
+        [
+          21,
+          190,
+          22,
+          207
+        ]
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/smsc-editor.png",
+      "panel_source": "Input2.png",
+      "x": 0,
+      "y": 64,
+      "width": 240,
+      "height": 226,
+      "panel_clean_pixels": 24755,
+      "panel_within9": 24753,
+      "panel_mae": 0.024722278327610585,
+      "panel_max_error": 16,
+      "panel_above9_box": [
+        8,
+        282,
+        232,
+        283
+      ],
+      "title_ink_box": [
+        55,
+        37,
+        183,
+        52
+      ],
+      "body_ink_runs": [
+        [
+          23,
+          165,
+          114,
+          182
+        ],
+        [
+          21,
+          190,
+          22,
+          207
+        ]
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/recipient-review-settled.png",
+      "panel_source": "Input2.png",
+      "x": 0,
+      "y": 64,
+      "width": 240,
+      "height": 226,
+      "panel_clean_pixels": 24755,
+      "panel_within9": 24753,
+      "panel_mae": 0.024722278327610585,
+      "panel_max_error": 16,
+      "panel_above9_box": [
+        8,
+        282,
+        232,
+        283
+      ],
+      "title_ink_box": [
+        56,
+        37,
+        183,
+        56
+      ],
+      "body_ink_runs": [
+        [
+          22,
+          162,
+          92,
+          177
+        ]
+      ]
+    }
+  ],
+  "sms_metrics": [
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png",
+      "body_ink_runs": [
+        [
+          11,
+          68,
+          12,
+          85
+        ]
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png",
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          27,
+          92
+        ]
+      ]
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png",
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          27,
+          92
+        ],
+        [
+          11,
+          100,
+          12,
+          117
+        ]
+      ]
+    }
+  ],
+  "sms_caret_pitch_observed": 32,
+  "first_A_ink_top_minus_blank_caret_top": 7,
+  "first_A_raster_unchanged_after_newline": true,
+  "string_input_font_declaration": "FontE_25R",
+  "morelist": {
+    "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-more-again.png",
+    "theme_properties": {
+      "Morelist_text": {
+        "Color": "0x400040"
+      },
+      "Morelist": {
+        "Color": "0xd3cdd8"
+      },
+      "Morelist_frame": {
+        "Color": "0x000000"
+      },
+      "Morelist_highlight_text": {
+        "Color": "0xd2d2d2"
+      },
+      "Morelist_highlight": {
+        "Color": "0x2d2d2d"
+      },
+      "Morelist_highlight_image": {
+        "Source": "PopUp+AF8-HighLight.png"
+      },
+      "Morelist_scrollbar_background": {
+        "Color": "0x929ad1"
+      },
+      "Morelist_scrollbar_slider": {
+        "Color": "0x737373"
+      }
+    },
+    "morelist_image_property_present": false,
+    "layout_morelist_dimensions": [
+      212,
+      193
+    ],
+    "layout_highlight_dimensions": [
+      203,
+      33
+    ],
+    "measured_visible_outer_box": [
+      28,
+      95,
+      240,
+      289
+    ],
+    "frame_color": [
+      0,
+      0,
+      0
+    ],
+    "body_color": [
+      213,
+      206,
+      222
+    ],
+    "clean_body_probe_boxes": [
+      [
+        225,
+        96,
+        229,
+        288
+      ],
+      [
+        29,
+        96,
+        32,
+        288
+      ]
+    ],
+    "exact_body_probe_pixels": 1344,
+    "highlight": {
+      "source": "PopUp+AF8-HighLight.png",
+      "source_size": [
+        203,
+        38
+      ],
+      "box": [
+        41,
+        101,
+        217,
+        134
+      ],
+      "compatible_transform": "nearest floor source sampling to176x33; top-left crop also matches this uniform strip",
+      "clean_probe": [
+        180,
+        101,
+        217,
+        134
+      ],
+      "exact_probe_pixels": 1221
+    },
+    "geometry_limit": "Black bottom stroke at288 is included in visible outer height194; declaration193 alone does not establish stroke ownership or client extents."
+  },
+  "parent_reported_original_send_attempt": {
+    "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/after-number-ok.png",
+    "reported_message": "Message will be sent when flight mode is off",
+    "scope": "Parent reports queued LSK reached Send in original Flight-only guest/local outbox. This research study performed no input; do not describe the overall parent run as zero Send attempts."
+  },
+  "limitations": [
+    "Dark ink uses maxRGB<100, boxes exclusive right/bottom, not baselines/em/advances.",
+    "Small-panel conventional alpha model has2 clean pixels above9 levels (max16), atLCD(8,282) and(231,282); exact edge composition remains unresolved.",
+    "There is no typed second-line glyph in the supplied sms-case-three frame; second-line A placement remains unobserved.",
+    "32px is measured caret displacement for this SMS sequence, not a universal editor row pitch.",
+    "Morelist background is source theme color with black frame; no background bitmap binding exists. Other Morelist styles/selection/scrollbar rendering remain open."
+  ]
+}

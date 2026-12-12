@@ -3,22 +3,6 @@
   "firmware_executable": false,
   "files": [
     {
-      "path": "Build-Launcher.ps1",
-      "sha256": "6de4b82ffef2a2d405cc8dc125e5173853256731464b40eece0609b2786724cd"
-    },
-    {
-      "path": "Install-Launcher.ps1",
-      "sha256": "94fd0d5c645d19cbecf655624b8d6beeab847369729c58358c496d30ff05427a"
-    },
-    {
-      "path": "README.md",
-      "sha256": "aa5796d25ed2218a0c3eda3aa270c3d92e992dd0d61dd8de65a7b3be4ad24286"
-    },
-    {
-      "path": "Test-Navigation.ps1",
-      "sha256": "bf9f44fd39b7fc6a4863fa55a95847bc1c2a2cd33f830afc26473f29e1061955"
-    },
-    {
       "path": "app/build.gradle",
       "sha256": "12e041db5113f61ccfc2481b6b81a520f9cdc656b31daa5433d68014e5a7c65f"
     },
@@ -91,6 +75,10 @@
       "sha256": "f9b1ff911a460ff73a8086fd7e4e9f51399ad291ff222a7782c1da9d656a2a58"
     },
     {
+      "path": "Build-Launcher.ps1",
+      "sha256": "6de4b82ffef2a2d405cc8dc125e5173853256731464b40eece0609b2786724cd"
+    },
+    {
       "path": "build.gradle",
       "sha256": "bac570e351d1c62cecd7eaf67602225267a5d8094fe080c7179539213dc69982"
     },
@@ -100,7 +88,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "2b300759fecc661b069888e81f7bd0dfbaf4a1a9af54d44158feb6e825c474c5"
+      "sha256": "ead853c89945348a99d2ab062626d29c1f3832c85f11cb1208e0b2e0c539412b"
     },
     {
       "path": "docs/release-0.3.0.md",
@@ -115,6 +103,10 @@
       "sha256": "0bc6f5e88897011e298d9be52e478066dd8eb92c023e34940bac2a6e2a26cadd"
     },
     {
+      "path": "docs/release-0.4.0.md",
+      "sha256": "80da9d8140cda4b1bd2cb78532d4bdb7cda62c9fbc6efa1a51b37a6faf6471b0"
+    },
+    {
       "path": "docs/swarm-plan.md",
       "sha256": "b8dbb79f5d8878935475ed294c418b6497a2cde60e0210295b8357a4dbeed111"
     },
@@ -127,44 +119,16 @@
       "sha256": "37bc4e3ab590f967105a878c994d08a330d7dcf1f418cb9ef68b602eb6ada517"
     },
     {
-      "path": "fidelity/GifFormatTest.java",
-      "sha256": "36ff5049b456889716731cebb8519dfe18941d75d73a70a60c38b9cd52346b0a"
-    },
-    {
-      "path": "fidelity/IconFormatTest.java",
-      "sha256": "8b81a5877c0dab7f667159bd1e1061e1493b80c146edcd9fe8c22e2f62c3d94d"
-    },
-    {
-      "path": "fidelity/LanguageFormatTest.java",
-      "sha256": "40b17d27ec24a0ad2af4a8269cb672af374863446cc50d5152541c7221f50ac9"
-    },
-    {
-      "path": "fidelity/PngFormatTest.java",
-      "sha256": "06c37f61330606a0b541cc22a2a0f08c99ed2f242d8e97b68cad58a46e23b605"
-    },
-    {
-      "path": "fidelity/README.md",
-      "sha256": "456082f4541457cd2b8422682d5177be45a9e325dde359ac473c58667dfecf97"
-    },
-    {
-      "path": "fidelity/Test-Theme.ps1",
-      "sha256": "4bdc786d6b87f4613693724caa94a4e6caef62d92b55ee2975b6a924ef49fdfa"
-    },
-    {
-      "path": "fidelity/ThemeFormatTest.java",
-      "sha256": "5bfe946ed868b707e7bb6318a51cbf535d943df410026612be3f9b4942a36c44"
-    },
-    {
-      "path": "fidelity/app-scope/README.md",
-      "sha256": "209de04756c4c5bf2e9d86c2bbca03ae941baadad38f9343ac9e2834edffcfab"
-    },
-    {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "7cbe1b0afc8efc90b2fba5b105cd5855c27d9afd728f93aeb3e9158d995e6c2b"
+      "sha256": "f1a79380231c8b734fe58f993215352f5b9e169949fd64899dcef1ba12954dfb"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "ac5724e89637c674da4891b2322d5efd0cd81efb088737189b7de0e0b351144f"
+      "sha256": "d9b51c1fb0b3caf22710afa266a1676b639767de5f92499a605120e0e7a92ba9"
+    },
+    {
+      "path": "fidelity/app-scope/README.md",
+      "sha256": "52e8374ec2305e12b50b19ece4b9b10de108839e04b52ec4d5cfc138db5c79af"
     },
     {
       "path": "fidelity/build_bank_pack.py",
@@ -199,10 +163,6 @@
       "sha256": "f676693c115a2ae0af743032316f7fc9339c9bb17dc6e52e57971ab780087b2b"
     },
     {
-      "path": "fidelity/codememo-native-tests/Test-CodeMemo.ps1",
-      "sha256": "abf71ae91ee4adb6fe36edbb6fb5d9186715da2ffc64c986731088a1762d506e"
-    },
-    {
       "path": "fidelity/codememo-native-tests/host-stubs/android/content/Intent.java",
       "sha256": "dc694a4c38f286cf5e9e2d20c02ceeb870437fcbaabe6cc0886dea26ddb419c0"
     },
@@ -227,16 +187,24 @@
       "sha256": "bd6c5ddb6abf57167f95478c9b8078e0bf27e30da9048b1cd84c3576075d5547"
     },
     {
-      "path": "fidelity/codememo-native-tests/host-stubs/dev/k770/nativeui/SonyUi.java",
-      "sha256": "358b8157245b7697b0db61cf9f54c72d3876c86a02fb62cf529e3c79d3d46b0e"
-    },
-    {
       "path": "fidelity/codememo-native-tests/host-stubs/dev/k770/nativeui/codememo/AndroidCodeMemoStore.java",
       "sha256": "5350c226b743fdf79141b2c498a797e939cd57287b9928cf0d47167b19e43f43"
     },
     {
+      "path": "fidelity/codememo-native-tests/host-stubs/dev/k770/nativeui/SonyUi.java",
+      "sha256": "358b8157245b7697b0db61cf9f54c72d3876c86a02fb62cf529e3c79d3d46b0e"
+    },
+    {
+      "path": "fidelity/codememo-native-tests/Test-CodeMemo.ps1",
+      "sha256": "abf71ae91ee4adb6fe36edbb6fb5d9186715da2ffc64c986731088a1762d506e"
+    },
+    {
       "path": "fidelity/codememo-native.md",
       "sha256": "2344534263025289681005327b5704869ed62d0d736e35e85a9b1616828b340a"
+    },
+    {
+      "path": "fidelity/compare_firmware_ui.py",
+      "sha256": "fce37e76f74a5a69ed8b1a2ae7922e88a5d6a97c1caff884194f5da2450a4c22"
     },
     {
       "path": "fidelity/compare_native_menu.py",
@@ -259,10 +227,6 @@
       "sha256": "55e4cb7c6d797a120ebbbcefa3b0aee8b48291f742ac5e3c6a6041400b8c9496"
     },
     {
-      "path": "fidelity/desktop-behavior/README.md",
-      "sha256": "6ece4f7694e69e0cc07b5df0e5442d233d6f5f6b1cc602a53fef891889fcbfb1"
-    },
-    {
       "path": "fidelity/desktop-behavior/build_contract.py",
       "sha256": "07cfee7085be1133b57b49500900dd750c3de0b0a18a5a786efd858cceaaccb5"
     },
@@ -273,6 +237,114 @@
     {
       "path": "fidelity/desktop-behavior/measure_frames.py",
       "sha256": "27e8b082836574cce2d04f2b79248a3ff1efaf2d64a3f182eb932e63563b36e2"
+    },
+    {
+      "path": "fidelity/desktop-behavior/README.md",
+      "sha256": "6ece4f7694e69e0cc07b5df0e5442d233d6f5f6b1cc602a53fef891889fcbfb1"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/hash-exit-pins.json",
+      "sha256": "ab1475acdfbca8f32f826d60a4a7179f86b2fc6c66369f2c7421925ba225c089"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/hash-exit-verification.json",
+      "sha256": "ac2803d7b5e28418b6f0bfd3fd72982a8e0000f31440a1f2718a52ca0ca22acb"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/hash-fourth-pins.json",
+      "sha256": "ffbd956108c9cd743be393ca47c05b57ef91c3000a11d51307034f03846291d7"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/input-pins.json",
+      "sha256": "aa1256c5787155d1f42d89d5033aaab7d5cdc0a75d13f42ad9772e0608aadbc6"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/inspect_alpha.py",
+      "sha256": "da525c8a28c6b68228e9e993a65675ee59e0fd80d9c0ccfdc3308abdb8440bd0"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/phone-more-metrics-pins.json",
+      "sha256": "c3ea064bb7096e8ff6c2f5fada2987b5daa9db738e427069829adef2d3a6e273"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/phone-more-metrics-verification.json",
+      "sha256": "aadc0db404c01c83f257bc1043bd852a3cfec86e63bfa37c3b67c8b2d0892335"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/popup-pins.json",
+      "sha256": "59afbe8e89ad6d82a6bc2845b1d2db19fdab935e126c88deb6a88f23bca4f363"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/popup-verification.json",
+      "sha256": "c077394a789041a37cca18f2790f032c86d729e01f241a4c800f4bf26fe58b42"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/README.md",
+      "sha256": "1f22d0778db33915759d664a424608b976fb35c2a329563538a7141d2f56b486"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/search_bank.py",
+      "sha256": "625007e2808697ae609989dbed20767130f0aa4baab2bc71e6ecf0d31bef9abe"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/search_symbol_palette.py",
+      "sha256": "dbf9dad0ee23b681e795851617c055c10de7a5314b3f2e0eaf2342cbedf38f41"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/sms-mode-pins.json",
+      "sha256": "aea12cd087fdece913bdf5c58c6b7ef0b5941047208ed6b73118925f08b89e3f"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/sms-mode-verification.json",
+      "sha256": "877f66438bf572a5e9f9029ed502604fbcae340e43707d0c48e07954922f63dd"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/sms-pins.json",
+      "sha256": "60bf2a116bd5395c397339994959b3707e0ba7e478ea7ed3f8cccd4674b767d8"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/sms-verification.json",
+      "sha256": "428e91ef0905a5da9c2d9b2d9e489e5c9202bfcd80b36486efd198f47faafee2"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_hash_exit.py",
+      "sha256": "479fd0b5d35f234b89ece6d4cdaf9b1bda827fa2f8de5f0736192f99869df3ce"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_phone_more_metrics.py",
+      "sha256": "f2eec9edb4d0ddd5f09fc12e55f0ffc3f68c60c4f950560c9d8d45c44cbc49b3"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_popup.py",
+      "sha256": "9742072577b35f507e5f0d14d4634f56a7416725daddf6d7efe31f7a239c0699"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_sms.py",
+      "sha256": "472fdaac7feb8afcfd8f4009c2a6de91a873e2e4d29fec618768de9083347502"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_sms_modes.py",
+      "sha256": "04dfc1358d38f367683609bb260614f3e46c0fdf4f73ba611125a842d153d887"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/study_symbol_palette.py",
+      "sha256": "74ab314e9a3d665d45f4770ee0348ea8f0507ca92c64473c12d2c043e97672b6"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/symbol-palette-pins.json",
+      "sha256": "e37148115b7552b3241e312320accd4a560e7e989d1505dc545e0facf2c90b79"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/symbol-palette-verification.json",
+      "sha256": "4a2b2d7e3d6aa8c774686cea26b3099cf1bf8dc24c242d3bcad7e839c4157495"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/verification.json",
+      "sha256": "06b28eec60c1c5893f05ab248fcbff7345e7c3d06913197bbe95495b09322cca"
+    },
+    {
+      "path": "fidelity/editor-firmware-study/verify_study.py",
+      "sha256": "68ab071365cb1367722fc6447400527996f067b2381379ce2544fe479a44a51a"
     },
     {
       "path": "fidelity/files-native-tests/FilesLabelsTest.java",
@@ -291,6 +363,14 @@
       "sha256": "f3788089f5daddd3bed5087e74c15513421b0052c35ffe7dd174798dda2e2037"
     },
     {
+      "path": "fidelity/GifFormatTest.java",
+      "sha256": "36ff5049b456889716731cebb8519dfe18941d75d73a70a60c38b9cd52346b0a"
+    },
+    {
+      "path": "fidelity/IconFormatTest.java",
+      "sha256": "8b81a5877c0dab7f667159bd1e1061e1493b80c146edcd9fe8c22e2f62c3d94d"
+    },
+    {
       "path": "fidelity/imaging-native-tests/ImagingAlgorithmsTest.java",
       "sha256": "c0162dafe11c788dae3a2989060ae86c5a399ff59c303302a4ed8891f92e4868"
     },
@@ -301,6 +381,26 @@
     {
       "path": "fidelity/imaging-native.md",
       "sha256": "c7b372475216c715ef5686cca03f208d68255fd3c6d73c04fee2e737109b843b"
+    },
+    {
+      "path": "fidelity/interactive-layout-audit/input-pins.json",
+      "sha256": "4b4c5ecc476c317ad11f1dd8215f97204e0c4d3a890e5d062e7e2bf52238a84d"
+    },
+    {
+      "path": "fidelity/interactive-layout-audit/README.md",
+      "sha256": "c44cf6baff222341cb77f2e104bce2aae9fbb520ffc21892e1c3bc0b244e01fe"
+    },
+    {
+      "path": "fidelity/interactive-layout-audit/verification.json",
+      "sha256": "aedcae2baa7011ce863f9bc2c96c13027dd2d62679b66ac3b21c77c52a846d2d"
+    },
+    {
+      "path": "fidelity/interactive-layout-audit/verify_audit.py",
+      "sha256": "3a8d9e084da306fb3313d2136aadca0a9443157516976b619417412d3af1610f"
+    },
+    {
+      "path": "fidelity/LanguageFormatTest.java",
+      "sha256": "40b17d27ec24a0ad2af4a8269cb672af374863446cc50d5152541c7221f50ac9"
     },
     {
       "path": "fidelity/layout-model/OriginalLayoutTest.java",
@@ -319,20 +419,88 @@
       "sha256": "26b64c76cd15d00e6a123e4b9a6dffa4d7c8a73e3143c6007bf98b9953a1489e"
     },
     {
+      "path": "fidelity/media-native-tests/PlaylistModelTest.java",
+      "sha256": "5ba5903e1be91042968833ab36bef1bbc5462229dcbee196e6f52272228996f7"
+    },
+    {
       "path": "fidelity/media-native-tests/Test-Media.ps1",
-      "sha256": "248aafb3e15c872c2c1954d988ee575088db4c6ac7eb8093774736406e060204"
+      "sha256": "e86cd357262e21137bfd387b759d32f55eb03aa2798272c890ffebbbacbd99a6"
     },
     {
       "path": "fidelity/media-native.md",
-      "sha256": "d1f5c679847dde4c71590afc1030f238122c01eb2078efbca04e0085602084e3"
+      "sha256": "5aa83c47ddf7a2f556d8426a9e2ebead2248de69efbcd721cf73ad89da6cec12"
     },
     {
-      "path": "fidelity/messages-native.md",
-      "sha256": "141898382b5029306e1f44c5e9970f47c2c9645523dd0d4f38dd7eb098531419"
+      "path": "fidelity/messages-native/host-stubs/android/database/ContentObserver.java",
+      "sha256": "a717aa7e4a5ec24a3e4444955af49efc83987ea4f570930bf8a119aa2ee2c303"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/android/os/Bundle.java",
+      "sha256": "13ffdd5779d3bf6437ac7d500c8b31067026216226b75bbb967467c908f8045f"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/android/os/Handler.java",
+      "sha256": "282433cda3aff97eaeb5b01e67779b031dd6976d442cad2f9a80e75fa18e97ed"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/android/os/Looper.java",
+      "sha256": "dd4043c4be186fa7f11fbea3ef8ebd2d64cfc9138ef2a11d51b8190a0936dd12"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/android/os/SystemClock.java",
+      "sha256": "bd6c5ddb6abf57167f95478c9b8078e0bf27e30da9048b1cd84c3576075d5547"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageRepository.java",
+      "sha256": "c053116e85a3e2e33f7451b5faa47af25a635c4d9fee1bb324c84bfcbc9870a1"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/SmsAccess.java",
+      "sha256": "f955ac7947232f1f1f9506a39e2adc400693c94aad90844981b0b5c83f6edb19"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/SonyUi.java",
+      "sha256": "75e7b0dcf88db2745c431542f536ad46acfcfa245b319ba333faaaf238982bf5"
+    },
+    {
+      "path": "fidelity/messages-native/MessageComposeLifecycleTest.java",
+      "sha256": "eaa8168ab581024ee117725ac1d9fca959285424b733f82596cb250e4f0fdd0a"
+    },
+    {
+      "path": "fidelity/messages-native/MessageExitTest.java",
+      "sha256": "49d6e51175cae308bed094088403e6fdd72e68b404488f525b913991e477098d"
     },
     {
       "path": "fidelity/messages-native/MessageRulesTest.java",
-      "sha256": "fbe3608b739b678246efa3e03a602453216adbd45bd5ad77148f817eef3da46c"
+      "sha256": "4687013ca8da0e0fde33cd262c2976e5a2f0ccffae864fcb072825c1b99914c4"
+    },
+    {
+      "path": "fidelity/messages-native/MessageSendReviewTest.java",
+      "sha256": "09aef2c0b77e7c643a4629fc34dd4bca5f4abb95ebdd4dee49f1d2838dba9a9a"
+    },
+    {
+      "path": "fidelity/messages-native/MessageSettingsLifecycleTest.java",
+      "sha256": "666673b607949a3eeef228e74e7f0b1dde54fb127bb0365926546d9dbfd644e4"
+    },
+    {
+      "path": "fidelity/messages-native/MessageSettingsTest.java",
+      "sha256": "95e81032c2a75a1a7d5c2aac641c7e6849c65a5700314787ec5d89c89f3ffced"
+    },
+    {
+      "path": "fidelity/messages-native/MessageSymbolsTest.java",
+      "sha256": "7227523d755e830499ab638bcb42993105f56f68dc55b0f97190da6e97b0c617"
+    },
+    {
+      "path": "fidelity/messages-native/MessageTrackingTest.java",
+      "sha256": "70feefa044b479a88b3b059a10cb2b7769b24307deadee3e4928e786e27f2c70"
+    },
+    {
+      "path": "fidelity/messages-native/verify_messages.py",
+      "sha256": "72bf3323db59b57ef3dc5e14469cf4ffdcaf45b4612d5079db01d00ecf452cea"
+    },
+    {
+      "path": "fidelity/messages-native.md",
+      "sha256": "c018615cbdff6e2ce8c87a0718e18f00175beb39d407cffdb9f8ff2a5abe831f"
     },
     {
       "path": "fidelity/monochrome/MonoFormatTest.java",
@@ -359,16 +527,16 @@
       "sha256": "7472333dac6682ffd4a05e858be1c35841d4b028867db3460aff07fb893c0789"
     },
     {
-      "path": "fidelity/native-chrome/README.md",
-      "sha256": "d6497fe43542cecad30db23e5a900a0b966fe0e3413a625fe5988c921bda4ae9"
-    },
-    {
       "path": "fidelity/native-chrome/inspect_chrome.py",
       "sha256": "1b331e7e4af17d6ab628795dff42337a83db235a6630a028aecb523ee4865f91"
     },
     {
       "path": "fidelity/native-chrome/original-menu.png",
       "sha256": "93b6b526505bd5883d4b497765f620bb25a336d4c9e8fff9214c34b279b69d87"
+    },
+    {
+      "path": "fidelity/native-chrome/README.md",
+      "sha256": "d6497fe43542cecad30db23e5a900a0b966fe0e3413a625fe5988c921bda4ae9"
     },
     {
       "path": "fidelity/native-chrome/status-bank-sheet.png",
@@ -419,38 +587,6 @@
       "sha256": "2c3d48068ceb2cb8cc59076234be18cc9799db62cf8aa046b868e13cd868af8c"
     },
     {
-      "path": "fidelity/native-tabs/Highlight_image.png",
-      "sha256": "683ced524d07345c26db320d0e50e5e669a8be8f0b363c0ac2ce9d64f167f1fa"
-    },
-    {
-      "path": "fidelity/native-tabs/Highlight_small_image.png",
-      "sha256": "c0b15ce2a6c046e83181626aab8cba076e84bbb78208ae3b187bb03c799143ee"
-    },
-    {
-      "path": "fidelity/native-tabs/NativeTabsTest.java",
-      "sha256": "aadeac53a6db6ddd89d2e2419551fb446a50c81bee89d8fc43e4e58ce10b289d"
-    },
-    {
-      "path": "fidelity/native-tabs/README.md",
-      "sha256": "5914f79b955a9eacb57b228f6294f80387e86ff0f99f62773a76a7485b984b01"
-    },
-    {
-      "path": "fidelity/native-tabs/Tab_image.png",
-      "sha256": "ca2d012d9ffdf1467dcc98cfc8a6fd7399919ee3b29fc3436a3b6a3bd4648142"
-    },
-    {
-      "path": "fidelity/native-tabs/Tab_selected_image.png",
-      "sha256": "305d276df21ba0394c0cf094471721d38817f13d9f5fe2ed2deb3053f11808bf"
-    },
-    {
-      "path": "fidelity/native-tabs/Tab_unselected_image.png",
-      "sha256": "42532b627626d3de59fb084f9c032ff54ed337d5cc9a140127d2c0e3fc7e2809"
-    },
-    {
-      "path": "fidelity/native-tabs/Test-NativeTabs.ps1",
-      "sha256": "7573a3ef8757de626e834da0e6d19fc7f7c026a1af79ceaf0ede723af0799773"
-    },
-    {
       "path": "fidelity/native-tabs/evidence.json",
       "sha256": "857df26ced09aee8e2d73dc88b59f47530385798200b564507efef8d36bea287"
     },
@@ -461,6 +597,14 @@
     {
       "path": "fidelity/native-tabs/gui-first-settings.png",
       "sha256": "e752d1e21461ce5aa403de96b9e730b748a11301795108efd999d5dab9011d22"
+    },
+    {
+      "path": "fidelity/native-tabs/Highlight_image.png",
+      "sha256": "683ced524d07345c26db320d0e50e5e669a8be8f0b363c0ac2ce9d64f167f1fa"
+    },
+    {
+      "path": "fidelity/native-tabs/Highlight_small_image.png",
+      "sha256": "c0b15ce2a6c046e83181626aab8cba076e84bbb78208ae3b187bb03c799143ee"
     },
     {
       "path": "fidelity/native-tabs/host-build/stubs/android/graphics/Bitmap.java",
@@ -487,6 +631,30 @@
       "sha256": "9bba393b661ef0db4cfab8f66559a6b9f6c2bd4029910cd9e3c46b333e5eceda"
     },
     {
+      "path": "fidelity/native-tabs/NativeTabsTest.java",
+      "sha256": "aadeac53a6db6ddd89d2e2419551fb446a50c81bee89d8fc43e4e58ce10b289d"
+    },
+    {
+      "path": "fidelity/native-tabs/README.md",
+      "sha256": "5914f79b955a9eacb57b228f6294f80387e86ff0f99f62773a76a7485b984b01"
+    },
+    {
+      "path": "fidelity/native-tabs/Tab_image.png",
+      "sha256": "ca2d012d9ffdf1467dcc98cfc8a6fd7399919ee3b29fc3436a3b6a3bd4648142"
+    },
+    {
+      "path": "fidelity/native-tabs/Tab_selected_image.png",
+      "sha256": "305d276df21ba0394c0cf094471721d38817f13d9f5fe2ed2deb3053f11808bf"
+    },
+    {
+      "path": "fidelity/native-tabs/Tab_unselected_image.png",
+      "sha256": "42532b627626d3de59fb084f9c032ff54ed337d5cc9a140127d2c0e3fc7e2809"
+    },
+    {
+      "path": "fidelity/native-tabs/Test-NativeTabs.ps1",
+      "sha256": "7573a3ef8757de626e834da0e6d19fc7f7c026a1af79ceaf0ede723af0799773"
+    },
+    {
       "path": "fidelity/organizer-native-tests/OrganizerDataTest.java",
       "sha256": "8b4fd30203dd0f68ec96a3afeed75b4a07af04e1bc194dec923e6a66467026dd"
     },
@@ -501,6 +669,62 @@
     {
       "path": "fidelity/phone-native.md",
       "sha256": "c55cf691b386a8e918c0306b56050055435e0dcb689a8039c869d59616a98ba0"
+    },
+    {
+      "path": "fidelity/PngFormatTest.java",
+      "sha256": "06c37f61330606a0b541cc22a2a0f08c99ed2f242d8e97b68cad58a46e23b605"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/content/Intent.java",
+      "sha256": "dc694a4c38f286cf5e9e2d20c02ceeb870437fcbaabe6cc0886dea26ddb419c0"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/graphics/Canvas.java",
+      "sha256": "ba50aa2d5fe1130396a74481d396e18d845cc25fbeee3bd4e2964507d7e29129"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/os/Bundle.java",
+      "sha256": "0b22fd2aa4a9da8fed79e2f155cde9d5b1b04e062171a1b5d7173c1b675c9631"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/os/Handler.java",
+      "sha256": "91e8b2f54152f46a8a74d8635d4ee218d4ff1c9877a86c99d6500fded3051343"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/os/Looper.java",
+      "sha256": "67a1c5c2553d430eee1422c4afa7f74d8b4a86060136d78521452de49c667119"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/android/os/SystemClock.java",
+      "sha256": "475185e6904c9e746b83fb714f447f2eeb9f8b660c9d61c3d24b3837491f2b38"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/dev/k770/nativeui/profiles/AndroidProfileDevice.java",
+      "sha256": "72fe41e5b6d1338f3b731409d678b44ba41a66a17abf1a0446275386204e59d7"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/host-stubs/dev/k770/nativeui/SonyUi.java",
+      "sha256": "59b3eb0f4bbd56353c27ee530fcf1b55a024c7387a3e7227b95f6176e465efa0"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/ProfileControllerTest.java",
+      "sha256": "62e36d6aa8883fe7853c28f1cf14264dd832d00676b25ddaeea6e8af64dc1ad7"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/ProfileDomainTest.java",
+      "sha256": "e72e11dc62be263918caac9c702b3a72948cbdc22c5703dee7b43f67cc26512d"
+    },
+    {
+      "path": "fidelity/profiles-native-tests/verify_profiles.py",
+      "sha256": "dbc190bc6b1d25f798356f1c18f58869f76e419cf88889242bff58dce6561cbf"
+    },
+    {
+      "path": "fidelity/profiles-native.md",
+      "sha256": "6b3204a653e81643b683313235e575d51c10542d166f7fbcbcb096f87d786238"
+    },
+    {
+      "path": "fidelity/README.md",
+      "sha256": "456082f4541457cd2b8422682d5177be45a9e325dde359ac473c58667dfecf97"
     },
     {
       "path": "fidelity/resource-linker/icon_bank.py",
@@ -531,12 +755,12 @@
       "sha256": "48682662008ecea3a76debe9d40fe6038f8913db11ff1c18d9f2d0ff650fdf88"
     },
     {
-      "path": "fidelity/rss-native-tests/Test-Rss.ps1",
-      "sha256": "469b4b406b94a2b4f7b051b10ec5e5ccf497eea7097fdb479808d1fb03d75bf4"
-    },
-    {
       "path": "fidelity/rss-native-tests/serve_fixture.py",
       "sha256": "5961d062b236eea9d9c5e98161bffe23e73c93d0eea5f1897611d43d879aad10"
+    },
+    {
+      "path": "fidelity/rss-native-tests/Test-Rss.ps1",
+      "sha256": "469b4b406b94a2b4f7b051b10ec5e5ccf497eea7097fdb479808d1fb03d75bf4"
     },
     {
       "path": "fidelity/rss-native.md",
@@ -556,11 +780,23 @@
     },
     {
       "path": "fidelity/settings-native.md",
-      "sha256": "89fc9ba94ba03d2a9c22a539fe6f0afad301ace2483cf05e9631a186fbb47864"
+      "sha256": "9dd4123e5e5c4a7168a4eb4e3964287c0fc422afe8f1a1f1cfea4d624bb238a4"
+    },
+    {
+      "path": "fidelity/shared-ui-corrections.md",
+      "sha256": "68f880e092c96b052bef3e76fa9203ee337b3b9a17adb62e2df8a5bb9f4b9ef9"
     },
     {
       "path": "fidelity/shell-device-tests.md",
       "sha256": "168b7181499db225c865247271f352268c9fecb64719dfc72c42df7317fb4a40"
+    },
+    {
+      "path": "fidelity/shell-improvements-device-tests.md",
+      "sha256": "d5f98a2107e5b73a14539b56013c51c93cb61a691768f10c3f0b6f1e1dac6285"
+    },
+    {
+      "path": "fidelity/swf/recovery-report.md",
+      "sha256": "891b762e712e593f185f7b3e92978ff99ae5f78921d392a4cffc3e8f19653671"
     },
     {
       "path": "fidelity/swf/SwfInventory.java",
@@ -575,12 +811,16 @@
       "sha256": "0a57101ee57b7f2365403c8e89dbf136fe2e9ddbeb5ff132aa020cf3f1388c22"
     },
     {
-      "path": "fidelity/swf/recovery-report.md",
-      "sha256": "891b762e712e593f185f7b3e92978ff99ae5f78921d392a4cffc3e8f19653671"
-    },
-    {
       "path": "fidelity/swf/verify_inventory.py",
       "sha256": "abaa2ea31c313f86e4b3d03790d2c8d3a07b8e4784d3a6c24039b5913378fca4"
+    },
+    {
+      "path": "fidelity/Test-Theme.ps1",
+      "sha256": "4bdc786d6b87f4613693724caa94a4e6caef62d92b55ee2975b6a924ef49fdfa"
+    },
+    {
+      "path": "fidelity/ThemeFormatTest.java",
+      "sha256": "5bfe946ed868b707e7bb6318a51cbf535d943df410026612be3f9b4942a36c44"
     },
     {
       "path": "fidelity/tools/check_resource_parsers.py",
@@ -599,12 +839,12 @@
       "sha256": "fab9a1d0bc9acec0e6ad159ac3ca741a5bde92ed9f3534ff4b63aa4095071082"
     },
     {
-      "path": "fidelity/ui-model/Test-OriginalMenu.ps1",
-      "sha256": "7d17dbd6b2e0d81516b9b69f02b79f3176c2b3b1746f23e5b6669ede9b728b41"
-    },
-    {
       "path": "fidelity/ui-model/recovery-report.md",
       "sha256": "607ccbdf4afb870cf771a0a03993c0bfd3be9534b854cf145802a666c8e6586b"
+    },
+    {
+      "path": "fidelity/ui-model/Test-OriginalMenu.ps1",
+      "sha256": "7d17dbd6b2e0d81516b9b69f02b79f3176c2b3b1746f23e5b6669ede9b728b41"
     },
     {
       "path": "fidelity/verify_gif.py",
@@ -627,16 +867,28 @@
       "sha256": "7fcda39ade19ebc084c7cf438c5af744209fec3c76783f75acf56586f20dd470"
     },
     {
+      "path": "Install-Launcher.ps1",
+      "sha256": "94fd0d5c645d19cbecf655624b8d6beeab847369729c58358c496d30ff05427a"
+    },
+    {
       "path": "native-shell/build.gradle",
-      "sha256": "ed7795127e1e4c9e573e5782afbfc4445aa3c654a21837ed9a0df4a85e345084"
+      "sha256": "c098a31aa6620ea6d0b0f659a8d5f16fe127e0f0232e09cc8c61b66d35f266f9"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "116649dbf123c522c549ede607012307aac50b23df6ecd77e7526149d103bb11"
+      "sha256": "4b774fbe325025e464989b62604a45e59130292d43e72d55e173e4451d8407aa"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
       "sha256": "32d8b871547cafe19b192d44bd4a4a7dfcebd6add5a3d579f3500c25c95bff72"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/codememo/CodeMemoDeviceTest.java",
+      "sha256": "e7b783f15da6d85e2f66db02e9685727f1e968b16273c29e84cb05a6044b0be4"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/SmsStatusDeviceTest.java",
+      "sha256": "945a81030813a864a7856e516f9b387e057d7ef8620762a6836d5d9a9de91253"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/NativeLauncherDeviceTest.java",
@@ -647,18 +899,6 @@
       "sha256": "e68398c28e37fe9a33d5c6d5db3883080f3bc294f4fe602cce558aef2013c8b6"
     },
     {
-      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
-      "sha256": "601cb015f8dd73474db60a52bbcffffa6e68a5214a423b93b28f5337b00b3de2"
-    },
-    {
-      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/codememo/CodeMemoDeviceTest.java",
-      "sha256": "e7b783f15da6d85e2f66db02e9685727f1e968b16273c29e84cb05a6044b0be4"
-    },
-    {
-      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/SmsStatusDeviceTest.java",
-      "sha256": "1c0426a233e44424fa495815f9cb34d67eabc426d99c45d94a451e46b37e2669"
-    },
-    {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/settings/DirectSettingsDeviceTest.java",
       "sha256": "4fc4499785ac1933a75e2eab0eb9963c9959ca76157abb495af207a696feb07f"
     },
@@ -667,12 +907,20 @@
       "sha256": "dc038f83c3c2464ef40f26aea5201b0dd96c8424aef9fa052539435a670ed514"
     },
     {
-      "path": "native-shell/src/main/AndroidManifest.xml",
-      "sha256": "041fb233c03514c1d3d3df823fe8d815e6f7b9a62294703ec6303a0752282547"
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/ShellImprovementsDeviceTest.java",
+      "sha256": "238f9b0c53b814aebf47c4815c1309ba15437cc25fee04e7babfe85712207a97"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
+      "sha256": "601cb015f8dd73474db60a52bbcffffa6e68a5214a423b93b28f5337b00b3de2"
     },
     {
       "path": "native-shell/src/main/aidl/dev/k770/nativeui/settings/ISettingsService.aidl",
       "sha256": "896491a10d1440ce55d82e145c84f39260130f47aad8860fa2b411e28c4e983e"
+    },
+    {
+      "path": "native-shell/src/main/AndroidManifest.xml",
+      "sha256": "041fb233c03514c1d3d3df823fe8d815e6f7b9a62294703ec6303a0752282547"
     },
     {
       "path": "native-shell/src/main/assets/sony/bank/58689.icn",
@@ -8383,12 +8631,12 @@
       "sha256": "3e2d346c9b6575e8b2449a03c37c3cc3bc39f6c5cc4528551ee410d9d3cd69fc"
     },
     {
-      "path": "native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm",
-      "sha256": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a"
-    },
-    {
       "path": "native-shell/src/main/assets/sony/custom/provenance.json",
       "sha256": "9d8310eb5b37dc9525f41d092bf58023893b6d0a4bf92fc90b8974da9358b3f7"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm",
+      "sha256": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a"
     },
     {
       "path": "native-shell/src/main/assets/sony/english/provenance.json",
@@ -8399,16 +8647,16 @@
       "sha256": "65fb24c42adc7d6c106d5605115007c3cb1e003c57f6841ce8bcf2dd3429adf9"
     },
     {
+      "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/fonts/fonts.xml",
+      "sha256": "a7610bd71302a193f73b1fa072835527ee55209d0923b446e49e95811a8a9b8b"
+    },
+    {
       "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/fonts/Sans-Serif_Europe_Bd.ttf",
       "sha256": "449eecf2e9d21c630f1f75e73e9383aed6cff61ffe2c75141113025196d630f2"
     },
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/fonts/Sans-Serif_Europe_Reg.ttf",
       "sha256": "a30e2289ea0c694121e211eaf95a4a5f97ce4479825b25393db089d2ec7fceaa"
-    },
-    {
-      "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/fonts/fonts.xml",
-      "sha256": "a7610bd71302a193f73b1fa072835527ee55209d0923b446e49e95811a8a9b8b"
     },
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/language/en.lng",
@@ -8419,16 +8667,16 @@
       "sha256": "9f2e48dba3ae8f08dcf7337bdf2b00444c9a32975c079a32bbe79f3cc8e2f35c"
     },
     {
+      "path": "native-shell/src/main/assets/sony/fs/tpa/system/layout/cale_ui_layout.xml",
+      "sha256": "0e173e0b0fcf464a4aae32b0e436afb9b13dfd30dc0ae4e559723877c42f3d65"
+    },
+    {
       "path": "native-shell/src/main/assets/sony/fs/tpa/system/layout/CallInput.xml",
       "sha256": "64f29b5cd99b875cd1ee584fa85c20ae063ab2e7adbf2f2161d7f90bf467b8eb"
     },
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/system/layout/CallStatusInfo.xml",
       "sha256": "c665465e4b872f3eff4e63465e43a609c77514e9042894b79ae5cb2992d8d600"
-    },
-    {
-      "path": "native-shell/src/main/assets/sony/fs/tpa/system/layout/cale_ui_layout.xml",
-      "sha256": "0e173e0b0fcf464a4aae32b0e436afb9b13dfd30dc0ae4e559723877c42f3d65"
     },
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/system/layout/layout.xml",
@@ -8445,10 +8693,6 @@
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/user/theme/Grid line.thm",
       "sha256": "e1c073e4f7269fc8cf4fce8a7018664fe4ce6b743ad9983bec4a9c55392e3b64"
-    },
-    {
-      "path": "native-shell/src/main/assets/sony/linked/icons.tbl",
-      "sha256": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff"
     },
     {
       "path": "native-shell/src/main/assets/sony/linked/icons/58819.icn",
@@ -8857,6 +9101,10 @@
     {
       "path": "native-shell/src/main/assets/sony/linked/icons/62225.icn",
       "sha256": "785fc405bcd3e4f4e3ebf2b52718d1274df215d55df339af454069b834d69f1d"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/linked/icons.tbl",
+      "sha256": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff"
     },
     {
       "path": "native-shell/src/main/assets/sony/linked/menu-links.json",
@@ -9595,8 +9843,176 @@
       "sha256": "819ab4f7a32583964f116abf23e3f84ea6c803b5d6e1b2caa23206a29d028fcf"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/AndroidCodeMemoStore.java",
+      "sha256": "b669b221d32b081008a7ddf32faa4064f1af7b20c86ddc2e24eeb7c85aa6df2b"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/AtomicCodeMemoFile.java",
+      "sha256": "b7bc0803f16900d64a55eb1faf1b5c6800ba432af473cfe53c41c900c499895a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/CodeMemoData.java",
+      "sha256": "d084abe75a34873aaf5a7a70cdb451df4a5f7f4cd2943e9260c30a3f131b2e4b"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/CodeMemoVault.java",
+      "sha256": "9fddbd283a1537675cd846f2c58b7170829ade8a0bd8b3600ef86c4ccb8d594f"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/SonyCodeMemoApp.java",
+      "sha256": "94a7cdaa37d29e36ca7fa63691f0bbd2d34eea7a238e723e3b23be9347583060"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
+      "sha256": "dae4eab121efa4207db49c5f2519d340c441e69147ffaf179948e62960a76fa8"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
+      "sha256": "c993983ef8fa0e102f5116ab2b037d1c7f0db0fd47f8205f32a03d6db640b88b"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
+      "sha256": "1edaaf44229856d063caa638fbe2da1f4729fb40c9249ea720f2adf2db33e1a7"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+      "sha256": "fec4de03ff424d832f31f503e6ef122e42c5365bae84ace34c2e3a7cd824d08a"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/HeldBackKey.java",
       "sha256": "13a9daac6b1deb32250d20ed9f416a00d8177657a3bfa1237cd1e574afe599a6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
+      "sha256": "a41f3f6ea060d179fff0e448625c25f5f5250ec32d6f9e2f600e9427efc29209"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingAlgorithms.java",
+      "sha256": "2a40552e646fde7b12ab4297aa7f302ca11cbd3b09f27121c94389e037feb866"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingStore.java",
+      "sha256": "78d73028754523c24e32186136305051254c78c751ce1ff5ec021bffc088d5f6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativeBrowserActivity.java",
+      "sha256": "a5ff5bbbaafa04e3d97eddfaa5dfe53fec5e6b5763c151e6924cc33542b80697"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativeCameraActivity.java",
+      "sha256": "a812ee607c17cb2b8ff521d9cf3af8b4078f7ed5fd1ef7238e232e357860f6c0"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativePhotoActivity.java",
+      "sha256": "322a3eb1902f74b3fb2ac99ef9282801c13f308b9807ed6566f29c170cef55d2"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/SonyImagingApp.java",
+      "sha256": "0c673eaceca06c51b0ee0a3a96cb3b24ece43a00a0ad6a86b46ea605abd41138"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaItem.java",
+      "sha256": "8c192db07a1808631f2f07cf3f47e2ce129b3bc8fbf71a70b7098c603220c79f"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaLibrary.java",
+      "sha256": "327309a2eb1671627f2616c71273c57c00a40fc8eb4fe78849daaa18edaedd1b"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaPersistence.java",
+      "sha256": "0ec49f7fb2c33e3f7b7e3afc12bafd16bceb4d280df90d03b7855195c66d0fba"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaStateCodec.java",
+      "sha256": "6752d7de9100d5784e855eda8092ac9c0fe511e0df819334b53091a436146df2"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java",
+      "sha256": "57e68fdb2b65b678ff065f1aa10d4bd5e1419336d3256382d2096af72dfe0ba8"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/PlaybackOrder.java",
+      "sha256": "567e95e3fed006aee2e34647e452e331a65d7251c359e96155e575f4ee9286e2"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/PlaybackSnapshot.java",
+      "sha256": "847f706cdff88fe88950a1fb0c450287f3a967054e2633be2bbb308f8ab81948"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/PlaylistModel.java",
+      "sha256": "08ecfc404da33ee9a594f565f35457b13651483c48f7df8559a1f017321bb2bc"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
+      "sha256": "4714c959aab08f64b2c8c3bbd1c0bff00174245a166efc1fb3981b970e15b92a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
+      "sha256": "8b1a5dbcdd49dae57d2292ed8ff0e229f88d3b2c56f5c46bb2bc6f3bfbee12b6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
+      "sha256": "a3ab4d287d1922ca5bbd62ea41e1fef54a7ae5da3f1776ff1d61d5d442005719"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
+      "sha256": "bdc9046562f30ca37264c2a46fae5d39fb48e11eea78901c335621c7b6f9058d"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/TrackRef.java",
+      "sha256": "d365b73d0f9fc5d737b3d798f27078cd7b92b55fdfe4f28238d3786d78933ce5"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageDispatchPolicy.java",
+      "sha256": "3d4ec38599e356a9c53211f61b8d49a53e6dca266723fc70eec1c4df4332b906"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageNotifications.java",
+      "sha256": "834426a8b788a13b5204641d78032f77ac17ad989bd0aed30ff6271e81e575f6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
+      "sha256": "d676b64451ac01484fa7dd280a4fc2cdf65fa97bfd9f582e85922720476777f9"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
+      "sha256": "877a5c496095ad818832c4af467797175dc26bab256b0f87ded730ffea53dffe"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessagesContract.java",
+      "sha256": "0bf03368731218143850a9f10fa9bdb9a48d4f60a43216f810f3e75e06d41bb7"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettings.java",
+      "sha256": "513a34524f0868586b0316fe2fb88fcc94bdaeadfff145af0b24cd3018697283"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageSettingsPolicy.java",
+      "sha256": "3dec1742a4a0d5512aba0ee1c58366e4e3f179af1c7e95f638bfc0c58277cf02"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java",
+      "sha256": "a24f2d39cba43203928151cf91fe4227b4cc5dd7ebe87844962824c4c4bad34a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/RespondViaMessageService.java",
+      "sha256": "029e8282ab2d5ac8b9197dfab894f8ffb8bd3b3a4e082879b357bd15d7783798"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java",
+      "sha256": "ccbc5fcdd9664d92d824ab7ced88922cadb7e0fa3666df5190bebb2399021fe0"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsDeliverReceiver.java",
+      "sha256": "bd95f07c180f50667c206f5e70f7ba36e3b3cd6d82ea2f710630fce61288ea30"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsStatusReceiver.java",
+      "sha256": "6d60975e2017d628d3ec140d4119a1f8e42397fa69b65e7c5119ce28e84c384e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+      "sha256": "b96dac6741305b1b1e061eb8155f7db4efa6e09d93e3c616e2226f0814819591"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeAndroidBridge.java",
@@ -9604,19 +10020,19 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "sha256": "f77edaaab30226353786038c71ddcb3a97364d342faad8fae3178b8c6777267f"
+      "sha256": "75f6703eea7481ee1d3c19f1df23a778024891cd7fb0b268e4d21a0a790396a0"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "sha256": "2e236ac6c6744d1ce20a1bbdc6fcffcf485bf02befa4800c8ac12548a92a3160"
+      "sha256": "577425d4b6340d89f73ee41bf2b017441c9079f4d808ae415ffeabb3d7793b4e"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "bc369bb646e86ffc6eebf547e84d68b7e554978616c951461540136c73584cc1"
+      "sha256": "b82228910443e0998a132507b83df8a10da12d940b119c1c56599f56442a9f9e"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "sha256": "ac14e62f14a696588a7f4540640e5497f4ce4695f033662d3545b3d4095d1e8a"
+      "sha256": "d93780cb6b1c3847d9f7087c4a73d5fa5c49f017fb5a7152e6d9c6c50a8cc288"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -9624,7 +10040,35 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
-      "sha256": "338e349abef338c6a5d7f01c465667e5a19034a5e798ae42746dcafe2c49e1e8"
+      "sha256": "90dec1f4a87e99ee35bf8f2d95d2cb730d0a3b948ea28724b6e6916e2f2edaca"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
+      "sha256": "65ea149f3c58231f27bf63f3917a2b4857800a911c0bf813b37f849e9b680144"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarmReceiver.java",
+      "sha256": "adb7b46eaa5103e0fdd18bd17cb122a3f2f634ea1f3c92c67fcde27f169264d8"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
+      "sha256": "c5058f0e6f202dca7afedd76477aa40a01716b1e759896cdacc1f11ff55185ed"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
+      "sha256": "5426615a9a2b363272abe09e7e5769c533c95b3712b35ba7da2bc897c48abf14"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java",
+      "sha256": "70e2cdd078e37ce1d3ffd228f8aa7ebc0f5f2c5706b6d5107a9b3bf6dbd99588"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java",
+      "sha256": "aa71dd14b8e8921224f40a46e9a6f20f0b0253235313e49b53a9a4f8e779aacd"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+      "sha256": "a9bf5d2bdecdd66c6c46c1bebb82de6748cb50178119cf1cdf7cb8db212799ba"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -9671,192 +10115,16 @@
       "sha256": "fca2c6016823044495951f479496f91198a9fe82a44645493fd3b31db09ab2af"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolPalette.java",
+      "sha256": "fa1e0fbcdd8d857f8ec7c6ca90f004bbd6e8219998f95b506b2b594609f27240"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolTable.java",
       "sha256": "37e9555890b2ef77d08ddf8a4dffd311bbb99a3bfa3a83e7a19d98e0e8cce430"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalTheme.java",
       "sha256": "8095a33514d61949517a7b3c014da0fdc44ebfd5db53ba43ea61df8fccb56a2d"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/ResourceValidationActivity.java",
-      "sha256": "a952c2a60b084472fb912e8c04afa1be7dcaf064f855597a37ab60000100075a"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyApp.java",
-      "sha256": "32f4e609734a06c4f6d150ee87a2d113092ce011f49f5a57402863dc6ddf8d6e"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
-      "sha256": "e44db95ac64d2693eb94679c6915fdb02343e7b0be77243221ae1b89c34b1a20"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "sha256": "21ec7e3407d4054807ab358f207276659f5c8dcc549c45c713e8e3bd7d086b91"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/AndroidCodeMemoStore.java",
-      "sha256": "b669b221d32b081008a7ddf32faa4064f1af7b20c86ddc2e24eeb7c85aa6df2b"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/AtomicCodeMemoFile.java",
-      "sha256": "b7bc0803f16900d64a55eb1faf1b5c6800ba432af473cfe53c41c900c499895a"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/CodeMemoData.java",
-      "sha256": "d084abe75a34873aaf5a7a70cdb451df4a5f7f4cd2943e9260c30a3f131b2e4b"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/CodeMemoVault.java",
-      "sha256": "9fddbd283a1537675cd846f2c58b7170829ade8a0bd8b3600ef86c4ccb8d594f"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/SonyCodeMemoApp.java",
-      "sha256": "94a7cdaa37d29e36ca7fa63691f0bbd2d34eea7a238e723e3b23be9347583060"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "sha256": "dae4eab121efa4207db49c5f2519d340c441e69147ffaf179948e62960a76fa8"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
-      "sha256": "c993983ef8fa0e102f5116ab2b037d1c7f0db0fd47f8205f32a03d6db640b88b"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
-      "sha256": "1edaaf44229856d063caa638fbe2da1f4729fb40c9249ea720f2adf2db33e1a7"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "sha256": "fec4de03ff424d832f31f503e6ef122e42c5365bae84ace34c2e3a7cd824d08a"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
-      "sha256": "a41f3f6ea060d179fff0e448625c25f5f5250ec32d6f9e2f600e9427efc29209"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingAlgorithms.java",
-      "sha256": "2a40552e646fde7b12ab4297aa7f302ca11cbd3b09f27121c94389e037feb866"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingStore.java",
-      "sha256": "78d73028754523c24e32186136305051254c78c751ce1ff5ec021bffc088d5f6"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativeBrowserActivity.java",
-      "sha256": "a5ff5bbbaafa04e3d97eddfaa5dfe53fec5e6b5763c151e6924cc33542b80697"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativeCameraActivity.java",
-      "sha256": "a812ee607c17cb2b8ff521d9cf3af8b4078f7ed5fd1ef7238e232e357860f6c0"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativePhotoActivity.java",
-      "sha256": "322a3eb1902f74b3fb2ac99ef9282801c13f308b9807ed6566f29c170cef55d2"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/SonyImagingApp.java",
-      "sha256": "0c673eaceca06c51b0ee0a3a96cb3b24ece43a00a0ad6a86b46ea605abd41138"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaItem.java",
-      "sha256": "8c192db07a1808631f2f07cf3f47e2ce129b3bc8fbf71a70b7098c603220c79f"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/MediaLibrary.java",
-      "sha256": "0b351afc6f8d01b166e943cb5d9007f856ec5ad5e5912140718f51b111a41197"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java",
-      "sha256": "57e68fdb2b65b678ff065f1aa10d4bd5e1419336d3256382d2096af72dfe0ba8"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/PlaybackOrder.java",
-      "sha256": "a7e3177df067f9d7d47487d4fedf6d796283234b373698e8f1fc0776eaa6b4b0"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "sha256": "82700fbf4fe3103a303c1708d136bead3fc0ee03708d1cde02a16e4a767160e3"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
-      "sha256": "8b1a5dbcdd49dae57d2292ed8ff0e229f88d3b2c56f5c46bb2bc6f3bfbee12b6"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
-      "sha256": "1506260b3d86c11b9ae470732e5856ed212afcc761ac35f9da7ae30d0a557805"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
-      "sha256": "bdc9046562f30ca37264c2a46fae5d39fb48e11eea78901c335621c7b6f9058d"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageNotifications.java",
-      "sha256": "54824b02aa1ff8aaba165e5c34cceb95987eeb40122a44d38a8ed2f000a39d9d"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
-      "sha256": "307eddb07bbbfb60f959ba19d29f093565d67d301bef6eafda1dfcf6661b960c"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
-      "sha256": "4c9ab1149ec13c56d8b7f7a75e93859f1377090260d173ec53818b8b323a1882"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessagesContract.java",
-      "sha256": "0bf03368731218143850a9f10fa9bdb9a48d4f60a43216f810f3e75e06d41bb7"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java",
-      "sha256": "a24f2d39cba43203928151cf91fe4227b4cc5dd7ebe87844962824c4c4bad34a"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/RespondViaMessageService.java",
-      "sha256": "029e8282ab2d5ac8b9197dfab894f8ffb8bd3b3a4e082879b357bd15d7783798"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java",
-      "sha256": "ccbc5fcdd9664d92d824ab7ced88922cadb7e0fa3666df5190bebb2399021fe0"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsDeliverReceiver.java",
-      "sha256": "bd95f07c180f50667c206f5e70f7ba36e3b3cd6d82ea2f710630fce61288ea30"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SmsStatusReceiver.java",
-      "sha256": "86980bb5035e55570f6afd9651c36bd38119498d22762533bfda6de490dbbb9a"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "sha256": "7a2ac9bdd5f0697a5db60a6db202680d3262ac518425997bd32f50dd1456517c"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
-      "sha256": "65ea149f3c58231f27bf63f3917a2b4857800a911c0bf813b37f849e9b680144"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarmReceiver.java",
-      "sha256": "adb7b46eaa5103e0fdd18bd17cb122a3f2f634ea1f3c92c67fcde27f169264d8"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
-      "sha256": "c5058f0e6f202dca7afedd76477aa40a01716b1e759896cdacc1f11ff55185ed"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
-      "sha256": "5426615a9a2b363272abe09e7e5769c533c95b3712b35ba7da2bc897c48abf14"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java",
-      "sha256": "70e2cdd078e37ce1d3ffd228f8aa7ebc0f5f2c5706b6d5107a9b3bf6dbd99588"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java",
-      "sha256": "aa71dd14b8e8921224f40a46e9a6f20f0b0253235313e49b53a9a4f8e779aacd"
-    },
-    {
-      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "sha256": "12c4367cc82497a2ba9b38de3fd8d991373e4a2b5f590a09816b792cf381d796"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
@@ -9884,11 +10152,35 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "sha256": "a7c05d898c6f446884eca65b898ff4aa9b258f306f17e5dcc963f3b1af9f6b31"
+      "sha256": "0e3210a6896af0fee3ac6d303b934107f45f4b196453539754ba2269b8bbf895"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/tests/test_phone_domain.py",
       "sha256": "246fc11713b24e1d8910967f1dafc18d222e8a64f390c8df750e0ead9b84f8f7"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java",
+      "sha256": "26ab99ce9eb1963046b5b4dc4ab1316ce3ea35fd8955f8bdbabce5942f407706"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileApply.java",
+      "sha256": "8323a49e565b51e9fa87aa5055ec056e84a90a93ad363c2356f393fa7197ad6e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileModel.java",
+      "sha256": "739486e5a56a9b7ac149e901b686eb669f89175b7e38dc9c47667dac5c29f204"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/profiles/ProfileStore.java",
+      "sha256": "101f19e02092942a78069045837da3a60c13674d1073a3fa6b6c9a42b17f1643"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/profiles/SonyProfilesApp.java",
+      "sha256": "029b8463b7808446178ebafd5fcf4861cfa67a4ae6f304cc466f472365717526"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/ResourceValidationActivity.java",
+      "sha256": "a952c2a60b084472fb912e8c04afa1be7dcaf064f855597a37ab60000100075a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/rss/RssCodec.java",
@@ -9923,6 +10215,10 @@
       "sha256": "07d94d805c618ba9624f96dbcc80c84da316933672cc3e5140b8f98a54cb7d5b"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/settings/NativeSettingAccess.java",
+      "sha256": "e24cb8a395bc0f1f6cf0bd5a51f06ff755c70409dfd573abbb7638ce80ffe5fe"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java",
       "sha256": "936bce60406832fe250201329f20e18f6a28954708886a28adecf85f1a72b107"
     },
@@ -9941,6 +10237,18 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
       "sha256": "0ef30b5507fca43d55f50da236ad5488c0d0faa629992e9a054477632f9eb4c9"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyApp.java",
+      "sha256": "32f4e609734a06c4f6d150ee87a2d113092ce011f49f5a57402863dc6ddf8d6e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
+      "sha256": "5bcaa0228cf470145a7a822037411a3871101d9702dfaa8488a84fb734411afd"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
+      "sha256": "a33d7d9d1940a9b0be6b66648c1ea4313492b3860875318bce3f0de2cd593123"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/swf/SwfActions.java",
@@ -9967,8 +10275,16 @@
       "sha256": "a93bb1cc234fec0d45672a616b220605d8a0aa1ceff89a0cf9e658e8c7e46fcc"
     },
     {
+      "path": "README.md",
+      "sha256": "ca177a609332219f19c0ee6972505517c04d4bbcbe74f821ebbb94f45a886d39"
+    },
+    {
       "path": "settings.gradle",
       "sha256": "341e035dc81077f84d56645729d9939753adc41575fad8ce9090bd0ee1ff2bae"
+    },
+    {
+      "path": "Test-Navigation.ps1",
+      "sha256": "bf9f44fd39b7fc6a4863fa55a95847bc1c2a2cd33f830afc26473f29e1061955"
     },
     {
       "path": "tests/CalculatorEngineTest.java",

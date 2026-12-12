@@ -1,0 +1,743 @@
+{
+  "kind": "bounded-original-reference-audit",
+  "status": "pass",
+  "coordinates": "240x320 LCD, exclusive right/bottom",
+  "input_pins": {
+    "android-launcher/native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "android-launcher/native-shell/src/main/assets/sony/fs/tpa/system/layout/layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+    "android-launcher/native-shell/src/main/assets/sony/fs/tpa/preset/system/menu/menu.ml": "9f2e48dba3ae8f08dcf7337bdf2b00444c9a32975c079a32bbe79f3cc8e2f35c",
+    "android-launcher/native-shell/src/main/assets/sony/linked/menu-links.json": "af26841d8629a0c7f8d283913d04bcdc01eb1cd47db2f26e33eae8507fb6e1b2",
+    "artifacts/android-launcher/resource-linker/linked-v2/language-en.json": "9f39202842ee63c3da5b8f14faebe4ad68ab29a658b76811b2a22c40afdb0b2a",
+    "artifacts/native-offline-apps/apps-interactive/25-messaging.ppm": "00b8bb8d677c3e419886396ccef4b79a9502af3ae0ff0bbdf5d878eb0985dbaf",
+    "artifacts/native-offline-apps/apps-interactive/34-organizer-list.ppm": "997e0ac9343e0403ab3ef4e1d5ca7cd0676c53a4a86827f38a27f9a8b8eec66c",
+    "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm": "43cfb5dd75010884b7e0338fed1a72346742522bbd3c8aef04e5460baea2c097",
+    "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm": "0b794f051707e17b26845beba4cbbe0b9c81163ed3df654fe7a081d11da3d61c",
+    "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm": "008d998902bbab9a5c0bcfe6430fc80b52d821729d4d56f907214e25942d7d9f",
+    "artifacts/android-launcher/fidelity-reference-01/0008-settings.ppm": "bc0d570a56151eb5921ae2f7e75ecaa8fc858ee129df60a1d2a7569a27155742",
+    "artifacts/android-launcher/fidelity-visuals/native-validation-messaging.png": "fd8bb9ea3935ff4be500d43172507dae35e791a62d63edcc7a0e1e42172f25cb",
+    "artifacts/native-offline-apps/apps-interactive/report.json": "c4e85d40db6d502256ac14266cc03bf9125c20466bda0bfdcb89e928cc44a4d5",
+    "artifacts/native-offline-editors/first/report.json": "90958034592c218c9651bef00f8ea549ae95187fd1aa3c26db6f9ad4a1d09700",
+    "artifacts/native-offline-apps/apps-interactive/25-messaging.json": "0018bac6280817bd2f43d80cf9b14950c64b3484d0327af75e31ade425e74ba7",
+    "artifacts/native-offline-apps/apps-interactive/34-organizer-list.json": "0920cfed2e4ccab7b060f9fca4a35abbd2ee35863430cbc842d170f3553ee913",
+    "artifacts/native-offline-apps/apps-interactive/66-note-editor.json": "cc01f6388613633cec6e81153f967c7b210434a24577eefb51037e331c6ac58f",
+    "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.json": "0f10b3fc95803c0cc193597ffb9a807284c86123c2cbf2fbe625b8ce2b9e2879",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60510.icn": "dfaa3dd1c1912867d31ef95315b55780d9c9324a7feee2159b219852b61f0c10",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60515.icn": "e9581f37f3bd3a78edc22587c47c4bf98e7b9dd64c9ae8ec155a6c32a2fde089",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60509.icn": "d0b985a5fc8b0a9792c83da2fd467b0efb41c61f44bbcc0df0f9da0777226718",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/61077.icn": "e1d9c8d950d328ab45775bd9d0461f272ce239186f9e0d88b040ee4d970a2aff",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60516.icn": "670d1acc1a28533230db91fb21d0b94e3577f3929aa4be4f7a7878872b5c0b6f",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60511.icn": "3fd85fec68d020d7b4f83b6e0856499a378e92199b8a7ceb9de3a251094a55bf",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60513.icn": "4aa74d5020b3498f9bbde3bf2b7a602e61a315f88fea82b9128135234e8167e6",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60885.icn": "5fac0570b896c33f7217b9c447a10299e11c14f08fad4269489bf8d377a625a9",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60455.icn": "299c2b22d1dfa6c2f6cb30880e62f2d60148c81d3e5c052fceb26cf39b556060",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/58826.icn": "3269e8b9cefdf08c6ab3aebee687ff7c232f47890dca09102821747b161c1edf",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/58858.icn": "01f7b92872aef8fedcf50858b2a5fa2faabc023f9435a1f61eff802fe4f6bbf4",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/60878.icn": "d99cb34ec9011a7561fd208356293c640caa841e91fc308a074de0dc866f78cd",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/62194.icn": "26a58bf3010c8a751900f3c4e27a8caa11913fe2ed4ecd7924dbd17dfc4cee11",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons/62225.icn": "785fc405bcd3e4f4e3ebf2b52718d1274df215d55df339af454069b834d69f1d"
+  },
+  "title_color": {
+    "original": "Title_text 0x400040 -> RGB565(65,0,65)",
+    "native_old": "Desktop_title_text 0x47314f -> RGB565(65,48,74)",
+    "frames": [
+      {
+        "path": "artifacts/native-offline-apps/apps-interactive/25-messaging.ppm",
+        "title_ink_box": [
+          73,
+          37,
+          168,
+          56
+        ],
+        "title_color_pixels": 423,
+        "desktop_color_pixels": 0,
+        "background_exact_non_dark_pixels": 7253,
+        "non_dark_pixels": 7673
+      },
+      {
+        "path": "artifacts/native-offline-apps/apps-interactive/34-organizer-list.ppm",
+        "title_ink_box": [
+          75,
+          37,
+          165,
+          56
+        ],
+        "title_color_pixels": 361,
+        "desktop_color_pixels": 0,
+        "background_exact_non_dark_pixels": 7417,
+        "non_dark_pixels": 7761
+      },
+      {
+        "path": "artifacts/android-launcher/fidelity-reference-01/0008-settings.ppm",
+        "title_ink_box": [
+          59,
+          37,
+          179,
+          56
+        ],
+        "title_color_pixels": 467,
+        "desktop_color_pixels": 0,
+        "background_exact_non_dark_pixels": 7228,
+        "non_dark_pixels": 7644
+      },
+      {
+        "path": "artifacts/android-launcher/fidelity-visuals/native-validation-messaging.png",
+        "title_ink_box": [
+          73,
+          36,
+          168,
+          55
+        ],
+        "title_color_pixels": 0,
+        "desktop_color_pixels": 324,
+        "background_exact_non_dark_pixels": 7423,
+        "non_dark_pixels": 7740
+      }
+    ]
+  },
+  "single_line_lists": [
+    {
+      "owner": "Messaging",
+      "path": "artifacts/native-offline-apps/apps-interactive/25-messaging.ppm",
+      "matches": [
+        {
+          "x": 4,
+          "y": 68,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 383,
+          "within8": 383,
+          "mae": 0.3437771975630983,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60510.icn"
+        },
+        {
+          "x": 4,
+          "y": 99,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 372,
+          "within8": 372,
+          "mae": 0.4050179211469534,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60515.icn"
+        },
+        {
+          "x": 4,
+          "y": 130,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 367,
+          "within8": 367,
+          "mae": 0.45322434150772023,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60509.icn"
+        },
+        {
+          "x": 4,
+          "y": 161,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 352,
+          "within8": 352,
+          "mae": 0.4952651515151515,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/61077.icn"
+        },
+        {
+          "x": 4,
+          "y": 192,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 381,
+          "within8": 381,
+          "mae": 0.4864391951006124,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60516.icn"
+        },
+        {
+          "x": 4,
+          "y": 223,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 372,
+          "within8": 372,
+          "mae": 0.41935483870967744,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60511.icn"
+        },
+        {
+          "x": 4,
+          "y": 254,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 332,
+          "within8": 332,
+          "mae": 0.5592369477911646,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60513.icn"
+        }
+      ],
+      "selected_strip_x": 210,
+      "selected_strip_rows": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "unchanged_navigation_at_x215_230_y75_90": 32,
+      "tested_right_strip_pixels": 32
+    },
+    {
+      "owner": "Organizer",
+      "path": "artifacts/native-offline-apps/apps-interactive/34-organizer-list.ppm",
+      "matches": [
+        {
+          "x": 4,
+          "y": 68,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 413,
+          "within8": 413,
+          "mae": 0.3196125907990315,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60885.icn"
+        },
+        {
+          "x": 4,
+          "y": 99,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 294,
+          "within8": 294,
+          "mae": 0.4603174603174603,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60455.icn"
+        },
+        {
+          "x": 4,
+          "y": 130,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 414,
+          "within8": 414,
+          "mae": 0.2181964573268921,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/58826.icn"
+        },
+        {
+          "x": 4,
+          "y": 161,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 365,
+          "within8": 365,
+          "mae": 0.5187214611872146,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/58858.icn"
+        },
+        {
+          "x": 4,
+          "y": 192,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 330,
+          "within8": 330,
+          "mae": 0.4,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60878.icn"
+        },
+        {
+          "x": 4,
+          "y": 223,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 336,
+          "within8": 336,
+          "mae": 0.42757936507936506,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/62194.icn"
+        },
+        {
+          "x": 4,
+          "y": 254,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 365,
+          "within8": 365,
+          "mae": 0.6319634703196347,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/62225.icn"
+        }
+      ],
+      "selected_strip_x": 210,
+      "selected_strip_rows": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "unchanged_navigation_at_x215_230_y75_90": 32,
+      "tested_right_strip_pixels": 32
+    },
+    {
+      "owner": "Messaging",
+      "path": "artifacts/android-launcher/fidelity-visuals/native-validation-messaging.png",
+      "matches": [
+        {
+          "x": 4,
+          "y": 66,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 383,
+          "within8": 383,
+          "mae": 0.3437771975630983,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60510.icn"
+        },
+        {
+          "x": 4,
+          "y": 98,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 372,
+          "within8": 372,
+          "mae": 0.4050179211469534,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60515.icn"
+        },
+        {
+          "x": 4,
+          "y": 130,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 367,
+          "within8": 367,
+          "mae": 0.45322434150772023,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60509.icn"
+        },
+        {
+          "x": 4,
+          "y": 162,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 352,
+          "within8": 352,
+          "mae": 0.4952651515151515,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/61077.icn"
+        },
+        {
+          "x": 4,
+          "y": 194,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 381,
+          "within8": 381,
+          "mae": 0.4864391951006124,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60516.icn"
+        },
+        {
+          "x": 4,
+          "y": 226,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 372,
+          "within8": 372,
+          "mae": 0.41935483870967744,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60511.icn"
+        },
+        {
+          "x": 4,
+          "y": 258,
+          "width": 25,
+          "height": 25,
+          "opaque_pixels": 332,
+          "within8": 332,
+          "mae": 0.5592369477911646,
+          "source": "android-launcher/native-shell/src/main/assets/sony/linked/icons/60513.icn"
+        }
+      ],
+      "selected_strip_x": 210,
+      "selected_strip_rows": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "unchanged_navigation_at_x215_230_y75_90": 0,
+      "tested_right_strip_pixels": 32
+    }
+  ],
+  "small_editors": [
+    {
+      "path": "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm",
+      "clean_probe_x": [
+        200,
+        220
+      ],
+      "best_source": {
+        "member": "Input2.png",
+        "height": 226,
+        "x": 0,
+        "y": 64,
+        "opaque_within8": 4340,
+        "opaque_pixels": 4340,
+        "mae": 2.0015360983102917
+      },
+      "second_best": [
+        2.1284178187403993,
+        "Input2.png",
+        226,
+        63,
+        4300,
+        4340
+      ],
+      "current_old_input1_y24": [
+        9.18448717948718,
+        "Input1.png",
+        266,
+        24,
+        3340,
+        5200
+      ],
+      "observed_ink_runs": [
+        [
+          21,
+          158,
+          22,
+          175
+        ]
+      ],
+      "info_footprints": [
+        [
+          128,
+          78,
+          158,
+          98
+        ],
+        [
+          159,
+          78,
+          189,
+          98
+        ]
+      ],
+      "title_ink_box": [
+        98,
+        37,
+        141,
+        52
+      ]
+    },
+    {
+      "path": "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm",
+      "clean_probe_x": [
+        200,
+        220
+      ],
+      "best_source": {
+        "member": "Input2.png",
+        "height": 226,
+        "x": 0,
+        "y": 64,
+        "opaque_within8": 4340,
+        "opaque_pixels": 4340,
+        "mae": 2.0015360983102917
+      },
+      "second_best": [
+        2.1284178187403993,
+        "Input2.png",
+        226,
+        63,
+        4300,
+        4340
+      ],
+      "current_old_input1_y24": [
+        9.18448717948718,
+        "Input1.png",
+        266,
+        24,
+        3340,
+        5200
+      ],
+      "observed_ink_runs": [
+        [
+          23,
+          165,
+          89,
+          182
+        ],
+        [
+          21,
+          190,
+          22,
+          207
+        ]
+      ],
+      "info_footprints": [
+        [
+          128,
+          78,
+          158,
+          98
+        ],
+        [
+          159,
+          78,
+          189,
+          98
+        ]
+      ],
+      "title_ink_box": [
+        103,
+        37,
+        137,
+        52
+      ]
+    },
+    {
+      "path": "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm",
+      "clean_probe_x": [
+        200,
+        220
+      ],
+      "best_source": {
+        "member": "Input2.png",
+        "height": 226,
+        "x": 0,
+        "y": 64,
+        "opaque_within8": 4340,
+        "opaque_pixels": 4340,
+        "mae": 2.0015360983102917
+      },
+      "second_best": [
+        2.1284178187403993,
+        "Input2.png",
+        226,
+        63,
+        4300,
+        4340
+      ],
+      "current_old_input1_y24": [
+        9.18448717948718,
+        "Input1.png",
+        266,
+        24,
+        3340,
+        5200
+      ],
+      "observed_ink_runs": [
+        [
+          21,
+          165,
+          138,
+          182
+        ]
+      ],
+      "info_footprints": [
+        [
+          128,
+          78,
+          158,
+          98
+        ],
+        null
+      ],
+      "title_ink_box": [
+        71,
+        37,
+        169,
+        52
+      ]
+    }
+  ],
+  "original_language": {
+    "Note": [
+      3241,
+      3251,
+      5127
+    ],
+    "Edit": [
+      362,
+      364,
+      1143,
+      1753,
+      1754,
+      1755,
+      1756,
+      1875,
+      2196,
+      2417,
+      2421,
+      3005,
+      4137,
+      4508,
+      4845,
+      5003,
+      5118,
+      6541,
+      6812,
+      8079,
+      8450
+    ],
+    "Name:": [
+      193,
+      906,
+      1029,
+      1256,
+      1482,
+      1582,
+      1671,
+      1891,
+      1910,
+      2541,
+      4689,
+      5020,
+      5050,
+      5181,
+      5594,
+      5901,
+      7116,
+      7651,
+      7690,
+      8381
+    ],
+    "Alarm text": [
+      7264
+    ],
+    "Alarm text:": [
+      7265
+    ],
+    "Save": [
+      302,
+      658,
+      812,
+      1354,
+      2113,
+      2264,
+      4052,
+      4759,
+      4762,
+      4789,
+      4795,
+      5524,
+      6586,
+      6981,
+      7750,
+      8054,
+      8149,
+      8747,
+      8752
+    ],
+    "More": [
+      2232,
+      2233,
+      3100
+    ],
+    "OK": [
+      2243,
+      3109,
+      5438
+    ]
+  },
+  "theme_members": {
+    "navigation.png": {
+      "width": 240,
+      "height": 320
+    },
+    "Input1.png": {
+      "width": 240,
+      "height": 266
+    },
+    "Input2.png": {
+      "width": 240,
+      "height": 226
+    },
+    "RowTitle.png": {
+      "width": 240,
+      "height": 71
+    },
+    "Navigation+AF8-HighLightSmall.png": {
+      "width": 231,
+      "height": 38
+    }
+  },
+  "qualifications": [
+    "Original development-oracle captures use compatibility startup; not physical-handset qualification.",
+    "No device/guest was launched, no Java build ran, and no production code was changed by this verifier.",
+    "Preserved native screenshot proves old behavior; current integrated Java is deliberately not a frozen input.",
+    "Ink boxes are measured masks, not baseline/em/font/advance claims. No guessed Android font metrics.",
+    "31px pitch/icon placement applies to sampled single-line Messaging/Organizer profiles, not every list type.",
+    "Small editor match is only the three named profiles and clean opaque strip, not complete-frame equivalence or SMS layout.",
+    "Input modes and large edit pictograms remain missing resources/behavior; do not generate substitutes.",
+    "Theme Title_image exists, but these original nested headers retain navigation pixels; unconditional overlay is unsupported.",
+    "Selector alpha composition, row typography, dynamic disabled-state policy and scroll behavior remain unresolved."
+  ]
+}

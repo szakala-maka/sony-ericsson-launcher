@@ -1,0 +1,13 @@
+{
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+  "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+  "artifacts\\android-launcher\\resource-linker\\linked-v2\\icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png": "eb018aa5e425102317e174628f46750fabe40c5f31f4cc6c4f458ed5cb9e32c7",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png": "8d7830a0d2d03f5afe4390fd5e9ccbe8b2b7968553e570dcecd8e401b933c49d",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-one.png": "7775cc6ff01a42f959895e610dabf7255e2525a98b4e7b0141ad9807b12a5071",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-two.png": "c27120ba578a9445f9c792e778793fd7edc451765eee3f522244ceb1a89e7d77",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png": "c5e6d5368742adbdcb0588254b8ac85b136bb1d2cb5977335db223a78034ef8c",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-hash-held.png": "e1ff6c64906ddd8cc28122fb38ae63c8750e797fd26a2885c19b6243bac6895c"
+}

@@ -1,0 +1,241 @@
+{
+  "status": "pass",
+  "pins": {
+    "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-two-lines.png": "9113dce3d47aaac9b446e753db2bc9dcb0620698401b26a8edadbc6e05b9c5ba",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-exit-choices.png": "8dc8666c457fa9d8af34fa5f2eb50e894d1ed57874ddf6d1b442b110dc7d2a56"
+  },
+  "fourth_choice_pins": {
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/hash-fourth-choice.png": "db3e751ccdf93fadaff9cf0cc7e4856715c858acbef8128c1df397aa1918a944",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-one.png": "7775cc6ff01a42f959895e610dabf7255e2525a98b4e7b0141ad9807b12a5071",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-two.png": "c27120ba578a9445f9c792e778793fd7edc451765eee3f522244ceb1a89e7d77",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png": "c5e6d5368742adbdcb0588254b8ac85b136bb1d2cb5977335db223a78034ef8c"
+  },
+  "source_separator_groups": [
+    {
+      "descriptor_address": "0x45cd57a0",
+      "descriptor_sha256": "90ea5d4ff477aefdd1baf9cd74ae61b0c0c213bba672c621bfefefee49b9248e",
+      "descriptor_words": [
+        "0x0",
+        "0x45cd602e",
+        "0x45cd6340",
+        "0x45cd6968",
+        "0x45433475",
+        "0x45433445",
+        "0x45cd6388",
+        "0x10200"
+      ],
+      "descriptor_enum": 0,
+      "characters_address": "0x45cd602e",
+      "counts_address": "0x45cd6340",
+      "counts": [
+        6,
+        13,
+        10,
+        8,
+        5,
+        5,
+        8,
+        8,
+        6,
+        5,
+        5,
+        0
+      ],
+      "counts_sha256": "b398569e5cde275161c842a6f1eea8be3e01cc59ea4f55d677923988a0682ca7",
+      "group_index": 10,
+      "prefix_sum_characters": 74,
+      "group_address": "0x45cd60c2",
+      "group_sha256": "36b999ce4b7f2affc85bc774960a932c7b44b00c8b9ed550ccc73dd802c0a63e",
+      "group_hex": "20000a00292023002a00",
+      "code_units": [
+        32,
+        10,
+        8233,
+        35,
+        42
+      ],
+      "codepoints": [
+        "U+0020",
+        "U+000A",
+        "U+2029",
+        "U+0023",
+        "U+002A"
+      ],
+      "language_mapping_verified": false,
+      "connected_physical_key_callback_verified": false
+    },
+    {
+      "descriptor_address": "0x45cd57c0",
+      "descriptor_sha256": "d57c2e9d657510cd0e448573251c0ce84056af59d007efece8b5dbf12cd21c93",
+      "descriptor_words": [
+        "0x1",
+        "0x45cd6974",
+        "0x45cd69e8",
+        "0x45cd69f4",
+        "0x0",
+        "0x0",
+        "0x45cd6658",
+        "0x10200"
+      ],
+      "descriptor_enum": 1,
+      "characters_address": "0x45cd6974",
+      "counts_address": "0x45cd69e8",
+      "counts": [
+        2,
+        13,
+        5,
+        5,
+        6,
+        4,
+        5,
+        4,
+        5,
+        5,
+        3,
+        0
+      ],
+      "counts_sha256": "b174dc0b1382c82167f1ef6cb29441f555dc99f570e7bc5ae84b0ce951605e7d",
+      "group_index": 10,
+      "prefix_sum_characters": 54,
+      "group_address": "0x45cd69e0",
+      "group_sha256": "a1c8b11f5fb48cf47448984b353a2313520b1c104e83285db2888d13db9e9747",
+      "group_hex": "20000a002920",
+      "code_units": [
+        32,
+        10,
+        8233
+      ],
+      "codepoints": [
+        "U+0020",
+        "U+000A",
+        "U+2029"
+      ],
+      "language_mapping_verified": false,
+      "connected_physical_key_callback_verified": false
+    }
+  ],
+  "counterexample": {
+    "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-two-lines.png",
+    "body_observed": "A a",
+    "body_ink_box": [
+      12,
+      75,
+      45,
+      92
+    ],
+    "parent_physical_sequence": [
+      "2",
+      "#",
+      "2"
+    ],
+    "conclusion": "The first short# in this observed sequence is SPACE; the historical filename sms-two-lines does not describe its actual one-line body."
+  },
+  "fourth_choice": {
+    "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/hash-fourth-choice.png",
+    "preview_roi": [
+      184,
+      32,
+      230,
+      56
+    ],
+    "preview_sha256": "239590e7cf8b858b8087c583d76235ac026ec6e5a24eec99db3a6279923d07f9",
+    "identical_to": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-one.png",
+    "exact_pixels": 1104,
+    "different_from": [
+      "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-two.png",
+      "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png"
+    ],
+    "parent_physical_sequence": [
+      "#",
+      "#",
+      "#",
+      "#"
+    ],
+    "observed_preview": "SPACE selected, Return and paragraph alternatives",
+    "conclusion": "With parent-reported4consecutive short# inputs, exact first/fourth preview equality supports the observed3-choice wrap. It does not map a language enum or prove every input configuration."
+  },
+  "exit_dialog": {
+    "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-exit-choices.png",
+    "source": "PopUp.png",
+    "source_size": [
+      214,
+      234
+    ],
+    "origin": [
+      13,
+      41
+    ],
+    "exact_body_probe_pixels": 3050,
+    "exact_body_titleband_pixels": 4000,
+    "unconditional_title_image_overlay_supported": false,
+    "title_observed": "You are about to\nexit",
+    "title_ink_runs": [
+      [
+        28,
+        67,
+        209,
+        84
+      ],
+      [
+        101,
+        96,
+        139,
+        113
+      ]
+    ],
+    "choice_labels": [
+      {
+        "text": "Save message",
+        "ink_box": [
+          19,
+          183,
+          165,
+          205
+        ]
+      },
+      {
+        "text": "Don't save",
+        "ink_box": [
+          20,
+          214,
+          131,
+          231
+        ]
+      },
+      {
+        "text": "Continue writing",
+        "ink_box": [
+          20,
+          245,
+          199,
+          267
+        ]
+      }
+    ],
+    "highlight": {
+      "source": "PopUp+AF8-HighLight.png",
+      "box": [
+        27,
+        176,
+        203,
+        209
+      ],
+      "compatible_transform": "nearest floor source sampling to176x33; crop indistinguishable in uniform strip",
+      "exact_clean_pixels": 759
+    },
+    "observed_choice_pitch": 31,
+    "softkeys_observed": [
+      "Select",
+      ""
+    ]
+  },
+  "limits": [
+    "No enum-to-selected-English mapping or connected physical-key callback has been recovered from the descriptors.",
+    "Common first3units are source-backed; group lengths differ3vs5. Observed first/fourth preview equality supports3choices for this captured sequence; language-to-descriptor mapping is still unproved.",
+    "No key timing or timeout is inferred from StringInputInfo languageTTL.",
+    "Text ink is not a baseline; selected text is measured as deviation from independent body/highlight sources.",
+    "No emulator/device input, recipient or send action was performed by this study."
+  ]
+}

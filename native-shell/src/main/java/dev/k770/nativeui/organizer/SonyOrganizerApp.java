@@ -70,7 +70,11 @@ public final class SonyOrganizerApp implements SonyApp {
         if(!loadFailure.isEmpty()){ui.message(c,title(),loadFailure,scroll,t("Retry"),t("Back"));return;}
         if(screen.equals("message")){ui.message(c,noticeTitle,notice,scroll,t("OK"),t("Back"));return;}
         if(screen.equals("confirm")){ui.message(c,t("Delete"),t("Delete?")+"\n"+draftText,0,t("Yes"),t("No"));return;}
-        if(screen.equals("edit")){ui.editor(c,editTitle(),editor,t("Save"),t("Cancel"));return;}
+        if(screen.equals("edit")){
+            if(edit.equals("note"))ui.smallEditor(c,t("Note"),null,editor,t("Save"),t("Cancel"),60206);
+            else if(edit.equals("alarmLabel"))ui.smallEditor(c,t("Alarm text"),t("Alarm text:"),editor,t("Save"),t("Cancel"),60180);
+            else ui.editor(c,editTitle(),editor,t("Save"),t("Cancel"));return;
+        }
         if(screen.equals("options")){list(c,t("More"),optionRows(),"Select");return;}
         if(screen.equals("alarmform")||screen.equals("taskform")||screen.equals("eventform")){list(c,title(),formRows(),"Edit");return;}
         if(screen.equals("weekdays")){List<String> days=new ArrayList<>();for(int i=0;i<7;i++)days.add(((draftAlarm.weekdays&(1<<i))!=0?"[x] ":"[ ] ")+weekday(i));list(c,t("Recurrent"),days,"Done");return;}
@@ -112,7 +116,7 @@ public final class SonyOrganizerApp implements SonyApp {
         rows.add(t("Save"));if(target!=0)rows.add(t("Delete"));return rows;
     }
     private String editTitle(){switch(edit){case "note":return t("Note");case "alarmTime":case "eventTime":return t("Time")+" (HH:MM)";case "taskDay":case "eventDay":case "goDate":return t("Date")+" (YYYY-MM-DD)";case "timer":return t("Timer")+" (HH:MM:SS)";case "alarmLabel":return t("Name");case "taskText":return t("Task");default:return t("Subject");}}
-    private void beginEdit(String field,String text,String back){edit=field;parent=back;formSelection=selected;screen="edit";editor.set(text);editor.numeric=false;editor.maximum=field.equals("note")?12000:field.endsWith("Text")?1000:field.equals("alarmLabel")?120:32;}
+    private void beginEdit(String field,String text,String back){edit=field;parent=back;formSelection=selected;screen="edit";editor.set(text);editor.numeric=false;editor.sentenceCase=field.equals("note")||field.equals("alarmLabel");editor.hashSeparators=field.equals("note");editor.maximum=field.equals("note")?12000:field.endsWith("Text")?1000:field.equals("alarmLabel")?120:32;}
     private boolean isNumericField(){return edit.endsWith("Time")||edit.endsWith("Day")||edit.equals("timer")||edit.equals("goDate");}
     private boolean numericInput(int key,int unicode,int repeat){
         if(key==CLEAR||key==LEFT||key==RIGHT)return editor.key(key,0,repeat);

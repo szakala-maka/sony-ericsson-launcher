@@ -15,7 +15,7 @@ recovered firmware implementations of the individual settings applications.
 | Original entry ID | Operation and actual readback |
 | --- | --- |
 | `Settings_Sounds_RingVolume_Id` | Android ring stream volume, actual device min/max range; `getStreamVolume` after `setStreamVolume`. |
-| `SelectProfile_Id`, `Sound_SetSilentMode_Id` | Android normal/vibrate/silent ringer mode, read after setting. Original named profile definitions are not emulated. DND restrictions can require explicit access enrollment. |
+| `Sound_SetSilentMode_Id` | Android normal/vibrate/silent ringer mode, read after setting. DND restrictions can require explicit access enrollment. `SelectProfile_Id` now routes first to the dedicated [seven-name Profiles module](profiles-native.md); the older settings handler is a secondary fallback. |
 | `Settings_Sounds_SetRingSignal_Id` | Android ringtone catalog through `RingtoneManager`; normal Android API changes the default ringtone, including silent, and reads the default URI back. Requires Modify system settings. |
 | `Settings_Sounds_SetMessageAlert_Id` | Same catalog/readback for Android's default notification tone. Individual app/channel notification sounds can override this default. |
 | `Settings_Vibrator_Id` | Actual ring-vibration setting, haptic-feedback setting, and vibrate-only ringer mode. OEMs may ignore legacy ring-vibration policy. |

@@ -81,7 +81,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             }
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
             sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp);
-            for(String implementation:new String[]{"phone.SonyPhoneApp","messages.SonyMessagesApp","rss.SonyRssApp","imaging.SonyImagingApp","media.SonyMediaApp","codememo.SonyCodeMemoApp","organizer.SonyOrganizerApp","files.SonyFilesApp","settings.SonySettingsApp"}){
+            for(String implementation:new String[]{"phone.SonyPhoneApp","messages.SonyMessagesApp","rss.SonyRssApp","imaging.SonyImagingApp","media.SonyMediaApp","codememo.SonyCodeMemoApp","organizer.SonyOrganizerApp","files.SonyFilesApp","profiles.SonyProfilesApp","settings.SonySettingsApp"}){
                 try{sonyApps.add((SonyApp)Class.forName("dev.k770.nativeui."+implementation).getConstructor(SonyUi.class).newInstance(sonyUi));}
                 catch(ReflectiveOperationException failure){android.util.Log.w("K770Native","Native application not built: "+implementation,failure);}
             }

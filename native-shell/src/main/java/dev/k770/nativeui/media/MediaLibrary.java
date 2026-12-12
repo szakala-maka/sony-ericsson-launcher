@@ -11,12 +11,34 @@ import android.net.Uri;
 import android.provider.MediaStore;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.File;
+import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import java.util.ArrayList;
 import java.util.List;
 
 /** Blocking provider and decoding operations. All callers must use a worker. */
 final class MediaLibrary {
     static final int AUDIO=0,IMAGES=1,VIDEO=2;
+    /** Re-resolve the exact identity. Never search by title, _data, or redirect outside our provider. */
+    static MediaItem audio(Context context,TrackRef ref)throws IOException{
+        if(!TrackRef.supported(ref.uri))throw new IOException("Unsupported audio source");
+        Uri uri=Uri.parse(ref.uri);
+        if("file".equals(uri.getScheme())){
+            File root=new File(context.getFilesDir(),"recordings").getCanonicalFile();
+            File file=new File(uri.getPath()).getCanonicalFile();
+            if(!root.equals(file.getParentFile())||!file.getName().endsWith(".m4a")||!file.isFile()||!file.canRead())throw new IOException("Recording missing or unreadable");
+            return new MediaItem(uri,file.getName(),"Sound recorder","Recordings",ref.duration,0);
+        }
+        try(Cursor row=context.getContentResolver().query(uri,new String[]{"_id","title","artist","album","duration"},null,null,null)){
+            if(row==null||!row.moveToFirst())throw new IOException("Track missing from media library");
+            String id=uri.getLastPathSegment();if(id==null||row.getLong(0)!=Long.parseLong(id))throw new IOException("Media identity changed");
+            try(AssetFileDescriptor opened=context.getContentResolver().openAssetFileDescriptor(uri,"r")){
+                if(opened==null)throw new IOException("Track unreadable");
+            }
+            return new MediaItem(uri,row.getString(1),row.getString(2),row.getString(3),row.getLong(4),0);
+        }catch(RuntimeException unavailable){throw new IOException("Track missing or unreadable",unavailable);}
+    }
     static List<MediaItem> query(ContentResolver resolver,int kind){
         Uri base=kind==AUDIO?MediaStore.Audio.Media.EXTERNAL_CONTENT_URI:kind==IMAGES?
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI:MediaStore.Video.Media.EXTERNAL_CONTENT_URI;

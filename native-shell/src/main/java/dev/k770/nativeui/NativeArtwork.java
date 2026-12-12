@@ -22,6 +22,7 @@ public final class NativeArtwork {
     public final Typeface regular, bold;
 
     private final Map<String, Bitmap> icons = new HashMap<>();
+    private final Map<Integer, Bitmap> numericIcons = new HashMap<>();
     private final Map<String, Bitmap> themeImages = new HashMap<>();
     private final Paint pixels = new Paint();
     private final Bitmap desktop;
@@ -108,6 +109,7 @@ public final class NativeArtwork {
         if (oracleIconChannels != enabled) {
             oracleIconChannels = enabled;
             icons.clear();
+            numericIcons.clear();
         }
     }
 
@@ -126,6 +128,17 @@ public final class NativeArtwork {
             }
             value = bitmap(argb, original.width, original.height);
             icons.put(originalSymbol, value);
+        }
+        return value;
+    }
+
+    /** Exact original bank ID for dynamically created firmware UI without a recovered symbol. */
+    public Bitmap icon(int originalId)throws IOException{
+        Bitmap value=numericIcons.get(originalId);
+        if(value==null){
+            OriginalIcon original=resources.icon(originalId);int[] argb=original.copyArgb();
+            if(oracleIconChannels)for(int i=0;i<argb.length;i++){int color=argb[i];argb[i]=(color&0xff00ff00)|((color&0x00ff0000)>>>16)|((color&0x000000ff)<<16);}
+            value=bitmap(argb,original.width,original.height);numericIcons.put(originalId,value);
         }
         return value;
     }

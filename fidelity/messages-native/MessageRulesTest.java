@@ -16,6 +16,10 @@ public final class MessageRulesTest {
         check(MessageRules.canSend("5554","\uD83D\uDCAC"),"non-GSM Unicode content accepted for SmsManager division");
         check(!MessageRules.canSend("5554",null),"no null-body send");
         check(!MessageRules.canSend("5554"," \n\t "),"no blank-body send");
+        check(!MessageRules.canSend("5554","\u2029"),"paragraph separator from SMS input is not a nonblank message");
+        check(!MessageRules.canSend("5554"," \n\u2029\t"),"mixed input separators cannot bypass blank-body guard");
+        check(!MessageRules.canSend("5554","\u00a0\u202f"),"Unicode spaces alone do not form a nonblank SMS");
+        check(MessageRules.canSend("5554","\u2029Text"),"paragraph separator with actual message text is allowed");
         check(!MessageRules.canSend("5554,5556","Hello"),"no accidental group-send");
         StringBuilder text=new StringBuilder();for(int i=0;i<4000;i++)text.append('a');
         check(MessageRules.canSend("5554",text.toString()),"maximum editor body accepted");

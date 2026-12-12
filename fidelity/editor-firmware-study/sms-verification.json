@@ -1,0 +1,262 @@
+{
+  "status": "pass",
+  "pins": {
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-continue.png": "38c3e4abe93af863cba0fc069ff9451fa98b60942d460916fa09f4196d4f69d9",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\bank\\60322.icn": "109ffb4afd4c5ec1b2c8e5d5f90de2c47f1e678476033ae30af5f484767bafea",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\bank\\60323.icn": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5"
+  },
+  "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-continue.png",
+  "icons": [
+    {
+      "id": 60322,
+      "x": 169,
+      "y": 32,
+      "width": 30,
+      "height": 24,
+      "opaque_pixels": 600,
+      "mae": 0.0,
+      "max_error": 0,
+      "within8": 600,
+      "record_sha256": "109ffb4afd4c5ec1b2c8e5d5f90de2c47f1e678476033ae30af5f484767bafea"
+    },
+    {
+      "id": 60323,
+      "x": 138,
+      "y": 32,
+      "width": 30,
+      "height": 24,
+      "opaque_pixels": 600,
+      "mae": 0.0,
+      "max_error": 0,
+      "within8": 600,
+      "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5"
+    }
+  ],
+  "input_candidates": [
+    {
+      "member": "Input1.png",
+      "height": 226,
+      "x": 0,
+      "y": 33,
+      "pixels": 4420,
+      "exact": 4420,
+      "within8": 4420,
+      "mae": 0.0,
+      "max_error": 0
+    },
+    {
+      "member": "Input1.png",
+      "height": 262,
+      "x": 0,
+      "y": 28,
+      "pixels": 5120,
+      "exact": 5120,
+      "within8": 5120,
+      "mae": 0.0,
+      "max_error": 0
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 28,
+      "pixels": 5200,
+      "exact": 5200,
+      "within8": 5200,
+      "mae": 0.0,
+      "max_error": 0
+    },
+    {
+      "member": "Input1.png",
+      "height": 262,
+      "x": 0,
+      "y": 29,
+      "pixels": 5120,
+      "exact": 5100,
+      "within8": 5100,
+      "mae": 0.08984375,
+      "max_error": 25
+    },
+    {
+      "member": "Input1.png",
+      "height": 226,
+      "x": 0,
+      "y": 32,
+      "pixels": 4420,
+      "exact": 4400,
+      "within8": 4400,
+      "mae": 0.10407239819004525,
+      "max_error": 25
+    },
+    {
+      "member": "Input1.png",
+      "height": 226,
+      "x": 0,
+      "y": 34,
+      "pixels": 4420,
+      "exact": 4400,
+      "within8": 4400,
+      "mae": 0.10407239819004525,
+      "max_error": 25
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 27,
+      "pixels": 5200,
+      "exact": 5160,
+      "within8": 5160,
+      "mae": 0.14551282051282052,
+      "max_error": 33
+    },
+    {
+      "member": "Input1.png",
+      "height": 262,
+      "x": 0,
+      "y": 27,
+      "pixels": 5120,
+      "exact": 5080,
+      "within8": 5080,
+      "mae": 0.14778645833333334,
+      "max_error": 33
+    }
+  ],
+  "full_opaque_input_candidates": [
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 28,
+      "sampling": "nearest_center",
+      "pixels": 58668,
+      "exact": 58668,
+      "mae": 0.0,
+      "max_error": 0,
+      "full_composite_mae": 0.016610010225796643,
+      "full_composite_max_error": 9,
+      "full_composite_within9": 60305,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 28,
+      "sampling": "nearest_floor",
+      "pixels": 58668,
+      "exact": 58668,
+      "mae": 0.0,
+      "max_error": 0,
+      "full_composite_mae": 0.016610010225796643,
+      "full_composite_max_error": 9,
+      "full_composite_within9": 60305,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 262,
+      "x": 0,
+      "y": 31,
+      "sampling": "nearest_floor",
+      "pixels": 58185,
+      "exact": 57477,
+      "mae": 0.2794190942682822,
+      "max_error": 25,
+      "full_composite_mae": 0.39448912472708175,
+      "full_composite_max_error": 33,
+      "full_composite_within9": 59121,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 262,
+      "x": 0,
+      "y": 32,
+      "sampling": "nearest_center",
+      "pixels": 58024,
+      "exact": 57080,
+      "mae": 0.37359253642171053,
+      "max_error": 25,
+      "full_composite_mae": 0.5199568858303624,
+      "full_composite_max_error": 33,
+      "full_composite_within9": 58724,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 29,
+      "sampling": "nearest_center",
+      "pixels": 58743,
+      "exact": 58271,
+      "mae": 0.6002190331897701,
+      "max_error": 186,
+      "full_composite_mae": 0.6636486747920294,
+      "full_composite_max_error": 186,
+      "full_composite_within9": 59646,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 29,
+      "sampling": "nearest_floor",
+      "pixels": 58743,
+      "exact": 58271,
+      "mae": 0.6002190331897701,
+      "max_error": 186,
+      "full_composite_mae": 0.6636486747920294,
+      "full_composite_max_error": 186,
+      "full_composite_within9": 59646,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 27,
+      "sampling": "nearest_center",
+      "pixels": 58593,
+      "exact": 58205,
+      "mae": 0.12761478902485507,
+      "max_error": 33,
+      "full_composite_mae": 0.742199375397286,
+      "full_composite_max_error": 186,
+      "full_composite_within9": 59443,
+      "full_composite_pixels": 60305
+    },
+    {
+      "member": "Input1.png",
+      "height": 266,
+      "x": 0,
+      "y": 27,
+      "sampling": "nearest_floor",
+      "pixels": 58593,
+      "exact": 58205,
+      "mae": 0.12761478902485507,
+      "max_error": 33,
+      "full_composite_mae": 0.742199375397286,
+      "full_composite_max_error": 186,
+      "full_composite_within9": 59443,
+      "full_composite_pixels": 60305
+    }
+  ],
+  "caret_ink_box": [
+    11,
+    68,
+    12,
+    85
+  ],
+  "softkeys_observed": [
+    "Continue",
+    "More"
+  ],
+  "limits": [
+    "Empty settled frame only; caret blink/scroll/wrap and text metrics unproved.",
+    "Dark ink box is an observed mark, not a literal vertical-bar glyph or text baseline."
+  ]
+}

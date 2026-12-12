@@ -16,6 +16,10 @@ public final class PlaybackOrder {
     public int current(){return index;}
     public boolean shuffle(){return shuffle;}
     public int repeat(){return repeat;}
+    /** Restoring traversal settings does not select or play media. */
+    public void restore(int count,int index,boolean shuffle,int repeat){
+        this.shuffle=shuffle;this.repeat=repeat>=REPEAT_OFF&&repeat<=REPEAT_ONE?repeat:REPEAT_OFF;reset(count,index);
+    }
     public void reset(int count,int index){
         this.count=Math.max(0,count);this.index=count==0?-1:Math.max(0,Math.min(count-1,index));history.clear();refill();
     }

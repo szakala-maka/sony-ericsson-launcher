@@ -98,7 +98,7 @@ public final class SonyPhoneApp implements SonyApp {
             case RECENT:ui.message(c,t("Calls"),recent==null?"":recent.label()+"\n"+displayNumber(recent)+"\n"+t(PhoneLogic.callType(recent.type))+"\n"+
                     DateFormat.getDateTimeInstance(DateFormat.SHORT,DateFormat.SHORT).format(new Date(recent.date))+"\n"+PhoneLogic.duration(recent.duration),scroll,t("Call"),t("Back"));break;
             case OPTIONS:ui.list(c,t("More"),optionLabels(),selected,t("Select"),t("Back"));break;
-            case EDIT_NAME:ui.editor(c,t("Name"),editor,t("Next"),t("Cancel"));break;
+            case EDIT_NAME:ui.smallEditor(c,t("Edit"),t("Name:"),editor,t("Next"),t("Cancel"),60214);break;
             case EDIT_NUMBER:ui.editor(c,t("Number"),editor,t("Save"),t("Back"));break;
             case EDIT_PICK:{List<String> rows=new ArrayList<>();if(contact!=null)for(PhoneData.Number phone:contact.numbers)rows.add(phone.value);
                 rows.add("Add number");ui.list(c,t("Edit"),rows,selected,t("Select"),t("Back"));break;}
@@ -152,6 +152,7 @@ public final class SonyPhoneApp implements SonyApp {
             ui.invalidate();return true;
         }
         if(key==BACK||key==RSK){back(key);ui.invalidate();return true;}
+        if((page==EDIT_NAME||page==EDIT_NUMBER)&&(key==UP||key==DOWN)){editor.key(key,unicode,repeat);ui.invalidate();return true;}
         if(key==UP||key==DOWN){int delta=key==UP?-1:1;
             if(page==CONTACTS)contactSelected=cycle(contactSelected,delta,contacts.size()+1);
             else if(page==RECENTS)recentSelected=cycle(recentSelected,delta,recents.size());
@@ -298,7 +299,7 @@ public final class SonyPhoneApp implements SonyApp {
     private void startEdit(PhoneData.Contact original,PhoneData.Number number){
         restoreContact=-1;restorePhone=-1;restoreEdit=false;
         editContact=original;editPhone=number;editName=original==null?"":original.name;editNumber=number==null?"":number.value;
-        editor.set(editName);editor.numeric=false;editor.maximum=200;page=EDIT_NAME;
+        editor.set(editName);editor.numeric=false;editor.sentenceCase=true;editor.hashSeparators=false;editor.maximum=200;page=EDIT_NAME;
     }
     private void saveContact(){
         editNumber=editor.text;String number=PhoneLogic.dialable(editNumber);
@@ -403,6 +404,7 @@ public final class SonyPhoneApp implements SonyApp {
         editName=state.getString("editName","");editNumber=state.getString("editNumber","");restoreContact=state.getLong("contact",-1);
         contactSelected=Math.max(0,state.getInt("contactSelected"));recentSelected=Math.max(0,state.getInt("recentSelected"));filter=Math.max(0,Math.min(3,state.getInt("filter")));
         int saved=state.getInt("page",DIAL);page=saved==CONTACTS||saved==CONTACT||saved==RECENTS||saved==EDIT_NAME||saved==EDIT_NUMBER?saved:DIAL;
+        if(page==EDIT_NAME)editor.sentenceCase=true;
         // Restore IDs through the same versioned query used for normal refresh;
         // regranting READ_CONTACTS must resolve the original data row before Save.
         restorePhone=state.getLong("phoneData",-1);restoreEdit=page==EDIT_NAME||page==EDIT_NUMBER;

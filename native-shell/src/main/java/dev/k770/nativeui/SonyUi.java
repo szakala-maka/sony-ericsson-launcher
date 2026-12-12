@@ -11,15 +11,22 @@ import java.util.*;
 /** Shared original-font/theme LCD primitives for native applications. UI-thread drawing only. */
 public final class SonyUi {
     public interface Router{void open(String originalId,Bundle arguments);}
+    public interface Backdrop{void draw(Canvas canvas)throws IOException;}
     public final Activity activity;
     public final NativeArtwork artwork;
     public final NativeChrome chrome;
     private final Runnable redraw,exit;
     private final Router router;
+    private final Backdrop menuBackdrop;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final Paint font=new Paint(),pixels=new Paint();
+    private final Map<String,Bitmap> firmwareSized=new HashMap<>();
     public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router){
+        this(activity,artwork,chrome,redraw,exit,router,c->{if(activity instanceof NativeLauncherActivity){NativeLauncherView view=((NativeLauncherActivity)activity).originalView;if(view!=null)view.drawOriginalMenu(c);}});
+    }
+    public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router,Backdrop menuBackdrop){
         this.activity=activity;this.artwork=artwork;this.chrome=chrome;this.redraw=redraw;this.exit=exit;this.router=router;
+        this.menuBackdrop=menuBackdrop;
         font.setTypeface(artwork.regular);font.setAntiAlias(true);font.setSubpixelText(false);font.setDither(false);font.setFontFeatureSettings("kern=0,liga=0");pixels.setFilterBitmap(false);
     }
     public void invalidate(){main.post(redraw);}
@@ -28,14 +35,19 @@ public final class SonyUi {
     public String text(String originalEnglish)throws IOException{return chrome.text(originalEnglish);}
     public String label(String originalSymbol)throws IOException{return artwork.resources.text(originalSymbol);}
     public void background(Canvas c)throws IOException{c.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);}
-    public void title(Canvas c,String title){chrome.drawTitle(c,title);}
-    public void softkeys(Canvas c,String left,String right){chrome.drawSoftkeys(c,left,null,right);}
+    public void title(Canvas c,String title){chrome.drawMenuTitle(c,title);}
+    public void softkeys(Canvas c,String left,String right){
+        // A popup can remove labels previously drawn by its menu backdrop.
+        try{int save=c.save();c.clipRect(0,290,240,320);c.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);c.restoreToCount(save);}
+        catch(IOException missing){throw new IllegalStateException("Original softkey background unavailable",missing);}
+        chrome.drawSoftkeys(c,left,null,right);
+    }
     public void text(Canvas c,String text,float x,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.LEFT);c.drawText(text==null?"":text,x,baseline,font);}
     public void centered(Canvas c,String text,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.CENTER);c.drawText(text==null?"":text,120,baseline,font);}
     public void list(Canvas c,String title,List<String> rows,int selected,String left,String right)throws IOException{
         title(c,title);int first=Math.max(0,selected-6),saved=c.save();c.clipRect(0,62,240,290);
         for(int row=0;row<7&&row+first<rows.size();row++){
-            int index=first+row,y=63+row*32;
+            int index=first+row,y=64+row*31;
             if(index==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
             int clip=c.save();c.clipRect(3,y,231,y+32);text(c,rows.get(index),3,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
         }
@@ -57,8 +69,122 @@ public final class SonyUi {
         // Original Input1 is 240x266: its header starts at y24 and ends above
         // the original y290 softkey row. Preserve this image and input ink.
         c.drawBitmap(artwork.themeImage("Input_image"),0,24,pixels);
-        title(c,title);String shown=editor.text.substring(0,editor.cursor)+"|"+editor.text.substring(editor.cursor);
-        List<String> lines=wrap(shown,22,226);int first=Math.max(0,lines.size()-8);
-        for(int i=first;i<lines.size();i++)text(c,lines.get(i),6,88+(i-first)*24,22,artwork.color("Input_text"));softkeys(c,left,right);
+        title(c,title);drawEditorText(c,editor,6,88,226,8,21);softkeys(c,left,right);
+    }
+    /** Measured Note/contact-name/alarm-text Input2 profile, not a universal editor layout. */
+    public void smallEditor(Canvas c,String title,String field,SonyEditor editor,String left,String right)throws IOException{
+        smallEditor(c,title,field,editor,left,right,0);
+    }
+    public void smallEditor(Canvas c,String title,String field,SonyEditor editor,String left,String right,int originalContextIcon)throws IOException{
+        c.drawBitmap(artwork.themeImage("Input_small_image"),0,64,pixels);title(c,title);
+        if(originalContextIcon!=0)c.drawBitmap(artwork.icon(originalContextIcon),10,80,pixels);
+        if(editor.numeric)c.drawBitmap(artwork.icon(60314),128,76,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),128,76,pixels);
+        boolean labeled=field!=null&&!field.isEmpty();if(labeled)text(c,field,21,182,25,artwork.color("Input_text"));
+        drawEditorText(c,editor,21,labeled?207:175,198,labeled?4:5,17);softkeys(c,left,right);
+    }
+    /** Original full SMS body panel: no title; separate small-input profiles keep their own origins. */
+    public void messageEditor(Canvas c,SonyEditor editor,String left,String right)throws IOException{
+        int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),138,32,pixels);
+        drawEditorText(c,editor,11,92,218,7,17,25,32,-7,290,1);c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public void messageReview(Canvas c,String recipient,String left,String right)throws IOException{
+        c.drawBitmap(artwork.themeImage("Input_small_image"),0,64,pixels);title(c,text("Send message"));
+        c.drawBitmap(artwork.icon(60816),10,80,pixels);
+        String prefix=text("To:")+" ";font.setTypeface(artwork.bold);text(c,prefix,21,178,20,artwork.color("Input_text"));float x=21+font.measureText(prefix);font.setTypeface(artwork.regular);
+        int save=c.save();c.clipRect(21,153,224,184);text(c,recipient,x,178,20,artwork.color("Input_text"));c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public void messageExit(Canvas c,int selected,String left,String right)throws IOException{
+        c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
+        List<String> prompt=wrap(text("You are about to exit"),25,194);for(int i=0;i<prompt.size();i++)centered(c,prompt.get(i),84+i*28,25,artwork.color("Popup_text"));
+        String[] rows={text("Save message"),text("Don't save"),text("Continue writing")};int save=c.save();c.clipRect(17,176,223,272);
+        for(int i=0;i<rows.length;i++){int y=176+i*31;if(i==selected)c.drawBitmap(firmwareSized("Popup_highlight_image",176,33),27,y,pixels);text(c,rows[i],18,201+i*31,25,artwork.color(i==selected?"Popup_highlight_text":"Popup_text"));}
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    /** Exact first visible symbol page. Private pictograms retain their original bank art. */
+    public void symbolPalette(Canvas c,int selected,String left,String right)throws IOException{
+        pixels.setColor(artwork.color("Popup_frame"));c.drawRect(13,44,228,272,pixels);
+        pixels.setColor(artwork.color("Popup"));c.drawRect(14,45,227,271,pixels);
+        c.drawBitmap(firmwareSized("Popup_title_image",195,36),21,45,pixels);centered(c,text("Add symbol"),70,22,artwork.color("Popup_title_text"));
+        int save=c.save();c.clipRect(14,82,218,271);
+        for(int i=0;i<OriginalSymbolPalette.SIZE;i++){
+            int col=i%7,row=i/7,x=21+27*col,y=85+26*row;
+            if(i==selected){pixels.setColor(artwork.color("Input_popup"));c.drawRect(x,y,x+28,y+28,pixels);pixels.setColor(artwork.color("Popup_highlight"));c.drawRect(x+1,y+1,x+27,y+27,pixels);}
+            int icon=OriginalSymbolPalette.iconId(i),cp=OriginalSymbolPalette.codePoint(i);
+            if(icon!=0)c.drawBitmap(artwork.icon(icon),23+27*col,86+26*row,pixels);
+            else if(cp!=10&&cp!=0x2029){font.setTextSize(25);float origin=x+14-font.measureText(String.valueOf((char)cp))/2;text(c,String.valueOf((char)cp),origin,107+26*row,25,artwork.color("Popup_text"));}
+        }
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    /** Original editor More side panel; caller first draws the editor it overlays. */
+    public void messageMore(Canvas c,List<String> rows,int selected,String left,String right)throws IOException{
+        pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,95,240,289,pixels);
+        pixels.setColor(artwork.color("Morelist"));c.drawRect(29,96,238,288,pixels);
+        int first=Math.max(0,selected-5),save=c.save();c.clipRect(29,96,231,288);
+        for(int i=first;i<rows.size()&&i<first+6;i++){
+            int row=i-first,y=101+row*31;
+            if(i==selected)c.drawBitmap(firmwareSized("Morelist_highlight_image",176,33),41,y,pixels);
+            text(c,rows.get(i),33,125+row*31,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+        }c.restoreToCount(save);
+        if(rows.size()>6){pixels.setColor(artwork.color("Morelist_scrollbar_background"));c.drawRect(231,97,239,288,pixels);int height=Math.max(10,191*6/rows.size()),top=97+(191-height)*first/(rows.size()-6);pixels.setColor(artwork.color("Morelist_scrollbar_slider"));c.drawRect(232,top,238,top+height,pixels);}
+        softkeys(c,left,right);
+    }
+    /** Recovered Write-new popup profile. Rows may omit icons (numeric ID 0). */
+    public void popup(Canvas c,String title,List<String> rows,int selected,int[] originalIconIds,String left,String right)throws IOException{
+        background(c);
+        if(menuBackdrop!=null)menuBackdrop.draw(c);
+        c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
+        c.drawBitmap(firmwareSized("Popup_title_image",195,36),23,44,pixels);
+        centered(c,title,69,22,artwork.color("Popup_title_text"));
+        int first=Math.max(0,selected-5),save=c.save();c.clipRect(16,85,223,258);
+        for(int i=first;i<rows.size()&&i<first+6;i++){
+            int row=i-first,y=86+31*row;
+            if(i==selected)c.drawBitmap(firmwareSized("Popup_highlight_image",176,33),27,y,pixels);
+            if(originalIconIds!=null&&i<originalIconIds.length&&originalIconIds[i]!=0)c.drawBitmap(artwork.icon(originalIconIds[i]),18,90+31*row,pixels);
+            int x=originalIconIds==null?18:45,clip=c.save();c.clipRect(x,y,222,y+33);
+            text(c,rows.get(i),x,y+24,25,artwork.color(i==selected?"Popup_highlight_text":"Popup_text"));c.restoreToCount(clip);
+        }
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    private Bitmap firmwareSized(String property,int width,int height)throws IOException{
+        String key=property+":"+width+":"+height;Bitmap result=firmwareSized.get(key);
+        if(result==null){Bitmap source=artwork.themeImage(property);int[] sourcePixels=new int[source.getWidth()*source.getHeight()],scaled=new int[width*height];source.getPixels(sourcePixels,0,source.getWidth(),0,0,source.getWidth(),source.getHeight());
+            // Original popup probes support edge-anchored nearest sampling, not Skia's centre sampling.
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++)scaled[y*width+x]=sourcePixels[(y*source.getHeight()/height)*source.getWidth()+x*source.getWidth()/width];
+            result=Bitmap.createBitmap(scaled,width,height,Bitmap.Config.ARGB_8888);result.setDensity(Bitmap.DENSITY_NONE);firmwareSized.put(key,result);
+        }return result;
+    }
+    private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight)throws IOException{
+        drawEditorText(c,editor,originX,firstBaseline,width,rows,caretHeight,22,24,0,283);
+    }
+    private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight,int size,int pitch,int caretOffset,int bottom)throws IOException{
+        drawEditorText(c,editor,originX,firstBaseline,width,rows,caretHeight,size,pitch,caretOffset,bottom,0);
+    }
+    private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight,int size,int pitch,int caretOffset,int bottom,int textInset)throws IOException{
+        font.setTextSize(size);
+        // Keep source offsets and whitespace, so moving within a wrapped body
+        // never jumps to a different character or hides the editing caret.
+        List<Integer> starts=new ArrayList<>(),ends=new ArrayList<>();String value=editor.text;int start=0;
+        while(true){
+            int newline=value.indexOf('\n',start),paragraph=value.indexOf('\u2029',start);if(paragraph>=0&&(newline<0||paragraph<newline))newline=paragraph;int end=newline<0?value.length():newline;
+            if(start==end){starts.add(start);ends.add(end);}
+            while(start<end){
+                int count=font.breakText(value,start,end,true,width,null);
+                if(count>0&&start+count<end&&Character.isHighSurrogate(value.charAt(start+count-1))&&Character.isLowSurrogate(value.charAt(start+count)))count--;
+                if(count<1)count=Character.charCount(value.codePointAt(start));
+                if(start+count<end){int space=value.lastIndexOf(' ',start+count-1);if(space>=start)count=space-start+1;}
+                starts.add(start);ends.add(start+count);start+=count;
+            }
+            if(newline<0)break;start=newline+1;
+        }
+        int[] firsts=new int[starts.size()],lasts=new int[ends.size()];for(int i=0;i<firsts.length;i++){firsts[i]=starts.get(i);lasts[i]=ends.get(i);}
+        editor.visualLines(firsts,lasts);int first=editor.visibleFirstLine(rows),caret=editor.cursorLine();
+        int saved=c.save();c.clipRect(originX,firstBaseline-pitch,originX+width+1,bottom);
+        for(int i=first;i<first+rows&&i<firsts.length;i++){
+            float baseline=firstBaseline+(i-first)*pitch;text(c,value.substring(firsts[i],lasts[i]),originX+textInset,baseline,size,artwork.color("Input_text"));
+            if(i==caret){font.setTextSize(size);float x=originX+font.measureText(value,firsts[i],Math.min(editor.cursor,lasts[i]));pixels.setColor(artwork.color("Input_text"));c.drawRect(x,baseline+caretOffset-caretHeight,x+1,baseline+caretOffset,pixels);}
+        }
+        c.restoreToCount(saved);
     }
 }

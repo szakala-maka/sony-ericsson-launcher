@@ -47,6 +47,7 @@ public final class NativeChrome {
     private final Paint clock = new Paint();
     private final Paint adaptation = new Paint();
     private final Paint title = new Paint();
+    private final int desktopTitleColor,menuTitleColor;
     private final int leftColor, rightColor;
     private long refreshedAt = -1;
     private int batteryPercent = -1, signalLevel = -1;
@@ -73,8 +74,8 @@ public final class NativeChrome {
         font(softkey, artwork.regular, 24, leftColor);
         font(clock, artwork.bold, 16, artwork.color("Statusbar_clock"));
         font(adaptation, artwork.regular, 14, artwork.color("Statusbar_clock"));
-        font(title, artwork.regular, OriginalDesktopGeometry.TITLE_NOMINAL_SIZE,
-                artwork.color("Desktop_title_text"));
+        desktopTitleColor=artwork.color("Desktop_title_text");menuTitleColor=artwork.color("Title_text");
+        font(title, artwork.regular, OriginalDesktopGeometry.TITLE_NOMINAL_SIZE,desktopTitleColor);
         pixels.setAntiAlias(false);
         pixels.setFilterBitmap(false);
         pixels.setDither(false);
@@ -218,6 +219,15 @@ public final class NativeChrome {
 
     /** Optional desktop title helper; label is already decoded from original LNG. */
     public void drawTitle(Canvas canvas, String decodedOriginal) {
+        drawTitle(canvas,decodedOriginal,desktopTitleColor);
+    }
+
+    /** Nested application/menu title ink, verified separately from the desktop. */
+    public void drawMenuTitle(Canvas canvas,String decodedOriginal){
+        drawTitle(canvas,decodedOriginal,menuTitleColor);
+    }
+
+    private void drawTitle(Canvas canvas,String decodedOriginal,int color){
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
         if (decodedOriginal == null || decodedOriginal.isEmpty()) return;
         int saved = canvas.save();
@@ -225,6 +235,7 @@ public final class NativeChrome {
             canvas.clipRect(0, OriginalDesktopGeometry.OWNER_TOP, 240,
                     OriginalDesktopGeometry.OWNER_TOP + OriginalDesktopGeometry.HEADER_HEIGHT);
             title.setTextAlign(Paint.Align.CENTER);
+            title.setColor(color);
             canvas.drawText(decodedOriginal, 120, 51, title);
         } finally {
             canvas.restoreToCount(saved);

@@ -83,15 +83,19 @@ final class MessageRepository {
         boolean validSubscription=subscription>=0&&subscription<Integer.MAX_VALUE;
         SmsManager manager=validSubscription?SmsManager.getSmsManagerForSubscriptionId(subscription):SmsManager.getDefault();
         ArrayList<String> parts=manager.divideMessage(body);if(parts.isEmpty())throw new IllegalArgumentException("Empty message");
-        ContentValues v=new ContentValues();v.put("address",recipient);v.put("body",body);v.put("date",System.currentTimeMillis());v.put("read",1);v.put("seen",1);v.put("type",Telephony.Sms.MESSAGE_TYPE_OUTBOX);v.put("status",Telephony.Sms.STATUS_PENDING);v.put("thread_id",Telephony.Threads.getOrCreateThreadId(context,recipient));
+        final MessageDispatchPolicy policy=new MessageSettings(preferences).dispatchPolicy();
+        ContentValues v=new ContentValues();v.put("address",recipient);v.put("body",body);v.put("date",System.currentTimeMillis());v.put("read",1);v.put("seen",1);v.put("type",Telephony.Sms.MESSAGE_TYPE_OUTBOX);v.put("status",MessageDispatchPolicy.sentStatus(policy.deliveryReports,0));v.put("thread_id",Telephony.Threads.getOrCreateThreadId(context,recipient));
         if(validSubscription)v.put("sub_id",subscription);
         Uri row=context.getContentResolver().insert(Telephony.Sms.Outbox.CONTENT_URI,v);if(row==null)throw new IllegalStateException("Message not stored; nothing sent");
         long id=ContentUris.parseId(row);String token=UUID.randomUUID().toString();
-        if(!SmsStatusReceiver.initialize(context,token,id,parts.size())){v.clear();v.put("type",Telephony.Sms.MESSAGE_TYPE_FAILED);context.getContentResolver().update(row,v,null,null);throw new IllegalStateException("Could not save send tracking; nothing sent");}
+        if(!SmsStatusReceiver.initialize(context,token,id,parts.size(),policy.deliveryReports)){v.clear();v.put("type",Telephony.Sms.MESSAGE_TYPE_FAILED);context.getContentResolver().update(row,v,null,null);throw new IllegalStateException("Could not save send tracking; nothing sent");}
         ArrayList<PendingIntent> sent=new ArrayList<>(),delivered=new ArrayList<>();
-        for(int i=0;i<parts.size();i++){sent.add(SmsStatusReceiver.pending(context,token,id,i,false));delivered.add(SmsStatusReceiver.pending(context,token,id,i,true));}
+        for(int i=0;i<parts.size();i++){sent.add(SmsStatusReceiver.pending(context,token,id,i,false));if(policy.deliveryReports)delivered.add(SmsStatusReceiver.pending(context,token,id,i,true));}
         try{
-            if(parts.size()==1)manager.sendTextMessage(recipient,null,body,sent.get(0),delivered.get(0));else manager.sendMultipartTextMessage(recipient,null,parts,sent,delivered);
+            policy.dispatch(new MessageDispatchPolicy.Transport<PendingIntent>() {
+                public void text(String address,String centre,String text,PendingIntent sent,PendingIntent delivered) { manager.sendTextMessage(address,centre,text,sent,delivered); }
+                public void multipart(String address,String centre,ArrayList<String> text,ArrayList<PendingIntent> sent,ArrayList<PendingIntent> delivered) { manager.sendMultipartTextMessage(address,centre,text,sent,delivered); }
+            },recipient,parts,sent,delivered);
         }catch(Exception e){SmsStatusReceiver.failDispatch(context,token,id,explain(e));for(PendingIntent p:sent)p.cancel();for(PendingIntent p:delivered)p.cancel();throw e;}
         if(draftId>0)try{context.getContentResolver().delete(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,draftId),"type=?",new String[]{Integer.toString(Telephony.Sms.MESSAGE_TYPE_DRAFT)});}catch(RuntimeException e){android.util.Log.w("SonyMessages","Message dispatched; previous draft cleanup failed",e);}
         if(draftId<-1)deleteLocal(draftId);

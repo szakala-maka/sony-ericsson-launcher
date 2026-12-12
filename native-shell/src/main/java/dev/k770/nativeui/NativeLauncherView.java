@@ -144,24 +144,28 @@ public final class NativeLauncherView extends View {
         lcd.drawBitmap(icon,rect.left,rect.top,pixels);
     }
     private void drawOriginalList()throws IOException{
+        drawOriginalMenu(lcd);
+    }
+    /** Original navigation remains visible behind firmware-style application popups. */
+    public void drawOriginalMenu(Canvas target)throws IOException{
         NativeNavigation nav=host.navigation();
         if(host instanceof NativeLauncherActivity){
             NativeTabs tabs=((NativeLauncherActivity)host).tabs;
-            if(tabs!=null&&tabs.isTabPage(nav)){tabs.draw(lcd,nav);return;}
+            if(tabs!=null&&tabs.isTabPage(nav)){tabs.draw(target,nav);return;}
         }
-        chrome.drawTitle(lcd,title());
+        chrome.drawMenuTitle(target,title());
         int selected=nav.selectedIndex(),count=nav.entries().size();firstRow=Math.max(0,selected-6);
-        int saved=lcd.save();lcd.clipRect(0,62,240,290);
+        int saved=target.save();target.clipRect(0,62,240,290);
         for(int row=0;row<7&&row+firstRow<count;row++){
-            int index=firstRow+row;OriginalMenu.Entry entry=nav.entries().get(index);int y=63+row*32;
-            if(index==selected)selection(y,32);
+            int index=firstRow+row;OriginalMenu.Entry entry=nav.entries().get(index);int y=64+row*31;
+            if(index==selected)target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
             Bitmap icon=entryIcon(entry,"left");int x=4;
-            if(icon!=null){lcd.drawBitmap(icon,4,y+(32-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
+            if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
             font(22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
-            int clip=lcd.save();lcd.clipRect(x,y,232,y+32);lcd.drawText(entryName(entry),x,y+24,text);lcd.restoreToCount(clip);
+            int clip=target.save();target.clipRect(x,y,232,y+32);target.drawText(entryName(entry),x,y+24,text);target.restoreToCount(clip);
         }
-        lcd.restoreToCount(saved);
-        chrome.drawSoftkeys(lcd,original("Select"),null,original("Back"));
+        target.restoreToCount(saved);
+        chrome.drawSoftkeys(target,original("Select"),null,original("Back"));
     }
     private void selection(int y,int height)throws IOException{
         Bitmap highlight=artwork.themeImage("Highlight_small_image");
@@ -233,7 +237,7 @@ public final class NativeLauncherView extends View {
         }
         else if(host.navigation().screen()==NativeNavigation.Screen.MAIN&&host.options()==null&&y>=64){int c=Math.min(2,(int)x/80),r=Math.min(3,((int)y-64)/55);host.touchEntry(r*3+c);}
         else if(y>=64&&(host.options()!=null||host.navigation().screen()==NativeNavigation.Screen.LIST||host.navigation().screen()==NativeNavigation.Screen.APPS)){
-            int row=(int)(y-64)/(host.navigation().screen()==NativeNavigation.Screen.LIST&&host.options()==null?32:36);host.touchEntry(firstRow+row);
+            int row=(int)(y-64)/(host.navigation().screen()==NativeNavigation.Screen.LIST&&host.options()==null?31:36);host.touchEntry(firstRow+row);
         }else host.activate();
         performClick();return true;
     }

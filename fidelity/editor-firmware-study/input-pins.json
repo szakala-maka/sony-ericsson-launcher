@@ -1,0 +1,17 @@
+{
+  "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+  "k770/firmware.py": "3d3b0a0e7197e8f4c484a3fb282fc1ce911ba76045c22f33a4697ca63133b3cb",
+  "android-launcher/fidelity/resource-linker/icon_bank.py": "86bc4d96049b020ea019cb00dffe491baa2c2c70dcc2babce149479a74226084",
+  "artifacts/android-launcher/resource-linker/linked-v2/icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+  "android-launcher/native-shell/src/main/assets/sony/bank/provenance.json": "3e2d346c9b6575e8b2449a03c37c3cc3bc39f6c5cc4528551ee410d9d3cd69fc",
+  "android-launcher/native-shell/src/main/assets/sony/linked/icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+  "android-launcher/native-shell/src/main/assets/sony/linked/symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+  "android-launcher/native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+  "android-launcher/native-shell/src/main/assets/sony/fs/tpa/system/layout/layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+  "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm": "43cfb5dd75010884b7e0338fed1a72346742522bbd3c8aef04e5460baea2c097",
+  "artifacts/native-offline-apps/apps-interactive/66-note-editor.json": "cc01f6388613633cec6e81153f967c7b210434a24577eefb51037e331c6ac58f",
+  "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm": "0b794f051707e17b26845beba4cbbe0b9c81163ed3df654fe7a081d11da3d61c",
+  "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.json": "0f10b3fc95803c0cc193597ffb9a807284c86123c2cbf2fbe625b8ce2b9e2879",
+  "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm": "008d998902bbab9a5c0bcfe6430fc80b52d821729d4d56f907214e25942d7d9f",
+  "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm": "5b10f544e6b0831fd48327f962cf73876de5c4ad498d146dcb654ca207db4f3b"
+}

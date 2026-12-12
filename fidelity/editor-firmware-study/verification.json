@@ -1,0 +1,732 @@
+{
+  "status": "pass",
+  "scope": "source records and bounded original-frame pixel comparisons",
+  "pinned_inputs": {
+    "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+    "k770/firmware.py": "3d3b0a0e7197e8f4c484a3fb282fc1ce911ba76045c22f33a4697ca63133b3cb",
+    "android-launcher/fidelity/resource-linker/icon_bank.py": "86bc4d96049b020ea019cb00dffe491baa2c2c70dcc2babce149479a74226084",
+    "artifacts/android-launcher/resource-linker/linked-v2/icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+    "android-launcher/native-shell/src/main/assets/sony/bank/provenance.json": "3e2d346c9b6575e8b2449a03c37c3cc3bc39f6c5cc4528551ee410d9d3cd69fc",
+    "android-launcher/native-shell/src/main/assets/sony/linked/icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+    "android-launcher/native-shell/src/main/assets/sony/linked/symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+    "android-launcher/native-shell/src/main/assets/sony/custom/Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "android-launcher/native-shell/src/main/assets/sony/fs/tpa/system/layout/layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+    "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm": "43cfb5dd75010884b7e0338fed1a72346742522bbd3c8aef04e5460baea2c097",
+    "artifacts/native-offline-apps/apps-interactive/66-note-editor.json": "cc01f6388613633cec6e81153f967c7b210434a24577eefb51037e331c6ac58f",
+    "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm": "0b794f051707e17b26845beba4cbbe0b9c81163ed3df654fe7a081d11da3d61c",
+    "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.json": "0f10b3fc95803c0cc193597ffb9a807284c86123c2cbf2fbe625b8ce2b9e2879",
+    "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm": "008d998902bbab9a5c0bcfe6430fc80b52d821729d4d56f907214e25942d7d9f",
+    "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm": "5b10f544e6b0831fd48327f962cf73876de5c4ad498d146dcb654ca207db4f3b"
+  },
+  "original_bank": {
+    "address": 1167020004,
+    "bytes": 2799561,
+    "sha256": "da4cd962257b089bce09a283c718ab1623ad5c39a3c02502907f27874b822c82",
+    "header_hex": "00000100c9b72a000000000049434f4e5f31364249545f5632000000000000000000000000000000000000000000000048000000860700000e0000000600000000000000e6250000",
+    "count": 1926,
+    "id_table_address": 1167020076,
+    "offset_table_address": 1167023928,
+    "data_address": 1167029706,
+    "unique_records": 1752,
+    "unknown_header_words": [
+      14,
+      6,
+      0
+    ]
+  },
+  "bundled_records_verified": 1926,
+  "decoded_search_scope": 1900,
+  "unsupported_ids": [
+    58689,
+    58690,
+    58691,
+    58692,
+    58693,
+    58694,
+    58695,
+    58696,
+    58697,
+    58698,
+    58699,
+    58700,
+    58701,
+    58702,
+    58703,
+    58704,
+    58705,
+    58706,
+    58707,
+    58708,
+    58709,
+    58710,
+    58711,
+    58712,
+    58713,
+    58714
+  ],
+  "placements": [
+    {
+      "label": "Note context",
+      "frame": "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm",
+      "id": 60206,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        13,
+        86,
+        120,
+        155
+      ],
+      "opaque_bbox": [
+        14,
+        87,
+        95,
+        153
+      ],
+      "opaque_pixels": 3434,
+      "opaque_exact": 3434,
+      "raw_rgba_sha256": "8ac346de82613becf83e79f53633973df44d57a8d507031297a90d161ac43f38",
+      "record_sha256": "93977581b0741b498892d29d795209a978222744b93e38db2a6b59befb8aeb50",
+      "record_address": "0x459a0db8",
+      "id_table_address": "0x458f5480",
+      "offset_table_address": "0x458f65b6",
+      "symbol_table_rows": [
+        {
+          "hash": "0x213265",
+          "id": 60206,
+          "address": "0x458b8c34"
+        }
+      ],
+      "byte_alias_ids": [
+        60206
+      ],
+      "opaque_no_swap_max_error": 99,
+      "conventional_alpha_model": {
+        "positive_pixels": 4560,
+        "mae": 0.5152777777777777,
+        "max_error": 9,
+        "within8": 4438
+      }
+    },
+    {
+      "label": "Contact-name context",
+      "frame": "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm",
+      "id": 60214,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        32,
+        85,
+        96,
+        155
+      ],
+      "opaque_bbox": [
+        43,
+        87,
+        86,
+        153
+      ],
+      "opaque_pixels": 2147,
+      "opaque_exact": 2147,
+      "raw_rgba_sha256": "c117bf07dd6e0542e5aa7daedbc0f73ca90e32110ba66b2ef7eb1df769f97175",
+      "record_sha256": "0a0e71e8cc75400d5143254b89aa10cfc81782ccd3b0d64708004109cec8b2d8",
+      "record_address": "0x459abd8f",
+      "id_table_address": "0x458f5490",
+      "offset_table_address": "0x458f65ce",
+      "symbol_table_rows": [
+        {
+          "hash": "0x828378",
+          "id": 60214,
+          "address": "0x458ba064"
+        }
+      ],
+      "byte_alias_ids": [
+        60214
+      ],
+      "opaque_no_swap_max_error": 190,
+      "conventional_alpha_model": {
+        "positive_pixels": 2929,
+        "mae": 0.6241037896893138,
+        "max_error": 9,
+        "within8": 2818
+      }
+    },
+    {
+      "label": "Alarm context",
+      "frame": "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm",
+      "id": 60180,
+      "x": 10,
+      "y": 80,
+      "width": 110,
+      "height": 80,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        19,
+        84,
+        110,
+        150
+      ],
+      "opaque_bbox": [
+        20,
+        85,
+        77,
+        149
+      ],
+      "opaque_pixels": 1796,
+      "opaque_exact": 1796,
+      "raw_rgba_sha256": "d11a5224908b6c07370267d62e34f5d066f9fadfb0664018c20e1d751b803b92",
+      "record_sha256": "9d1faff4b86817a1a8d9715107038c4f59747eb01d212dbd8d4bb90e276cf431",
+      "record_address": "0x4597e6ce",
+      "id_table_address": "0x458f544c",
+      "offset_table_address": "0x458f6568",
+      "symbol_table_rows": [
+        {
+          "hash": "0xb9f8df",
+          "id": 60180,
+          "address": "0x458bb0dc"
+        }
+      ],
+      "byte_alias_ids": [
+        60180
+      ],
+      "opaque_no_swap_max_error": 164,
+      "conventional_alpha_model": {
+        "positive_pixels": 2534,
+        "mae": 0.5192054722441463,
+        "max_error": 9,
+        "within8": 2464
+      }
+    },
+    {
+      "label": "Aa",
+      "frame": "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm",
+      "id": 60323,
+      "x": 128,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_pixels": 600,
+      "opaque_exact": 600,
+      "raw_rgba_sha256": "8fd8191b40be795e5e57ddd9ba7a1f312bddf27a3224bb79da040c88ada60033",
+      "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5",
+      "record_address": "0x459d4c8c",
+      "id_table_address": "0x458f556a",
+      "offset_table_address": "0x458f6715",
+      "symbol_table_rows": [
+        {
+          "hash": "0xdeedf9",
+          "id": 60323,
+          "address": "0x458bbae4"
+        }
+      ],
+      "byte_alias_ids": [
+        60323
+      ],
+      "opaque_no_swap_max_error": 82,
+      "conventional_alpha_model": {
+        "positive_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600
+      }
+    },
+    {
+      "label": "Aa",
+      "frame": "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm",
+      "id": 60323,
+      "x": 128,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_pixels": 600,
+      "opaque_exact": 600,
+      "raw_rgba_sha256": "8fd8191b40be795e5e57ddd9ba7a1f312bddf27a3224bb79da040c88ada60033",
+      "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5",
+      "record_address": "0x459d4c8c",
+      "id_table_address": "0x458f556a",
+      "offset_table_address": "0x458f6715",
+      "symbol_table_rows": [
+        {
+          "hash": "0xdeedf9",
+          "id": 60323,
+          "address": "0x458bbae4"
+        }
+      ],
+      "byte_alias_ids": [
+        60323
+      ],
+      "opaque_no_swap_max_error": 82,
+      "conventional_alpha_model": {
+        "positive_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600
+      }
+    },
+    {
+      "label": "Aa",
+      "frame": "artifacts/native-offline-editors/first/105-alarm-text-baseline.ppm",
+      "id": 60323,
+      "x": 128,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_bbox": [
+        128,
+        78,
+        158,
+        98
+      ],
+      "opaque_pixels": 600,
+      "opaque_exact": 600,
+      "raw_rgba_sha256": "8fd8191b40be795e5e57ddd9ba7a1f312bddf27a3224bb79da040c88ada60033",
+      "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5",
+      "record_address": "0x459d4c8c",
+      "id_table_address": "0x458f556a",
+      "offset_table_address": "0x458f6715",
+      "symbol_table_rows": [
+        {
+          "hash": "0xdeedf9",
+          "id": 60323,
+          "address": "0x458bbae4"
+        }
+      ],
+      "byte_alias_ids": [
+        60323
+      ],
+      "opaque_no_swap_max_error": 82,
+      "conventional_alpha_model": {
+        "positive_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600
+      }
+    },
+    {
+      "label": "T9-like",
+      "frame": "artifacts/native-offline-apps/apps-interactive/66-note-editor.ppm",
+      "id": 60322,
+      "x": 159,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        159,
+        78,
+        189,
+        98
+      ],
+      "opaque_bbox": [
+        159,
+        78,
+        189,
+        98
+      ],
+      "opaque_pixels": 600,
+      "opaque_exact": 600,
+      "raw_rgba_sha256": "830d5b73b79028769df53da9fa4de2c2556773b9ade7d9108aeb09ee533a1e19",
+      "record_sha256": "109ffb4afd4c5ec1b2c8e5d5f90de2c47f1e678476033ae30af5f484767bafea",
+      "record_address": "0x459d4b1b",
+      "id_table_address": "0x458f5568",
+      "offset_table_address": "0x458f6712",
+      "symbol_table_rows": [
+        {
+          "hash": "0x9c2acf",
+          "id": 60322,
+          "address": "0x458ba854"
+        }
+      ],
+      "byte_alias_ids": [
+        60322
+      ],
+      "opaque_no_swap_max_error": 24,
+      "conventional_alpha_model": {
+        "positive_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600
+      }
+    },
+    {
+      "label": "T9-like",
+      "frame": "artifacts/native-offline-apps/apps-interactive/07-contact-name-editor.ppm",
+      "id": 60322,
+      "x": 159,
+      "y": 76,
+      "width": 30,
+      "height": 24,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        159,
+        78,
+        189,
+        98
+      ],
+      "opaque_bbox": [
+        159,
+        78,
+        189,
+        98
+      ],
+      "opaque_pixels": 600,
+      "opaque_exact": 600,
+      "raw_rgba_sha256": "830d5b73b79028769df53da9fa4de2c2556773b9ade7d9108aeb09ee533a1e19",
+      "record_sha256": "109ffb4afd4c5ec1b2c8e5d5f90de2c47f1e678476033ae30af5f484767bafea",
+      "record_address": "0x459d4b1b",
+      "id_table_address": "0x458f5568",
+      "offset_table_address": "0x458f6712",
+      "symbol_table_rows": [
+        {
+          "hash": "0x9c2acf",
+          "id": 60322,
+          "address": "0x458ba854"
+        }
+      ],
+      "byte_alias_ids": [
+        60322
+      ],
+      "opaque_no_swap_max_error": 24,
+      "conventional_alpha_model": {
+        "positive_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600
+      }
+    },
+    {
+      "label": "Text-message candidate, exact byte alias60836",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60504,
+      "x": 18,
+      "y": 90,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        95,
+        41,
+        111
+      ],
+      "opaque_bbox": [
+        20,
+        95,
+        41,
+        111
+      ],
+      "opaque_pixels": 332,
+      "opaque_exact": 332,
+      "raw_rgba_sha256": "88d119c0f070ff19b1f9d496c79e91082be85752bbc21abc822489b3b3cb0418",
+      "record_sha256": "d2fdf5ddfd231109ca924ec26ae2c02df0610b96af1dd762e07826156acdf852",
+      "record_address": "0x459f4d67",
+      "id_table_address": "0x458f56d4",
+      "offset_table_address": "0x458f6934",
+      "symbol_table_rows": [
+        {
+          "hash": "0xe0e485",
+          "id": 60504,
+          "address": "0x458bbb74"
+        }
+      ],
+      "byte_alias_ids": [
+        60504,
+        60836
+      ],
+      "opaque_no_swap_max_error": 230
+    },
+    {
+      "label": "Text-message candidate, exact byte alias60504",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60836,
+      "x": 18,
+      "y": 90,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        95,
+        41,
+        111
+      ],
+      "opaque_bbox": [
+        20,
+        95,
+        41,
+        111
+      ],
+      "opaque_pixels": 332,
+      "opaque_exact": 332,
+      "raw_rgba_sha256": "88d119c0f070ff19b1f9d496c79e91082be85752bbc21abc822489b3b3cb0418",
+      "record_sha256": "d2fdf5ddfd231109ca924ec26ae2c02df0610b96af1dd762e07826156acdf852",
+      "record_address": "0x459f4d67",
+      "id_table_address": "0x458f596c",
+      "offset_table_address": "0x458f6d18",
+      "symbol_table_rows": [
+        {
+          "hash": "0x948f6c",
+          "id": 60836,
+          "address": "0x458ba584"
+        }
+      ],
+      "byte_alias_ids": [
+        60504,
+        60836
+      ],
+      "opaque_no_swap_max_error": 230
+    },
+    {
+      "label": "Picture candidate A",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60776,
+      "x": 18,
+      "y": 121,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        124,
+        43,
+        143
+      ],
+      "opaque_bbox": [
+        20,
+        124,
+        43,
+        143
+      ],
+      "opaque_pixels": 355,
+      "opaque_exact": 355,
+      "raw_rgba_sha256": "ff6d253529b122e4f2315373964b414c8b457b28821b766da69f71c032a4b109",
+      "record_sha256": "c2f450dec755e8af65ba53fd19ae61872380b330f82017ade17c841b156d4a42",
+      "record_address": "0x45a2a7eb",
+      "id_table_address": "0x458f58f4",
+      "offset_table_address": "0x458f6c64",
+      "symbol_table_rows": [
+        {
+          "hash": "0x26a80f",
+          "id": 60776,
+          "address": "0x458b8d04"
+        }
+      ],
+      "byte_alias_ids": [
+        60776
+      ],
+      "opaque_no_swap_max_error": 230
+    },
+    {
+      "label": "Picture candidate B, shifted equivalent",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60748,
+      "x": 18,
+      "y": 122,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        124,
+        43,
+        143
+      ],
+      "opaque_bbox": [
+        20,
+        124,
+        43,
+        143
+      ],
+      "opaque_pixels": 355,
+      "opaque_exact": 355,
+      "raw_rgba_sha256": "60610a6f5208b5fabf3d1d4932396f52c0f5dd0d40b13d47bc538836ac36b03b",
+      "record_sha256": "8871f950abf8812014d29f77779c1bff098509cb3e5825a75025448a5e2e0e3a",
+      "record_address": "0x45a1f308",
+      "id_table_address": "0x458f58bc",
+      "offset_table_address": "0x458f6c10",
+      "symbol_table_rows": [
+        {
+          "hash": "0xcd4a98",
+          "id": 60748,
+          "address": "0x458bb6cc"
+        }
+      ],
+      "byte_alias_ids": [
+        60748
+      ],
+      "opaque_no_swap_max_error": 230
+    },
+    {
+      "label": "Voice-message",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60847,
+      "x": 18,
+      "y": 152,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        155,
+        43,
+        174
+      ],
+      "opaque_bbox": [
+        20,
+        155,
+        43,
+        174
+      ],
+      "opaque_pixels": 378,
+      "opaque_exact": 378,
+      "raw_rgba_sha256": "087f62fd04b8bfa163a233e8096bf4c353777adc970468dc603bf44ab63a44e7",
+      "record_sha256": "819056a5ce32a49403cc5301c7350eb01d93da9a9144f6940d9167dc61f9dc8f",
+      "record_address": "0x45a4ab57",
+      "id_table_address": "0x458f5982",
+      "offset_table_address": "0x458f6d39",
+      "symbol_table_rows": [
+        {
+          "hash": "0x312ab0",
+          "id": 60847,
+          "address": "0x458b8f24"
+        }
+      ],
+      "byte_alias_ids": [
+        60847
+      ],
+      "opaque_no_swap_max_error": 230
+    },
+    {
+      "label": "Email",
+      "frame": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "id": 60749,
+      "x": 18,
+      "y": 183,
+      "width": 25,
+      "height": 25,
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "alpha_positive_bbox": [
+        20,
+        185,
+        43,
+        205
+      ],
+      "opaque_bbox": [
+        20,
+        185,
+        42,
+        205
+      ],
+      "opaque_pixels": 359,
+      "opaque_exact": 359,
+      "raw_rgba_sha256": "c017f9a78363bdebaefd914400b61e06a89397173892b0d34630a691bbb67c4b",
+      "record_sha256": "fbd78a0c600f9eeb3319b2579e6d8e7bde40b873dc78b1c5cd03c71a8e4881bd",
+      "record_address": "0x45a1f4e6",
+      "id_table_address": "0x458f58be",
+      "offset_table_address": "0x458f6c13",
+      "symbol_table_rows": [
+        {
+          "hash": "0x8ad3a",
+          "id": 60749,
+          "address": "0x458b86cc"
+        }
+      ],
+      "byte_alias_ids": [
+        60749
+      ],
+      "opaque_no_swap_max_error": 230
+    }
+  ],
+  "picture_candidates_visually_identical_after_translation": true,
+  "text_candidates_identical_record_bytes": true,
+  "alarm_t9_absent_exact_background_pixels": 720,
+  "source_symbol_names_recovered": false,
+  "limits": [
+    "No whole-screen fidelity claim, Android renderer check or live guest action.",
+    "Opaque comparisons are exact. Conventional 8-bit alpha model differs up to9 levels on context edges.",
+    "Original runtime call/ID trace needed to distinguish popup aliases and translated equivalents.",
+    "Only observed Note/contact-name/alarm profiles; general visibility predicates remain unknown.",
+    "FontE_25R declaration does not prove font pixel metrics."
+  ]
+}

@@ -1,0 +1,1741 @@
+{
+  "status": "pass",
+  "pins": {
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-symbol-palette.png": "2bf2e60c33d8dd60cf0d01cdecc2e7caddac12d70cdd81d872711503d260c110",
+    "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "artifacts\\android-launcher\\resource-linker\\linked-v2\\icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb"
+  },
+  "qualified_visible_rows": 7,
+  "qualified_visible_columns": 7,
+  "qualified_cells": 49,
+  "source_table": {
+    "address": "0x45cd424c",
+    "bytes": 98,
+    "sha256": "ebb6068627a479253ab0696b9eecaff9e83f93693509c37ee0275732a4c804ed",
+    "hex": "2e003f0021002c003a003b002d00270022002f0028002900a9eeb4eeadeeb0eeb2eeb1eea5eeaeeea8eeafeea7eeabee2b002a003d005c004000260025003c003e0023000a0029205f00a3002400ac20a200a500a700c203a900ae00a400bf00a100",
+    "evidence": "Exact UTF16LE49-unit sequence agrees with the visible grid, including12 code units equal to pixel-matched original icon IDs.",
+    "filename_literal": {
+      "address": "0x45cd42ec",
+      "text": "dsp_symb.c"
+    },
+    "section_literal": {
+      "address": "0x45cd42f8",
+      "text": "Symbols"
+    },
+    "call_reference_recovered": false
+  },
+  "adjacent_mapping_data": {
+    "address": "0x45cd4300",
+    "bytes": 116,
+    "sha256": "970fce9ee54258bcaccd02284846c27560a569665c280d86f596da0ca5ed9398",
+    "role": "Original adjacent PUA-to-ASCII associations; actual insert conversion callback remains untraced."
+  },
+  "grid": {
+    "column_pitch": 27,
+    "row_pitch": 26,
+    "nominal_cell_origin": [
+      21,
+      85
+    ],
+    "observed_selected_cell": [
+      21,
+      85,
+      49,
+      113
+    ],
+    "selected_fill_color": [
+      131,
+      129,
+      131
+    ],
+    "selected_border_color": [
+      213,
+      210,
+      213
+    ],
+    "icon_origin_formula": "x=23+27*column,y=86+26*row",
+    "icon_size": [
+      25,
+      25
+    ],
+    "boundary_limit": "Only first selected border is observed. Other selected borders are translations, not independently captured selection states."
+  },
+  "panel": {
+    "visible_outer_box": [
+      13,
+      44,
+      228,
+      272
+    ],
+    "body_color": [
+      106,
+      85,
+      115
+    ],
+    "exact_body_probe_boxes": [
+      [
+        14,
+        82,
+        20,
+        269
+      ],
+      [
+        212,
+        82,
+        217,
+        269
+      ]
+    ],
+    "exact_body_probe_pixels": 2057,
+    "body_matches": "Popup Color0x6b5577",
+    "input_popup_color_matches": false,
+    "frame_color": [
+      0,
+      0,
+      0
+    ],
+    "title_observed": "Add symbol",
+    "title_ink_box": [
+      65,
+      54,
+      173,
+      73
+    ],
+    "softkeys_observed": [
+      "Insert",
+      ""
+    ]
+  },
+  "exact_opaque_icon_pixels": 3486,
+  "cells": [
+    {
+      "index": 0,
+      "row": 0,
+      "column": 0,
+      "source_address": "0x45cd424c",
+      "source_code_unit": 46,
+      "codepoint": "U+002E",
+      "source_character": ".",
+      "nominal_cell_origin": [
+        21,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        85,
+        49,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 1,
+      "row": 0,
+      "column": 1,
+      "source_address": "0x45cd424e",
+      "source_code_unit": 63,
+      "codepoint": "U+003F",
+      "source_character": "?",
+      "nominal_cell_origin": [
+        48,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        85,
+        76,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 2,
+      "row": 0,
+      "column": 2,
+      "source_address": "0x45cd4250",
+      "source_code_unit": 33,
+      "codepoint": "U+0021",
+      "source_character": "!",
+      "nominal_cell_origin": [
+        75,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        85,
+        103,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 3,
+      "row": 0,
+      "column": 3,
+      "source_address": "0x45cd4252",
+      "source_code_unit": 44,
+      "codepoint": "U+002C",
+      "source_character": ",",
+      "nominal_cell_origin": [
+        102,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        85,
+        130,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 4,
+      "row": 0,
+      "column": 4,
+      "source_address": "0x45cd4254",
+      "source_code_unit": 58,
+      "codepoint": "U+003A",
+      "source_character": ":",
+      "nominal_cell_origin": [
+        129,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        85,
+        157,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 5,
+      "row": 0,
+      "column": 5,
+      "source_address": "0x45cd4256",
+      "source_code_unit": 59,
+      "codepoint": "U+003B",
+      "source_character": ";",
+      "nominal_cell_origin": [
+        156,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        85,
+        184,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 6,
+      "row": 0,
+      "column": 6,
+      "source_address": "0x45cd4258",
+      "source_code_unit": 45,
+      "codepoint": "U+002D",
+      "source_character": "-",
+      "nominal_cell_origin": [
+        183,
+        85
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        85,
+        211,
+        113
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 7,
+      "row": 1,
+      "column": 0,
+      "source_address": "0x45cd425a",
+      "source_code_unit": 39,
+      "codepoint": "U+0027",
+      "source_character": "'",
+      "nominal_cell_origin": [
+        21,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        111,
+        49,
+        139
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 8,
+      "row": 1,
+      "column": 1,
+      "source_address": "0x45cd425c",
+      "source_code_unit": 34,
+      "codepoint": "U+0022",
+      "source_character": "\"",
+      "nominal_cell_origin": [
+        48,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        111,
+        76,
+        139
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 9,
+      "row": 1,
+      "column": 2,
+      "source_address": "0x45cd425e",
+      "source_code_unit": 47,
+      "codepoint": "U+002F",
+      "source_character": "/",
+      "nominal_cell_origin": [
+        75,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        111,
+        103,
+        139
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 10,
+      "row": 1,
+      "column": 3,
+      "source_address": "0x45cd4260",
+      "source_code_unit": 40,
+      "codepoint": "U+0028",
+      "source_character": "(",
+      "nominal_cell_origin": [
+        102,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        111,
+        130,
+        139
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 11,
+      "row": 1,
+      "column": 4,
+      "source_address": "0x45cd4262",
+      "source_code_unit": 41,
+      "codepoint": "U+0029",
+      "source_character": ")",
+      "nominal_cell_origin": [
+        129,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        111,
+        157,
+        139
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 12,
+      "row": 1,
+      "column": 5,
+      "source_address": "0x45cd4264",
+      "source_code_unit": 61097,
+      "codepoint": "U+EEA9",
+      "source_character": "\ueea9",
+      "nominal_cell_origin": [
+        156,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        111,
+        184,
+        139
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61097,
+      "icon_origin": [
+        158,
+        112
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        159,
+        114,
+        181,
+        135
+      ],
+      "record_sha256": "49307563f5a144fb49a97186f8ddc2c8eb40f318c15895b092141264adc74c27",
+      "raw_rgba_sha256": "806fa13c5cc96a47d3afbb09d3a0d4ac5de5098be92f1d03d1fb1ed27d4af076",
+      "record_address": "0x45ac2145",
+      "bank_id_address": "0x458f5b76",
+      "bank_offset_address": "0x458f7027",
+      "symbol_table_rows": [
+        {
+          "hash": "0x77b75",
+          "id": 61097,
+          "address": "0x458b8664"
+        },
+        {
+          "hash": "0xb1fd6",
+          "id": 61097,
+          "address": "0x458b87ac"
+        },
+        {
+          "hash": "0xb1fd7",
+          "id": 61097,
+          "address": "0x458b87b4"
+        },
+        {
+          "hash": "0xb1fd8",
+          "id": 61097,
+          "address": "0x458b87bc"
+        },
+        {
+          "hash": "0xb1fd9",
+          "id": 61097,
+          "address": "0x458b87c4"
+        },
+        {
+          "hash": "0x3d179a",
+          "id": 61097,
+          "address": "0x458b9144"
+        },
+        {
+          "hash": "0x453b45",
+          "id": 61097,
+          "address": "0x458b936c"
+        },
+        {
+          "hash": "0x4c279a",
+          "id": 61097,
+          "address": "0x458b94ec"
+        },
+        {
+          "hash": "0x67564e",
+          "id": 61097,
+          "address": "0x458b9a7c"
+        },
+        {
+          "hash": "0x6c62ca",
+          "id": 61097,
+          "address": "0x458b9b54"
+        },
+        {
+          "hash": "0x8bc751",
+          "id": 61097,
+          "address": "0x458ba274"
+        },
+        {
+          "hash": "0x93ff14",
+          "id": 61097,
+          "address": "0x458ba55c"
+        },
+        {
+          "hash": "0xd1f3d5",
+          "id": 61097,
+          "address": "0x458bb7cc"
+        },
+        {
+          "hash": "0xe1625b",
+          "id": 61097,
+          "address": "0x458bbb94"
+        },
+        {
+          "hash": "0xe19c78",
+          "id": 61097,
+          "address": "0x458bbbbc"
+        },
+        {
+          "hash": "0xe5f5ae",
+          "id": 61097,
+          "address": "0x458bbca4"
+        },
+        {
+          "hash": "0xe846b8",
+          "id": 61097,
+          "address": "0x458bbd34"
+        },
+        {
+          "hash": "0xed1ba1",
+          "id": 61097,
+          "address": "0x458bbe5c"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4300",
+        "ascii": ":-)",
+        "bytes_sha256": "b2fe202df89c22a230a0d8cc7cf5572696dbbcb28312186f9594de7ca6313eb9"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 13,
+      "row": 1,
+      "column": 6,
+      "source_address": "0x45cd4266",
+      "source_code_unit": 61108,
+      "codepoint": "U+EEB4",
+      "source_character": "\ueeb4",
+      "nominal_cell_origin": [
+        183,
+        111
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        111,
+        211,
+        139
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61108,
+      "icon_origin": [
+        185,
+        112
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 291,
+      "positive_alpha_bbox": [
+        186,
+        114,
+        208,
+        135
+      ],
+      "record_sha256": "bda1085dad8f1b6f8f268fcb1a212e3aa145a571196b490cdd2000f71d3fa2f4",
+      "raw_rgba_sha256": "af2015221f510898ad63299d7abf0c3fa12b0fd719cc92c7b22ab6c2d51dec59",
+      "record_address": "0x45ac4561",
+      "bank_id_address": "0x458f5b8c",
+      "bank_offset_address": "0x458f7048",
+      "symbol_table_rows": [
+        {
+          "hash": "0x616267",
+          "id": 61108,
+          "address": "0x458b9924"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 358,
+        "mae": 0.5046554934823091,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd430a",
+        "ascii": ";-)",
+        "bytes_sha256": "4bc9c2a2d2acd8767f8e9e52d7f3f639d5203a230c87bd3529885aa72eefced4"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 14,
+      "row": 2,
+      "column": 0,
+      "source_address": "0x45cd4268",
+      "source_code_unit": 61101,
+      "codepoint": "U+EEAD",
+      "source_character": "\ueead",
+      "nominal_cell_origin": [
+        21,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        137,
+        49,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61101,
+      "icon_origin": [
+        23,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        24,
+        140,
+        46,
+        161
+      ],
+      "record_sha256": "39929c4cf2086c8ca5d24c76d09d1d80c1c5be82cc9d5df147332a196e30caaf",
+      "raw_rgba_sha256": "4e36aa867285288f9236dbc54739e0002a7fc75cf07d420fd8d7b1e299e7da97",
+      "record_address": "0x45ac2deb",
+      "bank_id_address": "0x458f5b7e",
+      "bank_offset_address": "0x458f7033",
+      "symbol_table_rows": [
+        {
+          "hash": "0x12408",
+          "id": 61101,
+          "address": "0x458b850c"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4314",
+        "ascii": ":-(",
+        "bytes_sha256": "822cea6d8c9357226a6b6214dd3c844badc9b7f93e7d87755f3ea1b5f15d3575"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 15,
+      "row": 2,
+      "column": 1,
+      "source_address": "0x45cd426a",
+      "source_code_unit": 61104,
+      "codepoint": "U+EEB0",
+      "source_character": "\ueeb0",
+      "nominal_cell_origin": [
+        48,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        137,
+        76,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61104,
+      "icon_origin": [
+        50,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        51,
+        140,
+        73,
+        161
+      ],
+      "record_sha256": "83f596488adbcb5a054b2cbfffa5784ac8a15b55efe609ef6201889c3fd9fcf8",
+      "raw_rgba_sha256": "419352b4ea334cc1a3b80de8c22aeecd877406cba18582959863fd3f95dc2375",
+      "record_address": "0x45ac388b",
+      "bank_id_address": "0x458f5b84",
+      "bank_offset_address": "0x458f703c",
+      "symbol_table_rows": [
+        {
+          "hash": "0xfc8664",
+          "id": 61104,
+          "address": "0x458bc24c"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 359,
+        "mae": 0.5171773444753947,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd431e",
+        "ascii": ":-o",
+        "bytes_sha256": "61a5183f1365f859a9e12f58852359c8bb037be3b661cbaaa8fdede1af99a248"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 16,
+      "row": 2,
+      "column": 2,
+      "source_address": "0x45cd426c",
+      "source_code_unit": 61106,
+      "codepoint": "U+EEB2",
+      "source_character": "\ueeb2",
+      "nominal_cell_origin": [
+        75,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        137,
+        103,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61106,
+      "icon_origin": [
+        77,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        78,
+        140,
+        100,
+        161
+      ],
+      "record_sha256": "8cc1c1f8d627498fe446efb252a016377d55f32d65d57b6d69837c6fa3f2e510",
+      "raw_rgba_sha256": "826fa5d6134f13ebcca27e465b7bc164d0402d71cf0c20360fbddfaf2f813d20",
+      "record_address": "0x45ac3ff6",
+      "bank_id_address": "0x458f5b88",
+      "bank_offset_address": "0x458f7042",
+      "symbol_table_rows": [
+        {
+          "hash": "0x9cdcbc",
+          "id": 61106,
+          "address": "0x458ba884"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4328",
+        "ascii": ":-D",
+        "bytes_sha256": "d302219473d8283276100070c2f6d32ae916a5675291abcc759af6d1c32d4f04"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 17,
+      "row": 2,
+      "column": 3,
+      "source_address": "0x45cd426e",
+      "source_code_unit": 61105,
+      "codepoint": "U+EEB1",
+      "source_character": "\ueeb1",
+      "nominal_cell_origin": [
+        102,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        137,
+        130,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61105,
+      "icon_origin": [
+        104,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        105,
+        140,
+        127,
+        161
+      ],
+      "record_sha256": "6469ad257a585eea0b310ab56ffb05a45f5381cb6d9470defb962df448cb363c",
+      "raw_rgba_sha256": "4ae841361edd6ad8924ad13384ee4d40a4a21cd2af3938b223418f9f69650fbc",
+      "record_address": "0x45ac3c39",
+      "bank_id_address": "0x458f5b86",
+      "bank_offset_address": "0x458f703f",
+      "symbol_table_rows": [
+        {
+          "hash": "0x33e34a",
+          "id": 61105,
+          "address": "0x458b8f9c"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5107376283846872,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4332",
+        "ascii": ":-P",
+        "bytes_sha256": "1398373ed38ff50ba60603dc7e7d7d046fca6c80ec1f1ba82eeaf38965c26ff2"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 18,
+      "row": 2,
+      "column": 4,
+      "source_address": "0x45cd4270",
+      "source_code_unit": 61093,
+      "codepoint": "U+EEA5",
+      "source_character": "\ueea5",
+      "nominal_cell_origin": [
+        129,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        137,
+        157,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61093,
+      "icon_origin": [
+        131,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        132,
+        140,
+        154,
+        161
+      ],
+      "record_sha256": "8dddb7872735a96c027e07a1b0c8a3b9dfdb3c264fa1457889c9c966c423c37b",
+      "raw_rgba_sha256": "1bf93081e5a1c86cbe59a5b7eb96bb04664830681fc1d801b8ec0e7ba2269d39",
+      "record_address": "0x45ac138f",
+      "bank_id_address": "0x458f5b6e",
+      "bank_offset_address": "0x458f701b",
+      "symbol_table_rows": [
+        {
+          "hash": "0x950ce3",
+          "id": 61093,
+          "address": "0x458ba5a4"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.4323062558356676,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd433c",
+        "ascii": ":@",
+        "bytes_sha256": "8c8f67788a3c8b59a14ff9864ddb78aa5e6855d2521c437af8f77132ec3aa13b"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 19,
+      "row": 2,
+      "column": 5,
+      "source_address": "0x45cd4272",
+      "source_code_unit": 61102,
+      "codepoint": "U+EEAE",
+      "source_character": "\ueeae",
+      "nominal_cell_origin": [
+        156,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        137,
+        184,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61102,
+      "icon_origin": [
+        158,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        159,
+        140,
+        181,
+        161
+      ],
+      "record_sha256": "383b0a931478d0a42ffd41bda8deb044631b1cafc8001932c818555eaa130de1",
+      "raw_rgba_sha256": "29a6f339fb920956d84d6feb604e4e5732db48b1b2d89588fa4f63fb483fce19",
+      "record_address": "0x45ac316e",
+      "bank_id_address": "0x458f5b80",
+      "bank_offset_address": "0x458f7036",
+      "symbol_table_rows": [
+        {
+          "hash": "0x97494c",
+          "id": 61102,
+          "address": "0x458ba644"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4344",
+        "ascii": ":-S",
+        "bytes_sha256": "566acda8354950d24e43a11cbb7dd79b2817f0157a06a5319bcbc76de8118ab5"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 20,
+      "row": 2,
+      "column": 6,
+      "source_address": "0x45cd4274",
+      "source_code_unit": 61096,
+      "codepoint": "U+EEA8",
+      "source_character": "\ueea8",
+      "nominal_cell_origin": [
+        183,
+        137
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        137,
+        211,
+        165
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61096,
+      "icon_origin": [
+        185,
+        138
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        186,
+        140,
+        208,
+        161
+      ],
+      "record_sha256": "6faad27853b220c65588d0fc06ccae1ea6220f746bbbb53b406f4d300481a1d0",
+      "raw_rgba_sha256": "ef7beaabfca22a7fc2f5d662cb17df11d8b63343b953cb232f8db111ff632a8c",
+      "record_address": "0x45ac1d7a",
+      "bank_id_address": "0x458f5b74",
+      "bank_offset_address": "0x458f7024",
+      "symbol_table_rows": [
+        {
+          "hash": "0x8602d0",
+          "id": 61096,
+          "address": "0x458ba134"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd434e",
+        "ascii": ":$",
+        "bytes_sha256": "c0b5a91a36ce251900f1314085803b5f58e3d781657d74702afd5cedf72703e0"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 21,
+      "row": 3,
+      "column": 0,
+      "source_address": "0x45cd4276",
+      "source_code_unit": 61103,
+      "codepoint": "U+EEAF",
+      "source_character": "\ueeaf",
+      "nominal_cell_origin": [
+        21,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        163,
+        49,
+        191
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61103,
+      "icon_origin": [
+        23,
+        164
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        24,
+        166,
+        46,
+        187
+      ],
+      "record_sha256": "68beeff03f6d6d17d7b1b0db981eebdff9c1c34377e60c852fe23c3bac74ac5b",
+      "raw_rgba_sha256": "5367af2551a5b32a36437b1cc24133d1a1348622c77ebcfaba89a4531d8713ae",
+      "record_address": "0x45ac3509",
+      "bank_id_address": "0x458f5b82",
+      "bank_offset_address": "0x458f7039",
+      "symbol_table_rows": [
+        {
+          "hash": "0xf7a5c9",
+          "id": 61103,
+          "address": "0x458bc134"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5359477124183006,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4356",
+        "ascii": "B-)",
+        "bytes_sha256": "7b9378a5f2a267fa8b19d62d04cc4afa3d7d8038ab1a4b31c5c632e5049a0a08"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 22,
+      "row": 3,
+      "column": 1,
+      "source_address": "0x45cd4278",
+      "source_code_unit": 61095,
+      "codepoint": "U+EEA7",
+      "source_character": "\ueea7",
+      "nominal_cell_origin": [
+        48,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        163,
+        76,
+        191
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61095,
+      "icon_origin": [
+        50,
+        164
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 295,
+      "positive_alpha_bbox": [
+        51,
+        166,
+        73,
+        187
+      ],
+      "record_sha256": "95854c1ad4525d6eade942dd1093f823ba93a7a555d27d3b1e1bef48043a18a9",
+      "raw_rgba_sha256": "550411d72fd72bd51ca96921bf602c7a24229be82abe5d01efb1b9e7face3a5a",
+      "record_address": "0x45ac19c4",
+      "bank_id_address": "0x458f5b72",
+      "bank_offset_address": "0x458f7021",
+      "symbol_table_rows": [
+        {
+          "hash": "0x75f74d",
+          "id": 61095,
+          "address": "0x458b9dac"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 363,
+        "mae": 0.5426997245179064,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd4360",
+        "ascii": ":'(",
+        "bytes_sha256": "da11049f9c65883a41a46df2b7d2a9f56f8c54e5d94ed489a3956edc4d8aa68f"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 23,
+      "row": 3,
+      "column": 2,
+      "source_address": "0x45cd427a",
+      "source_code_unit": 61099,
+      "codepoint": "U+EEAB",
+      "source_character": "\ueeab",
+      "nominal_cell_origin": [
+        75,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        163,
+        103,
+        191
+      ],
+      "kind": "original-private-use-pictogram",
+      "original_icon_id": 61099,
+      "icon_origin": [
+        77,
+        164
+      ],
+      "icon_size": [
+        25,
+        25
+      ],
+      "wrapper_offsets": [
+        0,
+        0
+      ],
+      "opaque_exact": 290,
+      "positive_alpha_bbox": [
+        78,
+        165,
+        100,
+        186
+      ],
+      "record_sha256": "23bee48068059388cd255be6ca159cfe0525176500257ce5f8f29a2e04984913",
+      "raw_rgba_sha256": "79bfbc980990f8392cfab13b07663223e53958c6fd5e58c4313fa442fc3081b7",
+      "record_address": "0x45ac282e",
+      "bank_id_address": "0x458f5b7a",
+      "bank_offset_address": "0x458f702d",
+      "symbol_table_rows": [
+        {
+          "hash": "0xb160af",
+          "id": 61099,
+          "address": "0x458bae7c"
+        }
+      ],
+      "conventional_alpha_model": {
+        "pixels": 357,
+        "mae": 0.5219421101774043,
+        "max_error": 9
+      },
+      "adjacent_ascii_mapping": {
+        "address": "0x45cd436a",
+        "ascii": ":-*",
+        "bytes_sha256": "5a7c8fedafcce8b463e76d5c35bb3a824f67b0b46e84671c05e1806cac87a67c"
+      },
+      "insert_result_verified": false
+    },
+    {
+      "index": 24,
+      "row": 3,
+      "column": 3,
+      "source_address": "0x45cd427c",
+      "source_code_unit": 43,
+      "codepoint": "U+002B",
+      "source_character": "+",
+      "nominal_cell_origin": [
+        102,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        163,
+        130,
+        191
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 25,
+      "row": 3,
+      "column": 4,
+      "source_address": "0x45cd427e",
+      "source_code_unit": 42,
+      "codepoint": "U+002A",
+      "source_character": "*",
+      "nominal_cell_origin": [
+        129,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        163,
+        157,
+        191
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 26,
+      "row": 3,
+      "column": 5,
+      "source_address": "0x45cd4280",
+      "source_code_unit": 61,
+      "codepoint": "U+003D",
+      "source_character": "=",
+      "nominal_cell_origin": [
+        156,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        163,
+        184,
+        191
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 27,
+      "row": 3,
+      "column": 6,
+      "source_address": "0x45cd4282",
+      "source_code_unit": 92,
+      "codepoint": "U+005C",
+      "source_character": "\\",
+      "nominal_cell_origin": [
+        183,
+        163
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        163,
+        211,
+        191
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 28,
+      "row": 4,
+      "column": 0,
+      "source_address": "0x45cd4284",
+      "source_code_unit": 64,
+      "codepoint": "U+0040",
+      "source_character": "@",
+      "nominal_cell_origin": [
+        21,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        189,
+        49,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 29,
+      "row": 4,
+      "column": 1,
+      "source_address": "0x45cd4286",
+      "source_code_unit": 38,
+      "codepoint": "U+0026",
+      "source_character": "&",
+      "nominal_cell_origin": [
+        48,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        189,
+        76,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 30,
+      "row": 4,
+      "column": 2,
+      "source_address": "0x45cd4288",
+      "source_code_unit": 37,
+      "codepoint": "U+0025",
+      "source_character": "%",
+      "nominal_cell_origin": [
+        75,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        189,
+        103,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 31,
+      "row": 4,
+      "column": 3,
+      "source_address": "0x45cd428a",
+      "source_code_unit": 60,
+      "codepoint": "U+003C",
+      "source_character": "<",
+      "nominal_cell_origin": [
+        102,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        189,
+        130,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 32,
+      "row": 4,
+      "column": 4,
+      "source_address": "0x45cd428c",
+      "source_code_unit": 62,
+      "codepoint": "U+003E",
+      "source_character": ">",
+      "nominal_cell_origin": [
+        129,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        189,
+        157,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 33,
+      "row": 4,
+      "column": 5,
+      "source_address": "0x45cd428e",
+      "source_code_unit": 35,
+      "codepoint": "U+0023",
+      "source_character": "#",
+      "nominal_cell_origin": [
+        156,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        189,
+        184,
+        217
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 34,
+      "row": 4,
+      "column": 6,
+      "source_address": "0x45cd4290",
+      "source_code_unit": 10,
+      "codepoint": "U+000A",
+      "source_character": "\n",
+      "nominal_cell_origin": [
+        183,
+        189
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        189,
+        211,
+        217
+      ],
+      "kind": "source-control-code",
+      "insert_result_verified": false
+    },
+    {
+      "index": 35,
+      "row": 5,
+      "column": 0,
+      "source_address": "0x45cd4292",
+      "source_code_unit": 8233,
+      "codepoint": "U+2029",
+      "source_character": "\u2029",
+      "nominal_cell_origin": [
+        21,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        215,
+        49,
+        243
+      ],
+      "kind": "source-control-code",
+      "insert_result_verified": false
+    },
+    {
+      "index": 36,
+      "row": 5,
+      "column": 1,
+      "source_address": "0x45cd4294",
+      "source_code_unit": 95,
+      "codepoint": "U+005F",
+      "source_character": "_",
+      "nominal_cell_origin": [
+        48,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        215,
+        76,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 37,
+      "row": 5,
+      "column": 2,
+      "source_address": "0x45cd4296",
+      "source_code_unit": 163,
+      "codepoint": "U+00A3",
+      "source_character": "\u00a3",
+      "nominal_cell_origin": [
+        75,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        215,
+        103,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 38,
+      "row": 5,
+      "column": 3,
+      "source_address": "0x45cd4298",
+      "source_code_unit": 36,
+      "codepoint": "U+0024",
+      "source_character": "$",
+      "nominal_cell_origin": [
+        102,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        215,
+        130,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 39,
+      "row": 5,
+      "column": 4,
+      "source_address": "0x45cd429a",
+      "source_code_unit": 8364,
+      "codepoint": "U+20AC",
+      "source_character": "\u20ac",
+      "nominal_cell_origin": [
+        129,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        215,
+        157,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 40,
+      "row": 5,
+      "column": 5,
+      "source_address": "0x45cd429c",
+      "source_code_unit": 162,
+      "codepoint": "U+00A2",
+      "source_character": "\u00a2",
+      "nominal_cell_origin": [
+        156,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        215,
+        184,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 41,
+      "row": 5,
+      "column": 6,
+      "source_address": "0x45cd429e",
+      "source_code_unit": 165,
+      "codepoint": "U+00A5",
+      "source_character": "\u00a5",
+      "nominal_cell_origin": [
+        183,
+        215
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        215,
+        211,
+        243
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 42,
+      "row": 6,
+      "column": 0,
+      "source_address": "0x45cd42a0",
+      "source_code_unit": 167,
+      "codepoint": "U+00A7",
+      "source_character": "\u00a7",
+      "nominal_cell_origin": [
+        21,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        21,
+        241,
+        49,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 43,
+      "row": 6,
+      "column": 1,
+      "source_address": "0x45cd42a2",
+      "source_code_unit": 962,
+      "codepoint": "U+03C2",
+      "source_character": "\u03c2",
+      "nominal_cell_origin": [
+        48,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        48,
+        241,
+        76,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 44,
+      "row": 6,
+      "column": 2,
+      "source_address": "0x45cd42a4",
+      "source_code_unit": 169,
+      "codepoint": "U+00A9",
+      "source_character": "\u00a9",
+      "nominal_cell_origin": [
+        75,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        75,
+        241,
+        103,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 45,
+      "row": 6,
+      "column": 3,
+      "source_address": "0x45cd42a6",
+      "source_code_unit": 174,
+      "codepoint": "U+00AE",
+      "source_character": "\u00ae",
+      "nominal_cell_origin": [
+        102,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        102,
+        241,
+        130,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 46,
+      "row": 6,
+      "column": 4,
+      "source_address": "0x45cd42a8",
+      "source_code_unit": 164,
+      "codepoint": "U+00A4",
+      "source_character": "\u00a4",
+      "nominal_cell_origin": [
+        129,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        129,
+        241,
+        157,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 47,
+      "row": 6,
+      "column": 5,
+      "source_address": "0x45cd42aa",
+      "source_code_unit": 191,
+      "codepoint": "U+00BF",
+      "source_character": "\u00bf",
+      "nominal_cell_origin": [
+        156,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        156,
+        241,
+        184,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    },
+    {
+      "index": 48,
+      "row": 6,
+      "column": 6,
+      "source_address": "0x45cd42ac",
+      "source_code_unit": 161,
+      "codepoint": "U+00A1",
+      "source_character": "\u00a1",
+      "nominal_cell_origin": [
+        183,
+        241
+      ],
+      "selected_border_translation_hypothesis": [
+        183,
+        241,
+        211,
+        269
+      ],
+      "kind": "source-text-codepoint",
+      "insert_result_verified": false
+    }
+  ],
+  "production_boundaries": [
+    "Use these49 visible source units and12 exact original bank images only; unobserved later rows are unqualified.",
+    "Numeric PUA values are original icon IDs. Do not substitute Unicode emoji, generic smiley fonts or screenshot crops.",
+    "U+2029 and U+03C2 are exact source units, not visually guessed pilcrow/copyright characters.",
+    "Original Insert output, mapping conversion, focus/scroll/key semantics and other selections are not tested.",
+    "LF/U+2029 rendering markers and original font metrics are not recovered by codepoint identification.",
+    "Source proximity and visual agreement are recorded; a connected firmware callback/call reference is not claimed."
+  ]
+}

@@ -13,5 +13,6 @@
     <instrumentation android:name="dev.k770.nativeui.codememo.CodeMemoDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.settings.ShellRecoveryDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.settings.DirectSettingsDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.ShellImprovementsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.launcher.FilesProviderSmokeTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

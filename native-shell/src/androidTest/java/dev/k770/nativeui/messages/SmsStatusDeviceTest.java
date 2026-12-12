@@ -56,7 +56,7 @@ public final class SmsStatusDeviceTest extends Instrumentation {
         finally{
             try{for(PendingIntent p:callbacks)p.cancel();MessageRepository.IO.submit(()->{}).get(10,java.util.concurrent.TimeUnit.SECONDS);
                 if(row!=null)check(context.getContentResolver().delete(row,null,null)==1,"only synthetic provider fixture deleted");
-                check(context.getSharedPreferences("sony_sms_status",0).edit().remove(token+".id").remove(token+".sent").remove(token+".delivered").remove(token+".failed").commit(),"synthetic tracking removed");
+                check(context.getSharedPreferences("sony_sms_status",0).edit().remove(token+".id").remove(token+".sent").remove(token+".delivered").remove(token+".failed").remove(token+".reports").commit(),"synthetic tracking removed");
             }catch(Throwable failure){finish=Activity.RESULT_CANCELED;log.append("FAIL cleanup ").append(failure);}
         }
         result.putInt("checks",checks);result.putString("stream",log.toString());finish(finish,result);

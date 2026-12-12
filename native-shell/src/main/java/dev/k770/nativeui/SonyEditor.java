@@ -8,39 +8,77 @@ public final class SonyEditor {
     public String text="";
     public int cursor;
     public boolean numeric;
+    /** Opt-in original English multi-tap profile; generic/adaptation fields retain literal input. */
+    public boolean sentenceCase,hashSeparators;
     public int maximum=4000;
     private long lastTime;
     private char lastKey;
     private char heldKey;
     private int tap=-1,lastPosition=-1;
+    private int[] lineStarts,lineEnds;
+    private int preferredColumn=-1;
+    private int affinityLine=-1;
+    private int viewport;
     private static final String[] GROUPS={" 0",".,?!'\"-1","abc2","def3","ghi4","jkl5","mno6","pqrs7","tuv8","wxyz9"};
     public SonyEditor(){}
     public SonyEditor(String value,boolean numeric){set(value);this.numeric=numeric;}
-    public void set(String value){text=value==null?"":value;cursor=text.length();commit();}
+    public void set(String value){text=value==null?"":value;cursor=text.length();changed();commit();}
     public void commit(){lastKey=0;heldKey=0;tap=-1;lastPosition=-1;}
+    /** Literal palette insertion, including original newline/paragraph separators. */
+    public boolean insertText(String value){
+        if(value==null)return false;cursor=boundary(cursor);commit();if(text.length()+value.length()>maximum)return false;
+        for(int p=0;p<value.length();p++){char ch=value.charAt(p);if(Character.isHighSurrogate(ch)){if(p+1>=value.length()||!Character.isLowSurrogate(value.charAt(++p)))return false;}else if(Character.isLowSurrogate(ch))return false;}
+        insert(value);return true;
+    }
     public boolean key(int key,int unicode,int repeat){
-        if(key==SonyApp.CLEAR){commit();if(cursor>0){int start=text.offsetByCodePoints(cursor,-1);text=text.substring(0,start)+text.substring(cursor);cursor=start;}return true;}
-        if(key==SonyApp.LEFT){commit();if(cursor>0)cursor=text.offsetByCodePoints(cursor,-1);return true;}
-        if(key==SonyApp.RIGHT){commit();if(cursor<text.length())cursor=text.offsetByCodePoints(cursor,1);return true;}
-        if(unicode<32||unicode>Character.MAX_CODE_POINT)return false;
+        cursor=boundary(cursor);
+        if(key==SonyApp.CLEAR){commit();if(cursor>0){int start=text.offsetByCodePoints(cursor,-1);text=text.substring(0,start)+text.substring(cursor);cursor=start;changed();}return true;}
+        if(key==SonyApp.LEFT){commit();preferredColumn=-1;affinityLine=-1;if(cursor>0)cursor=text.offsetByCodePoints(cursor,-1);return true;}
+        if(key==SonyApp.RIGHT){commit();preferredColumn=-1;affinityLine=-1;if(cursor<text.length())cursor=text.offsetByCodePoints(cursor,1);return true;}
+        if(key==SonyApp.UP||key==SonyApp.DOWN){commit();moveLine(key==SonyApp.UP?-1:1);return true;}
+        // Android KEYCODE_POUND: the original English separator group starts with SPACE.
+        boolean separator=!numeric&&hashSeparators&&key==18&&unicode=='#';
+        if(separator&&repeat>0)return true;
+        if(unicode<32||unicode>Character.MAX_CODE_POINT||unicode>=0xd800&&unicode<=0xdfff)return false;
         char ch=(char)unicode;long now=SystemClock.uptimeMillis();
-        if(!numeric&&ch>='0'&&ch<='9'&&repeat>0){
+        if(!numeric&&unicode>='0'&&unicode<='9'&&repeat>0){
             if(heldKey==ch)return true;
-            if(lastKey==ch&&lastPosition==cursor-1&&tap>=0)text=text.substring(0,lastPosition)+ch+text.substring(cursor);
+            if(lastKey==ch&&lastPosition==cursor-1&&tap>=0){text=text.substring(0,lastPosition)+ch+text.substring(cursor);changed();}
             else if(text.length()<maximum)insert(String.valueOf(ch));
             commit();heldKey=ch;return true;
         }
-        if(!numeric&&ch>='0'&&ch<='9'&&repeat==0){
+        if(!numeric&&(unicode>='0'&&unicode<='9'||separator)&&repeat==0){
             heldKey=0;
-            String group=GROUPS[ch-'0'];
-            if(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0){tap=(tap+1)%group.length();text=text.substring(0,lastPosition)+group.charAt(tap)+text.substring(cursor);}
+            String group=separator?" \n\u2029":GROUPS[ch-'0'];
+            if(sentenceCase&&uppercaseAt(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0?lastPosition:cursor))group=group.toUpperCase(java.util.Locale.ROOT);
+            if(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0){tap=(tap+1)%group.length();text=text.substring(0,lastPosition)+group.charAt(tap)+text.substring(cursor);changed();}
             else{if(text.length()>=maximum)return true;tap=0;lastPosition=cursor;insert(String.valueOf(group.charAt(0)));}
             lastKey=ch;lastTime=now;return true;
         }
-        commit();if(numeric&&"0123456789+*#pPwW,;".indexOf(ch)<0)return false;
-        if(text.length()<maximum)insert(new String(Character.toChars(unicode)));return true;
+        commit();if(numeric&&(unicode>127||"0123456789+*#pPwW,;".indexOf(ch)<0))return false;
+        if(text.length()+Character.charCount(unicode)<=maximum)insert(new String(Character.toChars(unicode)));return true;
     }
-    private void insert(String value){text=text.substring(0,cursor)+value+text.substring(cursor);cursor+=value.length();}
-    public Bundle save(){Bundle b=new Bundle();b.putString("text",text);b.putInt("cursor",cursor);b.putBoolean("numeric",numeric);b.putInt("maximum",maximum);return b;}
-    public void restore(Bundle b){if(b==null)return;text=b.getString("text","");cursor=Math.min(text.length(),Math.max(0,b.getInt("cursor",text.length())));numeric=b.getBoolean("numeric");maximum=b.getInt("maximum",4000);commit();}
+    private void insert(String value){text=text.substring(0,cursor)+value+text.substring(cursor);cursor+=value.length();changed();}
+    private void changed(){lineStarts=null;lineEnds=null;preferredColumn=-1;affinityLine=-1;}
+    public boolean uppercaseNext(){return sentenceCase&&uppercaseAt(boundary(cursor));}
+    private boolean uppercaseAt(int position){for(int i=position;i>0;){int cp=text.codePointBefore(i);i-=Character.charCount(cp);if(cp=='\n'||cp==0x2029)return true;if(Character.isWhitespace(cp))continue;return cp=='.'||cp=='!'||cp=='?';}return true;}
+    private int boundary(int position){int p=Math.min(text.length(),Math.max(0,position));return p>0&&p<text.length()&&Character.isLowSurrogate(text.charAt(p))&&Character.isHighSurrogate(text.charAt(p-1))?p-1:p;}
+    /** The renderer supplies actual wrapped rows; offsets retain every source character. */
+    void visualLines(int[] starts,int[] ends){lineStarts=starts.clone();lineEnds=ends.clone();}
+    private void hardLines(){
+        java.util.List<Integer> starts=new java.util.ArrayList<>(),ends=new java.util.ArrayList<>();int start=0;
+        for(int p=0;p<text.length();p++)if(text.charAt(p)=='\n'||text.charAt(p)=='\u2029'){starts.add(start);ends.add(p);start=p+1;}
+        starts.add(start);ends.add(text.length());lineStarts=new int[starts.size()];lineEnds=new int[ends.size()];
+        for(int i=0;i<starts.size();i++){lineStarts[i]=starts.get(i);lineEnds[i]=ends.get(i);}
+    }
+    int cursorLine(){if(lineStarts==null)hardLines();if(affinityLine>=0&&affinityLine<lineStarts.length&&cursor>=lineStarts[affinityLine]&&cursor<=lineEnds[affinityLine])return affinityLine;int row=0;while(row+1<lineStarts.length&&cursor>=lineStarts[row+1])row++;return row;}
+    private void moveLine(int delta){
+        int row=cursorLine();if(preferredColumn<0)preferredColumn=text.codePointCount(lineStarts[row],Math.min(cursor,lineEnds[row]));
+        int target=Math.max(0,Math.min(lineStarts.length-1,row+delta));
+        cursor=text.offsetByCodePoints(lineStarts[target],Math.min(preferredColumn,text.codePointCount(lineStarts[target],lineEnds[target])));
+        affinityLine=target;
+    }
+    int visibleFirstLine(int rows){int row=cursorLine();viewport=Math.max(0,Math.min(viewport,Math.max(0,lineStarts.length-rows)));if(row<viewport)viewport=row;else if(row>=viewport+rows)viewport=row-rows+1;return viewport;}
+    public Bundle save(){Bundle b=new Bundle();b.putString("text",text);b.putInt("cursor",cursor);b.putBoolean("numeric",numeric);b.putBoolean("sentenceCase",sentenceCase);b.putBoolean("hashSeparators",hashSeparators);b.putInt("maximum",maximum);b.putInt("viewport",viewport);return b;}
+    public void restore(Bundle b){if(b==null)return;String value=b.getString("text","");text=value==null?"":value;cursor=boundary(b.getInt("cursor",text.length()));numeric=b.getBoolean("numeric");sentenceCase=b.getBoolean("sentenceCase",sentenceCase);hashSeparators=b.getBoolean("hashSeparators",hashSeparators);maximum=Math.max(0,b.getInt("maximum",4000));viewport=Math.max(0,b.getInt("viewport",0));changed();commit();}
 }

@@ -11,9 +11,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 - Recovered twelve-cell menu order, initial Messaging focus, exact settled icon rectangles, linear horizontal wrap, vertical stride and numeric accelerators.
 - Original nested menus and five Settings tabs, saved navigation/focus, physical softkeys and original information text.
 - Native phone, contacts, call history and in-call UI backed by Android Telecom; native SMS folders/composer/reader backed by Android's SMS provider and modem. Default phone/SMS roles require Android consent.
-- Native music/video playback, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing.
+- Native music/video playback, named playlist editing/sorting, stopped queue restoration, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing. Restoring a saved queue never starts playback.
 - Native notes, tasks, calendar, calculator, stopwatch, timer, alarms and encrypted Code memo.
 - Native RSS2/Atom subscriptions, explicit refresh, cached articles and read state.
+- Seven original named profiles with saved volume/silent/vibration values, rename, reset, and explicit Apply with real readback. Initial/reset values are the labeled captured Android baseline; complete Sony firmware defaults remain unknown.
+- Native SMS settings for delivery reports, app-only service-centre/voicemail overrides, and incoming-alert On/Off. These do not modify SIM/carrier provisioning.
+- Corrected nested title colors, sampled single-line menu spacing, and original small input artwork for Notes, contact names, and alarm text. Physical multiline editing keeps the cursor visible and moves through wrapped rows.
 - Native system controls with actual readback and optional user-approved Shizuku access. If an OEM ROM cannot start the separate service, a direct settings compatibility connection is attempted; its [supported values and limits](fidelity/settings-native.md) are explicit. Required Android permission and role dialogs remain platform boundaries.
 - Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
 - Native scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.

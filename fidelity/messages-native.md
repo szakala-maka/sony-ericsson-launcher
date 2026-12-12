@@ -5,6 +5,11 @@ implements `SonyApp`, constructor `SonyMessagesApp(SonyUi)`, `appId() == "messag
 It accepts the original leaves `Msg_WriteNew`, `Msg_Inbox`, `Msg_Drafts`,
 `Msg_Outbox`, `Msg_SentItems`, `Msg_SavedItems`, `Msg_Templates`, `Msg_VoiceMail`.
 The host retains the original Messaging menu and routes its leaves here.
+It also handles `Msg_Sett_SMS`, `Msg_Sett_SMS_ServiceCentre`,
+`Msg_Sett_Unified_DeliveryReport`, `Msg_Sett_VoiceMail`, and
+`Msg_Sett_MessageAlert`. The existing host registration puts Messages before
+the generic Settings module, so these exact IDs need no new host dispatch or
+manifest wiring. Original menu declarations and duplicate IDs remain untouched.
 
 ## Native UI and original evidence
 
@@ -24,20 +29,191 @@ message read/seen, when this app holds the SMS role. Selecting a thread does not
 mark all its messages read. Reader supports Reply, Forward, Save/Remove from
 saved, delete with confirmation, and edit/resend for failed outgoing messages.
 Deleting a pending outgoing row cannot cancel a modem dispatch, and its
-confirmation says so. Thread rows show body previews; the reader includes
+confirmation says so. Inbox thread rows show addresses; the thread's individual
+message rows show body previews. The reader includes
 address, timestamp, status and full text. Physical Clear deletes the selected
 message after confirmation, or a code point in an editor.
 
-Composer steps are recipient → body → action list. Recipient uses numeric
-SonyEditor; body uses physical-key multi-tap SonyEditor, including Unicode input
-from a physical keyboard. Send is a distinct selected action. One recipient and
+Local Write new now opens the observed four-choice popup: Text message, Picture
+msg, Voice message, Email. Only Text message is implemented. Each remaining
+choice gives an explicit native unavailable explanation and returns to the same
+selection. Merely opening/canceling the chooser, choosing an unsupported type or
+restoring chooser state does not touch the previous SMS journal. The measured
+visible-equivalent popup icons are 60504, 60776, 60847 and 60749; Text and Picture
+have known visually equivalent aliases, so these are not claims of unique
+firmware resource identity. Shared SonyUi owns the measured popup geometry.
+Selecting Text
+message archives an unfinished SMS before starting a fresh body. Drafts remain
+available separately; no draft-resume prompt has been invented.
+
+SMS entry is body first. External compose prefills bypass the local type chooser
+and enter body review with the supplied recipient retained. Draft, reply,
+forward and template entry also begin with body review. The title-free full SMS
+input profile uses the observed Continue/More softkeys. Continue opens “Send to”
+with “Enter phone no.” and “Contacts look-up,” initially selecting Contacts
+look-up as captured. Contacts lookup is explicitly unavailable until a native
+picker is implemented; it does not redirect to an Android app. Recipient uses
+the observed Phone number small input profile (title “Phone number,” field
+“Number:”, recovered phone context icon 60185, OK/More softkeys). Body uses physical-key multi-tap SonyEditor in the observed
+T9-Off mode, with sentence-case multi-tap;
+physical-keyboard Unicode input remains supported. The shared message editor
+uses the measured full Input1 at (0,28), clipped above the softkeys, without a
+title, with the original Aa/a mode artwork for supported T9-Off input. Its text
+font fit and whole-screen pixel equivalence remain unqualified. The later
+`sms-two-lines.png` capture corrected the initial # interpretation: one short #
+first inserts a space, producing “A a” on one line. The earlier newline-only
+interpretation was unsupported and must not be used as evidence. The opt-in
+`hashSeparators` profile uses space/LF/U+2029 cycling; the three-state cycle has
+now been observed in the recorded English T9-Off state. The implementation's
+900ms cycle window is not qualified against original timing. Literal
+physical-keyboard # remains a literal character.
+T9 prediction and the original
+long-# writing-language menu are not implemented. One recipient and
 1–4000 UTF-16 code units are supported; pause/wait, group, URI and alphanumeric
 destinations are rejected. SmsManager handles GSM/UCS-2 division. User templates
 can be created, used and deleted; no unrecovered firmware templates are invented.
 
-Voicemail opens the native `Dial` app via SonyUi with `number` if
-TelephonyManager supplies a voicemail number under READ_PHONE_STATE; otherwise
-it opens an empty native dial editor. No automatic call or ACTION_CALL is used.
+The current body-entry correction is based on actual original firmware captures
+under `artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/`:
+`new-popup.png`, `sms-off-entry.png`, `sms-off-first-letter.png`,
+`sms-more-again.png`, `continue-settled.png`, `phone-number-editor.png`, and
+`recipient-review-settled.png`. The original firmware runs in
+the recorded offline compatibility environment; these captures are not proof of
+authentic hardware boot or modem behavior. The setup/flight-mode screens and its
+disposable `000` SMSC are reference conditions, not native app configuration.
+During the offline recipient probe an additional queued LSK reached
+Send in this offline guest; the firmware research session must not be described
+as having zero Send attempts. This was not an Android/carrier send and does not
+change the host tests' zero-modem-send result.
+Numeric OK opens the observed Send message review: the shared source-backed
+review renderer shows the small input panel, original envelope 60816 and the
+actual recipient under “To:”, with Send/More softkeys. Only a fresh LSK press
+after rendering this review invokes Send. Select, Call, held-OK repeats and a
+queued LSK before rendering do not dispatch. Pause/restore require displaying
+the review again. An in-progress dispatch restores to Outbox for inspection,
+because a modem handoff may already have occurred; it does not restore an
+apparently unsent review or retry. The former five-action composer menu is removed; old lifecycle
+state naming ACTIONS safely returns to body review while retaining content.
+Send never runs merely from Continue, numeric OK, an external prefill, a message
+type selection, permission/role callbacks or lifecycle restore.
+
+Body More uses the measured side-panel renderer over the current body. The
+T9-Off six-choice menu is Add symbol, Add item, To picture msg, Writing options,
+Copy & paste, Info; six Down presses wrap to Add symbol in the original capture.
+Spell word appeared only in the earlier T9-On reference and is omitted for the
+supported T9-Off state. No Save-as-draft/template rows are invented here. Except
+for Add symbol, the remaining actions show explicit native unavailable explanations (Writing
+options describes the supported English multi-tap mode); their original
+submenus are not claimed implemented. The numeric and send-review More controls
+also give explicit unavailable notices, without reusing the body menu.
+
+Add symbol opens the recovered first 7×7 page through `symbolPalette`, using the
+actual shared `OriginalSymbolPalette` table: 49 UTF-16 units at original MAIN
+0x45cd424c, pinned SHA256
+`ebb6068627a479253ab0696b9eecaff9e83f93693509c37ee0275732a4c804ed`.
+Its 37 ordinary literal symbols insert at the current caret through
+`SonyEditor.insertText`, preserve remaining text and update the local journal.
+The 12 private-use pictograms render with original icon IDs but give an explicit
+unavailable explanation on Insert, retaining palette selection. They never enter
+the outgoing body as private-use codes, substituted Unicode emoji, or guessed
+ASCII emoticons. Original adjacent mapping data is not proof of the untraced
+firmware insertion/transport callback.
+
+Only the first 49 cells are available. Native navigation moves in seven columns
+and stays within this page; original edge/scroll behavior and later pages are
+not claimed. Back returns to the body with its text/caret unchanged. Palette
+selection survives recreation without inserting. The LF/U+2029 cells retain the
+exact source code units and insert literally; their palette display markers
+remain blank until the original glyph mapping is recovered. Rendering the other
+selected-cell borders by translation is a reconstruction, not independent
+qualification of all 49 visual selection states. See the source study
+in `fidelity/editor-firmware-study/symbol-palette-verification.json`.
+
+Body Back now opens the captured “You are about to exit” three-choice overlay,
+initially selecting Save message, followed by Don't save and Continue writing.
+The shared `messageExit` renderer owns its exact original popup artwork and
+layout. A fresh Select/LSK explicitly saves a draft (privately without the SMS
+role; provider draft with the role), discards only the current unsaved journal,
+or resumes the same body/cursor. Back/RSK safely continues writing. Restoring the
+dialog never selects Save; an in-progress explicit provider draft save restores
+as body review and never replays the write. Empty-body exit behavior has not
+been observed; the native app keeps the same safe choices rather than assuming
+that the original exits immediately. Existing saved/archived draft records are
+not deleted by discarding current unsaved changes.
+
+Voicemail opens the native `Dial` app via SonyUi with `number`, preferring the
+saved app voicemail override. With no override, it uses TelephonyManager's
+voicemail number if READ_PHONE_STATE permits; otherwise it opens an empty native
+dial editor. It accepts common `*86` access codes and rejects URI, group and pause
+syntax. Back, pause, destroy or opening another route cancels a pending lookup's
+navigation. No automatic call or ACTION_CALL is used.
+
+## Functional message settings subset
+
+The original `menu.ml` declares these settings between lines 318–446 and
+1327–1332. `sony/linked/menu-links.json` resolves their exact English labels:
+
+| Original leaf | Original label | Native behavior |
+| --- | --- | --- |
+| `Msg_Sett_SMS` | Text message | Delivery report and Service centre subpages |
+| `Msg_Sett_Unified_DeliveryReport` | Delivery report | Same persistent On/Off choice as Text message → Delivery report |
+| `Msg_Sett_SMS_ServiceCentre` | Text message | Direct service-centre override page from Connectivity |
+| `Msg_Sett_VoiceMail` | Voicemail number | App number or SIM/default choice used by Check voicemail |
+| `Msg_Sett_MessageAlert` | Message alert | App gate for future incoming message notifications |
+
+The two `Msg_Sett_MessageAlert` declarations use `MENU_MSG_MESSAGE_ALERT_TXT`
+and `MENU_MESSAGE_ALERT_TXT`; both resolve to “Message alert.” The two
+`Msg_Sett_VoiceMail` declarations use the same original symbol. All declarations
+keep their existing identity and host menu location. SMSC's original leaf label
+is **Text message**, not an invented SMSC leaf ID. The internal Service centre
+row is a reconstruction, as is the choice layout; firmware settings-screen
+geometry and every original internal option have not been recovered.
+
+Settings use the private `sony_messages` preferences, synchronously reporting a
+failed commit. They do not require the SMS role just to edit. A dedicated numeric
+settings editor prevents service-centre/voicemail input from replacing an SMS
+recipient, body or draft journal. Lifecycle state preserves an unsaved settings
+editor but never commits it or sends a message during restore. Settings Help and
+Current setting pages expose full numbers without relying on clipped list rows.
+
+Delivery reports default On to preserve this implementation's existing send
+behavior; this is not evidence of the original firmware default. Each explicit
+send takes an immutable settings snapshot. Off still allocates sent-result
+callbacks and reports modem failures, but creates no delivery PendingIntents and
+passes null delivery callbacks to both single and multipart SmsManager APIs.
+Its sent row uses STATUS_NONE, so Off cannot be mistaken for delivered or
+permanently waiting for a report that was never requested. On requests reports;
+unsupported or absent carrier reports remain unconfirmed. The tracking record
+persists the report choice under `<token>.reports`; later settings changes do
+not reinterpret existing sends. Pre-existing records without this key retain
+the previous reports-On behavior.
+
+Service centre offers an explicit **Network default** and an **app override**.
+Network default passes null as SmsManager's `scAddress`; the override passes the
+validated app number to both `sendTextMessage` and `sendMultipartTextMessage`.
+This never reads or updates the carrier/SIM SMSC. Android, the modem or carrier
+may reject or ignore the override. No hidden SMSC API, Shizuku SMSC write, or
+claim of a recovered carrier number is made.
+
+Voicemail number saves an app-only number or clears it with **SIM/default
+voicemail**. Check voicemail actually uses this choice to prefill native Dial;
+saving a number does not open Dial or place a call. It does not update the SIM's
+voicemail configuration. READ_PHONE_STATE remains optional for fallback lookup.
+
+Message alert On allows future incoming SMS/preserved-MMS notifications through
+the existing `sony_messages` channel. Android permission, channel blocking,
+sound, vibration and Do Not Disturb remain authoritative. Off suppresses those
+future incoming notifications while preserving message storage; it leaves
+existing notifications and send-error/reply-review notices alone. No replacement
+channel is created to evade blocking. Ringtone/vibration pickers are not offered
+because Android channel behavior cannot honestly be controlled by such a local
+preference. This is an Android adaptation of the alert leaf, not a reconstruction
+of its original tone-selection UI.
+
+MMS/email, validity period, message type, signatures, cell broadcast and WAP push
+settings are not claimed functional. This app does not intercept their original
+IDs or expose inert controls for them. The generic Settings module may still
+show an unsupported notice for those leaves.
 
 This reconstructs application behavior on Android storage. Exact original
 Messaging editor/reader geometry, read/unread artwork, firmware pagination,
@@ -121,7 +297,8 @@ power loss before the asynchronous filesystem flush is not claimed durable.
 
 Before sending, the full message is inserted into Telephony outbox and a UUID
 tracking record is synchronously persisted. Each multipart piece has a unique
-explicit sent and delivered PendingIntent (URI includes UUID/phase/part).
+explicit sent PendingIntent and, when requested, delivered PendingIntent
+(URI includes UUID/phase/part).
 Sent callbacks are one-shot; delivery callbacks allow intermediate reports.
 API31+ FLAG_MUTABLE is necessary for Android to add modem errorCode and
 delivery-report PDU extras. These mutable intents target the private explicit
@@ -162,11 +339,49 @@ restrictions. It never directly invokes SmsManager.
 
 ## Validation and remaining qualification
 
-Host test: compile `MessageRules.java` and
-`fidelity/messages-native/MessageRulesTest.java`, run
-`dev.k770.nativeui.messages.MessageRulesTest` (48 checks passed). Tests cover safe recipient parsing,
-blank/oversized/Unicode bodies, multipart pending/all-success/failure reduction,
-and modem error descriptions. All tests are host-only and send zero external SMS.
+Run the isolated host runner:
+
+```powershell
+python android-launcher/fidelity/messages-native/verify_messages.py
+```
+
+It uses the installed JAVA_HOME and ANDROID_SDK_ROOT/ANDROID_HOME, temporary
+outputs, and no root Gradle/test runners. `MessageRulesTest` has 52 checks for safe recipient parsing,
+blank/oversized/Unicode bodies (including separator-only LF/U+2029 messages), multipart pending/all-success/failure reduction,
+and modem error descriptions. `MessageSettingsTest` has 70 checks for persisted
+settings, exact route policy, rejected values, voicemail precedence, immutable
+dispatch snapshots, single/multipart scAddress and callback forwarding, and
+delivery status reduction. Its transport is a host spy, never SmsManager.
+
+`MessageSettingsLifecycleTest` has 32 checks and drives the actual SonyMessagesApp and SonyEditor
+with host-only repository, permission and rendering boundaries. It checks
+native navigation, explicit setting saves, draft isolation, unsaved editor
+restore without side effects, actual saved voicemail → Dial arguments, and
+cancellation of stale voicemail navigation. These stubs are confined to
+`fidelity/messages-native/host-stubs`, outside the Android source sets.
+The runner also validates original IDs, duplicate declarations and labels against
+menu.ml and the linked source text, the pre-goAsync result capture, and the
+unchanged notification channel identity. `MessageTrackingTest` adds 10 checks
+against the actual receiver's decoder, including the empty delivery array
+persisted with reports Off and early delivery results. All checks send zero
+external SMS.
+
+`MessageComposeLifecycleTest` has 81 checks for the original four-choice popup,
+unsupported choices, draft archiving only on actual SMS entry, body-first
+external prefills, chooser/body/recipient restore, numeric input profile,
+sentence-case configuration. `MessageSendReviewTest` has
+34 checks for the captured T9-Off More rows, review rendering, no-send navigation,
+legacy-state migration, interrupted-dispatch recovery and guarded explicit Send. Exactly one deliberate Send
+in that host test reaches an **in-memory repository spy**, never SmsManager or
+an Android device. `MessageExitTest` adds 32 checks for exit navigation, cursor
+preservation, save/discard/cancel, restore without storage side effects and one
+explicit provider-spy draft write. `MessageSymbolsTest` adds 424 checks against
+the actual shared palette's 98 source bytes and SHA256, all 37 literal insertions
+and 12 PUA rejections through the actual controller, cursor/journal behavior,
+capacity, cancel, restore and the restricted first-page navigation. The source
+bytes come from the pinned verification report, not a duplicate palette stub.
+The complete isolated runner currently passes 735 Java
+checks plus source-label/route checks and actual Java8/API35 package compilation.
 
 Standalone javac API35 compilation of this package plus its actual shared UI
 sources passes with Java8 source/target (deprecation/bootstrap warnings only).

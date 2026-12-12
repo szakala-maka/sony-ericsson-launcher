@@ -126,7 +126,7 @@ public final class NativeTabs {
             int title = canvas.save();
             try {
                 canvas.translate(0, 32);
-                chrome.drawTitle(canvas, name(page.tab));
+                chrome.drawMenuTitle(canvas, name(page.tab));
             } finally { canvas.restoreToCount(title); }
             drawBody(canvas, navigation);
         } finally { canvas.restoreToCount(saved); }

@@ -8,19 +8,19 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 49 | 49 |
-| `original_menu_only` | 153 | 112 |
+| `native_functional_backend_implemented` | 56 | 56 |
+| `original_menu_only` | 146 | 105 |
 | `explicit_unavailable_or_unsupported` | 30 | 30 |
 | `external_android_redirect` | 2 | 2 |
 | `unverified` | 75 | 75 |
 
 **Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.
 
-The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **24 internal options** and **19 operation records** with a matching native functional subset; **103 options / 264 operations remain unverified**. Other rows record absent-app/menu-only families or explicit Android redirects. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
+The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **38 internal options** and **19 operation records** with a matching native functional subset; **99 options / 264 operations remain unverified**. Other rows record absent-app/menu-only families or explicit Android redirects. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 
-Nine modules are registered in source: phone, messages, RSS, imaging, media, Code memo, organizer, files, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
+Ten modules are registered in source: phone, messages, RSS, imaging, media, Code memo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
 
 Important scope findings:
 
@@ -29,7 +29,8 @@ Important scope findings:
 - `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.
 - FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open. MMS pending-push preservation is not an MMS send/download/reader stack. Email has original menus without native account/transport functionality.
 - `MidiComposer` (MusicDJ) and `VideoDJ` have no native implementation. Games/Applications substitute Android's app catalog; original Java manager, Photo Mate, FaceWarp, Solitaire and FotoQuest are absent. Photo Mate's six uninstalled guide modules also lack bundled content, separately from its three local modules needing a native runtime/port.
-- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Original profiles are only partially adapted as three ringer modes.
+- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.
+- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.
 - Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.
 
 Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):

@@ -1,0 +1,892 @@
+{
+  "status": "pass",
+  "pins": {
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/new-popup.png": "fac387aa18019e600b523c91983b1462ca9725ff7db1e5fdbd56e2b5c32d47e7",
+    "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm": "5b10f544e6b0831fd48327f962cf73876de5c4ad498d146dcb654ca207db4f3b"
+  },
+  "results": [
+    {
+      "path": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/new-popup.png",
+      "matches": [
+        {
+          "member": "PopUp.png",
+          "source_sha256": "f40f21ddf65af8c9ddfbbee7c273ccdfce063507ae289576ae2cb6254dff3666",
+          "opaque_box": [
+            1,
+            0,
+            213,
+            234
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            214,
+            234
+          ],
+          "best": [
+            {
+              "x": 13,
+              "y": 41,
+              "width": 214,
+              "height": 234,
+              "pixels": 11090,
+              "exact": 11090,
+              "within8": 11090,
+              "mae": 0.0,
+              "max_error": 0
+            },
+            {
+              "x": 13,
+              "y": 40,
+              "width": 214,
+              "height": 234,
+              "pixels": 10878,
+              "exact": 10654,
+              "within8": 10660,
+              "mae": 1.2993810136667279,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 39,
+              "width": 214,
+              "height": 234,
+              "pixels": 10666,
+              "exact": 10442,
+              "within8": 10448,
+              "mae": 1.3437089818113632,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 38,
+              "width": 214,
+              "height": 234,
+              "pixels": 10454,
+              "exact": 10230,
+              "within8": 10236,
+              "mae": 1.372488999426057,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 37,
+              "width": 214,
+              "height": 234,
+              "pixels": 10242,
+              "exact": 10018,
+              "within8": 10024,
+              "mae": 1.4008982620581918,
+              "max_error": 149
+            }
+          ]
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "source_sha256": "b32f06a0c9f2cca676bdb7bc6df4a7fba66cb997842d4e95857bc4c35c2090b3",
+          "opaque_box": [
+            0,
+            0,
+            212,
+            39
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            212,
+            39
+          ],
+          "best": [
+            {
+              "x": 19,
+              "y": 42,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3730,
+              "within8": 3930,
+              "mae": 12.000053239631582,
+              "max_error": 140
+            },
+            {
+              "x": 19,
+              "y": 43,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3905,
+              "within8": 4476,
+              "mae": 12.008039184368844,
+              "max_error": 132
+            },
+            {
+              "x": 19,
+              "y": 44,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 5025,
+              "within8": 5029,
+              "mae": 12.027897566948837,
+              "max_error": 132
+            },
+            {
+              "x": 18,
+              "y": 42,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3730,
+              "within8": 3930,
+              "mae": 12.147793217270937,
+              "max_error": 140
+            },
+            {
+              "x": 18,
+              "y": 43,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3905,
+              "within8": 4476,
+              "mae": 12.152691263376457,
+              "max_error": 132
+            }
+          ]
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "source_sha256": "537bbc7afcc67712ce0c9d9baa10fad97e8ab6011f726fa9fb5ea9aac79aa0ff",
+          "opaque_box": [
+            0,
+            0,
+            203,
+            38
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            203,
+            38
+          ],
+          "best": [
+            {
+              "x": 14,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 15,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 16,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 17,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 18,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            }
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "label": "Write new",
+          "roi": [
+            30,
+            45,
+            210,
+            79
+          ],
+          "ink_box": [
+            73,
+            53,
+            168,
+            68
+          ],
+          "exact_theme_color_pixels": 347
+        },
+        {
+          "label": "Text message",
+          "roi": [
+            44,
+            90,
+            201,
+            117
+          ],
+          "ink_box": [
+            45,
+            93,
+            189,
+            115
+          ],
+          "exact_theme_color_pixels": 573
+        },
+        {
+          "label": "Picture msg",
+          "roi": [
+            44,
+            120,
+            213,
+            151
+          ],
+          "ink_box": [
+            47,
+            124,
+            172,
+            146
+          ],
+          "exact_theme_color_pixels": 499
+        },
+        {
+          "label": "Voice message",
+          "roi": [
+            44,
+            151,
+            216,
+            182
+          ],
+          "ink_box": [
+            45,
+            155,
+            204,
+            177
+          ],
+          "exact_theme_color_pixels": 587
+        },
+        {
+          "label": "Email",
+          "roi": [
+            44,
+            182,
+            214,
+            214
+          ],
+          "ink_box": [
+            47,
+            186,
+            102,
+            203
+          ],
+          "exact_theme_color_pixels": 269
+        }
+      ],
+      "client_composition_models": [
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "crop_top_left",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5051,
+          "within9": 5061,
+          "mae": 0.19911128536888192,
+          "max_error": 60
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "nearest_floor",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5070,
+          "within9": 5082,
+          "mae": 0.0600535842645233,
+          "max_error": 25
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "nearest_resize",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 4870,
+          "within9": 5076,
+          "mae": 0.3688819185780566,
+          "max_error": 58
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "bilinear_resize",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 4119,
+          "within9": 5075,
+          "mae": 0.8547997124746781,
+          "max_error": 57
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "remove_middle",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5059,
+          "within9": 5075,
+          "mae": 0.14683395412664182,
+          "max_error": 82
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "crop_top_left",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 330,
+          "within9": 330,
+          "mae": 0.0,
+          "max_error": 0
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "nearest_floor",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 330,
+          "within9": 330,
+          "mae": 0.0,
+          "max_error": 0
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "nearest_resize",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 300,
+          "within9": 320,
+          "mae": 1.3636363636363635,
+          "max_error": 41
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "bilinear_resize",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 270,
+          "within9": 320,
+          "mae": 1.4141414141414141,
+          "max_error": 33
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "remove_middle",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 320,
+          "within9": 320,
+          "mae": 1.0808080808080809,
+          "max_error": 41
+        }
+      ]
+    },
+    {
+      "path": "artifacts/android-launcher/fidelity-workflows-04/0012-lsk-write-new.ppm",
+      "matches": [
+        {
+          "member": "PopUp.png",
+          "source_sha256": "f40f21ddf65af8c9ddfbbee7c273ccdfce063507ae289576ae2cb6254dff3666",
+          "opaque_box": [
+            1,
+            0,
+            213,
+            234
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            214,
+            234
+          ],
+          "best": [
+            {
+              "x": 13,
+              "y": 41,
+              "width": 214,
+              "height": 234,
+              "pixels": 11090,
+              "exact": 11090,
+              "within8": 11090,
+              "mae": 0.0,
+              "max_error": 0
+            },
+            {
+              "x": 13,
+              "y": 40,
+              "width": 214,
+              "height": 234,
+              "pixels": 10878,
+              "exact": 10654,
+              "within8": 10660,
+              "mae": 1.2993810136667279,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 39,
+              "width": 214,
+              "height": 234,
+              "pixels": 10666,
+              "exact": 10442,
+              "within8": 10448,
+              "mae": 1.3437089818113632,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 38,
+              "width": 214,
+              "height": 234,
+              "pixels": 10454,
+              "exact": 10230,
+              "within8": 10236,
+              "mae": 1.372488999426057,
+              "max_error": 149
+            },
+            {
+              "x": 13,
+              "y": 37,
+              "width": 214,
+              "height": 234,
+              "pixels": 10242,
+              "exact": 10018,
+              "within8": 10024,
+              "mae": 1.4008982620581918,
+              "max_error": 149
+            }
+          ]
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "source_sha256": "b32f06a0c9f2cca676bdb7bc6df4a7fba66cb997842d4e95857bc4c35c2090b3",
+          "opaque_box": [
+            0,
+            0,
+            212,
+            39
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            212,
+            39
+          ],
+          "best": [
+            {
+              "x": 19,
+              "y": 42,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3730,
+              "within8": 3930,
+              "mae": 12.000053239631582,
+              "max_error": 140
+            },
+            {
+              "x": 19,
+              "y": 43,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3905,
+              "within8": 4476,
+              "mae": 12.008039184368844,
+              "max_error": 132
+            },
+            {
+              "x": 19,
+              "y": 44,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 5025,
+              "within8": 5029,
+              "mae": 12.027897566948837,
+              "max_error": 132
+            },
+            {
+              "x": 18,
+              "y": 42,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3730,
+              "within8": 3930,
+              "mae": 12.147793217270937,
+              "max_error": 140
+            },
+            {
+              "x": 18,
+              "y": 43,
+              "width": 212,
+              "height": 39,
+              "pixels": 6261,
+              "exact": 3905,
+              "within8": 4476,
+              "mae": 12.152691263376457,
+              "max_error": 132
+            }
+          ]
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "source_sha256": "537bbc7afcc67712ce0c9d9baa10fad97e8ab6011f726fa9fb5ea9aac79aa0ff",
+          "opaque_box": [
+            0,
+            0,
+            203,
+            38
+          ],
+          "positive_alpha_box": [
+            0,
+            0,
+            203,
+            38
+          ],
+          "best": [
+            {
+              "x": 14,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 15,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 16,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 17,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            },
+            {
+              "x": 18,
+              "y": 82,
+              "width": 203,
+              "height": 38,
+              "pixels": 874,
+              "exact": 280,
+              "within8": 290,
+              "mae": 96.22654462242564,
+              "max_error": 166
+            }
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "label": "Write new",
+          "roi": [
+            30,
+            45,
+            210,
+            79
+          ],
+          "ink_box": [
+            73,
+            53,
+            168,
+            68
+          ],
+          "exact_theme_color_pixels": 347
+        },
+        {
+          "label": "Text message",
+          "roi": [
+            44,
+            90,
+            201,
+            117
+          ],
+          "ink_box": [
+            45,
+            93,
+            189,
+            115
+          ],
+          "exact_theme_color_pixels": 573
+        },
+        {
+          "label": "Picture msg",
+          "roi": [
+            44,
+            120,
+            213,
+            151
+          ],
+          "ink_box": [
+            47,
+            124,
+            172,
+            146
+          ],
+          "exact_theme_color_pixels": 499
+        },
+        {
+          "label": "Voice message",
+          "roi": [
+            44,
+            151,
+            216,
+            182
+          ],
+          "ink_box": [
+            45,
+            155,
+            204,
+            177
+          ],
+          "exact_theme_color_pixels": 587
+        },
+        {
+          "label": "Email",
+          "roi": [
+            44,
+            182,
+            214,
+            214
+          ],
+          "ink_box": [
+            47,
+            186,
+            102,
+            203
+          ],
+          "exact_theme_color_pixels": 269
+        }
+      ],
+      "client_composition_models": [
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "crop_top_left",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5051,
+          "within9": 5061,
+          "mae": 0.19911128536888192,
+          "max_error": 60
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "nearest_floor",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5070,
+          "within9": 5082,
+          "mae": 0.0600535842645233,
+          "max_error": 25
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "nearest_resize",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 4870,
+          "within9": 5076,
+          "mae": 0.3688819185780566,
+          "max_error": 58
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "bilinear_resize",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 4119,
+          "within9": 5075,
+          "mae": 0.8547997124746781,
+          "max_error": 57
+        },
+        {
+          "member": "PopUp+AF8-title.png",
+          "model": "remove_middle",
+          "x": 23,
+          "y": 44,
+          "width": 195,
+          "height": 36,
+          "pixels": 5101,
+          "exact": 5059,
+          "within9": 5075,
+          "mae": 0.14683395412664182,
+          "max_error": 82
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "crop_top_left",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 330,
+          "within9": 330,
+          "mae": 0.0,
+          "max_error": 0
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "nearest_floor",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 330,
+          "within9": 330,
+          "mae": 0.0,
+          "max_error": 0
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "nearest_resize",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 300,
+          "within9": 320,
+          "mae": 1.3636363636363635,
+          "max_error": 41
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "bilinear_resize",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 270,
+          "within9": 320,
+          "mae": 1.4141414141414141,
+          "max_error": 33
+        },
+        {
+          "member": "PopUp+AF8-HighLight.png",
+          "model": "remove_middle",
+          "x": 27,
+          "y": 86,
+          "width": 176,
+          "height": 33,
+          "pixels": 330,
+          "exact": 320,
+          "within9": 320,
+          "mae": 1.0808080808080809,
+          "max_error": 41
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Ink boxes are not baselines or font metrics.",
+    "Placement scores use opaque source pixels in clean strips only.",
+    "Best title transform retains31 mismatching edge pixels in5101 clean pixels; not exact recovered composition.",
+    "Full popup alpha edges and background dimming remain unverified."
+  ]
+}

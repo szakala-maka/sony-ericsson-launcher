@@ -1,0 +1,286 @@
+{
+  "status": "pass",
+  "pins": {
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+    "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+    "artifacts\\android-launcher\\resource-linker\\linked-v2\\icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+    "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png": "eb018aa5e425102317e174628f46750fabe40c5f31f4cc6c4f458ed5cb9e32c7",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png": "8d7830a0d2d03f5afe4390fd5e9ccbe8b2b7968553e570dcecd8e401b933c49d",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-one.png": "7775cc6ff01a42f959895e610dabf7255e2525a98b4e7b0141ad9807b12a5071",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-two.png": "c27120ba578a9445f9c792e778793fd7edc451765eee3f522244ceb1a89e7d77",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png": "c5e6d5368742adbdcb0588254b8ac85b136bb1d2cb5977335db223a78034ef8c",
+    "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-hash-held.png": "e1ff6c64906ddd8cc28122fb38ae63c8750e797fd26a2885c19b6243bac6895c"
+  },
+  "frames": [
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png",
+      "indicators": [
+        {
+          "id": 60323,
+          "x": 138,
+          "y": 32,
+          "width": 30,
+          "height": 24,
+          "opaque_exact": 600,
+          "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5",
+          "raw_rgba_sha256": "8fd8191b40be795e5e57ddd9ba7a1f312bddf27a3224bb79da040c88ada60033",
+          "record_address": "0x459d4c8c",
+          "bank_id_address": "0x458f556a",
+          "bank_offset_address": "0x458f6715",
+          "symbol_table_rows": [
+            {
+              "hash": "0xdeedf9",
+              "id": 60323,
+              "address": "0x458bbae4"
+            }
+          ]
+        }
+      ],
+      "body_ink_runs": [
+        [
+          11,
+          68,
+          12,
+          85
+        ]
+      ],
+      "t9_rectangle_background_exact": 720,
+      "t9_rectangle_pixels": 720,
+      "panel_model": {
+        "source": "Input1.png",
+        "x": 0,
+        "y": 28,
+        "width": 240,
+        "height": 266,
+        "clip_bottom": 290,
+        "clean_pixels": 55860,
+        "within9": 55860,
+        "mae": 0.01673230695787087,
+        "max_error": 9
+      }
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png",
+      "indicators": [
+        {
+          "id": 60318,
+          "x": 138,
+          "y": 32,
+          "width": 30,
+          "height": 24,
+          "opaque_exact": 600,
+          "record_sha256": "7f5e38bc5ec550def659907f9c7102f7c8a8f460089f89944dfe1aeafca0cd78",
+          "raw_rgba_sha256": "1e9a5193a93c7a8f6766da38f032a6bb8902b366b452423f8f67e44a82bb8cb8",
+          "record_address": "0x459d4506",
+          "bank_id_address": "0x458f5560",
+          "bank_offset_address": "0x458f6706",
+          "symbol_table_rows": [
+            {
+              "hash": "0xeb7993",
+              "id": 60318,
+              "address": "0x458bbdec"
+            }
+          ]
+        }
+      ],
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          27,
+          92
+        ]
+      ],
+      "t9_rectangle_background_exact": 720,
+      "t9_rectangle_pixels": 720,
+      "panel_model": {
+        "source": "Input1.png",
+        "x": 0,
+        "y": 28,
+        "width": 240,
+        "height": 266,
+        "clip_bottom": 290,
+        "clean_pixels": 55860,
+        "within9": 55860,
+        "mae": 0.01673230695787087,
+        "max_error": 9
+      }
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-one.png",
+      "indicators": [
+        {
+          "id": 60318,
+          "x": 138,
+          "y": 32,
+          "width": 30,
+          "height": 24,
+          "opaque_exact": 600,
+          "record_sha256": "7f5e38bc5ec550def659907f9c7102f7c8a8f460089f89944dfe1aeafca0cd78",
+          "raw_rgba_sha256": "1e9a5193a93c7a8f6766da38f032a6bb8902b366b452423f8f67e44a82bb8cb8",
+          "record_address": "0x459d4506",
+          "bank_id_address": "0x458f5560",
+          "bank_offset_address": "0x458f6706",
+          "symbol_table_rows": [
+            {
+              "hash": "0xeb7993",
+              "id": 60318,
+              "address": "0x458bbdec"
+            }
+          ]
+        }
+      ],
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          27,
+          92
+        ]
+      ],
+      "t9_rectangle_background_exact": 360,
+      "t9_rectangle_pixels": 720,
+      "panel_model": {
+        "source": "Input1.png",
+        "x": 0,
+        "y": 28,
+        "width": 240,
+        "height": 266,
+        "clip_bottom": 290,
+        "clean_pixels": 55860,
+        "within9": 55860,
+        "mae": 0.01673230695787087,
+        "max_error": 9
+      }
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-two.png",
+      "indicators": [
+        {
+          "id": 60318,
+          "x": 138,
+          "y": 32,
+          "width": 30,
+          "height": 24,
+          "opaque_exact": 600,
+          "record_sha256": "7f5e38bc5ec550def659907f9c7102f7c8a8f460089f89944dfe1aeafca0cd78",
+          "raw_rgba_sha256": "1e9a5193a93c7a8f6766da38f032a6bb8902b366b452423f8f67e44a82bb8cb8",
+          "record_address": "0x459d4506",
+          "bank_id_address": "0x458f5560",
+          "bank_offset_address": "0x458f6706",
+          "symbol_table_rows": [
+            {
+              "hash": "0xeb7993",
+              "id": 60318,
+              "address": "0x458bbdec"
+            }
+          ]
+        }
+      ],
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          35,
+          98
+        ]
+      ],
+      "t9_rectangle_background_exact": 720,
+      "t9_rectangle_pixels": 720,
+      "panel_model": {
+        "source": "Input1.png",
+        "x": 0,
+        "y": 28,
+        "width": 240,
+        "height": 266,
+        "clip_bottom": 290,
+        "clean_pixels": 55860,
+        "within9": 55860,
+        "mae": 0.01673230695787087,
+        "max_error": 9
+      }
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png",
+      "indicators": [
+        {
+          "id": 60323,
+          "x": 138,
+          "y": 32,
+          "width": 30,
+          "height": 24,
+          "opaque_exact": 600,
+          "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5",
+          "raw_rgba_sha256": "8fd8191b40be795e5e57ddd9ba7a1f312bddf27a3224bb79da040c88ada60033",
+          "record_address": "0x459d4c8c",
+          "bank_id_address": "0x458f556a",
+          "bank_offset_address": "0x458f6715",
+          "symbol_table_rows": [
+            {
+              "hash": "0xdeedf9",
+              "id": 60323,
+              "address": "0x458bbae4"
+            }
+          ]
+        }
+      ],
+      "body_ink_runs": [
+        [
+          12,
+          75,
+          27,
+          92
+        ],
+        [
+          11,
+          100,
+          12,
+          117
+        ]
+      ],
+      "t9_rectangle_background_exact": 360,
+      "t9_rectangle_pixels": 720,
+      "panel_model": {
+        "source": "Input1.png",
+        "x": 0,
+        "y": 28,
+        "width": 240,
+        "height": 266,
+        "clip_bottom": 290,
+        "clean_pixels": 55860,
+        "within9": 55860,
+        "mae": 0.01673230695787087,
+        "max_error": 9
+      },
+      "t9_rectangle_occluded_by_upper_right_display": true,
+      "unoccluded_t9_rectangle_background_exact": 360
+    },
+    {
+      "frame": "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-hash-held.png",
+      "observed_title": "Writing language",
+      "observed_rows": [
+        "English",
+        "Turkish",
+        "Russian",
+        "Arabic",
+        "Ukrainian",
+        "Standard abc"
+      ],
+      "limitations": "Input duration/action provenance is supplied by parent; image alone proves displayed popup only."
+    }
+  ],
+  "observations": [
+    "Lowercase a indicator60318 is an original record, not synthetic text.",
+    "sms-off-first-letter visibly contains uppercase A while indicator is lowercase a.",
+    "sms-case-three visibly contains A on first line and a separate next-line caret with Aa indicator.",
+    "Correction: parent sms-two-lines capture after2,#,2 shows A a on one line; first short# is SPACE. Earlier case-three newline followed repeated# separator choices, not a universal hash-newline action.",
+    "Parent physical-action record associates held # with Writing language. No timing is inferred from StringInputInfo languageTTL.",
+    "No case-toggle rule, universal capitalization rule or predictive engine is inferred from these frames."
+  ],
+  "unresolved": [
+    "Source symbolic names and upper-right Return/paragraph pictogram ID remain unrecovered.",
+    "Text baselines/advances, multi-tap timing, newline semantics beyond the observed sequence and font raster remain unproved."
+  ]
+}

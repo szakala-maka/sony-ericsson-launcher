@@ -1,0 +1,16 @@
+{
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\custom\\Theme_Sony Ericsson_6024.1.thm": "759cf1a913209efead410c931f3f8c4c907926ce392b1b0e2a5186d111c84a2a",
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\fs\\tpa\\system\\layout\\layout.xml": "30615b737368b0d606e793f1f2148c017601ef77555a5734c1616d9a5fb6f9fc",
+  "K770_R8BC004_MAIN_GENERIC_VI_RED53.mbn": "86ff41bfca28fdee6ae1289341cdd5681fbfcf6df7844e507cd1617327013f52",
+  "artifacts\\android-launcher\\resource-linker\\linked-v2\\icon-bank.json": "ba92afd6052f67963c640a64c365b373a959d6eda89a92ff3c010087a61ce677",
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\icons.tbl": "6c98d251df00cbad500527826e49b76ad6215b98836d97ec8c29fb5ba81fbdff",
+  "android-launcher\\native-shell\\src\\main\\assets\\sony\\linked\\symbol-descriptors.json": "cabdbf5ca891020e101abd6a66385cbad72e33f05f7de3207d1891777b40bedb",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/phone-number-editor.png": "d9574bcdd3a1a01451f1e1d3fcf967802cc4dc14aa960be7244d05aa6b1c023e",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/smsc-editor.png": "73366942254d1c84e222ce2c768df4341abe995ca655c3c062aa093e6cb21ccf",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/recipient-review-settled.png": "ed5518357bdb20fd48d162445fa795dbacafd432e1c9a818281acfa69962e8c1",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/after-number-ok.png": "08f64770532ee459341f3e338bcfcb05024fb0596f05bc8c0de1c714df2f6006",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-entry.png": "eb018aa5e425102317e174628f46750fabe40c5f31f4cc6c4f458ed5cb9e32c7",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-off-first-letter.png": "8d7830a0d2d03f5afe4390fd5e9ccbe8b2b7968553e570dcecd8e401b933c49d",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-case-three.png": "c5e6d5368742adbdcb0588254b8ac85b136bb1d2cb5977335db223a78034ef8c",
+  "artifacts/native-offline-exhaustive/settings-finish-ui-reference-05/sms-more-again.png": "0b356d24118fd3333b4f2c43069b8af20587da0e90df254c7a0c4a2bf5e5989d"
+}

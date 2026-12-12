@@ -1,0 +1,44 @@
+package dev.k770.nativeui;
+import android.content.SharedPreferences;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+/** Controller spy only; this does not verify Android rendering, permissions, or telephony. */
+public final class SonyUi {
+    public final FakeActivity activity;
+    public String heading="",body="",editor="",opened="",left="",right="",profile="";
+    public Bundle arguments;
+    public int exits,selected;
+    public List<String> rows=new ArrayList<>();
+    public int[] icons;
+    public SonyUi(SharedPreferences preferences){activity=new FakeActivity(preferences);}
+    public static final class FakeActivity {
+        public final SharedPreferences preferences;
+        FakeActivity(SharedPreferences preferences){this.preferences=preferences;}
+        public FakeResolver getContentResolver(){return new FakeResolver();}
+        public int checkSelfPermission(String permission){return -1;}
+        public <T> T getSystemService(Class<T> service){return null;}
+    }
+    public static final class FakeResolver {
+        public void registerContentObserver(android.net.Uri uri,boolean descendants,android.database.ContentObserver observer){}
+        public void unregisterContentObserver(android.database.ContentObserver observer){}
+    }
+    public void invalidate(){}
+    public void exit(){exits++;}
+    public void open(String id,Bundle args){opened=id;arguments=args;}
+    public String text(String english)throws IOException{return english;}
+    public String label(String symbol)throws IOException{return symbol;}
+    public void background(Canvas c){}
+    public void editor(Canvas c,String title,SonyEditor value,String left,String right){profile="editor";heading=title;editor=value.text;this.left=left;this.right=right;}
+    public void smallEditor(Canvas c,String title,String field,SonyEditor value,String left,String right,int context){editor(c,title,value,left,right);profile="smallEditor";body=field;icons=new int[]{context};}
+    public void messageEditor(Canvas c,SonyEditor value,String left,String right){profile="messageEditor";heading="";editor=value.text;this.left=left;this.right=right;}
+    public void messageReview(Canvas c,String recipient,String left,String right){profile="messageReview";heading="Send message";body="To: "+recipient;this.left=left;this.right=right;}
+    public void messageMore(Canvas c,List<String> rows,int selected,String left,String right){list(c,"",rows,selected,left,right);profile="messageMore";}
+    public void messageExit(Canvas c,int selected,String left,String right){list(c,"You are about to exit",java.util.Arrays.asList("Save message","Don't save","Continue writing"),selected,left,right);profile="messageExit";}
+    public void symbolPalette(Canvas c,int selected,String left,String right){profile="symbolPalette";heading="Add symbol";this.selected=selected;this.left=left;this.right=right;}
+    public void list(Canvas c,String title,List<String> rows,int selected,String left,String right){profile="list";heading=title;this.rows=new ArrayList<>(rows);this.selected=selected;this.left=left;this.right=right;}
+    public void popup(Canvas c,String title,List<String> rows,int selected,int[] icons,String left,String right){list(c,title,rows,selected,left,right);profile="popup";this.icons=icons==null?null:icons.clone();}
+    public void message(Canvas c,String title,String body,int scroll,String left,String right){profile="message";heading=title;this.body=body;this.left=left;this.right=right;}
+}

@@ -13,7 +13,9 @@ public final class MessageRules {
         return s;
     }
     public static boolean canSend(String address,String body) {
-        return recipient(address)!=null && body!=null && !body.trim().isEmpty() && body.length()<=4000;
+        if(recipient(address)==null||body==null||body.length()>4000)return false;
+        for(int i=0;i<body.length();){int cp=body.codePointAt(i);if(!Character.isWhitespace(cp)&&!Character.isSpaceChar(cp))return true;i+=Character.charCount(cp);}
+        return false;
     }
     /** 0 pending, 1 complete, -1 failed. A failed part always wins. */
     public static int aggregate(int[] parts) {

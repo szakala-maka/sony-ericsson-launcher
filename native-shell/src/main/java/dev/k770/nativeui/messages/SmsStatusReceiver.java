@@ -16,7 +16,8 @@ import android.telephony.SmsMessage;
 /** Private explicit PendingIntent target; state is persisted before any modem dispatch. */
 public final class SmsStatusReceiver extends BroadcastReceiver {
     private static SharedPreferences state(Context c){return c.getSharedPreferences("sony_sms_status",Context.MODE_PRIVATE);}
-    static boolean initialize(Context c,String token,long id,int count){String zeros="0";for(int i=1;i<count;i++)zeros+=",0";return state(c).edit().putLong(token+".id",id).putString(token+".sent",zeros).putString(token+".delivered",zeros).commit();}
+    static boolean initialize(Context c,String token,long id,int count){return initialize(c,token,id,count,true);}
+    static boolean initialize(Context c,String token,long id,int count,boolean reports){String zeros="0";for(int i=1;i<count;i++)zeros+=",0";return state(c).edit().putLong(token+".id",id).putString(token+".sent",zeros).putString(token+".delivered",reports?zeros:"").putBoolean(token+".reports",reports).commit();}
     static PendingIntent pending(Context c,String token,long id,int part,boolean delivery){
         Intent intent=new Intent(c,SmsStatusReceiver.class).setAction(delivery?"dev.k770.SMS_DELIVERED":"dev.k770.SMS_SENT")
                 .setData(Uri.parse("sony-sms://"+token+"/"+(delivery?"delivered":"sent")+"/"+part))
@@ -30,7 +31,7 @@ public final class SmsStatusReceiver extends BroadcastReceiver {
         final int result=getResultCode();final PendingResult pending=goAsync();Context app=c.getApplicationContext();
         MessageRepository.IO.execute(()->{try{record(app,intent,result);}catch(Exception e){android.util.Log.e("SonyMessages","Unable to record modem status",e);}finally{pending.finish();}});
     }
-    private static int[] decode(String s){if(s==null)return new int[0];String[] bits=s.split(",");int[] out=new int[bits.length];for(int i=0;i<bits.length;i++)out[i]=Integer.parseInt(bits[i]);return out;}
+    static int[] decode(String s){if(s==null||s.isEmpty())return new int[0];String[] bits=s.split(",");int[] out=new int[bits.length];for(int i=0;i<bits.length;i++)out[i]=Integer.parseInt(bits[i]);return out;}
     private static String encode(int[] a){StringBuilder s=new StringBuilder();for(int i=0;i<a.length;i++){if(i>0)s.append(',');s.append(a[i]);}return s.toString();}
     static void failDispatch(Context c,String token,long id,String error){state(c).edit().putBoolean(token+".failed",true).apply();failed(c,id,error,0);}
     private static void failed(Context c,long id,String error,int code){
@@ -41,6 +42,8 @@ public final class SmsStatusReceiver extends BroadcastReceiver {
     private static void record(Context c,Intent intent,int result){
         if(intent==null)return;String token=intent.getStringExtra("token");long id=intent.getLongExtra("message_id",-1);int part=intent.getIntExtra("part",-1);boolean delivery=intent.getBooleanExtra("delivery",false);
         SharedPreferences p=state(c);if(token==null||p.getLong(token+".id",-2)!=id)return;
+        // Persisted per dispatch, independent of subsequent preference changes. Old records requested reports.
+        boolean reports=p.getBoolean(token+".reports",true);if(delivery&&!reports)return;
         String key=token+(delivery?".delivered":".sent");int[] parts=decode(p.getString(key,null));if(part<0||part>=parts.length||parts[part]!=0)return;
         if(delivery){
             byte[] pdu=intent.getByteArrayExtra("pdu");String format=intent.getStringExtra("format");
@@ -54,7 +57,7 @@ public final class SmsStatusReceiver extends BroadcastReceiver {
         if(!SmsAccess.isDefault(c))return;
         if(!delivery&&aggregate==1&&!p.getBoolean(token+".failed",false)){
             int deliveryState=MessageRules.aggregate(decode(p.getString(token+".delivered",null)));
-            ContentValues v=new ContentValues();v.put("type",Telephony.Sms.MESSAGE_TYPE_SENT);v.put("status",deliveryState==0?Telephony.Sms.STATUS_PENDING:deliveryState>0?Telephony.Sms.STATUS_COMPLETE:Telephony.Sms.STATUS_FAILED);c.getContentResolver().update(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),v,null,null);
+            ContentValues v=new ContentValues();v.put("type",Telephony.Sms.MESSAGE_TYPE_SENT);v.put("status",MessageDispatchPolicy.sentStatus(reports,deliveryState));c.getContentResolver().update(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),v,null,null);
         }
         if(delivery&&aggregate!=0&&!p.getBoolean(token+".failed",false)){
             ContentValues v=new ContentValues();v.put("status",aggregate>0?Telephony.Sms.STATUS_COMPLETE:Telephony.Sms.STATUS_FAILED);c.getContentResolver().update(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),v,null,null);

@@ -2,6 +2,73 @@
 
 This covers the native original-resource application in `native-shell`. The old widget/artwork prototype is historical and its tests do not establish original fidelity.
 
+## Firmware-guided application corrections, v0.4.0
+
+The owner confirms Shizuku **settings compatibility mode** connects on the Qin
+F22/Android11. This is connection feedback, not verified handset write/readback.
+The owner then reported almost all native screens inaccurate and explicitly
+required studying the original running firmware. The development oracle was
+replayed through physical keys; the native Android product still executes no
+firmware. Original run05 closed normally with unchanged source flash,98 captures
+and79 recorded actions. A queued extra key accidentally selected Send inside
+the original Flight-only guest: its original UI queued Outbox(1). No Android or
+carrier message was sent; the guest was discarded without a successor image.
+This attempt is retained rather than described as zero Send attempts.
+
+Recovered behavior now replaces the generic SMS composer: four-choice Write
+new, body first, Send to, Phone number, Send message review, the six-entry
+T9-Off More panel, three-choice exit, and the first visible7x7 symbol page.
+Exact original panels/context/mode/popup/palette assets and source tables are
+used. Thirty-seven literal symbols insert;12 private pictograms remain guarded
+until transport conversion is proved. Original # begins with SPACE; the initial
+newline interpretation was disproved and corrected. See the [firmware study](../fidelity/editor-firmware-study/README.md).
+
+Actual isolated API26 `ShellImprovementsDeviceTest` passes **530 checks,
+zero failing groups**, with ten synthetic native240x320 PNG diagnostics.
+It covers wrapped/Unicode/sentence-case/separator input, exact original icon
+positions, popup and More background/blank-softkey recovery, safe composer and
+exit/review/palette restore, local SMS settings, read-only injected Profiles,
+and empty local playlist workflows. Personal roles/permissions/preferences are
+preserved. No Android Send, Save-draft/discard, profile Apply, playback or
+permission/role enrollment is selected. This runner does not qualify carrier
+or hardware operation, real media playback, real profile writes, or Android11.
+
+Earlier test failures remain in receipts:243checks/one failed group exposed
+generic caret24 vs intended21;520checks/five failed raster groups exposed the
+fixture composing directly into RGB565 instead of final ARGB conversion. The
+fixture was corrected using independent raw THM pixels and actual exported
+values. Subsequent528 and final530 runs pass. The product also clears original
+softkey background before popup labels to remove an underlying Back label.
+
+Host checks pass:735 Messages checks (including exact98-byte palette source),
+118 Profiles checks,63735 media-model checks,34764 original-document assertions
+and3404 navigation checks. App/test assembly and lint pass with0 errors and32
+warnings. Warnings are retained, not suppressed.
+
+Final API26 regressions additionally pass28 Back/Shizuku recovery checks,
+9 callback/provider SMS checks without modem dispatch, and408 original-resource
+checks. Existing Shizuku authorization and phone/SMS roles are retained.
+Final APK v2 signature verifies; SHA256:
+`45b33fdf582bc4d79b4b4b408aa7c3cb51ba1fcf8220819723cc5663f9fcbf31`.
+
+Direct exported-frame comparison in `fidelity-improvements-04/comparison.json`
+finds62598/62880 exact blank SMS body pixels; the full Aa indicator and blank
+caret probes match. Typed-A body has62515/62880 exact pixels. A caret-free
+original-font probe supports size25/x12/baseline92 over the prior placement;
+native raster edges remain different. The Name field/caret region improved to
+4549/4752 exact pixels after size25 label correction. Comparisons exclude actual
+Android status/time where stated, and synthetic text/caret blink differences
+remain explicit. These are bounded observations, not whole-screen1:1 acceptance.
+
+Receipts: `artifacts/android-launcher/device/shell-improvements-0.4.0-final.txt`,
+`messages-firmware-host.txt`, `navigation-0.4.0.txt`, `build-0.4.0-final.txt`, and
+`fidelity-improvements-04/` under the project Android artifacts directory.
+Shared corrections, firmware provenance and limitations are in
+[shared-ui-corrections.md](../fidelity/shared-ui-corrections.md). Seven named
+profiles, app-local SMS settings and persistent playlists are functional subsets;
+complete firmware defaults, MMS/email, T9, editor submenus/contact lookup,
+MusicDJ/VideoDJ and original Java applications remain incomplete.
+
 ## Direct settings compatibility patch, v0.3.2
 
 User confirms v0.3.1 still times out on the Qin F22/Android11 despite Shizuku
