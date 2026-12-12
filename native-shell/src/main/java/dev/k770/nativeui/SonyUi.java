@@ -105,6 +105,55 @@ public final class SonyUi {
         c.restoreToCount(save);softkeys(c,left,right);
     }
     /** Captured two-line settings rows; source scroll/disabled variants remain separate. */
+    public void areaRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
+                         String left,String right)throws IOException{
+        title(c,heading);
+        for(int i=0;i<labels.length;i++){
+            int y=64+i*31;
+            if(i==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
+            if(icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
+            int clip=c.save();c.clipRect(3,y,232,y+32);
+            int color=disabledFrom>0&&i>=disabledFrom?0xffaaaaaa:artwork.color(i==selected?"Highlight_text":"Text");
+            text(c,labels[i],icons[i]==0?4:31,y+24,25,color);c.restoreToCount(clip);
+        }
+        int end=80+labels.length*31;
+        if(end<268){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
+        centered(c,"Local only - no radio changes",285,15,artwork.color("Text"));
+        softkeys(c,left,right);
+    }
+    public void areaMore(Canvas c,int selected)throws IOException{
+        c.drawColor(0x60ffffff);
+        pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,188,240,290,pixels);
+        pixels.setColor(artwork.color("Morelist"));c.drawRect(29,189,238,289,pixels);
+        String[] rows={"Info","Edit description","Delete"};
+        for(int i=0;i<rows.length;i++){
+            int y=194+31*i;
+            if(i==selected)c.drawBitmap(firmwareSized("Morelist_highlight_image",176,33),41,y,pixels);
+            text(c,rows[i],33,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+        }
+        softkeys(c,"Select","");
+    }
+    public void areaDelete(Canvas c,String name)throws IOException{
+        c.drawColor(0x60ffffff);c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
+        int clip=c.save();c.clipRect(19,54,221,227);
+        List<String> lines=wrap(name,25,196);
+        for(int i=0;i<lines.size()&&i<6;i++)centered(c,lines.get(i),151-14*(Math.min(6,lines.size())-1)+28*i,25,artwork.color("Popup_text"));
+        c.restoreToCount(clip);centered(c,"Delete?",257,25,artwork.color("Popup_text"));softkeys(c,"Yes","No");
+    }
+    public void areaInfo(Canvas c,String number,String name,boolean marked)throws IOException{
+        title(c,"Subscription info");
+        pixels.setColor(Color.BLACK);c.drawRect(6,69,232,284,pixels);
+        int clip=c.save();c.clipRect(7,70,230,283);c.drawColor(0xffeeecf3);
+        String[] rows={"Number:",number,"Description:",name,"Reception:",marked?"On":"Off"};
+        try{
+            for(int i=0;i<rows.length;i++){
+                font.setTypeface(i%2==0?artwork.bold:artwork.regular);
+                text(c,rows[i],9,90+i*24,22,Color.BLACK);
+            }
+            text(c,"Local directory only",9,272,17,Color.BLACK);
+        }finally{font.setTypeface(artwork.regular);c.restoreToCount(clip);}
+        softkeys(c,"OK","");
+    }
     public void rssFeeds(Canvas c,String heading,List<String> rows,int selected,String detail,String left,String right)throws IOException{
         title(c,heading);
         int first=Math.max(0,selected-5),y=64,save=c.save();c.clipRect(0,64,240,290);

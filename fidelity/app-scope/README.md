@@ -8,9 +8,9 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 68 | 68 |
-| `original_menu_only` | 133 | 92 |
-| `explicit_unavailable_or_unsupported` | 33 | 33 |
+| `native_functional_backend_implemented` | 70 | 70 |
+| `original_menu_only` | 128 | 87 |
+| `explicit_unavailable_or_unsupported` | 36 | 36 |
 | `external_android_redirect` | 0 | 0 |
 | `unverified` | 75 | 75 |
 
@@ -20,7 +20,7 @@ The report also preserves **406 historical firmware operation records** and **29
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 
-The host registers **15 modules** through direct constructor calls. Registration order is phone, email, mms, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
+The host registers **16 modules** through direct constructor calls. Registration order is phone, email, mms, area, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
 
 Important scope findings:
 

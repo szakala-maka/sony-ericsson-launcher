@@ -84,7 +84,7 @@ def build(a):
     order = re.findall(registration, host)
     if len(order) != host.count("sonyApps.add("):
         raise ValueError("Unreviewed registration form")
-    expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "messages.SonyMessagesApp",
+    expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
                       "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"]
@@ -113,6 +113,7 @@ def build(a):
         "musicdj": ("musicdj/SonyMusicDjApp.java", ["musicdj/MusicComposition.java", "musicdj/MusicMidi.java", "musicdj/OriginalMusicPatterns.java", "musicdj/MusicStore.java"]),
         "videodj": ("videodj/SonyVideoDjApp.java", ["videodj/VideoDjTimeline.java", "videodj/VideoDjRenderer.java", "videodj/VideoDjEncoder.java", "videodj/VideoDjStore.java", "videodj/VideoDjPreviewActivity.java"]),
         "jme": ("jme/SonyJmeApp.java", ["jme/JmeActivity.java", "jme/JmeRuntime.java"]),
+        "area": ("area/SonyAreaApp.java", ["area/AreaStore.java"]),
         "messages": ("messages/SonyMessagesApp.java", ["messages/MessageRepository.java", "messages/SmsAccess.java"]),
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
@@ -147,6 +148,11 @@ def build(a):
                 "original_function_parity": parity, "gap_kind": reason,
                 "evidence": [HOST, E(JAVA + front, '"' + id_ + '"')] + [E(JAVA + b) for b in backs]}
 
+    rule("Msg_Sett_CB Msg_Sett_CB_Subscriptions", NATIVE, "area", "Local channel directory with add, lookup, edit, mark, information and confirmed removal.",
+         "No broadcast receiver, modem configuration, live messages or emergency alert changes.")
+    rule("Msg_Sett_CB_Reception Msg_Sett_CB_CellInfo Msg_Sett_CB_Language", UNAVAILABLE, "area",
+         "Persistent launcher-only preferences with original radio and language controls.",
+         "System cell broadcast configuration is unavailable. These preferences have no effect on radio delivery.")
     rule("Games Applications", NATIVE, "jme", "Fixed two-suite lists launch a dedicated activity with a DEX loader and local MIDP adapters.",
          "Requires prepared original suites. No general installer, arbitrary JAR support, verified Android execution or suite completion. Camera, messaging and networking are blocked.")
     for id_ in ("Games", "Applications"):

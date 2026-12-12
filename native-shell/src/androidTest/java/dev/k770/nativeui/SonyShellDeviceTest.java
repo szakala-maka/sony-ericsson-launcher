@@ -37,8 +37,8 @@ public final class SonyShellDeviceTest extends Instrumentation {
     private static final String[] MAIN_IDS = {"PlayNow", "InternetServices", "Entertainment",
             "Camera", "Messaging", "MediaPlayer", "FileManager", "Phonebook",
             "MenuItem_SetTemporaryAlarm", "Calls", "Organizer", "Settings"};
-    private static final String[] MODULE_IDS = {"phone", "email", "mms", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "settings"};
-    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"};
+    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "settings"};
+    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"};
     private static final String[] DENIED = {Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
             Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.RECORD_AUDIO,

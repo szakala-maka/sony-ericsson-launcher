@@ -90,6 +90,13 @@ public final class IntegratedAppsDeviceTest extends Instrumentation {
                 require(draft.slides.size()==1&&"Private fixture".equals(draft.slides.get(0).text),"MMS first slide");
             });
             render("SMS conversion to MMS draft");
+            for(String id:new String[]{"Msg_Sett_CB","Msg_Sett_CB_Subscriptions","Msg_Sett_CB_Reception",
+                    "Msg_Sett_CB_Language","Msg_Sett_CB_CellInfo"}){
+                route(id,"area");render(id);
+            }
+            ui(()->dev.k770.nativeui.area.AreaChecks.run(new SonyUi(stage,stage.originalView.artwork,
+                    stage.originalView.chrome,()->{},()->{},(entry,args)->{})));
+            log.append("PASS isolated Area info subscription and preference workflow\n");
             route("RSS_Reader","rss");ready("page","FEEDS");
             ui(()->{
                 dev.k770.nativeui.rss.RssData data=(dev.k770.nativeui.rss.RssData)field("data");

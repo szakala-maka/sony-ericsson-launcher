@@ -13,6 +13,7 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 - Native phone, contacts, call history and in-call UI backed by Android Telecom; native SMS folders/composer/reader backed by Android's SMS provider and modem. Default phone/SMS roles require Android consent.
 - Native music/video playback, named playlist editing/sorting, stopped queue restoration, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing. Restoring a saved queue never starts playback.
 - Native notes, tasks, calendar, calculator, stopwatch, timer, alarms and encrypted Code memo.
+- [Area info](fidelity/area-native.md) with a local three-digit channel directory and saved preferences. No live cell broadcasts or changes to emergency alerts.
 - Native RSS2/Atom subscriptions, explicit refresh, cached articles and read state.
 - Seven original named profiles with saved volume/silent/vibration values, rename, reset, and explicit Apply with real readback. Initial/reset values are the labeled captured Android baseline; complete Sony firmware defaults remain unknown.
 - Native SMS settings for delivery reports, app-only service-centre/voicemail overrides, and incoming-alert On/Off. These do not modify SIM/carrier provisioning.

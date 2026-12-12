@@ -85,6 +85,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(new dev.k770.nativeui.phone.SonyPhoneApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.email.SonyEmailApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.mms.SonyMmsApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.area.SonyAreaApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.messages.SonyMessagesApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.rss.SonyRssApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi));
