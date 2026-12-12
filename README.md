@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Activity menu and File manager
+
+![My shortcuts, Internet, File manager and Demo tour](docs/activity-0.9.0.png)
+
+- **F3** or **hold Menu > Activity menu** opens [My shortcuts](fidelity/activity-native.md). Press Up for New shortcut. Select browses the Sony menu and the right softkey chooses Android apps. Move or delete an existing shortcut with More.
+- Left and Right change tabs. **Settings > General > New events** chooses the panel or a pop-up for supported foreground alerts.
+- In File manager, Left and Right switch between All files, Memory Stick and Phone memory. Existing media folders appear with their original icons. The [Demo tour](fidelity/demo-native.md) is available under Entertainment and My shortcuts.
+
 ## Physical shortcuts and Android apps
 
 ![Standby shortcuts, Android app grid, File manager and wallpaper adjustment](docs/shortcuts-0.8.0.png)

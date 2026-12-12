@@ -7,6 +7,7 @@
         </provider>
     </application>
     <instrumentation android:name="dev.k770.nativeui.OriginalResourceDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.activity.ActivityDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.display.DisplayDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.videodj.VideoDjDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.IntegratedAppsDeviceTest" android:targetPackage="dev.k770.launcher"/>

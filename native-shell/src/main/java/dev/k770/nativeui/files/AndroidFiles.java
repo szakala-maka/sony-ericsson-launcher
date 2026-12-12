@@ -41,13 +41,13 @@ final class AndroidFiles implements FilesTransfer.Store, Closeable {
         boolean write=permitted(context,true);
         if(Build.VERSION.SDK_INT>=30){
             for(StorageVolume volume:manager.getStorageVolumes()){
-                addRoot(result,volume.getDirectory(),volume.getDescription(context),volume.getState(),write);
+                addRoot(result,volume.getDirectory(),volume.getDescription(context),volume.getState(),write,volume.isPrimary());
             }
         }else{
             // Before API 30 StorageVolume has no public directory getter. Only strip
             // the exact platform app-directory suffix, never guess a storage prefix.
             File primary=Environment.getExternalStorageDirectory();
-            addRoot(result,primary,"Phone memory",Environment.getExternalStorageState(),write);
+            addRoot(result,primary,"Phone memory",Environment.getExternalStorageState(),write,true);
             for(File dir:context.getExternalFilesDirs(null)){
                 if(dir==null)continue;
                 StorageVolume volume=manager.getStorageVolume(dir);
@@ -57,16 +57,16 @@ final class AndroidFiles implements FilesTransfer.Store, Closeable {
                     if(root==null||!part.equals(root.getName())){root=null;break;}
                     root=root.getParentFile();
                 }
-                addRoot(result,root,volume.getDescription(context),volume.getState(),write);
+                addRoot(result,root,volume.getDescription(context),volume.getState(),write,volume.isPrimary());
             }
         }
         return new ArrayList<>(result.values());
     }
-    private static void addRoot(Map<String,LocalFiles.Root> result,File dir,String label,String state,boolean write){
+    private static void addRoot(Map<String,LocalFiles.Root> result,File dir,String label,String state,boolean write,boolean primary){
         if(dir==null||!(Environment.MEDIA_MOUNTED.equals(state)||Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)))return;
         try{
             boolean writable=write&&Environment.MEDIA_MOUNTED.equals(state)&&dir.canWrite();
-            LocalFiles.Root root=new LocalFiles.Root(dir,label+(writable?"":" (read-only)"),writable);
+            LocalFiles.Root root=new LocalFiles.Root(dir,label+(writable?"":" (read-only)"),writable,primary);
             result.put(root.path.toString(),root);
         }catch(IOException|SecurityException unavailable){/* A volume can disappear during enumeration. */}
     }

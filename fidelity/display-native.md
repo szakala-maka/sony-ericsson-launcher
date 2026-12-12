@@ -2,6 +2,10 @@
 
 The seven named Display entries are handled by SonyDisplayApp, SonyIdleApp and SonySettingsApp. Original menu order and tab focus remain in NativeNavigation. The second row shows the focused setting where available. Hardware Back is independent from RSK.
 
+## Imported color themes
+
+The Activity menu uses the Home_screen image, tab, highlight, text and scrollbar bindings. Explicit solid colors can supply missing Activity, popup title, input, status bar, softkey and title artwork. A desktop color takes precedence over a generic navigation background if no desktop image is present. DisplayDeviceTest builds a small color-only THM in memory, reopens it after applying and checks that the existing framed picture is preserved without a system wallpaper request. Custom Flash scripts, unknown theme properties and arbitrary handset-specific layouts remain unsupported.
+
 ## Evidence and controls
 
 The retained original captures under native-offline-settings/third include 011, 012, 019, 020, 022 and 030. They show the focused Wallpaper summary, Picture / From theme / Application / None, the factory theme list, Clarity applied and a five-bar brightness screen. Files-deep-a 185 through 190 show the current picture and restoration. The factory store shortcut has been replaced by local Browse. Under Wallpaper, Application opens Android live wallpaper controls. Picture uses the grid layout from the idle picker. Imported stills retain their original file in private storage and are sampled for the LCD and Android. The animated GIF decoder retains source frame delays with a 50 ms fallback for zero.

@@ -314,7 +314,7 @@ public final class SonyUi {
         }
         c.restoreToCount(save);softkeys(c,left,right);
     }
-    private Bitmap firmwareSized(String property,int width,int height)throws IOException{
+    public Bitmap firmwareSized(String property,int width,int height)throws IOException{
         if(sizedRevision!=artwork.revision()){firmwareSized.clear();sizedRevision=artwork.revision();}
         String key=property+":"+width+":"+height;Bitmap result=firmwareSized.get(key);
         if(result==null){Bitmap source=artwork.themeImage(property);int[] sourcePixels=new int[source.getWidth()*source.getHeight()],scaled=new int[width*height];source.getPixels(sourcePixels,0,source.getWidth(),0,0,source.getWidth(),source.getHeight());

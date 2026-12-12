@@ -2,6 +2,14 @@
 
 `dev.k770.nativeui.files.SonyFilesApp(SonyUi)` implements `SonyApp`, reports `appId() == "files"`, and handles the exact original menu ID `FileManager`. The app uses the shared Sony Canvas, original font, theme, list highlight and physical editor. It has no dependency on `FilesActivity`.
 
+## Storage tabs in v0.9.0
+
+Left and Right switch between All files, Memory Stick and Phone memory at the locations screen. Phone memory shows primary storage. Memory Stick shows mounted secondary volumes. Choose folder and Saved folder are separate Android document actions available on every tab. The combined view keeps duplicate categories separate by volume. Open a volume row to see its complete accessible root. More on a folder offers Information, Refresh, All files access and Choose folder. Back returns to the selected location.
+
+The storage worker looks for existing DCIM, Pictures, Music, Games, Movies, Videos, Applications, Download and Documents directories. DCIM appears as Camera album. No directory is created during browsing. Clipboard destinations use the same path-based rows. Host checks use separate temporary phone and card trees, including a read-only card. The Android test renders six temporary directories in app cache. Actual removable media, live grants and OEM directory restrictions still need a handset.
+
+The retained 04-pictures-selected frame gives x4 and y100 + 31 per row for the six 25-pixel icons. Records 58928, 58940, 59954, 58935, 60018 and 59906 correspond to Camera album through Applications. The three tab pairs are 59963 through 59968. Access, refresh and volume rows are Android additions.
+
 ## Integration contract
 
 Register Files and Display with the launcher. Forward `activityResult`, `permissionResult`, `resume`, `pause`, `save`, `restore` and `destroy` through the existing SonyApp callbacks. Forward results even while another app is active. Reserve these request codes.
@@ -48,7 +56,7 @@ The checked-in `menu.ml` at line 467 defines desktop item seven as `FileManager`
 
 | Retained frames | Observed behavior and Android treatment |
 | --- | --- |
-| 03–05, 76–80 | **All files** showed category rows with Open / More, a Pictures grid with View / More, and a black picture viewer. Files keeps the grid, viewer and key roles. The storage locations replace firmware category tabs. |
+| 03–05, 76–80 | **All files** showed category rows with Open / More, a Pictures grid with View / More, and a black picture viewer. Files keeps the grid, viewer and key roles. The three original tabs use mounted Android volumes and real category folders. |
 | 06–10, 23–27 | A picture had Send, Edit in PhotoDJ, Use as, Manage file, New folder and Delete. Manage file showed Copy, Move and Rename. The protected stock picture rejected copying. Files uses the observed management labels and Android access checks. PhotoDJ and firmware-specific protected-file policy are outside this workflow. |
 | 34–41, 50–58 | Copy to and Move to offered Memory Stick and Phone, then New folder and Add or Open / Paste. Files offers actual mounted or enrolled destinations and requires a filename confirmation to avoid overwriting. |
 | 68–75 | Delete file? and Delete folder? used Yes / No. Files additionally refuses recursive deletion. |

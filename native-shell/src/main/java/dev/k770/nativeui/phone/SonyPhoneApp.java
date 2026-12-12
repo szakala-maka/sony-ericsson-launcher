@@ -71,7 +71,7 @@ public final class SonyPhoneApp implements SonyApp {
     });}
     @Override public String appId(){return "phone";}
     @Override public boolean open(String id,Bundle args){
-        if("Calls".equals(id)||"CallList".equals(id)){page=RECENTS;selected=recentSelected=0;loadRecents();request(Manifest.permission.READ_CALL_LOG);}
+        if("Calls".equals(id)||"CallList".equals(id)){page=RECENTS;filter=args!=null&&args.getBoolean("missed")?1:0;selected=recentSelected=0;loadRecents();request(Manifest.permission.READ_CALL_LOG);}
         else if("Phonebook".equals(id)||"Contacts".equals(id)){page=CONTACTS;selected=contactSelected=0;loadContacts();request(Manifest.permission.READ_CONTACTS);}
         else if("NewContact".equals(id)||"Phonebook_NewContact".equals(id)){startEdit(null,null);request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS);}
         else if("Dial".equals(id)){page=DIAL;dial.set(PhoneLogic.dialable(args==null?"":args.getString("number","")));}

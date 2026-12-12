@@ -15,7 +15,7 @@ public final class SonyShortcutsApp implements SonyApp {
     private static final List<String> DIRECTIONS=Arrays.asList(
             "Navig. key up","Navig. key right","Navig. key down","Navig. key left");
     private static final List<String> MORE=Arrays.asList(
-            "Sony menu","Android application","Android apps list","Launcher options","None","Reset key","Info");
+            "Sony menu","Android application","Android apps list","Launcher options","None","Reset key","Info","Activity menu");
     private enum Page { DIRECTIONS, MENU, MORE, APPS, INFO }
     private final SonyUi ui;
     private final NativeLauncherActivity host;
@@ -53,6 +53,7 @@ public final class SonyShortcutsApp implements SonyApp {
         String key=target(host,index);
         switch(key){
             case "options":return "Launcher options";
+            case "activity":return "Activity menu";
             case "apps":return "Android apps";
             case "contacts":return "Contacts";
             case "inbox":return "Inbox";
@@ -84,6 +85,7 @@ public final class SonyShortcutsApp implements SonyApp {
             case 4:assign("none");break;
             case 5:assign(null);break;
             case 6:page=Page.INFO;break;
+            case 7:assign("activity");break;
         }
     }
     @Override public boolean key(int key,int unicode,int repeat){

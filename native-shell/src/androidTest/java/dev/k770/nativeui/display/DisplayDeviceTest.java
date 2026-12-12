@@ -115,7 +115,7 @@ public final class DisplayDeviceTest extends Instrumentation {
                     &&outgoing.get(0).hasCategory(Intent.CATEGORY_LAUNCHER)
                     &&selected.equals("app:"+outgoing.get(0).getComponent().flattenToString()),"intercepted exact launch");
             open("SetShortcuts_Id","shortcuts");press(KeyEvent.KEYCODE_DPAD_DOWN);stage.right();
-            press(KeyEvent.KEYCODE_DPAD_UP);press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
+            press(KeyEvent.KEYCODE_DPAD_UP);press(KeyEvent.KEYCODE_DPAD_UP);press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
             check(!keys.contains("key1"),"reset to default");
             stage.home();press(KeyEvent.KEYCODE_DPAD_RIGHT);
             check(stage.navigation().screen()==NativeNavigation.Screen.APPS,"right opens Android apps again");
@@ -142,6 +142,23 @@ public final class DisplayDeviceTest extends Instrumentation {
             if(hadGrid)launcher.edit().putBoolean("apps-grid",grid).commit();else launcher.edit().remove("apps-grid").commit();
             stage.home();
         }
+    }
+    private static byte[] colorArchive()throws Exception{
+        String xml="<Sony_Ericsson_theme version='4.5'>"
+                +"<Background Color='0x102030'/><Desktop Color='0x123456'/>"
+                +"<Home_screen Color='0x304050'/><Home_screen_tab Color='0x283848'/>"
+                +"<Home_screen_tab_selected Color='0x244468'/><Home_screen_tab_unselected Color='0x163252'/>"
+                +"<Home_screen_highlight Color='0x317240'/><Home_screen_text Color='0xffffff'/>"
+                +"<Home_screen_tab_text Color='0xffffff'/></Sony_Ericsson_theme>";
+        byte[] tar=new byte[2048];
+        System.arraycopy("Theme.xml".getBytes("US-ASCII"),0,tar,0,9);
+        System.arraycopy(String.format(Locale.ROOT,"%011o",xml.length()).getBytes("US-ASCII"),0,tar,124,11);
+        Arrays.fill(tar,148,156,(byte)32);tar[156]='0';
+        int sum=0;for(int i=0;i<512;i++)sum+=tar[i]&255;
+        System.arraycopy(String.format(Locale.ROOT,"%06o",sum).getBytes("US-ASCII"),0,tar,148,6);
+        tar[154]=0;
+        System.arraycopy(xml.getBytes("US-ASCII"),0,tar,512,xml.length());
+        return tar;
     }
     private void run()throws Exception{
         Context base=getTargetContext();
@@ -198,6 +215,12 @@ public final class DisplayDeviceTest extends Instrumentation {
             SystemClock.sleep(1000);
             ui(()->{
                 frame("files-locations");
+                press(KeyEvent.KEYCODE_DPAD_RIGHT);frame("files-card");
+                check(stage.activeApp().save().getInt("storageTab")==1,"card");
+                press(KeyEvent.KEYCODE_DPAD_RIGHT);frame("files-phone");
+                check(stage.activeApp().save().getInt("storageTab")==2,"phone");
+                press(KeyEvent.KEYCODE_DPAD_RIGHT);
+                check(stage.activeApp().save().getInt("storageTab")==0,"all");
                 if(!Environment.isExternalStorageManager()){
                     stage.activate();
                     check("access".equals(stage.activeApp().save().getString("mode")),"all files explanation");
@@ -217,6 +240,7 @@ public final class DisplayDeviceTest extends Instrumentation {
                     stage.home();NativeLauncherView view=stage.originalView;view.artwork.install(choice.skin);
                     view.freezeComparison(1700000000000L,0);
                     Bitmap first=frame(key+"-home");
+                    stage.activityMenu().show();frame(key+"-activity");stage.activityMenu().hide();
                     view.freezeComparison(1700000000000L,1300);
                     Bitmap second=frame(key+"-next");
                     if(choice.skin.wallpaper.animated())check(!first.sameAs(second),key+" animation advanced");
@@ -245,6 +269,20 @@ public final class DisplayDeviceTest extends Instrumentation {
             ThemeStore reopened=new ThemeStore(fixture);
             check(moved.sameAs(reopened.restore().wallpaper.systemFrame()),"framing survives launcher restart");
             check(moved.sameAs(reopened.currentWallpaper().systemFrame()),"live wallpaper uses same framing");
+            ThemeStore.Choice plain=store.prepare(null,true,colorArchive(),"Colors.thm");
+            check(!plain.sync,"no wallpaper change declared");
+            store.apply(plain,art->{throw new AssertionError("unexpected wallpaper write");});
+            ThemeSkin plainReload=new ThemeStore(fixture).restore();
+            check(plainReload.wallpaper.systemFrame().sameAs(moved),"color theme retained framed picture");
+            check(plainReload.image("Desktop_image").getPixel(0,0)==0xff123456,"desktop color");
+            check(plainReload.image("Background_image").getPixel(0,0)==0xff102030,"background color");
+            check(plainReload.image("Home_screen_tab_selected_image").getPixel(0,0)==0xff244468,"active tab");
+            ui(()->{
+                stage.home();stage.originalView.artwork.install(plainReload);stage.activityMenu().show();
+                Bitmap panel=frame("activity-colors");
+                check(panel.getPixel(15,130)==0xff314052,"activity body "+Integer.toHexString(panel.getPixel(15,130)));
+                stage.activityMenu().hide();
+            });
             picture.adjust(0,0,-9);
             check(picture.systemFrame().getPixel(0,0)==Color.BLACK,"Fit letterbox");
             picture.framing(11010);check(normal.sameAs(picture.systemFrame()),"Reset framing");

@@ -18,6 +18,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
     private final SonyEditor address=new SonyEditor();
     private final ArrayList<String> bookmarks=new ArrayList<>(),history=new ArrayList<>();
     private int selected,scroll;
+    private boolean search;
     private String entry="InternetServices",status="",current="";
     private static final String[] OPTIONS={"Enter address","Back","Forward","Stop","Reload","Add bookmark","Bookmarks","History","JavaScript: off","Home"};
     @Override public void onCreate(Bundle state){
@@ -51,7 +52,25 @@ public final class NativeBrowserActivity extends ImagingActivity {
         web.setDownloadListener((url,userAgent,disposition,mime,length)->{status="Download unavailable";refresh();});
         setEngine(web);
         page=("PlayNow".equals(entry)||"TrackID".equals(entry)||"MusicRecognition".equals(entry))?Page.SERVICE:Page.HOME;
-        if(state!=null){String url=state.getString("url");if(url!=null&&ImagingAlgorithms.webUrl(url)!=null)navigate(url);address.restore(state.getBundle("editor"));}
+        if(state==null&&"InternetServices".equals(entry)){
+            String section=getIntent().getStringExtra("section");
+            if("address".equals(section)||"search".equals(section)){
+                search="search".equals(section);page=Page.ADDRESS;
+            }
+            if("bookmarks".equals(section))page=Page.BOOKMARKS;
+            if("history".equals(section))page=Page.HISTORY;
+        }
+        if(state!=null){
+            address.restore(state.getBundle("editor"));
+            String saved=state.getString("page","");
+            if("ADDRESS".equals(saved)){page=Page.ADDRESS;search=state.getBoolean("search");}
+            else if("BOOKMARKS".equals(saved))page=Page.BOOKMARKS;
+            else if("HISTORY".equals(saved))page=Page.HISTORY;
+            else if("WEB".equals(saved)||"MENU".equals(saved)){
+                String url=state.getString("url");
+                if(url!=null&&ImagingAlgorithms.webUrl(url)!=null){address.set(url);page=Page.ADDRESS;}
+            }
+        }
         else {String url=getIntent().getStringExtra("url");if(url!=null&&ImagingAlgorithms.webUrl(url)!=null)navigate(url);}
         refresh();
     }
@@ -62,7 +81,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
             case UNAVAILABLE:ui.message(c,title(),"Android WebView is unavailable on this device. Enable or install a compatible WebView provider to browse. Cached RSS articles remain available in RSS reader.",scroll,"",label("Back"));break;
             case WEB:ui.title(c,title());ui.softkeys(c,label("More"),label("Back"));if(!status.isEmpty())ui.text(c,status,4,58,14,ui.artwork.color("Text"));break;
             case MENU:ArrayList<String> options=new ArrayList<>();for(String value:OPTIONS)options.add(label(value));options.set(8,"JavaScript: "+(web.getSettings().getJavaScriptEnabled()?"on":"off"));ui.list(c,title(),options,selected,label("Select"),label("Back"));break;
-            case ADDRESS:ui.editor(c,label("Enter address"),address,label("Go to"),label("Back"));break;
+            case ADDRESS:ui.editor(c,label(search?"Search Internet":"Enter address"),address,label(search?"Search":"Go to"),label("Back"));break;
             case BOOKMARKS:case HISTORY:
                 List<String> rows=page==Page.BOOKMARKS?bookmarks:history;
                 if(rows.isEmpty())ui.message(c,label(page==Page.BOOKMARKS?"Bookmarks":"History"),label("Empty"),0,"",label("Back"));
@@ -85,7 +104,11 @@ public final class NativeBrowserActivity extends ImagingActivity {
             if(page==Page.WEB){if(key==SonyApp.RSK&&web.canGoBack())web.goBack();else{web.stopLoading();page=Page.HOME;selected=0;}}
             else if(page==Page.HOME||page==Page.SERVICE)finish();else{page=current.isEmpty()?Page.HOME:Page.WEB;selected=0;}update();return true;
         }
-        if(page==Page.ADDRESS){if(key==SonyApp.SELECT||key==SonyApp.LSK){navigate(address.text);}else address.key(key,unicode,repeat);update();return true;}
+        if(page==Page.ADDRESS){if(key==SonyApp.SELECT||key==SonyApp.LSK){
+            if(repeat!=0)return true;
+            if(search&&!address.text.trim().isEmpty())navigate("https://www.google.com/search?q="+Uri.encode(address.text.trim()));
+            else if(!search)navigate(address.text);
+        }else address.key(key,unicode,repeat);update();return true;}
         if(page==Page.WEB){
             if(key==SonyApp.LSK){page=Page.MENU;selected=0;}
             else if(key==SonyApp.UP)web.scrollBy(0,-100);else if(key==SonyApp.DOWN)web.scrollBy(0,100);
@@ -98,7 +121,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
         else if(key==SonyApp.DOWN){if(page==Page.SERVICE)scroll++;else if(count>0)selected=(selected+1)%count;}
         else if(key==SonyApp.SELECT||key==SonyApp.LSK){
             if(page==Page.SERVICE){address.set("");page=Page.ADDRESS;}
-            else if(page==Page.HOME){page=selected==0?Page.ADDRESS:selected==1?Page.BOOKMARKS:Page.HISTORY;selected=0;}
+            else if(page==Page.HOME){search=false;page=selected==0?Page.ADDRESS:selected==1?Page.BOOKMARKS:Page.HISTORY;selected=0;}
             else if(page==Page.BOOKMARKS||page==Page.HISTORY){List<String> rows=page==Page.BOOKMARKS?bookmarks:history;if(!rows.isEmpty())navigate(rows.get(selected));}
             else if(page==Page.MENU)option(selected);
         }else if(key==SonyApp.CLEAR&&(page==Page.BOOKMARKS||page==Page.HISTORY)){
@@ -108,7 +131,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
     }
     private void option(int option){
         page=Page.WEB;switch(option){
-            case 0:address.set(current);page=Page.ADDRESS;break;
+            case 0:search=false;address.set(current);page=Page.ADDRESS;break;
             case 1:if(web.canGoBack())web.goBack();break;case 2:if(web.canGoForward())web.goForward();break;
             case 3:web.stopLoading();status=label("Stopped");break;case 4:if(!current.isEmpty())web.reload();break;
             case 5:if(ImagingAlgorithms.webUrl(current)!=null){bookmarks.remove(current);bookmarks.add(0,current);trim(bookmarks,100);writeList("bookmarks",bookmarks);status=label("Saved");}break;
@@ -120,7 +143,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
     private static void trim(List<String> rows,int maximum){while(rows.size()>maximum)rows.remove(rows.size()-1);}
     private void readList(String name,List<String> rows){try{JSONArray values=new JSONArray(getSharedPreferences("sony-browser",0).getString(name,"[]"));for(int i=0;i<Math.min(100,values.length());i++){String value=ImagingAlgorithms.webUrl(values.optString(i));if(value!=null)rows.add(value);}}catch(JSONException bad){rows.clear();}}
     private void writeList(String name,List<String> rows){getSharedPreferences("sony-browser",0).edit().putString(name,new JSONArray(rows).toString()).apply();}
-    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("url",current);state.putBundle("editor",address.save());}
+    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString("page",page.name());state.putBoolean("search",search);state.putString("url",current);state.putBundle("editor",address.save());}
     @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
     @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
     @Override protected void onDestroy(){if(web!=null){web.stopLoading();stage.removeView(web);web.destroy();}super.onDestroy();}

@@ -15,8 +15,12 @@ final class LocalFiles implements FilesTransfer.Store, Closeable {
     static final class Root {
         final Path path;
         final String label;
-        final boolean writable;
+        final boolean writable,primary;
         Root(File directory,String label,boolean writable) throws IOException {
+            this(directory,label,writable,true);
+        }
+        Root(File directory,String label,boolean writable,boolean primary) throws IOException {
+            this.primary=primary;
             path=directory.toPath().toRealPath();
             if(path.getParent()==null||!Files.isDirectory(path))throw new IOException("Storage unavailable.");
             this.label=label;this.writable=writable;

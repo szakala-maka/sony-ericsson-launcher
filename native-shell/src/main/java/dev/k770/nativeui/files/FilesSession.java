@@ -37,7 +37,7 @@ final class FilesSession {
     int imageWidth,imageHeight;
     final List<String> path=new ArrayList<>();
     final List<FilesTransfer.Info> entries=new ArrayList<>();
-    final List<LocalFiles.Root> roots=new ArrayList<>();
+    final List<StorageLocations.Place> places=new ArrayList<>();
     String savedTree,tree,title="File manager",message="Choose a folder to grant access.",result="";
     String originTree;boolean clipboardCut;
     final List<String> originPath=new ArrayList<>();
@@ -182,7 +182,7 @@ final class FilesSession {
         }catch(RuntimeException invalid){savedTree=null;publish("Choose the folder again.");}
     }
     private void loadLocations(int version){
-        roots.clear();notifyUi();
+        places.clear();notifyUi();
         worker.execute(()->{
             List<LocalFiles.Root> found=new ArrayList<>();
             String error=null;
@@ -193,10 +193,11 @@ final class FilesSession {
                 }
             }
             catch(Exception unavailable){error="Cannot list mounted storage. Choose a folder instead.";}
-            final List<LocalFiles.Root> mounted=found;final String failure=error;
+            final List<StorageLocations.Place> accessible=StorageLocations.scan(found);
+            final String failure=error;
             main.post(()->{
                 if(closed||version!=generation)return;
-                loading=false;roots.clear();roots.addAll(mounted);
+                loading=false;places.addAll(accessible);
                 if(failure!=null)publish(failure);else notifyUi();
             });
         });

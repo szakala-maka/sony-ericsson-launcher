@@ -33,6 +33,29 @@ public final class PictureDeviceChecks {
     }
     private void run()throws Exception{
         session.writable=session.started=session.ready=true;session.title="Pictures";
+        File volume=new File(session.context.getCacheDir(),"testVolume-"+java.util.UUID.randomUUID());
+        String[] folders={"DCIM","Pictures","Music","Games","Movies","Applications"};
+        require(volume.mkdir(),"test volume");
+        try{
+            for(String name:folders)require(new File(volume,name).mkdir(),"fixture folder");
+            LocalFiles.Root phone=new LocalFiles.Root(volume,"Phone memory",true,true);
+            session.places.addAll(StorageLocations.scan(java.util.Collections.singletonList(phone)));
+            require(session.places.size()==7,"six categories and volume");
+            app.restore(session.save());key(SonyApp.DOWN);
+            require(app.save().getInt("selected")==1,"Pictures row");
+            export("files-folders");
+            key(SonyApp.RSK);expect("locations-more");export("files-folder-options");
+            key(SonyApp.SELECT);expect("result");
+            require(app.save().getString("result_body").contains("Pictures"),"folder details");
+            key(SonyApp.BACK);expect("browse");
+            key(SonyApp.RIGHT);key(SonyApp.RIGHT);
+            require(app.save().getInt("storageTab")==2,"phone tab");
+            key(SonyApp.RIGHT);require(app.save().getInt("selected")==1,"tab selection restored");
+        }finally{
+            session.places.clear();
+            for(String name:folders)new File(volume,name).delete();
+            volume.delete();
+        }
         session.tree="content://fixture/tree/images";session.path.add(session.tree);
         session.folder=new FilesTransfer.Info(session.tree,"images","Pictures","inode/directory",0,0,true,false,false,false,false);
         for(String name:new String[]{"Call.jpg","Contour.jpg","Sony Ericsson.gif","Picture_Sony Ericsson_6023.1.png"})

@@ -9,8 +9,10 @@ $sources = Join-Path $projectRoot 'android-launcher\native-shell\src\main\java'
 $files = Join-Path $sources 'dev\k770\nativeui\files'
 & $javac -encoding UTF-8 --release 8 -Xlint:all -d $testBuild (Join-Path $files 'FilesTransfer.java') (Join-Path $files 'LocalFiles.java') (Join-Path $PSScriptRoot 'LocalFilesTest.java') (Join-Path $PSScriptRoot 'FilesTransferTest.java') (Join-Path $sources 'dev\k770\nativeui\OriginalLanguage.java') (Join-Path $PSScriptRoot 'FilesLabelsTest.java')
 if ($LASTEXITCODE -ne 0) { throw 'Java 8 file helper compilation failed' }
-& $javac -encoding UTF-8 --release 8 -Xlint:all -cp $testBuild -d $testBuild (Join-Path $files 'PictureBrowser.java') (Join-Path $PSScriptRoot 'PictureBrowserTest.java')
+& $javac -encoding UTF-8 --release 8 -Xlint:all -cp $testBuild -d $testBuild (Join-Path $files 'PictureBrowser.java') (Join-Path $files 'StorageLocations.java') (Join-Path $PSScriptRoot 'StorageLocationsTest.java') (Join-Path $PSScriptRoot 'PictureBrowserTest.java')
 if ($LASTEXITCODE -ne 0) { throw 'Picture browser compilation failed' }
+& $java -cp $testBuild dev.k770.nativeui.files.StorageLocationsTest
+if ($LASTEXITCODE -ne 0) { throw 'Storage location checks failed' }
 & $java -cp $testBuild dev.k770.nativeui.files.PictureBrowserTest
 if ($LASTEXITCODE -ne 0) { throw 'Picture browser checks failed' }
 & $java -cp $testBuild dev.k770.nativeui.files.FilesTransferTest

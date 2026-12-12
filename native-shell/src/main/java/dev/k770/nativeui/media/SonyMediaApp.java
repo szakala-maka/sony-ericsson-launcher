@@ -64,7 +64,7 @@ public final class SonyMediaApp implements SonyApp {
     private void loadSavedMusic(){io.execute(()->{PlaylistModel model=MediaPersistence.playlists(ui.activity);PlaybackSnapshot queue=MediaPersistence.queue(ui.activity);main.post(()->{if(destroyed)return;playlists=model;lastSavedPlaylists=model.encode();savedQueue=queue;playlistId=model.selected();stateLoaded=true;if(model.malformed||queue.malformed)status="Saved music data unavailable";else if("Loading playlists…".equals(status))status="";ui.invalidate();});});}
     @Override public boolean open(String originalEntryId,Bundle arguments){
         switch(originalEntryId){
-            case "MediaPlayer":page=Page.MUSIC;break;
+            case "MediaPlayer":page=arguments!=null&&arguments.getBoolean("nowPlaying")&&SonyPlaybackService.running()?Page.NOW:Page.MUSIC;break;
             case "MediaPlayer_Video":page=Page.VIDEOS;break;
             case "SoundRecorder":page=Page.RECORDER;break;
             case "FMRadio":page=Page.RADIO;break;

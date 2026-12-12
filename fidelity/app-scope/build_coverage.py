@@ -91,7 +91,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -128,6 +128,8 @@ def build(a):
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
         "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java"]),
+        "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
+        "demo": ("demo/SonyDemoApp.java", ["demo/DemoActivity.java","demo/DemoSession.java"]),
         "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java"]),
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
@@ -239,6 +241,8 @@ def build(a):
 
     rule("Settings_Status_Id Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
          "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
+    rule("Settings_RightNow_Id", NATIVE, "activity", "Persistent Activity menu or Pop-up choice for newly observed SMS and missed calls on standby.", "Read-only provider counts with existing access. No background monitor or carrier enrollment.")
+    rule("DemoMode_Id", NATIVE, "demo", "Original bundled K770 Demo tour MP4 with explicit playback.", "Android codec and physical audio behavior require device checks.")
     rule("SetShortcuts_Id", NATIVE, "shortcuts", "Four standby directions, original menu tree and Android launcher component selection.", "Android defaults and More options are adaptations. Physical Qin dispatch remains unverified.")
     rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
     rule("Settings_Greeting_Id Settings_ScreenSaver_Id Settings_ClockSize_Id Display_SetLineTags_Id", NATIVE, "idle", "Startup and idle artwork, text, clock sizes and local line labels.", "Foreground launcher only. Does not change Android boot, lock or SIM identity.")
@@ -463,7 +467,7 @@ def build(a):
          "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception."),
         ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; finish standby notes, copy/reminders/call tasks/calendar fields, alarms, wallpaper/theme/shortcut behavior.",
          "Preserve exact observed option identities; source-backed functional tests for each effect and original layout comparisons remain required."),
-        ("P3", "conditional-services-hooks", "SimApplicationToolkit MenuItem_Bt_HID Settings_Synchronisation Settings_DeviceManagement OperatorWebPage InfoBrowserDemo DemoMode_Id", "Separate missing native local pages/store from SIM/accessory/service/platform execution limits; recover dynamic hook registration only as source evidence permits.",
+        ("P3", "conditional-services-hooks", "SimApplicationToolkit MenuItem_Bt_HID Settings_Synchronisation Settings_DeviceManagement OperatorWebPage InfoBrowserDemo", "Separate missing native local pages/store from SIM/accessory/service/platform execution limits; recover dynamic hook registration only as source evidence permits.",
          "No invented labels for unnamed hooks; read-only evidence does not authorize hardware/firmware-goal revival or protected reset/security changes."),
     ]
     queue = []

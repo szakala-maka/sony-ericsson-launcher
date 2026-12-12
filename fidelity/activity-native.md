@@ -1,0 +1,17 @@
+# Activity menu
+
+Use F3, or hold Menu for at least 650 ms and choose Activity menu. If F3 is already assigned as a softkey it keeps that mapping. A standby direction can also be assigned in Settings > General > Shortcuts > More. A single Back closes one level. The right softkey remains separate.
+
+Left and Right cycle New events, Running apps, My shortcuts and Internet. The panel opens on My shortcuts. Go Up from Bluetooth for New shortcut. Select opens the Sony picker, where the right softkey assigns the highlighted target. The right softkey on New shortcut opens the installed Android app picker. More on an existing row offers Delete and Move. Deletion affects only that shortcut. If Main menu has been removed, Clear in the Sony desktop picker adds it back. The local list holds up to 32 targets. A missing app or unfinished Sony feature can still be removed.
+
+Running apps returns to the current Sony module or music playback. It does not enumerate other Android tasks. Internet offers Enter address, Search Internet and Bookmarks. Search submits to Google over HTTPS only after explicit confirmation. Restoring a page presents its address for confirmation. Service availability and the original TrackID service are outside these tests.
+
+Settings > General > New events saves Activity menu or Pop-up. While the launcher is resumed, it reads unread SMS and new missed call totals only where access already exists. The first successful sample is a baseline. Arrival detection compares the newest provider row IDs, so ID reuse and provider delays can affect results. A foreground standby alert requires window focus. The observer never marks anything read, requests permissions or persists message text. No Android notification listener is used.
+
+## Original comparison
+
+The original settings-final-01 steps 042 through 050 show the four tabs, More and Move. The activity-shortcut-01 sequence shows the lower rows, Alarms insertion and removal. The settings/third frames 043 through 045 show the New events selector. The Activity panel uses Home_screen artwork at (13,40). Selected tab records 61049, 61061, 61054 and 61044 begin at x14, 52, 100 and 138, y46. Unselected records 61046, 61058, 61051 and 61041 begin at x15 + 48 per tab. Selection is drawn last. Shortcut icons begin at (18,122) and advance 31 pixels per row.
+
+The API 36 comparison uses the opaque source mask for each original icon and compares the composed LCD with its retained firmware frame. The first five My shortcuts icons matched all 1,351 opaque pixels. The eight tab masks matched all 1,395 opaque pixels. The three Internet icons matched 297 of 1,247 pixels exactly with maximum channel difference 12. Fonts, transitions, scrollbar bevels and full-screen equality remain unqualified.
+
+Run dev.k770.nativeui.activity.ActivityDeviceTest on a disposable Android emulator. It temporarily replaces the two Activity preferences and restores them on exit. Browser starts are intercepted. The test injects event counts and focus state. It exercises no real messages, calls, online searches or video playback. The Display test also checks the panel with each bundled theme.

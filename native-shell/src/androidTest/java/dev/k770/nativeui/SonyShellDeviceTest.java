@@ -37,8 +37,8 @@ public final class SonyShellDeviceTest extends Instrumentation {
     private static final String[] MAIN_IDS = {"PlayNow", "InternetServices", "Entertainment",
             "Camera", "Messaging", "MediaPlayer", "FileManager", "Phonebook",
             "MenuItem_SetTemporaryAlarm", "Calls", "Organizer", "Settings"};
-    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "push", "signature", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "display", "idle", "sounds", "shortcuts", "settings"};
-    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "settings.SonySettingsApp"};
+    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "push", "signature", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "display", "idle", "sounds", "shortcuts", "events", "demo", "settings"};
+    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "settings.SonySettingsApp"};
     private static final String[] DENIED = {Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
             Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.RECORD_AUDIO,
@@ -321,7 +321,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
             {"Settings_Greeting_Id", "idle"}, {"Settings_ScreenSaver_Id", "idle"},
             {"Settings_ClockSize_Id", "idle"}, {"Display_SetLineTags_Id", "idle"},
             {"Settings_KeySound_Id", "sounds"}, {"Settings_Sounds_SetRingSignal_Id", "sounds"}, {"Settings_Sounds_SetMessageAlert_Id", "sounds"},
-            {"SetShortcuts_Id", "shortcuts"}, {"FlightMode_Id", "settings"}, {"MenuItem_Bt_Activation", "settings"}, {"InternetAccount", "settings"}
+            {"Settings_RightNow_Id", "events"}, {"DemoMode_Id", "demo"}, {"SetShortcuts_Id", "shortcuts"}, {"FlightMode_Id", "settings"}, {"MenuItem_Bt_Activation", "settings"}, {"InternetAccount", "settings"}
         };
         final Set<String> originalIds = new HashSet<>();
         try (InputStream input = getTargetContext().getAssets().open("sony/fs/tpa/preset/system/menu/menu.ml")) {

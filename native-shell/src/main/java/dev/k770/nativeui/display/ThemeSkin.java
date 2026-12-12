@@ -82,11 +82,23 @@ public final class ThemeSkin {
             skin.images.put(tag,b);
         }
         if(skin.images.isEmpty()&&skin.colors.isEmpty()&&standby.isEmpty())throw new IOException("No display settings in theme");
-        // Themes without a desktop use their own navigation background.
-        if(!skin.images.containsKey("Desktop_image")&&skin.images.containsKey("Background_image"))
-            skin.images.put("Desktop_image",skin.image("Background_image"));
+        // An explicit desktop color takes precedence over a generic background.
         skin.solidFallback("Background_image","Background",240,320);
         skin.solidFallback("Desktop_image","Desktop",240,320);
+        if(!skin.images.containsKey("Desktop_image")&&skin.images.containsKey("Background_image"))
+            skin.images.put("Desktop_image",skin.image("Background_image"));
+        skin.solidFallback("Home_screen_image","Home_screen",213,235);
+        skin.solidFallback("Home_screen_tab_image","Home_screen_tab",203,68);
+        skin.solidFallback("Home_screen_tab_selected_image","Home_screen_tab_selected",68,34);
+        skin.solidFallback("Home_screen_tab_unselected_image","Home_screen_tab_unselected",48,30);
+        skin.solidFallback("Home_screen_highlight_small_image","Home_screen_highlight",176,33);
+        skin.solidFallback("Home_screen_highlight_image","Home_screen_highlight",176,58);
+        skin.solidFallback("Popup_title_image","Popup",195,36);
+        skin.solidFallback("Title_small_image","Title",240,36);
+        skin.solidFallback("Input_image","Input",240,266);
+        skin.solidFallback("Input_small_image","Input",240,226);
+        skin.solidFallback("Softkey_image","Softkey",240,30);
+        skin.solidFallback("Statusbar_image","Statusbar",240,28);
         skin.solidFallback("Highlight_small_image","Highlight",231,33);
         skin.solidFallback("Highlight_image","Highlight",231,58);
         skin.solidFallback("Popup_image","Popup",214,234);

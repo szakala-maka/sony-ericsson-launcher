@@ -97,8 +97,11 @@ public final class NativeLauncherView extends View {
             // at y6, above the status strip used by ordinary Sony applications.
             boolean fullScreenApp=host.activeApp()!=null&&host.activeApp().drawsOverStatus()&&host.options()==null;
             if(!fullScreenApp)chrome.drawStatus(lcd,standby,now);
+            dev.k770.nativeui.activity.ActivityMenu panel=host instanceof NativeLauncherActivity?
+                    ((NativeLauncherActivity)host).activityMenu():null;
+            boolean showing=panel!=null&&panel.visible();
             boolean overlay=host.idle()!=null&&host.idle().drawOverlay(lcd,
-                    standby&&host.helpText().isEmpty()&&running&&frozenTime<0&&hasWindowFocus(),now);
+                    !showing&&standby&&host.helpText().isEmpty()&&running&&frozenTime<0&&hasWindowFocus(),now);
             if(overlay){ /* Idle renderer owns the LCD until the next key. */ }
             else if(host.options()!=null)drawOptions();
             else if(host.activeApp()!=null){
@@ -114,6 +117,7 @@ public final class NativeLauncherView extends View {
                 case LIST:drawOriginalList();break;
                 case APPS:drawApps();break;
             }
+            if(showing)panel.draw(lcd);
             // Same RGB565 integer expansion used by the original LCD reference.
             frame.getPixels(quantized,0,240,0,0,240,320);
             for(int i=0;i<quantized.length;i++){
@@ -301,6 +305,7 @@ public final class NativeLauncherView extends View {
         if(scale<=0)return true;float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
         if(x<0||x>=240||y<0||y>=320)return true;
         if(y>=290){if(x<120)host.left();else host.right();}
+        else if(host instanceof NativeLauncherActivity&&((NativeLauncherActivity)host).activityMenu().visible())host.activate();
         else if(host.activeApp()!=null)host.activate();
         else if(host instanceof NativeLauncherActivity&&host.options()==null&&host.helpText().isEmpty()&&((NativeLauncherActivity)host).tabs.isTabPage(host.navigation())){
             NativeLauncherActivity activity=(NativeLauncherActivity)host;
