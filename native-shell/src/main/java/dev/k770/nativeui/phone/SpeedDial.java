@@ -53,6 +53,9 @@ final class SpeedDial {
         return PhoneLogic.speedDigit(digit)?PhoneLogic.speedValue(preferences(context).getString("number."+digit,"")):"";
     }
     int digit(){return digit;}
+    boolean exitsGrid(int key){
+        return page==Page.GRID&&(key==BACK||key==RSK&&number(ui.activity,digit).isEmpty());
+    }
     void open(int slot){
         digit=PhoneLogic.speedDigit(slot)?slot:1;
         page=Page.GRID;pause();selected=scroll=0;

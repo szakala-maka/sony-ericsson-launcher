@@ -418,14 +418,24 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
             SonyApp previous=stage.activeApp();
             Field active=NativeLauncherActivity.class.getDeclaredField("activeApp");active.setAccessible(true);
             try{
-                // No open, resume, observer or provider query. Construct private, in-memory rows.
+                // Open without resume, observer or provider query. Supply in-memory rows.
                 Class<?> row=Class.forName("dev.k770.nativeui.phone.PhoneData$Contact");
                 Class<?> number=Class.forName("dev.k770.nativeui.phone.PhoneData$Number");
                 Object entry=construct(row,new Class<?>[]{long.class,String.class,String.class},91L,"Eva","fixture");
                 List<Object> numbers=(List<Object>)field(entry,"numbers");
                 for(int i=0;i<2;i++)numbers.add(construct(number,new Class<?>[]{long.class,long.class,String.class,int.class},
                         100L+i,101L,"555010"+i,i==0?2:1));
-                ((List<Object>)field(app,"contacts")).add(entry);
+                Object amy=construct(row,new Class<?>[]{long.class,String.class,String.class},90L,"Amy","fixture");
+                storage.syntheticContacts=true;
+                Bundle jump=new Bundle();jump.putInt("initialDigit",3);
+                app.open("Phonebook",jump);
+                java.lang.reflect.Method accept=SonyPhoneApp.class.getDeclaredMethod("acceptContactRows",List.class);
+                accept.setAccessible(true);
+                accept.invoke(app,java.util.Arrays.asList(amy,entry));
+                check((Integer)field(app,"contactSelected")==2&&"E".equals(field(app,"searchInitial")),"deferred standby search");
+                type(app,"2");check((Integer)field(app,"contactSelected")==1,"jump to Amy");
+                app.key(KeyEvent.KEYCODE_3,'3',1);
+                check((Integer)field(app,"contactSelected")==1,"held key repeat ignored");
                 Field page=SonyPhoneApp.class.getDeclaredField("page");page.setAccessible(true);page.setInt(app,1);
                 active.set(stage,app);storage.syntheticContacts=true;
                 type(app,"3");check("E".equals(field(app,"searchInitial")),"phonebook jump to E");

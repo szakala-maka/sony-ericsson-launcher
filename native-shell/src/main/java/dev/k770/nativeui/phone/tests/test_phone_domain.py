@@ -15,7 +15,42 @@ public final class PhoneDomainTest {
         checks++;if(!expected.equals(actual))throw new AssertionError("Expected "+expected+", got "+actual);
     }
     public static void main(String[] args){
+        String[] groups={"ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ"};
+        for(int digit:new int[]{-1,0,1,10,'2','9'})eq(0,PhoneLogic.standbyKey(digit));
+        for(int digit=2;digit<=9;digit++){
+            int key=PhoneLogic.standbyKey(digit);
+            String group=groups[digit-2];
+            eq((int)('0'+digit),key);
+            for(char letter:group.toCharArray()){
+                String match=PhoneLogic.initial(String.valueOf(letter),key);
+                eq(String.valueOf(letter),match);
+                eq(group.substring(0,1),PhoneLogic.searchTitle(key,match));
+            }
+        }
+        eq("",PhoneLogic.searchTitle('9',""));
+        eq("E",PhoneLogic.searchTitle('e',"E"));
+        eq("3",PhoneLogic.searchTitle('3',"3"));
+        PhoneLogic.ContactSearch pending=new PhoneLogic.ContactSearch();
+        pending.defer(PhoneLogic.standbyKey(3));
+        PhoneLogic.ContactSearch restored=new PhoneLogic.ContactSearch();
+        restored.defer(pending.pending());
+        eq((int)'3',restored.take());
+        eq(0,restored.take());
+        pending.defer('2');
+        eq((int)'2',pending.take());
+        pending.defer('9');pending.cancel();eq(0,pending.take());
+        pending.defer(-1);eq(0,pending.take());
+        long[] rows={71,83,91};
+        eq(3,PhoneLogic.contactRow(91,3,i->rows[i]));
+        eq(1,PhoneLogic.contactRow(91,3,i->rows[2-i]));
+        eq(0,PhoneLogic.contactRow(91,2,i->rows[i]));
+        eq(0,PhoneLogic.contactRow(-1,3,i->rows[i]));
+        eq(0,PhoneLogic.contactRow(91,0,i->rows[i]));
         String[] names={"A","E"};
+        pending.defer(PhoneLogic.standbyKey(3));
+        int key=pending.take(),row=PhoneLogic.jump(0,2,key,i->names[i]);
+        eq(2,row);
+        eq("D",PhoneLogic.searchTitle(key,PhoneLogic.initial(names[row-1],key)));
         eq(2,PhoneLogic.jump(1,2,'3',i->names[i]));
         eq(1,PhoneLogic.jump(2,2,'2',i->names[i]));
         eq(1,PhoneLogic.jump(0,2,'2',i->names[i]));
@@ -42,6 +77,10 @@ public final class PhoneDomainTest {
         eq(154,PhoneLogic.contactTop(2,1));
         eq(224,PhoneLogic.contactTop(10,10));
         eq(64,PhoneLogic.contactTop(5,10));
+        eq(126,122+PhoneLogic.dividerOffset(47));
+        eq(128,122+PhoneLogic.dividerOffset(63));
+        eq(139,122+PhoneLogic.dividerOffset(172));
+        eq(139,122+PhoneLogic.dividerOffset(5000));
         eq(false,PhoneLogic.speedDigit(0));
         eq(false,PhoneLogic.speedDigit(10));
         for(int slot=1;slot<=9;slot++){

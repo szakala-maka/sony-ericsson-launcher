@@ -48,7 +48,7 @@ public final class SonyUi {
     }
     public void text(Canvas c,String text,float x,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.LEFT);c.drawText(text==null?"":text,x,baseline,font);}
     public void centered(Canvas c,String text,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.CENTER);c.drawText(text==null?"":text,120,baseline,font);}
-    private MenuMotion.Rows highlight(Canvas c,String title,int selected,int first,int count)throws IOException{
+    private MenuMotion.Rows highlight(Canvas c,String title,int selected,int first,int count,int inset)throws IOException{
         if(selected<first||selected>=count)return null;
         int y=64+31*(selected-first);
         MenuMotion.Rows fx=motion!=null&&motion.enabled()?motion.list:null;
@@ -58,7 +58,8 @@ public final class SonyUi {
         }
         Bitmap bar=artwork.themeImage("Highlight_small_image");
         pixels.setAlpha(fx==null?255:fx.alpha(selected-first));
-        c.drawBitmap(bar,null,new Rect(0,y,231,y+32),pixels);
+        if(inset==0)c.drawBitmap(bar,null,new Rect(0,y,231,y+32),pixels);
+        else c.drawBitmap(firmwareSized("Highlight_small_image",200,33),inset,y,pixels);
         pixels.setAlpha(255);
         return fx;
     }
@@ -76,7 +77,7 @@ public final class SonyUi {
     }
     public void list(Canvas c,String title,List<String> rows,int selected,String left,String right)throws IOException{
         title(c,title);int first=Math.max(0,selected-6),saved=c.save();c.clipRect(0,62,240,290);
-        MenuMotion.Rows fx=highlight(c,title,selected,first,rows.size());
+        MenuMotion.Rows fx=highlight(c,title,selected,first,rows.size(),0);
         for(int row=0;row<7&&row+first<rows.size();row++){
             int index=first+row,y=64+row*31;
             int clip=beginRow(c,fx,row,y);c.clipRect(3,y,231,y+32);text(c,rows.get(index),3,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
@@ -184,7 +185,7 @@ public final class SonyUi {
     public void choiceRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
                            String left,String right,String footer)throws IOException{
         title(c,heading);
-        MenuMotion.Rows fx=highlight(c,heading,selected,0,labels.length);
+        MenuMotion.Rows fx=highlight(c,heading,selected,0,labels.length,0);
         for(int i=0;i<labels.length;i++){
             int y=64+i*31,layer=beginRow(c,fx,i,y);
             if(icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
@@ -195,6 +196,27 @@ public final class SonyUi {
         int end=80+labels.length*31;
         if(end<268){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
         if(!footer.isEmpty())centered(c,footer,285,15,artwork.color("Text"));
+        softkeys(c,left,right);
+    }
+    /** Security menus, radio rows and certificates use the narrower 200px selection. */
+    public void securityRows(Canvas c,String title,String[] labels,int[] icons,int selected,String left,String right)throws IOException{
+        title(c,title);
+        int first=Math.max(0,selected-6);
+        MenuMotion.Rows fx=highlight(c,title,selected,first,labels.length,15);
+        for(int i=first;i<labels.length&&i<first+7;i++){
+            int y=64+31*(i-first),save=beginRow(c,fx,i-first,y);
+            if(icons!=null)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
+            c.clipRect(3,y,231,y+32);
+            text(c,labels[i],icons==null?4:31,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
+            c.restoreToCount(save);
+        }
+        int end=80+labels.length*31;
+        if(end<290){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
+        if(labels.length>7){
+            int h=224*7/labels.length,y=65+first*(224-h)/(labels.length-7);
+            pixels.setColor(artwork.color("Scrollbar_background"));c.drawRect(231,64,240,290,pixels);
+            pixels.setColor(artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,pixels);
+        }
         softkeys(c,left,right);
     }
     public void areaMore(Canvas c,int selected)throws IOException{

@@ -32,7 +32,8 @@ Run `python android-launcher/fidelity/settings-native-tests/verify_settings.py` 
 | `Settings_KeySound_Id` | Android `sound_effects_enabled`, read after write; Android UI effects policy does not install firmware keypad audio. |
 | `Settings_Brightness_Id` | Native controls for brightness 1..255 and auto-brightness, with related screen timeout and global rotation options. Automatic/OEM brightness can override the stored level. |
 | `Settings_ScreenSaver_Id` | The idle module owns the screen saver. Its Screen timeout option opens Android sleep duration controls from 15 seconds to 30 minutes. |
-| `Settings_AutoKeylock_Id`, `UIPhonelock_Id` | Real Keyguard configured/locked state and secure lock delay 0..30 minutes after screen off. Shizuku is required for the secure setting. Does not remove, configure or bypass credentials, and device policy may override the delay. |
+| `Settings_AutoKeylock_Id` | The separate [standby keypad guard](keypad-native.md) handles On and Off. This only blocks accidental launcher keypad actions. |
+| `UIPhonelock_Id` | Real Keyguard configured/locked state and secure lock delay 0..30 minutes after screen off. Shizuku is required for the secure setting. Does not remove, configure or bypass credentials, and device policy may override the delay. |
 | `MenuItem_Clock_SetTime` | Field editor with a separate format picker. Explicit confirmation and Shizuku are required to change Android time. Automatic time must be off. |
 | `MenuItem_Clock_SetDate` | Field editor in the selected order. A confirmed change preserves local time and validates calendar dates, DST transitions and the 2000 to 2099 backend range. |
 | `MenuItem_Clock_SetTimeZone` | Select a current GMT offset and then a region. The confirmation shows the region ID and proposed local time. Shizuku verifies the change with persist.sys.timezone. |

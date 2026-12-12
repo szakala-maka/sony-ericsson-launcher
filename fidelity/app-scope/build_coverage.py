@@ -82,7 +82,7 @@ def build(a):
     host = a.read(JAVA + "NativeLauncherActivity.java")
     registration = r"sonyApps\.add\(new dev\.k770\.nativeui\.(\w+\.Sony\w+App)\(sonyUi\)\);"
     direct = host.replace("\r\n", "\n")
-    for field,impl in (("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp")):
+    for field,impl in (("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp"),("keypad","keypad.SonyKeypadApp")):
         direct=direct.replace(f"{field}=new dev.k770.nativeui.{impl}(sonyUi);\n            sonyApps.add({field});",
                               f"sonyApps.add(new dev.k770.nativeui.{impl}(sonyUi));")
     order = re.findall(registration, direct)
@@ -91,7 +91,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -129,6 +129,9 @@ def build(a):
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
         "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/FolderView.java"]),
         "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
+        "keypad": ("keypad/SonyKeypadApp.java", ["keypad/KeyGuard.java","StandbyDial.java"]),
+        "security": ("security/SonyCertificatesApp.java", []),
+        "tips": ("tips/SonyTipsApp.java", ["tips/TipsBook.java"]),
         "demo": ("demo/SonyDemoApp.java", ["demo/DemoActivity.java","demo/DemoSession.java"]),
         "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java","MenuMotion.java","NativeTabs.java"]),
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
@@ -257,7 +260,14 @@ def build(a):
     rule("MenuItem_Clock_SetTime MenuItem_Clock_SetDate MenuItem_Clock_SetTimeZone MenuItem_Clock_Nitz FlightMode_Id MenuItem_Bt_Activation MenuItem_Bt_PhoneName UINW_PS_PREF_SERVICE", NATIVE, "settings",
          "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
          "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
-    rule("Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
+    rule("UISecurity_Certificates_Id", NATIVE, "security", "Read-only details of 8 original trusted and 4 Java factory certificate entries.",
+         "Historical metadata only. Client certificates offer explicit Android security settings. No change to device trust.")
+    rules["UISecurity_Certificates_Id"]["evidence"].append(E(BASE + "assets/sony/factory-ca.json"))
+    rule("Settings_AutoKeylock_Id", NATIVE, "keypad", "Automatic standby keypad guard, manual lock and two-key unlock.",
+         "Foreground launcher only. Does not replace Android Keyguard. Timeout estimated.")
+    rule("TipsTricks_Id", NATIVE, "tips", "Nine native firmware tips with progress strips and scrolling.",
+         "Historical instructions describe Sony controls. Some Android actions and continued text differ.")
+    rule("UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
          "Real alternative Android controls: secure lock delay, or API33+ per-app locale.",
          "These do not reproduce Sony keypad/credential protection, or change bundled original language text. Alternate backend writes exist, but the named original function remains unfinished.", "not_implemented")
     rule("MenuItem_Clock_SetDST Settings_InputLanguage_Id Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
@@ -317,7 +327,7 @@ def build(a):
                         original_function_parity="not_implemented", gap_kind="unfinished_native_port", evidence=[FALLBACK])
                 entry["native_function_backend_implemented"] = None if entry["classification"] == UNKNOWN else entry["classification"] == NATIVE
                 entry["implementation_evidence_level"] = "reviewed_handler_and_backend_source" if entry["classification"] == NATIVE else "named_function_not_established"
-                entry["alternate_backend_implemented"] = id_ in {"Settings_AutoKeylock_Id", "UIPhonelock_Id", "Settings_SetLanguage_Id"}
+                entry["alternate_backend_implemented"] = id_ in {"UIPhonelock_Id", "Settings_SetLanguage_Id"}
                 declarations.append(entry)
                 next_ancestors = ancestors + [id_]
             walk(child, child_path, next_ancestors, included, depth + 1)
@@ -343,6 +353,8 @@ def build(a):
     org = "organizer/SonyOrganizerApp.java"
     files = "files/SonyFilesApp.java"
     photo = "imaging/NativePhotoActivity.java"
+    internal_rule("observed.certificates", ["Trusted certificates","Java certificates"], NATIVE, "security", "security/SonyCertificatesApp.java", 'private static String detail', "Original public certificate metadata list and detail viewer.")
+    internal_rule("observed.certificates", ["Client certificates"], UNAVAILABLE, "security", "security/SonyCertificatesApp.java", 'Settings.ACTION_SECURITY_SETTINGS', "Explicit Android security settings link. No native client-certificate management.")
     internal_rule("observed.notes-more", ["Edit", "Delete"], NATIVE, "organizer", org, 'if(feature.equals("notes")){option(labels,"editNote","Edit")', "Native edit and confirmed delete with real local-store mutation.")
     internal_rule("observed.tasks-more", ["Mark as done", "Edit", "Delete"], NATIVE, "organizer", org, 'a.done=draftDone;', "Edit/task-done/delete effects exist in native task form; original More menu placement not reproduced.")
     internal_rule("observed.tasks-new", ["Task"], NATIVE, "organizer", org, 'case "taskText":case "eventText"', "Native task text/form and persisted record creation; no Phone call task type.")
@@ -384,7 +396,7 @@ def build(a):
     absent_menu_ids = {"observed.rss-profile", "observed.message-alert",
                        "observed.phone-languages", "observed.writing-languages",
                        "observed.date-format", "observed.wallpaper", "observed.themes", "observed.startup-screen", "observed.flight-pref",
-                       "observed.update-service", "observed.voice-control", "observed.setup-wizard", "observed.certificates",
+                       "observed.update-service", "observed.voice-control", "observed.setup-wizard",
                        "observed.usb", "observed.service-root", "observed.service-info", "observed.service-tests"}
     internal = []
     for menu_index, observed in enumerate(registry["observed_menu_options"]):
@@ -412,6 +424,9 @@ def build(a):
                 "implemented_behavior": behavior, "original_function_parity": "adapted_function",
                 "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
                 "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
+    operation_rule("op.settings.keylock", "keypad", "keypad/SonyKeypadApp.java", 'putBoolean("automatic"', "Launcher standby lock, persistent On/Off and star then Unlock.")
+    operation_rule("op.settings.tips-nine-pages op.settings.tips-scroll", "tips", "tips/SonyTipsApp.java", 'book.key(key, repeat)', "All nine Sony tip pages and scrolling.")
+    operation_rule("op.settings.cert-detail", "security", "security/SonyCertificatesApp.java", 'private static String detail', "Read-only trusted and Java firmware metadata with fingerprints.")
     operation_rule("op.contacts.name-crud", "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native name/number create/edit/confirmed-delete with real provider writes; approved contacts access required.")
     operation_rule("op.notes.text-crud op.notes.multiple op.notes.delete-cancel", "organizer", org, 'case "note":', "Independent persisted notes with text editor and native deletion confirmation/cancel.")
     operation_rule("op.tasks.text-crud op.tasks.done", "organizer", org, 'a.done=draftDone;', "Local task CRUD and done toggle through native form, with saved day/text/status.")
@@ -441,7 +456,7 @@ def build(a):
          "Disposable contacts CRUD/recreation, approved role-denied/role-granted flows; authorized isolated incoming/outgoing call with answer/reject/end/hold/mute/speaker/DTMF/account selection. Source tests alone do not close this."),
         ("P0", "messages-sms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", "Qualify SMS provider/role/send/receive/status and draft recovery; verify the four chooser routes.",
          "Authorized isolated subscription; sent/delivery/failure callbacks and received-row/read/delete behavior, Unicode/long messages, activity/process loss, role denial. Keep explicit Send distinct from Open/Select/permission callbacks."),
-        ("P0", "settings-functional-gaps", "Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony keylock/language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
+        ("P0", "settings-functional-gaps", "Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Qualify Sony keypad timing and implement language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
          "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices."),
         ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Qualify app-local SMS settings and extend missing tone/MMS/carrier settings; distinguish SMSC/carrier capability from the implemented app-local overrides.",
          "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented."),
@@ -589,7 +604,7 @@ def readme(report):
         "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
-        "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/keylock/screensaver behavior.",
+        "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/screensaver behavior.",
         "2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, camera and PhotoDJ save/reopen, then fill original internal commands.",
         "3. Verify MusicDJ playback, VideoDJ output and each Java ME suite on Android; investigate TrackID backend and target FM capability; audit conditional service/accessory hooks individually.", "",
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",

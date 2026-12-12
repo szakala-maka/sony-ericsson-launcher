@@ -37,8 +37,8 @@ public final class SonyShellDeviceTest extends Instrumentation {
     private static final String[] MAIN_IDS = {"PlayNow", "InternetServices", "Entertainment",
             "Camera", "Messaging", "MediaPlayer", "FileManager", "Phonebook",
             "MenuItem_SetTemporaryAlarm", "Calls", "Organizer", "Settings"};
-    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "push", "signature", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "display", "idle", "sounds", "shortcuts", "events", "demo", "settings"};
-    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "settings.SonySettingsApp"};
+    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "push", "signature", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "display", "idle", "sounds", "shortcuts", "events", "demo", "keypad", "certificates", "tips", "settings"};
+    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "settings.SonySettingsApp"};
     private static final String[] DENIED = {Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
             Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.RECORD_AUDIO,
@@ -382,7 +382,9 @@ public final class SonyShellDeviceTest extends Instrumentation {
             stage.home(); character('1'); character('2'); character('3');
             check("123".equals(stage.number()), "standby physical digits accumulate");
             key(KeyEvent.KEYCODE_SOFT_RIGHT);
-            check("12".equals(stage.number()) && nav().screen() == NativeNavigation.Screen.HOME, "dedicated right softkey clears one digit");
+            check(stage.standbyDial.visible()&&"123".equals(stage.number()),"standby More retains number");
+            key(KeyEvent.KEYCODE_BACK);key(KeyEvent.KEYCODE_DEL);
+            check("12".equals(stage.number()) && nav().screen() == NativeNavigation.Screen.HOME, "Clear deletes one digit");
             key(KeyEvent.KEYCODE_BACK);
             check(stage.number().isEmpty(), "single BACK is navigation: clears entire pending number");
             key(KeyEvent.KEYCODE_DPAD_CENTER);

@@ -4,7 +4,7 @@ package dev.k770.nativeui;
 final class MenuMotion {
     private long now=-1, frame;
     private boolean fast;
-    final Grid grid=new Grid();
+    final Grid grid=new Grid(),apps=new Grid();
     final Rows list=new Rows(), panel=new Rows();
 
     void begin(long time){

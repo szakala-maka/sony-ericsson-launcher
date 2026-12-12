@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Standby keypad and Security
+
+![Keypad lock, phone panel, original tips and certificate viewer](docs/keypad-0.13.0.png)
+
+- From standby press **Star** and then **Lock keys** on the right. Repeat to unlock. The optional **Settings > General > Security > Automatic keylock** guards against accidental launcher input after about 26.5 seconds. Android controls device security.
+- Hold **0** for +, **1** for voicemail review, **2 through 9** for Contacts by initial, or **#** to choose a ringer mode. Type a number and press **More** to start a new contact or message. **Clear** deletes a digit. One **Back** clears the number.
+- Open **Settings > General > Setup wizard > Tips and tricks** for [nine original pages](fidelity/tips-native.md). **Security > Certificates** shows the [factory certificate catalog](fidelity/keypad-native.md) as historical records only.
+
 ## Menu animation and keypad shortcuts
 
 ![K770 launcher menu motion](docs/motion-0.12.0.gif)

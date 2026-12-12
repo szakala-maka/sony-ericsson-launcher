@@ -7,6 +7,30 @@ public final class PhoneLogic {
     private PhoneLogic() {}
     private static final String[] GROUPS={"","","abc","def","ghi","jkl","mno","pqrs","tuv","wxyz"};
 
+    // The launcher passes an integer digit, not an Android key code or ASCII.
+    static int standbyKey(int digit){return digit>=2&&digit<=9?'0'+digit:0;}
+
+    /** One pending search may survive reload or rotation, never a denial or a second result. */
+    static final class ContactSearch {
+        private int key;
+        int pending(){return key;}
+        void defer(int unicode){key=unicode>=32&&Character.isValidCodePoint(unicode)?unicode:0;}
+        void cancel(){key=0;}
+        int take(){int result=key;cancel();return result;}
+    }
+
+    // Step 930 shows D beside the magnifier even though the selected name is E.
+    static String searchTitle(int key,String match){
+        if(match.isEmpty()||key<'2'||key>'9'||!Character.isLetter(match.codePointAt(0)))return match;
+        return String.valueOf(Character.toUpperCase(GROUPS[key-'0'].charAt(0)));
+    }
+
+    // Keep focus on the same provider identity across insertions and reordering.
+    static int contactRow(long id,int size,java.util.function.IntToLongFunction idAt){
+        if(id>=0)for(int i=0;i<size;i++)if(idAt.applyAsLong(i)==id)return i+1;
+        return 0;
+    }
+
     // Row zero is New contact. Search forward once, wrapping through actual contacts only.
     static int jump(int row,int size,int unicode,java.util.function.IntFunction<String> nameAt){
         for(int step=0;step<size;step++){
@@ -34,6 +58,11 @@ public final class PhoneLogic {
 
     static int contactTop(int index,int selected){
         return 64+32*(index-Math.max(0,selected-5))+(index>selected?26:0);
+    }
+
+    // keys13b/digit frames 004..009: separator at 126, then 139 after 125 ms.
+    static int dividerOffset(long elapsed){
+        return 4+Math.round(13*Math.min(125,Math.max(0,elapsed-47))/125f);
     }
 
     static boolean speedDigit(int digit){return digit>=1&&digit<=9;}

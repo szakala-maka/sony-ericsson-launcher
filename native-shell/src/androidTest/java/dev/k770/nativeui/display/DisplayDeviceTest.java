@@ -120,7 +120,7 @@ public final class DisplayDeviceTest extends Instrumentation {
             stage.home();press(KeyEvent.KEYCODE_DPAD_RIGHT);
             check(stage.navigation().screen()==NativeNavigation.Screen.APPS,"right opens Android apps again");
             if(!stage.appGrid()){stage.right();press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();}
-            check(stage.appGrid(),"app grid option");frame("android-grid");
+            check(stage.appGrid(),"app grid option");frame("android-grid");KeypadDeviceChecks.verifyAppMotion(stage,true);
             int n=stage.apps().size();
             press(KeyEvent.KEYCODE_DPAD_DOWN);
             check(stage.appSelection()==(n>3?3:0),"grid vertical stride");
@@ -133,7 +133,7 @@ public final class DisplayDeviceTest extends Instrumentation {
             press(KeyEvent.KEYCODE_2);check("2".equals(stage.appFilter()),"numeric filtering");
             frame("android-filter");stage.back();check(stage.appFilter().isEmpty(),"Back clears filter");
             stage.right();press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
-            check(!stage.appGrid(),"return to list");frame("android-list");
+            check(!stage.appGrid(),"return to list");frame("android-list");KeypadDeviceChecks.verifyAppMotion(stage,false);
             check(outgoing.size()==1,"only the monitored key staged a launch");
             log.append("PASS Sony shortcut tree, cancellation, restore, reset, intercepted app launch and grid navigation\n");
         }finally{
@@ -243,6 +243,8 @@ public final class DisplayDeviceTest extends Instrumentation {
         try{
             ui(()->MotionDeviceChecks.verify(stage));
             log.append("PASS LCD motion, repeated pulse, keypad refocus, popup divider and speed dial review\n");
+            ui(()->KeypadDeviceChecks.verify(stage));
+            log.append("PASS guard, held keys, standby dial menus, contact draft, certificate details and all nine tips\n");
             ui(this::shortcuts);
             ui(()->dev.k770.nativeui.files.PictureDeviceChecks.verify(stage,new File(stage.getFilesDir(),"display-checks")));
             log.append("PASS isolated picture grid, portrait, landscape, Use as, information, delete cancellation, sorting and keypad search\n");

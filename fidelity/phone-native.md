@@ -3,8 +3,11 @@
 `dev.k770.nativeui.phone.SonyPhoneApp(SonyUi)` implements `SonyApp`, with
 `appId() == "phone"`. `Calls` opens the Android call log, `Phonebook` opens the
 Android contact provider, and `Dial` accepts a `Bundle` string `number` as
-prefill only. `CallList`, `Contacts`, `NewContact`, and `Phonebook_NewContact`
-are also understood. Alarm entries are deliberately left to the organizer.
+prefill only. `CallList` and `Contacts` are aliases. `NewContact` and
+`Phonebook_NewContact` accept an optional `number` string through
+`PhoneLogic.dialable`. They start an unsaved name editor with that number
+ready for Next. Save requests access if needed. Granting it does not save.
+Alarm entries are deliberately left to the organizer.
 All UI is Canvas at 240×320 using the shared original Sony font, theme,
 highlight and status/softkey chrome. Android dialer/contacts activities are
 not the primary phone or contact UI.
@@ -71,6 +74,9 @@ enter one assigned digit and press Call to open Dial with that number.
 This port requires another deliberate Call to place the call. Holding
 the first Call does not repeat it. No assignment changes Contacts. A
 held digit is a separate phonebook shortcut on the original phone.
+From New contact in the list, Options offers Speed dial, following
+Tips 079. This is a reduced Options menu. Back from that grid returns
+to Contacts. Direct entry through Settings still exits to Settings.
 
 ## Contacts, call history and keys
 
@@ -96,11 +102,28 @@ New-contact drafts retain no identity from a previously viewed contact.
 
 ### Phonebook keypad and local default
 
+Tips 078 in `artifacts/native-offline-settings-followup/first` describes
+holding 2 through 9 in standby. Pass an integer `initialDigit` in that
+range to Phonebook. One search runs on the first current provider result.
+While waiting, another printable key replaces it and navigation cancels it.
+Held repeats do neither. Pausing discards late results. Recreation retains
+the pending search or the selected contact ID. Reordering follows the ID.
+Removal, a miss on entry, an empty phonebook and invalid digits leave
+New contact selected. Denial and query failure cancel the pending search.
+Entry never invokes Call, edit, Save or speed dial assignment.
+
+The empty list in `artifacts/android-launcher/keys13b/digit` first shows
+the Contacts title with Add and Options at 1484 ms. New contact appears
+by 1531 ms and the divider settles at y=139 by 1656 ms. The port approximates
+this with a 47 ms row fade and 125 ms divider movement. These are sample
+intervals in the offline run. They do not establish a handset hold threshold.
+
 Retained LCDs in `artifacts/native-offline-exhaustive/pim-followup-01`
-show 3 selecting E and 2 returning to A. Step 936 briefly shows A beside
-the magnifier (60334 at 2,35). Step 937 restores Contacts. A matching
-initial replaces the title for one second, an inferred duration. Navigation,
-pause and reload clear it. Back exits directly. Keys 2 through 9 use Latin
+show 3 selecting E with D in the title (930) and 2 returning to A (936).
+The magnifier is 60334 at 2,35. Steps 931 and 937 restore Contacts. The
+key group's first letter replaces the title for one second, an inferred
+duration. Navigation, pause and reload clear it. Back exits directly.
+Keys 2 through 9 use Latin
 keypad groups plus literal digit initials. Fresh presses cycle with wraparound,
 skipping New contact. Letter keys match directly. Misses leave selection alone.
 
@@ -111,7 +134,8 @@ still default to Mobile. The selected row expands to show its preferred
 number (904, 936). Default number uses radio icons 58914 and 60983 (903).
 Changing the local choice keeps provider order. Open highlights that row.
 
-More opens for any existing contact. With multiple numbers, Default number
+More opens over the contact list using the shared side panel (938).
+With multiple numbers, Default number
 remains the third option. Send contact follows it, or follows Edit for a
 single number or name only. The original menu shows Send contact (900).
 The Android adaptation opens Msg_WriteNew with just the display name and
@@ -245,7 +269,9 @@ changing a real contact, or placing any telephone call:
 python android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/tests/test_phone_domain.py
 ```
 
-**PASS — 121 checks.** Covers speed dial bounds, grid navigation and number filtering,
+**PASS — 206 checks.** Covers standby digit validation, keypad group labels,
+pending key replacement, cancellation and consumption, selection by ID,
+divider timing, speed dial bounds, grid navigation and number filtering,
 keypad jumps, default row lookup, number normalization and malformed-input rejection,
 post-dial characters, length limits, number/service-code classification,
 duration boundaries, history-type classification, and random one-shot
@@ -274,7 +300,7 @@ separate `-Xlint:all` pass before the final small lifecycle changes reported
 deprecation warnings only.
 
 The API 36 shell fixture used a synthetic two-number contact, a local permission
-stub and isolated preferences. It checked the transient E indicator, mobile and
+stub and isolated preferences. It checked the E match, mobile and
 home rows, a preferred-number change and the editable SMS handoff with an
 empty recipient. Real provider and role behavior still need handset testing. Meaningful device checks include user-denied
 and approved role/permission flows, create/edit/add-number/cancel-delete/

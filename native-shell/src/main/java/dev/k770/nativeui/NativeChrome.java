@@ -90,6 +90,7 @@ public final class NativeChrome {
         for (int id : BATTERY_IDS) loadIcon(id, 39, 24);
         loadIcon(CHARGING_ID, 39, 24);
         loadIcon(61091,26,24);
+        loadIcon(60443,26,24);
         loadIcon(RADIO_DISABLED_ID, 29, 24);
         for (int id = SIGNAL_ZERO_ID; id <= SIGNAL_ZERO_ID + 5; id++) loadIcon(id, 29, 24);
     }
@@ -143,6 +144,9 @@ public final class NativeChrome {
 
     /** Draw over the caller's original background; never clears the LCD body. */
     public void drawStatus(Canvas canvas, boolean standby, long nowMillis) {
+        drawStatus(canvas,standby,nowMillis,false);
+    }
+    void drawStatus(Canvas canvas,boolean standby,long nowMillis,boolean keypadLocked) {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
         if(!standby)artwork.overlay(canvas,"Statusbar_image",0,0);
         clock.setColor(artwork.themedColor("Statusbar_clock",clockColor));
@@ -166,7 +170,8 @@ public final class NativeChrome {
                 canvas.drawText(networkText, 2, 20, adaptation);
                 canvas.restoreToCount(clipped);
             }
-            if(silent&&(airplane||signalLevel>=0))canvas.drawBitmap(icons.get(61091),32,2,pixels);
+            if(keypadLocked)canvas.drawBitmap(icons.get(60443),airplane||signalLevel>=0?32:114,2,pixels);
+            if(silent&&(airplane||signalLevel>=0))canvas.drawBitmap(icons.get(61091),keypadLocked?58:32,2,pixels);
             if (batteryPercent >= 0) {
                 int step = Math.min(10, Math.max(0, (batteryPercent + 5) / 10));
                 canvas.drawBitmap(icons.get(BATTERY_IDS[step]), 200, 2, pixels);

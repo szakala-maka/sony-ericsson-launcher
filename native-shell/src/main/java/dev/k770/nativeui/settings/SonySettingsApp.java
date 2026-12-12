@@ -34,7 +34,7 @@ public final class SonySettingsApp implements SonyApp {
         "ShellSetup", "Settings_Status_Id", "Settings_Battery_Id", "SelectProfile_Id",
         "Settings_Sounds_RingVolume_Id", "Settings_Sounds_SetRingSignal_Id", "Sound_SetSilentMode_Id",
         "Settings_Sounds_IncreasingRingSignal_Id", "Settings_Vibrator_Id", "Settings_Sounds_SetMessageAlert_Id", "Settings_KeySound_Id",
-        "Settings_Brightness_Id", "Settings_ScreenSaver_Id", "Settings_AutoKeylock_Id", "UIPhonelock_Id",
+        "Settings_Brightness_Id", "Settings_ScreenSaver_Id", "UIPhonelock_Id",
         "MenuItem_Clock_SetTime", "MenuItem_Clock_SetDate", "MenuItem_Clock_SetTimeZone", "MenuItem_Clock_SetDST", "MenuItem_Clock_Nitz",
         "Settings_SetLanguage_Id", "Settings_InputLanguage_Id", "FlightMode_Id",
         "MenuItem_Bt_Activation", "MenuItem_Bt_Visibility", "MenuItem_Bt_MyDevices", "MenuItem_Bt_Connected", "MenuItem_Bt_Handsfree", "MenuItem_Bt_Internet", "MenuItem_Bt_Multilink", "MenuItem_Bt_PhoneName",
@@ -52,7 +52,7 @@ public final class SonySettingsApp implements SonyApp {
         List<Item> items = new ArrayList<>();
         SonyEditor editor; Save save; ClockPanel clock;
         int selected, scroll, generation, brightness, checked=-1;
-        boolean radio,positioned;
+        boolean radio,positioned,standbyToggle;
         boolean busy;
         Page(String route) { this.route = route; }
     }
@@ -80,6 +80,7 @@ public final class SonySettingsApp implements SonyApp {
     @Override public boolean open(String id, Bundle arguments) {
         if (!supports(id)) return false;
         active = true; entry = id; history.clear(); page = new Page(id);
+        page.standbyToggle="Sound_SetSilentMode_Id".equals(id)&&arguments!=null&&arguments.getBoolean("standbyToggle");
         if(id.equals("MenuItem_Clock_SetTime")||id.equals("MenuItem_Clock_SetDate")){
             page.clock=new ClockPanel(ui,id.endsWith("SetDate"));
             page.title=page.clock.draft.date?"Date":"Time";ui.invalidate();
@@ -123,13 +124,17 @@ public final class SonySettingsApp implements SonyApp {
         target.busy = true; ui.invalidate();
         worker.execute(() -> {
             Page loaded = new Page(target.route);
-            try { build(loaded); }
+            try {
+                build(loaded);
+                if(target.standbyToggle)loaded.selected="Silent".equals(backend.ringer())?1:3;
+            }
             catch (Exception e) { loaded.title = "Settings"; loaded.body = failure(e); loaded.left = "Retry"; loaded.items.clear(); }
             main.post(() -> {
                 if (destroyed || target.generation != generation) return;
                 target.brightness=loaded.brightness;
                 target.radio=loaded.radio;target.checked=loaded.checked;
                 if(!target.positioned&&loaded.radio&&loaded.checked>=0)target.selected=loaded.checked;
+                if(!target.positioned&&target.standbyToggle)target.selected=loaded.selected;
                 target.positioned=true;
                 target.title = loaded.title; target.body = loaded.body; target.items = loaded.items; target.left = loaded.left;
                 target.selected = Math.min(target.selected, Math.max(0, target.items.size() - 1)); target.busy = false; ui.invalidate();
@@ -253,7 +258,7 @@ public final class SonySettingsApp implements SonyApp {
                 p.title = "Orientation"; setting(p, "user_rotation", "", new int[]{0, 1, 2, 3}, new String[]{"Natural", "90 degrees", "180 degrees", "270 degrees"});
                 item(p, "About orientation", () -> show(p.title, "Disable auto-rotate to use a fixed orientation. Android and individual apps may override rotation. The original Sony LCD stays in its portrait layout.")); break;
             case "Settings_ScreenSaver_Id": case "$timeout": p.title = "Screen timeout"; timeout(p, "screen_off_timeout"); break;
-            case "Settings_AutoKeylock_Id": case "UIPhonelock_Id":
+            case "UIPhonelock_Id":
                 current(p, backend.keylock()); link(p, "Lock delay", "$keylock"); accessLinks(p); break;
             case "$keylock":
                 p.title = "Lock delay"; setting(p, "lock_screen_lock_after_timeout", " ms", new int[]{0, 5000, 15000, 30000, 60000, 300000},
