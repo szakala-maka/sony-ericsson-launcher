@@ -87,8 +87,12 @@
       "sha256": "ff6478e92f9fe12940e6683adb350a2934dcb94194ff191944e7792745d74beb"
     },
     {
+      "path": "docs/display-0.7.0.png",
+      "sha256": "f460501771324cdf07b6894c2371bbb7d2f559eb0f1a47673cbe303a99647395"
+    },
+    {
       "path": "docs/native-validation.md",
-      "sha256": "f29f970db7723e8dee33a1758be9637dac5c5e80aa0dac290ebc47b4e7789463"
+      "sha256": "ddb728b0f335064c14f2ad2a05813e8ad2f1a39a560ab2f6f9de94410e47921b"
     },
     {
       "path": "docs/release-0.3.0.md",
@@ -123,6 +127,10 @@
       "sha256": "5b56f9e417d6e651c5d8b9b999e2a6e8caab8d55da0eb63dddd5330043e6f3f3"
     },
     {
+      "path": "docs/release-0.7.0.md",
+      "sha256": "5b0e75d38448f761a81391d31195aacd21d0d15349b19230256d1bb4c88fc649"
+    },
+    {
       "path": "docs/swarm-plan.md",
       "sha256": "590cc18ae80f58e60f882fde76e3bab735d9b09d3f0c580fff58c3eb10768375"
     },
@@ -136,15 +144,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "db4d29999709db3ffa048a1d2c4a4fcab529cb31a154568031931fb59f59a861"
+      "sha256": "60e25c8285aca627f9b3b8ff3876e1f65d5d3d4a08c233ab8a7fb7dc1dd7dbb8"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "774795f3b46ced8820ecde9185ce1cdcf0e90b4dc8100fff5023ccc68b18e7c6"
+      "sha256": "2be88492b21d43128334f0143e3ba9678da67234bd79027427546e610fe5037f"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "454f42b8f6d2e37fc494092ab13f0f9479bcc619f8c0f16f140bfbda0cf510ee"
+      "sha256": "f83a215891545e39852fd3fa62f50f332c515fffbe2c9725bf503370ce2c0810"
     },
     {
       "path": "fidelity/area-native-tests/area-icons.json",
@@ -273,6 +281,18 @@
     {
       "path": "fidelity/desktop-behavior/README.md",
       "sha256": "6ece4f7694e69e0cc07b5df0e5442d233d6f5f6b1cc602a53fef891889fcbfb1"
+    },
+    {
+      "path": "fidelity/display-native-tests/ThemeTest.java",
+      "sha256": "857280cc20997ed6e46aebaf404f080ea61a9c9531e3697b71e973f67094f965"
+    },
+    {
+      "path": "fidelity/display-native-tests/verify_themes.py",
+      "sha256": "dc39b56b8484c39337378f53629435bb6f0e41aeb7093363b48fcff5b67966fe"
+    },
+    {
+      "path": "fidelity/display-native.md",
+      "sha256": "0c9aab5ba0e6e7e245620b8215c6079a2c8a0e7621bc62b21a25418d5894524c"
     },
     {
       "path": "fidelity/editor-firmware-study/hash-exit-pins.json",
@@ -436,19 +456,23 @@
     },
     {
       "path": "fidelity/files-native-tests/FilesLabelsTest.java",
-      "sha256": "e48305b96f9d35b21667af4addfc4da0cab3d6959a809c2f67ae1a2c63d57c85"
+      "sha256": "a6d13b487283e874f86a23607e6c55cd2c13a60158da291709d01970a52b3341"
     },
     {
       "path": "fidelity/files-native-tests/FilesTransferTest.java",
-      "sha256": "37d9275c85839288eeb25d079548a61a5cb6a6080b1157f9a3d54fb09e3b2196"
+      "sha256": "6288b77604a702a0515bc2ee70984edff049931d7e87c97412b5e35d607a3e55"
+    },
+    {
+      "path": "fidelity/files-native-tests/LocalFilesTest.java",
+      "sha256": "9ab6fdcccaf4260fd7541951aa103adbc74aad63c1bef2e78744373e97c02c70"
     },
     {
       "path": "fidelity/files-native-tests/Test-FilesNative.ps1",
-      "sha256": "4f6bf8f4e360c481296561a7963bfbbe4123c50fa9e02c3fd233dbda87621a7b"
+      "sha256": "6c1dbb10748d6f00630b11ca5f4ff5bf8e59033e0a756a3647813beef581ae74"
     },
     {
       "path": "fidelity/files-native.md",
-      "sha256": "f3788089f5daddd3bed5087e74c15513421b0052c35ffe7dd174798dda2e2037"
+      "sha256": "d5ae6774d284f35be119f1adfd4087f8c679d39b924838419072c142c5dab07b"
     },
     {
       "path": "fidelity/GifFormatTest.java",
@@ -457,6 +481,18 @@
     {
       "path": "fidelity/IconFormatTest.java",
       "sha256": "8b81a5877c0dab7f667159bd1e1061e1493b80c146edcd9fe8c22e2f62c3d94d"
+    },
+    {
+      "path": "fidelity/idle-native-tests/IdleTest.java",
+      "sha256": "290353e3fd96b4ce90c99262545caa8ffbb036be97c2a29933461f358b3dd48e"
+    },
+    {
+      "path": "fidelity/idle-native-tests/verify_idle.py",
+      "sha256": "309954fa4e7f37f31d78381c5cbc71ccbad9672c312d35fb20f3f0e78eac6ab0"
+    },
+    {
+      "path": "fidelity/idle.md",
+      "sha256": "9ae6b3dc1e1ab0f1bc9aafff53b4d7d958cf74d3ede789aefc253941750c8efb"
     },
     {
       "path": "fidelity/imaging-native-tests/ImagingAlgorithmsTest.java",
@@ -995,8 +1031,24 @@
       "sha256": "af874229522746021536e460297658cd0283f8e2844ea76651b262753fc7616e"
     },
     {
+      "path": "fidelity/sounds-native-tests/firmware_sounds.py",
+      "sha256": "0964e20acaf64c8954e4794ff2e320266e7c25ca19b277d4facbc924593418bb"
+    },
+    {
+      "path": "fidelity/sounds-native-tests/run_host.py",
+      "sha256": "2180f5532c08727055eef54d68c37f74d740629ac4fd7da609b492fc45f1e3b6"
+    },
+    {
+      "path": "fidelity/sounds-native-tests/SoundsHostTest.java",
+      "sha256": "cc4e3389688b51cb73e961580f51709ad1343ae3e4cb4bf3f0408830e5782c98"
+    },
+    {
+      "path": "fidelity/sounds-native.md",
+      "sha256": "f98644fae80be4ddb078ca724f84b805e3546ede38fb6eeecf0b5d5cb657f2a8"
+    },
+    {
       "path": "fidelity/swf/recovery-report.md",
-      "sha256": "891b762e712e593f185f7b3e92978ff99ae5f78921d392a4cffc3e8f19653671"
+      "sha256": "d024f0f08c1ac7f6ed9c26b78dc5e304fbaa1e367324fef9ce2b0eed9ee7a227"
     },
     {
       "path": "fidelity/swf/SwfInventory.java",
@@ -1008,7 +1060,11 @@
     },
     {
       "path": "fidelity/swf/Test-Swf.ps1",
-      "sha256": "0a57101ee57b7f2365403c8e89dbf136fe2e9ddbeb5ff132aa020cf3f1388c22"
+      "sha256": "57dea7b3ac44b17f9ecef6bdef7c3f724af3a350055c101c0aaf600b3489f064"
+    },
+    {
+      "path": "fidelity/swf/ThemeAnimationTest.java",
+      "sha256": "73593971865ea82bef0288a36a08026042f8c48ef013b96958dda1d6f9b337de"
     },
     {
       "path": "fidelity/swf/verify_inventory.py",
@@ -1088,11 +1144,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "fb7154e80a0875b7199513f1fefab730a30e83466c15e44c394af66794e6d961"
+      "sha256": "e23605fc46afcf6ea114b4b60c38d61e78538f6b096fb06cffdd02d4c6a288dc"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "72d09173ca4dbae86d2bd029426d7392b229dd14d3dcd308c9ac1ab702c3a554"
+      "sha256": "62f8b02e4612860169b8f3479d266f8bfa24ead8d9f6040e000efd10bd6cfbe3"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -1105,6 +1161,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/codememo/CodeMemoDeviceTest.java",
       "sha256": "e7b783f15da6d85e2f66db02e9685727f1e968b16273c29e84cb05a6044b0be4"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/display/DisplayDeviceTest.java",
+      "sha256": "721278326b942b54bcb9da1f915212249ad39e335dc71927f2ef909de4898a7a"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/IntegratedAppsDeviceTest.java",
@@ -1144,7 +1204,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
-      "sha256": "356f123c52e08ac36c2797e48e436da80b9f7cba70cee5f644c08eb08c240ded"
+      "sha256": "cb6a667f59fa5751a642626296e5ab70d93ba28b858ae896c0642c19b0054cbb"
     },
     {
       "path": "native-shell/src/main/aidl/dev/k770/nativeui/settings/ISettingsService.aidl",
@@ -1152,7 +1212,7 @@
     },
     {
       "path": "native-shell/src/main/AndroidManifest.xml",
-      "sha256": "b16a101eb12a606763183d486364c7c888d476202aa95754da06ac9f4adf2833"
+      "sha256": "b567ee66220102c732e7053ae5a63ba6f7dc87841395101186a412b45cdd88ea"
     },
     {
       "path": "native-shell/src/main/assets/sony/bank/58689.icn",
@@ -8879,6 +8939,10 @@
       "sha256": "65fb24c42adc7d6c106d5605115007c3cb1e003c57f6841ce8bcf2dd3429adf9"
     },
     {
+      "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/desktop/flash/Aperture_desktop.swf",
+      "sha256": "c2ef3957630074cfd26170a6b510ed30defe3e9f06d0d310dba03fd371dd1a1e"
+    },
+    {
       "path": "native-shell/src/main/assets/sony/fs/tpa/preset/system/fonts/fonts.xml",
       "sha256": "a7610bd71302a193f73b1fa072835527ee55209d0923b446e49e95811a8a9b8b"
     },
@@ -8945,6 +9009,26 @@
     {
       "path": "native-shell/src/main/assets/sony/fs/tpa/user/theme/Grid line.thm",
       "sha256": "e1c073e4f7269fc8cf4fce8a7018664fe4ce6b743ad9983bec4a9c55392e3b64"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/idle/Call.jpg",
+      "sha256": "c547e6a44bcb6afb57d5d6fc8d17ab9ac70ec16afc2fd7d21f1bd41f1c0de9f6"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/idle/Contour.jpg",
+      "sha256": "7f98d447603e21cd06671e249e6b319d7b148161d93951959de7f630d68f6fb6"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/idle/Picture_Sony Ericsson_6023.1.png",
+      "sha256": "cd4a3ed4ed62b42a1f9df496911431a19ebe246b433331188f2cac8951e2ee8c"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/idle/Sony Ericsson.gif",
+      "sha256": "114b6d6b81cd67324a67459fee0a3d056d1d6c74b96791b3b7df8af5505a1672"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/idle/STARTUP_IMAGE_SEMC",
+      "sha256": "3ed491338007a5784d75edafc4735847dce89b3fcba6f19bdacb01a757216f41"
     },
     {
       "path": "native-shell/src/main/assets/sony/linked/icons/58819.icn",
@@ -10099,6 +10183,230 @@
       "sha256": "819ab4f7a32583964f116abf23e3f84ea6c803b5d6e1b2caa23206a29d028fcf"
     },
     {
+      "path": "native-shell/src/main/assets/sony/sounds/buddyjoined.3gp",
+      "sha256": "6b59e7833122485d1edab3673cb406fa4cb227aebc3e7b5a7544d905b41b843f"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/buddyleft.3gp",
+      "sha256": "338de273fcc6d61f2ee93d27bac1a84f35fe6fcbf389d8c7dd276a16ffc02723"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerabestpic.3gp",
+      "sha256": "67fdb64bd890b5bc5479735c948f17a508943adb2418ff32866c8c167731a664"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/cameraburst.3gp",
+      "sha256": "ece1a3ae0bb2360ac06b9ac3a36a95bef87e8a41a43100eeeab70113fd4f23e8"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerafocus.3gp",
+      "sha256": "544bee558bfc520b145fe80261e52a0bbafb7ae46e392e23d2abd948e5d422e9"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter.3gp",
+      "sha256": "2713b3fcc8de2c075928ed9bd6cd915bf37eb1f862a20738eb8ad6786435f911"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter2.3gp",
+      "sha256": "a458610d2fea57615a0bace15366d4126b00a3c6d06c1a0e3bb52d5ff21cf636"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter2_rer.3gp",
+      "sha256": "03381c19f1d04ac16a70faae988cdc62074e0fa8d02b6c6959923ec18d2bf8aa"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter3.3gp",
+      "sha256": "9d97fd846460c7758e1b36a533bd486690944c50b9e9fdcd1c3b70a35b6f8680"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter3_rer.3gp",
+      "sha256": "804bd5ccd8a720fac84210f1f304f7d4f2629b7d35e158d6e6a83fff74415f51"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter4.3gp",
+      "sha256": "abba5e07398ec586413e7cdb3febc806e95607af132f980018f88e1427f0a4f6"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter4_rer.3gp",
+      "sha256": "90159c1e0f9a1133a4d087a8c46080359815d65ba3bbb0d184f7c74b07496b0c"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/camerashutter_rer.3gp",
+      "sha256": "607ecd4a64212d40200c6c9aa9cced2c26df07e067008f5d33abe8b133550027"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/cameratimer.3gp",
+      "sha256": "ed9a3b88dbf31a9fbd3918c0be104c29577f4ef667543d1823542090761c09b5"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/charging.3gp",
+      "sha256": "d06489b8024e55b6035ac33d1e311b6350f04af0348e2444e33af79dbd686c02"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/connecting.3gp",
+      "sha256": "de4b44f81690e5e64fe439c9e3bf92033c50e4381b69e326c5a866a5ad0cf945"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/disconnected.3gp",
+      "sha256": "e35b6171aed82a73ddf4195f40a3e59d8f7a9e163cb6b075c2374e842ba83858"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/discreet.3gp",
+      "sha256": "918f41b0e3f90776c25d1c7be8887f8c5f9d0a8aab563a01f9fb2eb87e830d35"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/emptybattery.3gp",
+      "sha256": "72066cdc8f205589de3676fa2c3aca6032b3ca81c042ae3106bcdb5b4e069307"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/failure.3gp",
+      "sha256": "1b20476e428a7717ba5bbcd9fd934a0039968d02856fc1629c97ee864a0ea000"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/lowbattery.3gp",
+      "sha256": "72066cdc8f205589de3676fa2c3aca6032b3ca81c042ae3106bcdb5b4e069307"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert1.3gp",
+      "sha256": "6e394a94917f3e3c4b4433d7fffcd9c3177de4bd3517f0400f0f9bb886087461"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert2.3gp",
+      "sha256": "bc79fd33d3bb5a74acf0450cb13c36334e78d8507da42f37371796e7c8d2b543"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert3.3gp",
+      "sha256": "5f64d5c6d82eb146247a0ec41babe853c36865c9c2624dd54a696465134934e4"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert4.3gp",
+      "sha256": "755158dd19b006536b96782204cb2ba32371964413847c3ae264091ad127d0c5"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert5.3gp",
+      "sha256": "1243e5f94b81351ec1dcbf65699fd072cf114ddc9a4a37f659281f636b10c9f0"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messagealert6.3gp",
+      "sha256": "9e22439d97e708db41635f4e12873992a38588efa77c53062ad6bb9397f5c7a0"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/messageclick.3gp",
+      "sha256": "6cbf22174ff6ffd2865dd362bef7b56eb8f603cee80c575eb382c3f6db178fe1"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/MusicDJ demo.mid",
+      "sha256": "976b5d5a24ada4f2a255bc438d80afb5fcd403a6d7cbbf784d5f9fe21bb628c7"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/notification.3gp",
+      "sha256": "8d989b21f87ead2c66e6fe6c3f9426085421d0945de17baabb11fe9e441edabd"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/phoneopen1.3gp",
+      "sha256": "57d2febf435f98541fabb4c86ccb6c8f48f2018eb0af67a5b29e7a170cb4a595"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/phoneopen2.3gp",
+      "sha256": "a65e41c606fc8405e427500671306929c0fb7d6273ef9a758ec6172c6183c8e4"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/phoneopen3.3gp",
+      "sha256": "970e18fa5193766f7f70abe7224aaf99751bc7ef1bde0e188175f53ce8517710"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/prevideoring.3gp",
+      "sha256": "c8138cb132966847e14828a45d1d7cba63b0f8c096735d8749373b9dec74efd8"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/progress.3gp",
+      "sha256": "844c61270a37403ed3b1ae354df5ca740e04ef692daf041f0ea896960f15c3c4"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/provenance.json",
+      "sha256": "4d6f970e01b04b0a01d99c40faccbe39778c6e8987bd6d077265c4e267bd72b0"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/pttbargealert.3gp",
+      "sha256": "a6c2b61644cf19824297be293b6ccfac1e151245956e68b5fb97f5b61ed403b2"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/pttflooravailable.3gp",
+      "sha256": "76b37099431f54d1488f71d525e7a28cf5632bc8fe4040f524968e51b81545f2"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/pttfloortaken.3gp",
+      "sha256": "fc2c8911df574c7c2e1f325abe6f0aee190f09213000102acb0a2b6faed84231"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/pttringtone.3gp",
+      "sha256": "f9c9bd1ab8733786c54d6696d6de1232c662fea24317ea8652aaf35d0d9269b2"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/pttspeaknow.amr",
+      "sha256": "27c5931e8d6b36138e2e7d63482158e41f817b0df0743217dabdc54944da744b"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/reminder.3gp",
+      "sha256": "93afcf2dc8c1ebfea4652a4df7e94c66e3f1b4598112c567b59cc1e5f29485fa"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/request.3gp",
+      "sha256": "8d989b21f87ead2c66e6fe6c3f9426085421d0945de17baabb11fe9e441edabd"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/retrysuccess.amr",
+      "sha256": "4afd05638e1b9f4b68063fd9f9eef54b7421644bcbd5dde9aefbb93ceeca1c37"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/Sony Ericsson.mid",
+      "sha256": "015e4fdc9202960282cd3e39529ab649be63185a4597a89bc0443d8a94258bf7"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportabove.3gp",
+      "sha256": "fd84b9c95fe490283d0984db89ef367cf015bccec504f662e5ee1fbb0d8f344d"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportbelow.3gp",
+      "sha256": "20493f9dfd0bfeb31be90a3ada17b041cde4a1381cc6bf9638b448a98524e248"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportend.3gp",
+      "sha256": "a492fc9b4e65204f8250d469fd33cf64d17f0bfbca4d5403a02923c300bb304f"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportfailed.3gp",
+      "sha256": "faa4f449af6bf62e337c5a0bf27fc9e9bc0adfe961a6fef960fdb51fddbfa2a3"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportmilestone.3gp",
+      "sha256": "5c1fbdba412b4c4e2f63c87da2bcc2156a9f86a28c9cadf12833b1b5018aca18"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/sportstart.3gp",
+      "sha256": "67e8b4616e981f0f46df52798ff3d74b0e329a97e6e1ea78326f622a90f1dafe"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/STARTUP_SOUND_SEMC.mp3",
+      "sha256": "27d5eb5278c5a4ea3a9085b81b10bf410f56648b4b6d64862fe8a52aa881d0e2"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/success.3gp",
+      "sha256": "4b6e25628d266b1ede402d2cd80f514da5070a5508a08fcdd5308d0951930763"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/timer.3gp",
+      "sha256": "93cd558dbf408a576618411b0cad1d2ea7fec10a560624b0b4178e1d1c6b346a"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/video.3gp",
+      "sha256": "61fed4fcb2e412768128721d6a5fe9fb013cbb559907eafa1f53bb506e5a244e"
+    },
+    {
+      "path": "native-shell/src/main/assets/sony/sounds/Wonderful alarm.m4a",
+      "sha256": "d8cc4e581b1a3fd5968542ce73423c490cfe2b90fb88f4ee15cf8f0da1053569"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/area/AreaStore.java",
       "sha256": "9f461d520ad5bf6100f268ce5bf55fa627cc4529ed48fb679b2889ec98f44aed"
     },
@@ -10125,6 +10433,26 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/codememo/SonyCodeMemoApp.java",
       "sha256": "94a7cdaa37d29e36ca7fa63691f0bbd2d34eea7a238e723e3b23be9347583060"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
+      "sha256": "3948580b20814b47f0d6d98b1b159c11d0857f6ece26878824d1f4491ece5f6e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/display/SonyWallpaperService.java",
+      "sha256": "c297e81e6734d912b5297eb60a1179b6236adbbd4082d1c4b5d6a5936afe6fb1"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java",
+      "sha256": "5e2648287e767591085d79d27466f4e83816de495f7a32a0f51b79ae08f1f3de"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/display/ThemeStore.java",
+      "sha256": "75f9709fc39a15aca55f845836c259663938a025a732070c98478bb8aed071ff"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java",
+      "sha256": "17ec14e8fde2a72f6c04cb5f1b32b2f09f7f22fca5e1e5d10c3dabfb4372ea1c"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/email/EmailCodec.java",
@@ -10155,12 +10483,24 @@
       "sha256": "5b48d674fb912332bd5533393ff3269aef2889b9d5b6b6568fd876f79aa06a29"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
+      "sha256": "97880329c93eae9aafa6163b4d6038e6e32bfd94072bb91d925f74a011dc3f0c"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "sha256": "dae4eab121efa4207db49c5f2519d340c441e69147ffaf179948e62960a76fa8"
+      "sha256": "e406d2e7001492d2e183169449f3ad3aef771f0a92c9ae65cc33a6eb73ff8886"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java",
+      "sha256": "a04f5f4c39286fa3b9a23931ed61514ca28af416ffc77f067c9e678d7fec7c3a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
-      "sha256": "c993983ef8fa0e102f5116ab2b037d1c7f0db0fd47f8205f32a03d6db640b88b"
+      "sha256": "34d0c9532d7ceb6a92992049f97f2740fa85882c057af1a0bd25ce60b2ebddcd"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java",
+      "sha256": "5473f0a0eb34b4e2469ae121bda1ac22d425c3a1d8f807ae4b93879e54769d58"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
@@ -10168,7 +10508,19 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "sha256": "fec4de03ff424d832f31f503e6ef122e42c5365bae84ace34c2e3a7cd824d08a"
+      "sha256": "9c7bd03ea9b03efaab9359102bfc460de35ea941d5de6cbb8ff342483a73a952"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/idle/IdlePictures.java",
+      "sha256": "d9b7ad9741702051d2e2113621c2b7d7797d81409768b229df4358a3c21d8cdc"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java",
+      "sha256": "003901e995a08231807b99390f74b7453a723077a731bfa7175044f58093c5f6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
+      "sha256": "3a0ebe33cbc88f5d389f8d12ea753b9be53c19786f629f775847411ad7efaf26"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
@@ -10580,27 +10932,27 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "sha256": "75f6703eea7481ee1d3c19f1df23a778024891cd7fb0b268e4d21a0a790396a0"
+      "sha256": "d61cbd439da2435bd86ee09fe45b8c7d5276fc86adb95ec9929f48636dc9438d"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "sha256": "577425d4b6340d89f73ee41bf2b017441c9079f4d808ae415ffeabb3d7793b4e"
+      "sha256": "52705e9c582e38cd91bb3168249b9166a0920240f774c937bcf661b1321cfadc"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "a430df2fcd01640f11c53f3ec392957f5208b0bf1e7e290dab362275dd4cbec7"
+      "sha256": "2db641b3b741faa4ec25702455ae108cd296b63794d441f8763202636843f4c5"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "sha256": "d5b974755d4b529857264272e2b8ebe6c3fe120bb5c9081ff926e79599a1d036"
+      "sha256": "91b351161d8e7cf68aecfae636cf042032c4dbd9390ee95abe949f0824234550"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-      "sha256": "9ec2dc36bf212a0dc00fa8f5d3983d36cdb0734936fd515d22a3510f2f2f3574"
+      "sha256": "cc60e14e55de8b7569fd9eb0fb3cdb6bf0998d41757e5bdaad80134e2193d5b8"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
-      "sha256": "90dec1f4a87e99ee35bf8f2d95d2cb730d0a3b948ea28724b6e6916e2f2edaca"
+      "sha256": "a90ffa264ecb540de88ff5a5ac104833422a7ed8ac0ab9fb7747965d4967d390"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
@@ -10644,7 +10996,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalGif.java",
-      "sha256": "1825c79b7f86243f8076af2a92e21a6631b48380ee5fe76babe4dd81cc1f81bc"
+      "sha256": "4787fa969d1cdbf8a223b4caf82dc06ee88cd3e36039009f469be6d730d07028"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalIcon.java",
@@ -10684,7 +11036,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalTheme.java",
-      "sha256": "8095a33514d61949517a7b3c014da0fdc44ebfd5db53ba43ea61df8fccb56a2d"
+      "sha256": "82829fd7f73685859f2f7e018ca284a8c2177f859ed0ac222a08810f957a4020"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
@@ -10816,7 +11168,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-      "sha256": "0ef30b5507fca43d55f50da236ad5488c0d0faa629992e9a054477632f9eb4c9"
+      "sha256": "a398a42d0978e92cd1394870f69a83ee2e34814ab26566bc15566c0a80951363"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/signature/SignatureDisplay.java",
@@ -10840,7 +11192,39 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "sha256": "e72212815767932477923906120115e4cfff84d2ec8b0c009223742ab2d4e9f3"
+      "sha256": "ef9c172c6f7dbda4123ad2271092a3e356595dd7bbb1c165420391abeefd9ee4"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/AndroidTones.java",
+      "sha256": "21de6e5bc7a47480f2365435e70ee3e1c03d54f084f68df75050f2f2c1d73678"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/SonySoundsApp.java",
+      "sha256": "356ca52d986d8fd5763f129f6c3919020ea2abb7a0e486b7faf58e7b1fb36972"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/SoundCatalog.java",
+      "sha256": "dcecd7e1a13130473ce0916f5d51c8f71ca3de3d9117744b64baa5312f4435f4"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/SoundPlayback.java",
+      "sha256": "3f186b040962bbb84a7c1687f0b58bf7bbed3d3246e7a72d7842009a5c53fc39"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/DesktopAnimation.java",
+      "sha256": "cd2bbbbaa48f1dab0d9ae365802d2642c8ca5ae5fe998fdb6fc17670777a3897"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/DesktopMovie.java",
+      "sha256": "33358c29db4b400c2596f63ea5ca6fe6c9039031620409a47197cb53a754b975"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/StandbyAnimation.java",
+      "sha256": "6186932af7b2ac695d4c9e3dda1f4ca8a98f89e884c014b11fa297749dcb9346"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/StandbyMovie.java",
+      "sha256": "b68feedf348b7d4371a346a6fd52316bce4d36a84903a0d35b291b41c47706b3"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/swf/SwfActions.java",
@@ -10848,7 +11232,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/swf/SwfCanvasRenderer.java",
-      "sha256": "9c3f8359c88f36a9bfa965b6fd400de66887d68dbbc442f2705f531a325d3350"
+      "sha256": "a0d52e657a05ffa44f6ee4f5332a25798e1472fa00e5bc97a773ba2d88b9961f"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/swf/SwfMovie.java",
@@ -10865,6 +11249,14 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/swf/SwfTimeline.java",
       "sha256": "a93bb1cc234fec0d45672a616b220605d8a0aa1ceff89a0cf9e658e8c7e46fcc"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/ThemeCanvas.java",
+      "sha256": "a82a8a17b93e1bde81faee4dbc46853e3e6c3c789bb0f5d20b3438798bf16250"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/swf/ThemeMovie.java",
+      "sha256": "e0fcec9b20d62faa2d4513b18f316f1d5a47b55baf37c93c97ae27f130841f0d"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/videodj/SonyVideoDjApp.java",
@@ -10899,8 +11291,12 @@
       "sha256": "6daf3a3b369c97d6f14766308751ef3f3a088cb77524a9a319f15849dec82d17"
     },
     {
+      "path": "native-shell/src/main/res/xml/sony_wallpaper.xml",
+      "sha256": "f72d8460903532c8a051c361174355d44c3a312de575427545230a470dbd9b36"
+    },
+    {
       "path": "README.md",
-      "sha256": "ada5c82cc94df0cb7bbb8d5f81b2b3f6618361e3c443d77bda358922afc9be10"
+      "sha256": "f066fa4e12b5d6dfa3089eefd437fb04fe8b420734c530dba7ad0758d44386b4"
     },
     {
       "path": "settings.gradle",

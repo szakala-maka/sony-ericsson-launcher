@@ -11,9 +11,10 @@ public final class FilesLabelsTest {
         Map<String,Integer> ids=new HashMap<>();
         for(int i=0;i<language.resourceCount();i++){String text=language.slot(i).text;if(!ids.containsKey(text))ids.put(text,i);}
         String[] actions={"File manager","Open","New file","New folder","Rename","Delete","Copy","Cut","Paste","Send","Details","Refresh","Choose folder",
-                "More","Select","Back","Cancel","Save","OK","Yes","No","Continue","Edit"};
+                "More","Select","Back","Cancel","Save","OK","Yes","No","Continue","Edit","View","Add","Manage file","Move","Use as","Wallpaper","Copy to:","Move to:",
+                "All files","Phone memory","Phone","Memory Stick","Delete file?","Delete folder?","New folder","Pictures","Camera album","All files access","Storage locations","Saved folder"};
         for(String action:actions)System.out.println((ids.containsKey(action)?"ORIGINAL "+ids.get(action):"ADAPTATION")+"\t"+action);
-        for(String required:new String[]{"File manager","Open","More","Select","Back","Copy","Delete","Send","Cancel"})
+        for(String required:new String[]{"File manager","Open","More","Select","Back","Copy","Delete","Send","Cancel","View","Add","Manage file","Move","Use as","Wallpaper","Copy to:","Move to:","Delete file?","Delete folder?"})
             if(!ids.containsKey(required))throw new AssertionError("Required original file label unavailable: "+required);
         System.out.println("PASS original file-label provenance checked against firmware LNG");
     }

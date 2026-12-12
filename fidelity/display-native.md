@@ -1,0 +1,30 @@
+# K770 Display
+
+The seven named Display entries are handled by SonyDisplayApp, SonyIdleApp and SonySettingsApp. Original menu order and tab focus remain in NativeNavigation. The second row shows the focused setting where available. Hardware Back is independent from RSK.
+
+## Evidence and controls
+
+The retained original captures under native-offline-settings/third include 011, 012, 019, 020, 022 and 030. They show the focused Wallpaper summary, Picture / From theme / Application / None, the factory theme list, Clarity applied and a five-bar brightness screen. Files-deep-a 185 through 190 show the current picture and restoration. The factory store shortcut has been replaced by local Browse. Under Wallpaper, Application opens Android live wallpaper controls. Picture uses the grid layout from the idle picker. Imported stills retain their original file in private storage and are sampled for the LCD and Android. The animated GIF decoder retains source frame delays with a 50 ms fallback for zero.
+
+The four Themes icons matched the opaque pixels of original capture 019 after the existing LCD color conversion.
+
+| Asset | Bank ID | Position | Exact opaque pixels |
+| --- | ---: | --- | ---: |
+| Globe | 58934 | 4,68 | 188 |
+| Palette | 59942 | 4,99 | 272 |
+| Phone | 59952 | 31,99 | 318 |
+| Heading | 60012 | 68,35 | 363 |
+
+## Theme format and persistence
+
+- OriginalTheme.forDisplay validates the TAR and parses the Sony_Ericsson_theme descriptor. The exact factory Aperture descriptor contains a stray CA byte at offset 160. Only its known SHA-256 allows the single-byte space correction in memory. OriginalTheme.read retains strict decoding.
+- ThemeSkin prepares bounded image bindings, color values, desktop and standby artwork before a choice can be saved. Source files stay intact. The flash renderer recognizes the two original standby movies and the external factory Aperture desktop. Unrecognized Flash programs do not execute. See the SWF recovery report for approximate timing, color phases and random sequences.
+- Files use SHA-256 names under private storage. A preview, canceled picker or restored activity does not apply anything. The user can delete inactive imports. A theme without standby artwork retains the previous wallpaper and protects its source. Limits are 8 MiB per theme, 512 TAR members, 256 KiB for the descriptor, 24 MiB per picture and 128 MiB for imports. Decoded artwork and animation have additional pixel limits.
+- A wallpaper change requests both Android home and lock by default. Up or Down in the preview selects home only. The optional K770 WallpaperService follows saved revisions and draws only when visible. Android requires user confirmation to enable a live wallpaper. With a static wallpaper, the first GIF frame or a later Flash frame becomes the system still. Device policy can deny the system change while retaining the launcher selection.
+- The shell uses its own Sony screens and does not reskin other Android applications. Flash Lite extensions, unsupported media codecs, arbitrary theme scripts, every optional XML binding and original handset pixel equivalence are unverified. Android and handset behavior can differ.
+
+## Verification
+
+Run `python fidelity/display-native-tests/verify_themes.py` from the Android launcher directory for all four bundled descriptors, the pinned Aperture correction, a custom color-only theme and eleven malformed imports.
+
+DisplayDeviceTest runs through the production launcher, checks the four themes and 12 desktop selections, advances animation time, checks imported Clarity restoration, missing standby fallback, corrupt archives and denied system changes. It exercises the storage disclosure without granting access. The ordinary run isolates stored choices and uses a wallpaper callback. An explicit emptyEmulatorWallpaper argument of yes additionally tests Android wallpaper ID change on an emulator without an existing custom wallpaper, then clears the fixture. The instrumentation output folder is files/display-checks. The idle, sounds, file manager and SWF reports describe their separate tests.

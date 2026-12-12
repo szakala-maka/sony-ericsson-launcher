@@ -75,9 +75,13 @@ public final class FilesTransfer {
         job.check();if(bytes!=expected)throw new IOException("Verification found missing bytes.");return digest.digest();
     }
     public static String run(Store store,String sourceUri,String folder,String name,boolean cut,Job job) {
+        return run(store,sourceUri,folder,name,cut,job,null);
+    }
+    static String run(Store store,String sourceUri,String folder,String name,boolean cut,Job job,Info selection) {
         String created=null;boolean attempted=false,closed=false;
         try {
             validName(name);job.check();Info source=store.info(sourceUri),parent=store.info(folder);
+            if(selection!=null&&!selection.sameVersion(source))throw new IOException("Selected source changed. Select it again.");
             if(!source.regular)throw new IOException("Directory, virtual, and partial-document transfers are unsupported. Select a regular file.");
             if(source.identity.equals(parent.identity))throw new IOException("Source and destination are the same document.");
             if(cut&&!source.deletable)throw new IOException("Source cannot be deleted. Use Copy.");
@@ -111,7 +115,7 @@ public final class FilesTransfer {
             job.phase="Verifying destination (SHA-256)";
             byte[] expected=digest.digest();
             Info afterDestination=store.info(created);
-            if(!afterDestination.regular||(afterDestination.size>=0&&afterDestination.size!=job.bytes))
+            if(!destination.identity.equals(afterDestination.identity)||!afterDestination.regular||(afterDestination.size>=0&&afterDestination.size!=job.bytes))
                 throw new IOException("Destination size/state is uncertain.");
             if(!MessageDigest.isEqual(expected,hash(store,created,job.bytes,job)))throw new IOException("Destination byte verification failed.");
             job.phase="Checking original before deletion";
@@ -121,6 +125,7 @@ public final class FilesTransfer {
             // Re-read the original too: unchanged metadata alone is not proof of unchanged content.
             if(!MessageDigest.isEqual(expected,hash(store,sourceUri,job.bytes,job)))throw new IOException("Source bytes changed while copying.");
             if(!source.sameVersion(store.info(sourceUri)))throw new IOException("Source metadata changed during verification.");
+            if(!afterDestination.sameVersion(store.info(created)))throw new IOException("Destination changed during verification.");
             if(!job.beginDelete())return copied+"Cut cancelled; source kept.";
             job.phase="Removing original";
             if(!store.delete(sourceUri))return copied+"Source deletion was not confirmed. Inspect both locations before retrying.";

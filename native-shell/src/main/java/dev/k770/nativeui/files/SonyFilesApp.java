@@ -5,6 +5,8 @@ import android.content.*;
 import android.graphics.*;
 import android.net.Uri;
 import android.os.*;
+import android.provider.Settings;
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import dev.k770.nativeui.SonyApp;
@@ -13,7 +15,8 @@ import dev.k770.nativeui.SonyUi;
 
 /** Original Sony Canvas file surface. Android is used only at explicit permission/export boundaries. */
 public final class SonyFilesApp implements SonyApp {
-    public static final int REQUEST_TREE=7301;
+    public static final int REQUEST_TREE=7301,REQUEST_ACCESS=7302,REQUEST_LEGACY=7303;
+    private static final String ACCESS="access",ALL="All files access",USE="Use as",MANAGE="Manage file";
     private static final String BROWSE="browse",MORE="more",EDITOR="editor",CONFIRM="confirm",RESULT="result",PREVIEW="preview",BOUNDARY="boundary";
     private final SonyUi ui;
     private final SonyEditor editor=new SonyEditor();
@@ -23,10 +26,12 @@ public final class SonyFilesApp implements SonyApp {
     private String mode=BROWSE,editorAction="",pendingName="",resultBody="",menuReturn=BROWSE;
     private FilesTransfer.Info target;
     private int selected,menuSelected,scroll,seenResult,seenPreview,seenBoundary;
-    private boolean foreground,destroyed,ticking;
+    private boolean foreground,destroyed,ticking,waitingForAccess;
+    private String restoreSelection;
     private List<String> previewLines;
     private String wrappedText;
-    private static final String[] ACTIONS={"Open","New file","New folder","Rename","Delete","Copy","Cut","Paste","Send","Details","Refresh","Choose folder"};
+    private String submenu="";
+    private int parentIndex;
     public SonyFilesApp(SonyUi ui){this.ui=ui;editor.maximum=32768;}
     @Override public String appId(){return "files";}
     private void ensure(Bundle state) {
@@ -45,15 +50,29 @@ public final class SonyFilesApp implements SonyApp {
     }
     private String title() throws IOException {return ui.label("DB_DATABROWSER_TXT");}
     private FilesTransfer.Info selectedEntry() {
-        return selected>=0&&selected<session.entries.size()?session.entries.get(selected):null;
+        int index=selected-(session.clipboardItem==null?0:1);
+        return index>=0&&index<session.entries.size()?session.entries.get(index):null;
     }
     private void changed() {
         if(destroyed||session==null)return;
-        selected=Math.min(Math.max(0,selected),Math.max(0,session.entries.size()-1));
+        if(!session.loading&&session.ready){
+            int count=session.tree==null?locations().size():rowCount();
+            selected=Math.min(Math.max(0,selected),Math.max(0,count-1));
+            if(restoreSelection!=null){
+                if(session.tree==null){
+                    for(int i=0;i<session.roots.size();i++)if(restoreSelection.equals(session.roots.get(i).path.toString()))selected=i;
+                }else for(int i=0;i<session.entries.size();i++)if(restoreSelection.equals(session.entries.get(i).uri))selected=i+(session.clipboardItem==null?0:1);
+                restoreSelection=null;
+            }
+        }
         if(foreground&&!session.busy) {
             if(seenResult!=session.resultVersion){seenResult=session.resultVersion;resultBody=session.result;mode=RESULT;scroll=0;}
             else if(seenPreview!=session.previewVersion){seenPreview=session.previewVersion;mode=PREVIEW;scroll=0;previewLines=null;}
-            else if(seenBoundary!=session.boundaryVersion){seenBoundary=session.boundaryVersion;mode=BOUNDARY;scroll=0;}
+            else if(seenBoundary!=session.boundaryVersion){
+                seenBoundary=session.boundaryVersion;scroll=0;
+                if(Arrays.asList("theme","wallpaper","saver","startup").contains(session.boundaryAction))openDisplay();
+                else mode=BOUNDARY;
+            }
         }
         if(session.busy&&foreground&&!ticking){ticking=true;main.post(tick);}
         ui.invalidate();
@@ -71,9 +90,15 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public void draw(Canvas canvas) throws IOException {
         ensure(null);ui.background(canvas);
-        if(session.busy){ui.message(canvas,title(),progress(),0,"",label(session.transfer!=null&&!session.transfer.deletionStarted?"Cancel":"Back"));return;}
+        if(session.busy){ui.message(canvas,title(),progress(),0,"",session.transfer!=null&&!session.transfer.deletionStarted?label("Cancel"):"");return;}
+        if(ACCESS.equals(mode)){
+            String body=Build.VERSION.SDK_INT>=30
+                    ?"All files access lets File manager read, change and delete files across shared storage. Continue to Android settings to allow or revoke it. For one folder only, go back and select Choose folder."
+                    :"Storage permission lets File manager read, change and delete shared files. Continue for Android permissions or go back and select Choose folder.";
+            ui.message(canvas,title(),body,scroll,label("Continue"),label("Back"));return;
+        }
         if(EDITOR.equals(mode)){ui.editor(canvas,label(editorAction.equals("content")?"New file":editorAction.equals("rename")?"Rename":editorAction.equals("folder")?"New folder":editorAction.equals("paste")?"Paste":"New file"),editor,label(editorAction.equals("content")?"Save":"OK"),label("Cancel"));return;}
-        if(CONFIRM.equals(mode)){ui.message(canvas,label("Delete"),"Delete "+(target==null?"":target.name)+"?\nThis permanently removes the selected item. Folders must be empty.",scroll,label("Yes"),label("No"));return;}
+        if(CONFIRM.equals(mode)){ui.message(canvas,label("Delete"),(target==null?"":target.name)+"\n"+label(target!=null&&target.directory?"Delete folder?":"Delete file?")+"\nThis is permanent. Folders must be empty.",scroll,label("Yes"),label("No"));return;}
         if(RESULT.equals(mode)){ui.message(canvas,title(),resultBody,scroll,label("OK"),label("Back"));return;}
         if(BOUNDARY.equals(mode)) {
             String action="share".equals(session.boundaryAction)?"Send opens Android's share chooser. Choose an app to receive this file.":"This format is unsupported by the native preview. Open it in an Android viewer?";
@@ -82,15 +107,74 @@ public final class SonyFilesApp implements SonyApp {
         if(PREVIEW.equals(mode)){drawPreview(canvas);return;}
         if(MORE.equals(mode)) {
             List<String> rows=new ArrayList<>();
-            if(PREVIEW.equals(menuReturn)){rows.add(label("Send"));if(session.previewText!=null)rows.add(label("Edit"));rows.add(label("Details"));}
-            else for(String action:ACTIONS)rows.add(label(action)+(action.equals("Paste")&&session.clipboardName!=null?" "+session.clipboardName:""));
-            ui.list(canvas,label("More"),rows,menuSelected,label("Select"),label("Back"));return;
+            for(String action:actions())rows.add(label(action)+(action.equals(USE)||action.equals(MANAGE)?"  >":""));
+            ui.list(canvas,label(submenu.isEmpty()?"More":submenu),rows,menuSelected,label("Select"),label("Back"));return;
         }
-        if(session.tree==null){ui.message(canvas,title(),session.loading?"Loading folder access...":"Choose a folder to grant access. Android's folder picker is used only to enroll permission; file browsing stays here.",scroll,label("Select"),label("Back"));return;}
-        if(session.loading){ui.message(canvas,title(),"Loading folder...",0,label("More"),label("Back"));return;}
-        if(session.entries.isEmpty()){ui.message(canvas,session.title,session.message,scroll,label("More"),label("Back"));return;}
-        List<String> rows=new ArrayList<>();for(FilesTransfer.Info entry:session.entries)rows.add((entry.directory?"> ":"")+entry.name);
-        ui.list(canvas,session.title,rows,selected,label("More"),label("Back"));
+        if(session.tree==null){
+            if(!session.ready||session.loading)ui.message(canvas,title(),"Checking storage...",0,"",label("Back"));
+            else ui.list(canvas,session.clipboardItem==null?title():label(session.clipboardCut?"Move to:":"Copy to:"),locations(),selected,label("Select"),label("Back"));
+            return;
+        }
+        if(session.loading){ui.message(canvas,title(),"Loading folder...",0,"",label("Back"));return;}
+        boolean picking=session.clipboardItem!=null;
+        if(session.folder==null||rowCount()==0){ui.message(canvas,session.title,session.message,scroll,label("More"),label("Back"));return;}
+        List<String> rows=new ArrayList<>();
+        if(picking)rows.add(label("New folder"));
+        for(FilesTransfer.Info entry:session.entries)rows.add((entry.directory?"> ":"")+entry.name);
+        FilesTransfer.Info item=selectedEntry();
+        String left=item==null?"Add":item.regular&&isPicture(item)?"View":"Open";
+        ui.list(canvas,session.title,rows,selected,label(left),label(picking?"Paste":"More"));
+    }
+    private int rowCount(){return session.entries.size()+(session.clipboardItem==null?0:1);}
+    private List<String> locations(){
+        List<String> rows=new ArrayList<>();
+        for(LocalFiles.Root root:session.roots)rows.add(root.label);
+        rows.add(ALL);
+        rows.add(label("Choose folder"));
+        if(session.savedTree!=null)rows.add("Saved folder");
+        rows.add(label("Refresh"));
+        return rows;
+    }
+    private void selectLocation(){
+        int offset=selected-session.roots.size();
+        if(offset<0){String path=session.roots.get(selected).path.toString();selected=0;session.selectRoot(path);}
+        else if(offset==0){mode=ACCESS;scroll=0;}
+        else if(offset==1)chooseFolder();
+        else if(offset==2&&session.savedTree!=null){selected=0;session.selectRoot(session.savedTree);}
+        else session.load();
+    }
+    private void more(String from){
+        menuReturn=from;mode=MORE;menuSelected=0;submenu="";
+    }
+    private static String usePicture(String label){
+        if("Wallpaper".equals(label))return "wallpaper";
+        if("Screen saver".equals(label))return "saver";
+        if("Start-up screen".equals(label))return "startup";
+        return null;
+    }
+    private List<String> actions(){
+        if(USE.equals(submenu))return Arrays.asList("Wallpaper","Screen saver","Start-up screen");
+        if(MANAGE.equals(submenu))return Arrays.asList("Copy","Move","Rename");
+        List<String> items=new ArrayList<>();
+        if(PREVIEW.equals(menuReturn)){
+            items.add("Send");
+            if(session.previewBitmap!=null)items.add(USE);
+            if(session.previewText!=null)items.add("Edit");
+            items.add("Details");return items;
+        }
+        FilesTransfer.Info item=selectedEntry();
+        if(item!=null&&item.regular){
+            items.add("Send");
+            if(isPicture(item))items.add(USE);
+            items.add(MANAGE);
+        }else if(item!=null&&item.directory)items.add("Rename");
+        items.add("New folder");
+        if(item!=null){items.add("Delete");items.add("Details");}
+        items.addAll(Arrays.asList("New file","Refresh","Choose folder","Storage locations",ALL));
+        return items;
+    }
+    private static boolean isPicture(FilesTransfer.Info entry){
+        return entry.mime.startsWith("image/")||LocalFiles.mime(entry.name).startsWith("image/");
     }
     private void drawPreview(Canvas canvas) throws IOException {
         ui.title(canvas,session.previewEntry==null?title():session.previewEntry.name);
@@ -105,7 +189,7 @@ public final class SonyFilesApp implements SonyApp {
             int first=Math.min(Math.max(0,scroll),Math.max(0,previewLines.size()-9));
             for(int i=0;i<9&&first+i<previewLines.size();i++)ui.text(canvas,previewLines.get(first+i),4,84+i*23,20,ui.artwork.color("Text"));
         }
-        ui.softkeys(canvas,label("More"),label("Back"));
+        ui.softkeys(canvas,label("Back"),label("More"));
     }
     @Override public boolean key(int key,int unicode,int repeat) {
         ensure(null);
@@ -113,69 +197,101 @@ public final class SonyFilesApp implements SonyApp {
         if(EDITOR.equals(mode)) {
             if(key==RSK||key==BACK){mode=BROWSE;editor.commit();}
             else if(key==LSK||key==SELECT)commitEditor();
-            else if(key==UP||key==DOWN){editor.commit();}
             else editor.key(key,unicode,repeat);
             ui.invalidate();return true;
         }
         if(CONFIRM.equals(mode)) {
-            if(key==RSK||key==BACK){mode=BROWSE;target=null;}
+            if(key==UP)scroll=Math.max(0,scroll-1);else if(key==DOWN)scroll++;
+            else if(key==RSK||key==BACK){mode=BROWSE;target=null;scroll=0;}
             else if(key==LSK||key==SELECT){FilesTransfer.Info item=target;mode=BROWSE;target=null;if(item!=null)session.delete(item);}
             ui.invalidate();return true;
         }
-        if(RESULT.equals(mode)||BOUNDARY.equals(mode)) {
+        if(RESULT.equals(mode)||BOUNDARY.equals(mode)||ACCESS.equals(mode)) {
             if(key==UP)scroll=Math.max(0,scroll-1);else if(key==DOWN)scroll++;
             else if(key==RSK||key==BACK){mode=BROWSE;scroll=0;}
-            else if(key==LSK||key==SELECT){if(BOUNDARY.equals(mode))launchBoundary();else{mode=BROWSE;scroll=0;}}
+            else if(key==LSK||key==SELECT){if(BOUNDARY.equals(mode))launchBoundary();else if(ACCESS.equals(mode))requestAccess();else{mode=BROWSE;scroll=0;}}
             ui.invalidate();return true;
         }
         if(PREVIEW.equals(mode)) {
             if(key==UP)scroll=Math.max(0,scroll-1);else if(key==DOWN)scroll++;
-            else if(key==RSK||key==BACK){mode=BROWSE;session.clearPreview();previewLines=null;scroll=0;}
-            else if(key==LSK||key==MENU){menuReturn=PREVIEW;mode=MORE;menuSelected=0;}
+            else if(key==LSK||key==BACK){mode=BROWSE;session.clearPreview();previewLines=null;scroll=0;}
+            else if(key==RSK||key==MENU)more(PREVIEW);
             ui.invalidate();return true;
         }
         if(MORE.equals(mode)) {
-            int size=PREVIEW.equals(menuReturn)?session.previewText==null?2:3:ACTIONS.length;
+            int size=actions().size();
             if(key==UP)menuSelected=(menuSelected+size-1)%size;else if(key==DOWN)menuSelected=(menuSelected+1)%size;
-            else if(key==RSK||key==BACK)mode=menuReturn;
-            else if(key==SELECT||key==LSK)performMenu();ui.invalidate();return true;
+            else if(key==RSK||key==BACK||key==LEFT){
+                if(submenu.isEmpty())mode=menuReturn;
+                else{submenu="";menuSelected=parentIndex;}
+            }else if(key==SELECT||key==LSK||key==RIGHT)performMenu();ui.invalidate();return true;
         }
-        if(key==RSK||key==BACK){if(!session.up())ui.exit();}
-        else if(key==LSK||key==MENU){if(session.tree==null)chooseFolder();else{menuReturn=BROWSE;mode=MORE;menuSelected=0;}}
+        if(key==BACK||key==LEFT||(key==RSK&&(session.tree==null||session.folder==null||rowCount()==0))){
+            if(session.tree==null){
+                if(session.clipboardItem!=null){restoreSelection=session.clipboardItem.uri;selected=0;session.cancelDestination();}
+                else if(key!=LEFT)ui.exit();
+            }
+            else{restoreSelection=session.current();selected=0;session.up();}
+        }
+        else if(session.loading||!session.ready)return true;
+        else if(session.tree==null){
+            int count=locations().size();
+            if(key==UP)selected=(selected+count-1)%count;
+            else if(key==DOWN)selected=(selected+1)%count;
+            else if(key==SELECT||key==RIGHT||key==LSK||key==MENU)selectLocation();
+        }
         else if(key==UP)selected=Math.max(0,selected-1);
-        else if(key==DOWN)selected=Math.min(Math.max(0,session.entries.size()-1),selected+1);
-        else if(key==LEFT){session.up();selected=0;}
-        else if(key==SELECT||key==RIGHT){if(session.tree==null)chooseFolder();else openSelected();}
+        else if(key==DOWN)selected=Math.min(Math.max(0,rowCount()-1),selected+1);
+        else if(session.folder==null||rowCount()==0){
+            if(key==LSK||key==MENU||key==SELECT)more(BROWSE);
+        }
+        else if(key==RSK){
+            if(session.clipboardItem!=null)performAction("Paste");else more(BROWSE);
+        }
+        else if(key==SELECT||key==RIGHT||key==LSK||key==MENU){
+            if(selectedEntry()==null)performAction("New folder");else openSelected();
+        }
         ui.invalidate();return true;
     }
     private void performMenu() {
+        List<String> items=actions();
+        if(menuSelected<0||menuSelected>=items.size()){mode=BROWSE;return;}
+        String action=items.get(menuSelected);
+        if(action.equals(USE)||action.equals(MANAGE)){parentIndex=menuSelected;menuSelected=0;submenu=action;return;}
+        submenu="";
         if(PREVIEW.equals(menuReturn)) {
             target=session.previewEntry;mode=PREVIEW;
-            if(menuSelected==0&&target!=null)session.prepareBoundary(target,"share");
-            else if(menuSelected==1&&session.previewText!=null){
+            if(usePicture(action)!=null&&target!=null)session.prepareBoundary(target,usePicture(action));
+            else if(action.equals("Send")&&target!=null)session.prepareBoundary(target,"share");
+            else if(action.equals("Edit")&&session.previewText!=null){
                 pendingName="";editorAction="content";editor.maximum=32768;editor.set(session.previewText);mode=EDITOR;
                 // Save-as always creates a new file, preserving the original on provider failures.
             }else if(target!=null)details(target);
             return;
         }
-        String action=ACTIONS[menuSelected];mode=BROWSE;FilesTransfer.Info item=selectedEntry();
+        performAction(action);
+    }
+    private void performAction(String action){
+        mode=BROWSE;FilesTransfer.Info item=selectedEntry();
+        if(action.equals(ALL)){mode=ACCESS;scroll=0;return;}
+        if(action.equals("Storage locations")){selected=0;session.locations();return;}
         if(action.equals("Choose folder")){chooseFolder();return;}
         if(action.equals("Refresh")){session.load();return;}
         if(action.equals("New file")||action.equals("New folder")||action.equals("Paste")) {
             if(!canCreate())return;
-            if(action.equals("Paste")&&session.clipboardUri==null){show("Select a regular file and choose Copy or Cut first.");return;}
+            if(action.equals("Paste")&&session.clipboardItem==null){show("Select a regular file and choose Copy or Move first.");return;}
             editorAction=action.equals("New folder")?"folder":action.equals("Paste")?"paste":"name";
-            editor.maximum=180;editor.set(action.equals("Paste")?session.clipboardName:action.equals("New file")?"New file.txt":"New folder");mode=EDITOR;return;
+            editor.maximum=180;editor.set(action.equals("Paste")?session.clipboardItem.name:action.equals("New file")?"New file.txt":"New folder");mode=EDITOR;return;
         }
         if(item==null){show("Select a file first.");return;}
         target=item;
-        if(action.equals("Open")){openSelected();return;}
+        if(usePicture(action)!=null){session.prepareBoundary(item,usePicture(action));return;}
         if(action.equals("Details")){details(item);return;}
         if(action.equals("Send")){session.prepareBoundary(item,"share");return;}
-        if(action.equals("Copy")||action.equals("Cut")) {
+        if(action.equals("Copy")||action.equals("Move")) {
             if(!item.regular){show("Directory, virtual, and partial-document transfers are unsupported. Choose a regular file.");return;}
-            if(action.equals("Cut")&&(!item.deletable||!session.writable)){show("This source is read-only or cannot be deleted. Use Copy.");return;}
-            session.clipboardUri=item.uri;session.clipboardName=item.name;session.clipboardCut=action.equals("Cut");show(action+": "+item.name+". Open a destination folder and choose Paste.");return;
+            if(action.equals("Move")&&(!item.deletable||!session.writable)){show("This source is read-only or cannot be deleted. Use Copy.");return;}
+            selected=0;session.chooseDestination(item,action.equals("Move"));return;
         }
         if(!session.writable){show("Folder access is read-only. Choose the folder again to grant write access.");return;}
         if(action.equals("Rename")){editorAction="rename";editor.maximum=180;editor.set(item.name);mode=EDITOR;}
@@ -201,7 +317,28 @@ public final class SonyFilesApp implements SonyApp {
         else if(editorAction.equals("rename")){mode=BROWSE;if(target!=null){if(value.equals(target.name))show("Name unchanged.");else session.rename(target,value);}}
     }
     private String pendingText="";
-    private void openSelected(){FilesTransfer.Info item=selectedEntry();if(item==null)return;if(item.directory){session.enter(item);selected=0;}else session.preview(item);}
+    private void openSelected(){
+        FilesTransfer.Info item=selectedEntry();if(item==null)return;
+        if(item.directory){selected=0;session.enter(item);}
+        else if(!item.regular)show("This file is unavailable, linked or incomplete.");
+        else if(item.name.toLowerCase(Locale.ROOT).endsWith(".thm"))session.prepareBoundary(item,"theme");
+        else session.preview(item);
+    }
+    private void openDisplay(){
+        FilesTransfer.Info item=session.boundaryEntry;session.boundaryEntry=null;mode=BROWSE;
+        if(item==null)return;
+        if(AndroidFiles.direct(item.uri)&&!AndroidFiles.permitted(ui.activity,false)){
+            session.locations();show("Storage access was revoked.");return;
+        }
+        Uri uri=AndroidFiles.direct(item.uri)?Uri.fromFile(new File(item.uri)):Uri.parse(item.uri);
+        Bundle args=new Bundle();args.putBoolean("fromFiles",true);args.putString("uri",uri.toString());args.putString("name",item.name);
+        switch(session.boundaryAction){
+            case "saver":ui.open("Settings_ScreenSaver_Id",args);break;
+            case "startup":ui.open("Settings_Greeting_Id",args);break;
+            case "theme":ui.open("DisplayImportTheme",args);break;
+            default:ui.open("DisplayImportWallpaper",args);
+        }
+    }
     private void details(FilesTransfer.Info item){show(item.name+"\n"+item.mime+"\n"+(item.size<0?"Size unavailable":item.size+" bytes")+"\n"+(item.writable&&session.writable?"Writable":"Read-only")+(item.directory?"\nFolder transfers unsupported. Only empty folders can be deleted.":""));}
     private void show(String body){resultBody=body;mode=RESULT;scroll=0;ui.invalidate();}
     private void chooseFolder() {
@@ -209,11 +346,13 @@ public final class SonyFilesApp implements SonyApp {
         Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 |Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION|Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
-        try{ui.activity.startActivityForResult(intent,REQUEST_TREE);}catch(ActivityNotFoundException missing){show("No folder permission provider is installed.");}
+        try{ui.activity.startActivityForResult(intent,REQUEST_TREE);}catch(ActivityNotFoundException|SecurityException missing){show("Android folder selection is unavailable.");}
     }
     private void launchBoundary() {
         FilesTransfer.Info item=session.boundaryEntry;mode=BROWSE;if(item==null)return;
-        Uri uri=Uri.parse(item.uri);Intent intent;
+        Uri uri=AndroidFiles.direct(item.uri)?FilesShareProvider.grant(ui.activity,item):Uri.parse(item.uri);
+        if(!"content".equals(uri.getScheme())){show("Only content links can be sent to another app.");return;}
+        Intent intent;
         if("share".equals(session.boundaryAction)) {
             Intent send=new Intent(Intent.ACTION_SEND).setType(item.mime).putExtra(Intent.EXTRA_STREAM,uri)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -225,30 +364,76 @@ public final class SonyFilesApp implements SonyApp {
         try{ui.activity.startActivity(intent);}catch(ActivityNotFoundException missing){show("No Android app supports this file format.");}
         catch(SecurityException denied){show("File access was revoked. Choose the folder again.");}
     }
+    private void requestAccess(){
+        mode=BROWSE;scroll=0;waitingForAccess=true;
+        if(Build.VERSION.SDK_INT>=30){
+            Intent settings=new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                    Uri.fromParts("package",ui.activity.getPackageName(),null));
+            try{ui.activity.startActivityForResult(settings,REQUEST_ACCESS);return;}
+            catch(ActivityNotFoundException|SecurityException unavailable){
+                try{ui.activity.startActivityForResult(new Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION),REQUEST_ACCESS);return;}
+                catch(ActivityNotFoundException|SecurityException missing){/* Keep SAF available. */}
+            }
+        }else{
+            try{
+                ui.activity.requestPermissions(new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                        android.Manifest.permission.WRITE_EXTERNAL_STORAGE},REQUEST_LEGACY);
+                return;
+            }catch(SecurityException unavailable){/* Keep SAF available. */}
+        }
+        waitingForAccess=false;show("Storage settings are unavailable. Use Choose folder instead.");
+    }
+    private void accessReturned(){
+        if(!waitingForAccess)return;
+        waitingForAccess=false;selected=0;mode=BROWSE;session.locations();
+        if(!AndroidFiles.permitted(ui.activity,false))show("All files access is off. Select Choose folder for access to a single folder.");
+        else if(!AndroidFiles.permitted(ui.activity,true))show("Read-only storage. Choose folder can grant access to one folder.");
+    }
     @Override public void activityResult(int request,int result,Intent data) {
-        if(request!=REQUEST_TREE)return;ensure(null);mode=BROWSE;
+        if(request==REQUEST_ACCESS){ensure(null);accessReturned();return;}
+        if(request!=REQUEST_TREE)return;ensure(null);mode=BROWSE;selected=0;
         if(result==Activity.RESULT_OK&&data!=null&&data.getData()!=null)session.enroll(data.getData(),data.getFlags());
         else show("Folder permission was not changed.");
     }
-    @Override public void permissionResult(int request,String[] permissions,int[] grants) { /* SAF grants; no runtime permissions. */ }
-    @Override public void resume(){foreground=true;if(session!=null){session.listener=this::changed;changed();}}
+    @Override public void permissionResult(int request,String[] permissions,int[] grants) {
+        if(request==REQUEST_LEGACY){ensure(null);accessReturned();}
+    }
+    @Override public void resume(){
+        foreground=true;
+        if(session==null)return;
+        session.listener=this::changed;
+        if(waitingForAccess)accessReturned();
+        else if(!session.busy&&!session.enrolling){
+            if(AndroidFiles.direct(session.tree)&&!AndroidFiles.permitted(ui.activity,false)){
+                selected=0;mode=BROWSE;session.locations();
+                show("All files access was revoked. Choose a folder or allow storage access again.");
+            }else if(BROWSE.equals(mode)&&!session.loading){
+                FilesTransfer.Info item=selectedEntry();restoreSelection=item==null?null:item.uri;session.load();
+            }
+        }
+        changed();
+    }
     @Override public void pause(){foreground=false;main.removeCallbacks(tick);ticking=false;}
     @Override public Bundle save() {
-        ensure(null);Bundle state=session.save();state.putString("mode",mode);state.putInt("selected",selected);state.putInt("menu_selected",menuSelected);
+        ensure(null);Bundle state=session.save();state.putBoolean("waiting_access",waitingForAccess);state.putString("mode",mode);state.putInt("selected",selected);state.putInt("menu_selected",menuSelected);
+        state.putString("submenu",submenu);state.putInt("parent_index",parentIndex);
         state.putString("menu_return",menuReturn);state.putInt("scroll",scroll);state.putString("editor_action",editorAction);
         state.putString("pending_name",pendingName);state.putString("pending_text",pendingText);state.putBundle("editor",editor.save());
         state.putString("result_body",resultBody);state.putInt("seen_result",seenResult);state.putInt("seen_preview",seenPreview);state.putInt("seen_boundary",seenBoundary);
         if(target!=null)state.putString("target_uri",target.uri);return state;
     }
     @Override public void restore(Bundle state) {
-        if(state==null)return;ensure(state);mode=state.getString("mode",BROWSE);selected=state.getInt("selected");menuSelected=state.getInt("menu_selected");
+        if(state==null)return;ensure(state);waitingForAccess=state.getBoolean("waiting_access");mode=state.getString("mode",BROWSE);selected=state.getInt("selected");menuSelected=state.getInt("menu_selected");
+        submenu=state.getString("submenu","");parentIndex=state.getInt("parent_index");
         menuReturn=state.getString("menu_return",BROWSE);scroll=state.getInt("scroll");editorAction=state.getString("editor_action","");
         pendingName=state.getString("pending_name","");pendingText=state.getString("pending_text","");editor.restore(state.getBundle("editor"));
         resultBody=state.getString("result_body","");seenResult=state.getInt("seen_result");seenPreview=state.getInt("seen_preview");seenBoundary=state.getInt("seen_boundary");
         String targetUri=state.getString("target_uri");if(targetUri!=null)for(FilesTransfer.Info entry:session.entries)if(entry.uri.equals(targetUri))target=entry;
         if((CONFIRM.equals(mode)||(EDITOR.equals(mode)&&editorAction.equals("rename")))&&target==null){mode=BROWSE;}
+        if(EDITOR.equals(mode)&&"paste".equals(editorAction)&&session.clipboardItem==null)mode=BROWSE;
         if(PREVIEW.equals(mode)&&session.previewEntry==null)mode=BROWSE;
         if(BOUNDARY.equals(mode)&&session.boundaryEntry==null)mode=BROWSE;
+        if(MORE.equals(mode)&&!PREVIEW.equals(menuReturn)&&session.entries.isEmpty())mode=BROWSE;
         if(MORE.equals(mode)&&PREVIEW.equals(menuReturn)&&session.previewEntry==null){mode=BROWSE;menuReturn=BROWSE;}
     }
     @Override public void destroy(){destroyed=true;foreground=false;main.removeCallbacks(tick);if(session!=null)session.release(ui.activity.isChangingConfigurations());}

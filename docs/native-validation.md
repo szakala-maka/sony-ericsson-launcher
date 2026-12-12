@@ -1,5 +1,7 @@
 # Native Android validation
 
+For the v0.7.0 Display and wallpaper checks see [Display validation](../fidelity/display-native.md). The single Back navigation introduced in v0.6.0 supersedes earlier held-Back behavior in the historical reports below.
+
 ## Integrated local build, 2026-12-12
 
 This debug APK retains the preview version label. Identify it by SHA-256

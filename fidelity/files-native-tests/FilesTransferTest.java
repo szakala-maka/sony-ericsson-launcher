@@ -14,7 +14,7 @@ public final class FilesTransferTest {
     private static final class Store implements FilesTransfer.Store {
         byte[] source=bytes("original bytes"),destination;
         final Map<String,Info> extra=new LinkedHashMap<>();
-        boolean created,deleted,wrote,readClosed,writeClosed;
+        boolean created,deleted,wrote,readClosed,writeClosed,replacedAfterVerification;
         boolean directory,virtual,unknownSize,unknownTime,readOnly,conflict,aliasSource,aliasExisting,
                 incomplete,createThrows,writeThrows,flushThrows,readCloseThrows,writeCloseThrows,verifyCloseThrows,
                 corruptDestination,mutateSource,metadataChange,sourceShrink,sourceGrow,deleteFalse,deleteThrows,
@@ -27,7 +27,7 @@ public final class FilesTransferTest {
             if(uri.equals("source")||uri.equals("alias"))return new Info(uri,"provider/source","original.txt","text/plain",unknownSize?-1:source.length,
                     unknownTime?0:metadataChange&&created?2:1,directory,!directory&&!virtual,true,true,false);
             if(uri.equals("existing"))return regular(uri,"provider/existing","unrelated.txt",3,1);
-            if(uri.equals("new"))return regular(uri,"provider/new",renamedDestination?"silently changed.txt":"copy.txt",destination==null?0:destination.length+(badDestinationSize?1:0),1);
+            if(uri.equals("new"))return regular(uri,replacedAfterVerification&&sourceReads>1?"provider/replaced":"provider/new",renamedDestination?"silently changed.txt":"copy.txt",destination==null?0:destination.length+(badDestinationSize?1:0),1);
             throw new IOException("No such document");
         }
         @Override public List<Info> children(String folder) throws Exception {
@@ -103,6 +103,8 @@ public final class FilesTransferTest {
         store=new Store();store.verifyCloseThrows=true;store.run(true);check(!store.deleted,"verification close failure prevents deletion");
         store=new Store();store.corruptDestination=true;result=store.run(true);check(!store.deleted&&result.contains("verification failed"),"equal-size destination corruption caught by SHA-256");
         store=new Store();store.badDestinationSize=true;store.run(true);check(!store.deleted,"uncertain destination size prevents source deletion");
+        store=new Store();store.replacedAfterVerification=true;result=store.run(true);
+        check(!store.deleted&&result.contains("Destination changed"),"destination replaced during final verification");
         store=new Store();store.mutateSource=true;result=store.run(true);check(!store.deleted&&result.contains("Source bytes changed"),"same-size same-timestamp source mutation caught by source readback");
         store=new Store();store.metadataChange=true;store.run(true);check(!store.deleted,"changed source metadata prevents deletion");
         store=new Store();store.sourceShrink=true;store.run(true);check(!store.deleted,"short source read prevents deletion");

@@ -20,6 +20,7 @@ public final class SonyUi {
     private final Backdrop menuBackdrop;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final Paint font=new Paint(),pixels=new Paint();
+    private int sizedRevision;
     private final Map<String,Bitmap> firmwareSized=new HashMap<>();
     public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router){
         this(activity,artwork,chrome,redraw,exit,router,c->{});
@@ -41,6 +42,7 @@ public final class SonyUi {
         // A popup can remove labels previously drawn by its menu backdrop.
         try{int save=c.save();c.clipRect(0,290,240,320);c.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);c.restoreToCount(save);}
         catch(IOException missing){throw new IllegalStateException("Original softkey background unavailable",missing);}
+        artwork.overlay(c,"Softkey_image",0,290);
         chrome.drawSoftkeys(c,left,null,right);
     }
     public void text(Canvas c,String text,float x,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.LEFT);c.drawText(text==null?"":text,x,baseline,font);}
@@ -65,6 +67,30 @@ public final class SonyUi {
     public void message(Canvas c,String title,String body,int scroll,String left,String right)throws IOException{
         title(c,title);List<String> lines=wrap(body,20,230);int first=Math.min(Math.max(0,scroll),Math.max(0,lines.size()-9));
         for(int row=0;row<9&&first+row<lines.size();row++)text(c,lines.get(first+row),4,84+row*23,20,artwork.color("Text"));softkeys(c,left,right);
+    }
+    /** Three-column Pictures grid from the Sony wallpaper and idle image picker. */
+    public void pictureGrid(Canvas c,String name,int selected,int count,int first,Bitmap[] page,String right)throws IOException{
+        pixels.setColor(0xffcdcbd6);c.drawRect(0,28,240,96,pixels);
+        c.drawBitmap(artwork.icon(60012),3,35,null);
+        text(c,"Pictures",33,58,22,Color.BLACK);
+        if(selected>0)c.drawBitmap(artwork.icon(59952),3,62,null);
+        text(c,name,31,83,18,Color.BLACK);
+        pixels.setColor(Color.BLACK);c.drawRect(0,96,240,290,pixels);
+        for(int i=0;i<page.length&&i+first<count;i++){
+            int x=41+75*(i%3),y=137+56*(i/3);
+            if(i+first==selected){
+                pixels.setStyle(Paint.Style.STROKE);pixels.setColor(Color.WHITE);
+                c.drawRect(x-37.5f,y-28.5f,x+37.5f,y+28.5f,pixels);
+                pixels.setStyle(Paint.Style.FILL);
+            }
+            if(i+first==0)c.drawBitmap(artwork.icon(58934),x-12,y-12,null);
+            else if(page[i]!=null){
+                Bitmap b=page[i];float s=Math.min(72f/b.getWidth(),54f/b.getHeight());
+                int w=Math.round(b.getWidth()*s),h=Math.round(b.getHeight()*s);
+                c.drawBitmap(b,null,new Rect(x-w/2,y-h/2,x-w/2+w,y-h/2+h),null);
+            }
+        }
+        softkeys(c,"Select",right);
     }
     public void editor(Canvas c,String title,SonyEditor editor,String left,String right)throws IOException{
         // Original Input1 is 240x266: its header starts at y24 and ends above
@@ -261,6 +287,7 @@ public final class SonyUi {
     public void messageMore(Canvas c,List<String> rows,int selected,String left,String right)throws IOException{
         pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,95,240,289,pixels);
         pixels.setColor(artwork.color("Morelist"));c.drawRect(29,96,238,288,pixels);
+        artwork.overlay(c,"Morelist_image",28,95);
         int first=Math.max(0,selected-5),save=c.save();c.clipRect(29,96,231,288);
         for(int i=first;i<rows.size()&&i<first+6;i++){
             int row=i-first,y=101+row*31;
@@ -288,6 +315,7 @@ public final class SonyUi {
         c.restoreToCount(save);softkeys(c,left,right);
     }
     private Bitmap firmwareSized(String property,int width,int height)throws IOException{
+        if(sizedRevision!=artwork.revision()){firmwareSized.clear();sizedRevision=artwork.revision();}
         String key=property+":"+width+":"+height;Bitmap result=firmwareSized.get(key);
         if(result==null){Bitmap source=artwork.themeImage(property);int[] sourcePixels=new int[source.getWidth()*source.getHeight()],scaled=new int[width*height];source.getPixels(sourcePixels,0,source.getWidth(),0,0,source.getWidth(),source.getHeight());
             // Original popup probes support edge-anchored nearest sampling, not Skia's centre sampling.

@@ -62,11 +62,11 @@ public final class SwfCanvasRenderer {
     }
     /** Clear decoded Android bitmap cache when the owning View is released. */
     public synchronized void clearCache(){bitmaps.clear();}
-    private static android.graphics.Matrix matrix(SwfMovie.Matrix m){
+    static android.graphics.Matrix matrix(SwfMovie.Matrix m){
         android.graphics.Matrix out=new android.graphics.Matrix();
         out.setValues(new float[]{(float)m.a,(float)m.c,(float)m.tx,(float)m.b,(float)m.d,(float)m.ty,0,0,1});return out;
     }
-    private Bitmap bitmap(BitmapSymbol symbol){
+    Bitmap bitmap(BitmapSymbol symbol){
         Bitmap bitmap=bitmaps.get(symbol);if(bitmap==null){
             bitmap=Bitmap.createBitmap(symbol.pixels(),symbol.width,symbol.height,Bitmap.Config.ARGB_8888);
             bitmaps.put(symbol,bitmap);
@@ -108,7 +108,7 @@ public final class SwfCanvasRenderer {
             }finally{visiting.remove(id);}
         }else state.issues.add("Character "+id+": "+((UnsupportedSymbol)symbol).reason);
     }
-    private static Path path(List<SwfPaths.Contour> contours){
+    static Path path(List<SwfPaths.Contour> contours){
         Path path=new Path();path.setFillType(Path.FillType.EVEN_ODD);
         for(SwfPaths.Contour contour:contours){if(contour.edges.isEmpty())continue;
             Edge first=contour.edges.get(0);path.moveTo(first.x0,first.y0);

@@ -4,6 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Display, storage and sounds
+
+![Themes, Aperture desktop, Clarity standby and Grid line settings on the API 36 emulator](docs/display-0.7.0.png)
+
+- **Settings > Display > Themes** previews and applies the four bundled themes or a local Sony .thm. Use Left and Right to inspect each preview. Use Up and Down to choose Android home plus lock or home only. See [theme support](fidelity/display-native.md).
+- **Wallpaper > Picture** opens the Sony picture grid. **Application > K770 live wallpaper** enables animation outside the launcher after Android confirmation. Set the [start-up screen, screen saver, clock and line names](fidelity/idle.md) on the same Display tab.
+- **File manager > All files access** requests permission for shared volumes. **Choose folder** is the narrower alternative. Open a theme or use **More > Use as** on a picture. See [File manager](fidelity/files-native.md).
+- [Original sounds](fidelity/sounds-native.md) include key feedback choices, ringtone and message alert previews. Key feedback starts off.
+
 ## Included
 
 - Original VanillaGlow theme TAR, 51-frame standby GIF, wallpapers, purple selection frame, TrueType fonts, menu XML and compressed English LNG.
@@ -20,7 +29,7 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 - Corrected nested title colors, sampled single-line menu spacing, and original small input artwork for Notes, contact names, and alarm text. Physical multiline editing keeps the cursor visible and moves through wrapped rows.
 - Native system controls with actual readback and optional user-approved Shizuku access. If an OEM ROM cannot start the separate service, a direct settings compatibility connection is attempted; its [supported values and limits](fidelity/settings-native.md) are explicit. Required Android permission and role dialogs remain platform boundaries.
 - Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
-- Native scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
+- Native shared-volume and scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 
 - SMS contact lookup, picture and voice MMS drafts and explicit transport, plus Email accounts, local folders and explicit TLS mail operations. Carrier and server compatibility depend on the device and account.
 - MusicDJ uses the four original MIDI banks. VideoDJ supports a local timeline and silent AVC/MP4 export. The Android export differs from the original 3GP output.

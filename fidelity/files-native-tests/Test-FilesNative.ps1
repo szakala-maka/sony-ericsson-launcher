@@ -7,10 +7,27 @@ $javac = if ($JavaHome) { Join-Path $JavaHome 'bin\javac.exe' } else { 'javac' }
 $java = if ($JavaHome) { Join-Path $JavaHome 'bin\java.exe' } else { 'java' }
 $sources = Join-Path $projectRoot 'android-launcher\native-shell\src\main\java'
 $files = Join-Path $sources 'dev\k770\nativeui\files'
-& $javac -encoding UTF-8 --release 8 -Xlint:all -d $testBuild (Join-Path $files 'FilesTransfer.java') (Join-Path $PSScriptRoot 'FilesTransferTest.java') (Join-Path $sources 'dev\k770\nativeui\OriginalLanguage.java') (Join-Path $PSScriptRoot 'FilesLabelsTest.java')
+& $javac -encoding UTF-8 --release 8 -Xlint:all -d $testBuild (Join-Path $files 'FilesTransfer.java') (Join-Path $files 'LocalFiles.java') (Join-Path $PSScriptRoot 'LocalFilesTest.java') (Join-Path $PSScriptRoot 'FilesTransferTest.java') (Join-Path $sources 'dev\k770\nativeui\OriginalLanguage.java') (Join-Path $PSScriptRoot 'FilesLabelsTest.java')
 if ($LASTEXITCODE -ne 0) { throw 'Java 8 file helper compilation failed' }
 & $java -cp $testBuild dev.k770.nativeui.files.FilesTransferTest
 if ($LASTEXITCODE -ne 0) { throw 'Transfer integrity checks failed' }
+# A Windows junction exercises linked ancestors without requiring symlink privileges.
+$fixture = @()
+if ($env:OS -eq 'Windows_NT') {
+    $root = Join-Path $testBuild 'Mounted'
+    $outside = Join-Path $testBuild 'Outside'
+    $link = Join-Path $root 'Alias'
+    New-Item -ItemType Directory -Path $root,$outside | Out-Null
+    New-Item -ItemType File -Path (Join-Path $outside 'private.txt') | Out-Null
+    New-Item -ItemType Junction -Path $link -Target $outside | Out-Null
+    $fixture = @($root)
+}
+try {
+    & $java -cp $testBuild dev.k770.nativeui.files.LocalFilesTest @fixture
+    if ($LASTEXITCODE -ne 0) { throw 'Direct storage checks failed' }
+} finally {
+    if ($fixture.Count) { [IO.Directory]::Delete($link) }
+}
 & $java -cp $testBuild dev.k770.nativeui.files.FilesLabelsTest (Join-Path $projectRoot 'android-launcher\native-shell\src\main\assets\sony\fs\tpa\preset\system\language\en.lng')
 if ($LASTEXITCODE -ne 0) { throw 'Original file-label provenance checks failed' }
 if ($CompileAndroid) {

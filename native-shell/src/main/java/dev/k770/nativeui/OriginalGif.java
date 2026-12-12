@@ -87,6 +87,9 @@ public final class OriginalGif {
     }
 
     public static OriginalGif decode(byte[] original) throws IOException {
+        return decode(original, MAX_FRAME_PIXELS);
+    }
+    public static OriginalGif decode(byte[] original, int pixelBudget) throws IOException {
         if (original==null || original.length<13 || original.length>MAX_BYTES)
             throw new IOException("Original GIF bounds");
         Reader r=new Reader(original);
@@ -133,7 +136,7 @@ public final class OriginalGif {
             int left=r.word(), top=r.word(), w=r.word(), h=r.word(), flags=r.byteValue();
             if (w<1 || h<1 || left+w>width || top+h>height || (flags&0x18)!=0)
                 throw new IOException("Original GIF image rectangle");
-            if (frames.size()>=256 || (long)(frames.size()+1)*width*height>MAX_FRAME_PIXELS)
+            if (frames.size()>=256 || (long)(frames.size()+1)*width*height>Math.min(pixelBudget,MAX_FRAME_PIXELS))
                 throw new IOException("Original GIF frame budget");
             int[] palette=(flags&128)!=0?r.palette(1<<((flags&7)+1)):global;
             if (palette==null || transparent>=palette.length) throw new IOException("GIF palette unavailable/index");

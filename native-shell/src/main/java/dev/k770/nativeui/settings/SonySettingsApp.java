@@ -52,7 +52,7 @@ public final class SonySettingsApp implements SonyApp {
         String route, title = "Settings", body = "", left = "Select";
         List<Item> items = new ArrayList<>();
         SonyEditor editor; Save save;
-        int selected, scroll, generation;
+        int selected, scroll, generation, brightness;
         boolean busy;
         Page(String route) { this.route = route; }
     }
@@ -122,6 +122,7 @@ public final class SonySettingsApp implements SonyApp {
             catch (Exception e) { loaded.title = "Settings"; loaded.body = failure(e); loaded.left = "Retry"; loaded.items.clear(); }
             main.post(() -> {
                 if (destroyed || target.generation != generation) return;
+                target.brightness=loaded.brightness;
                 target.title = loaded.title; target.body = loaded.body; target.items = loaded.items; target.left = loaded.left;
                 target.selected = Math.min(target.selected, Math.max(0, target.items.size() - 1)); target.busy = false; ui.invalidate();
                 if(reloadAfterBusy&&page==target){reloadAfterBusy=false;reload();}
@@ -225,6 +226,11 @@ public final class SonySettingsApp implements SonyApp {
             case "Settings_Sounds_IncreasingRingSignal_Id":
                 p.body = "Android has no supported public or shell setting for the original increasing ring feature. No value has been simulated or changed."; p.left = "OK"; break;
             case "Settings_Brightness_Id":
+                try{p.brightness=Math.max(1,Math.min(5,Math.round(Integer.parseInt(backend.read("screen_brightness"))/51f)));}
+                catch(NumberFormatException e){p.brightness=3;}
+                break;
+            case "$displayOptions":
+                p.title="Display";
                 current(p, "Brightness: " + backend.read("screen_brightness") + "/255\nAutomatic mode: " + backend.read("screen_brightness_mode"));
                 link(p, "Brightness level", "$brightness"); link(p, "Automatic brightness", "$brightnessmode");
                 link(p, "Screen timeout", "$timeout"); link(p, "Auto-rotate", "$rotate"); accessLinks(p); break;
@@ -304,6 +310,19 @@ public final class SonySettingsApp implements SonyApp {
     }
     @Override public void draw(Canvas canvas) throws IOException {
         if (page.busy) { ui.message(canvas, page.title, "Please wait...", 0, "", ui.text("Back")); return; }
+        if(page.brightness>0){
+            ui.title(canvas,page.title);
+            android.graphics.Paint ink=new android.graphics.Paint();
+            ink.setColor(ui.artwork.themedColor("Input",0xffeeebf7));
+            canvas.drawRoundRect(1,66,239,284,14,14,ink);
+            ink.setColor(ui.artwork.themedColor("Input_popup",0xffd5d5dd));
+            canvas.drawRoundRect(1,66,239,116,14,14,ink);canvas.drawRect(1,88,239,116,ink);
+            for(int i=1;i<=5;i++){
+                ink.setColor(ui.artwork.color("Popup_text"));ink.setAlpha(i<=page.brightness?255:50);
+                int x=26+(i-1)*38;canvas.drawRect(x,266-i*19,x+35,266,ink);
+            }
+            ui.softkeys(canvas,"Save","More");return;
+        }
         if (page.editor != null) { ui.editor(canvas, page.title, page.editor, ui.text("Save"), ui.text("Back")); return; }
         if (page.items.isEmpty()) {
             ui.message(canvas, page.title, page.body, page.scroll, page.left, ui.text("Back")); return;
@@ -312,6 +331,17 @@ public final class SonySettingsApp implements SonyApp {
         ui.list(canvas, page.title, labels, page.selected, ui.text("Select"), ui.text("Back"));
     }
     @Override public boolean key(int key, int unicode, int repeat) {
+        if(!page.busy&&page.brightness>0){
+            if(key==UP||key==RIGHT)page.brightness=Math.min(5,page.brightness+1);
+            else if(key==DOWN||key==LEFT)page.brightness=Math.max(1,page.brightness-1);
+            else if(key==BACK||key==END)back();
+            else if(key==RSK||key==MENU)push("$displayOptions");
+            else if((key==LSK||key==SELECT)&&repeat==0){
+                String value=Integer.toString(51*page.brightness);
+                perform(page.title,()->backend.write("screen_brightness",value));
+            }
+            ui.invalidate();return true;
+        }
         if (key == RSK || key == BACK || key == END) { back(); return true; }
         if (page.busy) return true;
         if (page.editor != null) {
@@ -370,5 +400,5 @@ public final class SonySettingsApp implements SonyApp {
             if (!id.equals(route)) push(route); page.selected = Math.max(0, state.getInt("selected"));
         }
     }
-    private static final Set<String> SAFE_ROUTES = new HashSet<>(Arrays.asList("$shizuku", "$wifi", "$data", "$rotate", "$rotation", "$timeout", "$brightness", "$brightnessmode", "$keylock", "$vibrate", "$haptic", "$autotime", "$autozone"));
+    private static final Set<String> SAFE_ROUTES = new HashSet<>(Arrays.asList("$shizuku", "$wifi", "$data", "$rotate", "$rotation", "$timeout", "$displayOptions", "$brightness", "$brightnessmode", "$keylock", "$vibrate", "$haptic", "$autotime", "$autozone"));
 }

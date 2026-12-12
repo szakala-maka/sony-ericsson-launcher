@@ -14,6 +14,7 @@ import java.util.*;
 /** Original LCD-coordinate native UI. No Android widgets or firmware execution in Sony screens. */
 public final class NativeLauncherView extends View {
     public interface Host {
+        default dev.k770.nativeui.idle.SonyIdleApp idle(){return null;}
         NativeNavigation navigation();
         List<NativeAndroidBridge.App> apps();
         int appSelection();
@@ -34,6 +35,8 @@ public final class NativeLauncherView extends View {
     private final Paint pixels=new Paint(),text=new Paint();
     private final int[] quantized=new int[240*320];
     private final long started=SystemClock.uptimeMillis();
+    private long menuStart=-1,standbyStart=-1;
+    private boolean flashDesktop;
     private long frozenAnimation=-1, frozenTime=-1;
     private boolean running;
     private String renderError;
@@ -79,14 +82,23 @@ public final class NativeLauncherView extends View {
         renderError=null;
         try{
             lcd.drawColor(Color.BLACK,PorterDuff.Mode.SRC);
-            if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
+            boolean mainMenu=nav.screen()==NativeNavigation.Screen.MAIN&&host.activeApp()==null&&host.options()==null&&host.number().isEmpty();
+            menuStart=mainMenu?(frozenAnimation>=0?0:menuStart<0?elapsed:menuStart):-1;
+            standbyStart=standby?(frozenAnimation>=0?0:standbyStart<0?elapsed:standbyStart):-1;
+            flashDesktop=mainMenu&&artwork.skin()!=null&&artwork.skin().desktop!=null;
+            if(flashDesktop)artwork.skin().desktop.draw(lcd,elapsed-menuStart,nav.selectedIndex());
+            else if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
                 lcd.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);
-            else artwork.drawBackground(lcd,standby,elapsed);
+            else artwork.drawBackground(lcd,standby,standby&&artwork.skin()!=null?elapsed-standbyStart:elapsed);
+            if(!standby)artwork.overlay(lcd,"Softkey_image",0,290);
             // VideoDJ owns the entire LCD: original bank 62283 starts its preview
             // at y6, above the status strip used by ordinary Sony applications.
             boolean fullScreenApp=host.activeApp()!=null&&host.activeApp().drawsOverStatus()&&host.options()==null;
             if(!fullScreenApp)chrome.drawStatus(lcd,standby,now);
-            if(host.options()!=null)drawOptions();
+            boolean overlay=host.idle()!=null&&host.idle().drawOverlay(lcd,
+                    standby&&host.helpText().isEmpty()&&running&&frozenTime<0&&hasWindowFocus(),now);
+            if(overlay){ /* Idle renderer owns the LCD until the next key. */ }
+            else if(host.options()!=null)drawOptions();
             else if(host.activeApp()!=null){
                 int appClip=lcd.save();
                 try{lcd.clipRect(0,fullScreenApp?0:28,240,320);host.activeApp().draw(lcd);}
@@ -123,10 +135,16 @@ public final class NativeLauncherView extends View {
         font(24,artwork.color("Standby_operatorname_text"),Paint.Align.CENTER);
         text.setShadowLayer(1,1,1,artwork.color("Standby_operatorname_outline"));
         lcd.drawText(operator,120,54,text);text.clearShadowLayer();
+        if(host.idle()!=null)host.idle().drawLineTag(lcd);
         font(22,artwork.color("Standby_time"),Paint.Align.RIGHT);
         String pattern=DateFormat.is24HourFormat(getContext())?"HH:mm":"h:mm";
-        lcd.drawText(DateFormat.format(pattern,new Date(now)).toString(),235,255,text);
+        String formattedTime=DateFormat.format(pattern,new Date(now)).toString();
+        if(host.idle()==null||!host.idle().drawLargeClock(lcd,formattedTime)){
+            text.setShadowLayer(1,1,1,artwork.themedColor("Standby_time_outline",0));
+            lcd.drawText(formattedTime,235,255,text);text.clearShadowLayer();
+        }
         font(18,artwork.color("Standby_time"),Paint.Align.RIGHT);
+        if(artwork.skin()!=null)text.setShadowLayer(1,1,1,artwork.themedColor("Standby_time_outline",0xff000000));
         lcd.drawText(new java.text.SimpleDateFormat("dd-MMM-yyyy",Locale.getDefault()).format(new Date(now)),235,281,text);
         chrome.drawSoftkeys(lcd,original("Calls"),null,original("Menu"));
     }
@@ -137,7 +155,8 @@ public final class NativeLauncherView extends View {
     private void drawMain()throws IOException{
         NativeNavigation nav=host.navigation();
         // Original Messaging ink bounds y37..56; Android TTF baseline52 matches them.
-        centered(title(),52,22,artwork.color("Desktop_title_text"));
+        if(!flashDesktop||nav.selectedIndex()!=3)centered(title(),52,22,artwork.color("Desktop_title_text"));
+        if(flashDesktop){chrome.drawSoftkeys(lcd,original("Select"),null,null);return;}
         for(int i=0;i<nav.entries().size();i++)if(i!=nav.selectedIndex())drawDesktopIcon(i,false);
         OriginalDesktopGeometry.Box selection=OriginalDesktopGeometry.selectedBox(nav.selectedIndex());
         lcd.drawBitmap(artwork.themeImage("Desktop_higlight_image"),selection.left,selection.top,pixels);
@@ -234,6 +253,7 @@ public final class NativeLauncherView extends View {
     }
     @Override public boolean onTouchEvent(MotionEvent event){
         if(event.getAction()!=MotionEvent.ACTION_UP)return true;
+        if(host.idle()!=null&&host.idle().dismiss())return true;
         if(scale<=0)return true;float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
         if(x<0||x>=240||y<0||y>=320)return true;
         if(y>=290){if(x<120)host.left();else host.right();}
@@ -241,7 +261,7 @@ public final class NativeLauncherView extends View {
         else if(host instanceof NativeLauncherActivity&&host.options()==null&&host.helpText().isEmpty()&&((NativeLauncherActivity)host).tabs.isTabPage(host.navigation())){
             NativeLauncherActivity activity=(NativeLauncherActivity)host;
             if(y>=28&&y<68)activity.touchTab(Math.min(4,(int)x/48));
-            else if(y>=NativeTabs.BODY_TOP){int first=Math.max(0,host.navigation().selectedIndex()-NativeTabs.VISIBLE_ROWS+1);host.touchEntry(first+((int)y-NativeTabs.BODY_TOP)/NativeTabs.ROW_HEIGHT);}
+            else if(y>=NativeTabs.BODY_TOP){host.touchEntry(activity.tabs.indexAt(host.navigation(),(int)y));}
         }
         else if(host.navigation().screen()==NativeNavigation.Screen.MAIN&&host.options()==null&&y>=64){int c=Math.min(2,(int)x/80),r=Math.min(3,((int)y-64)/55);host.touchEntry(r*3+c);}
         else if(y>=64&&(host.options()!=null||host.navigation().screen()==NativeNavigation.Screen.LIST||host.navigation().screen()==NativeNavigation.Screen.APPS)){

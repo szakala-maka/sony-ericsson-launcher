@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 256
+MAX_FILES = 320
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -81,13 +81,17 @@ def build(a):
         raise ValueError("XML node bound exceeded")
     host = a.read(JAVA + "NativeLauncherActivity.java")
     registration = r"sonyApps\.add\(new dev\.k770\.nativeui\.(\w+\.Sony\w+App)\(sonyUi\)\);"
-    order = re.findall(registration, host)
+    direct = host.replace("\r\n", "\n")
+    for field,impl in (("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp")):
+        direct=direct.replace(f"{field}=new dev.k770.nativeui.{impl}(sonyUi);\n            sonyApps.add({field});",
+                              f"sonyApps.add(new dev.k770.nativeui.{impl}(sonyUi));")
+    order = re.findall(registration, direct)
     if len(order) != host.count("sonyApps.add("):
         raise ValueError("Unreviewed registration form")
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -120,7 +124,10 @@ def build(a):
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
-        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java"]),
+        "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
+        "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
+        "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java"]),
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
@@ -131,7 +138,7 @@ def build(a):
         key = implementation.split(".")[0]
         front, backs = MODULES[key]
         module_reports.append({"module": key, "registered_in_source": True,
-            "registration_evidence": E(JAVA + "NativeLauncherActivity.java", f"sonyApps.add(new dev.k770.nativeui.{implementation}(sonyUi));"),
+            "registration_evidence": E(JAVA + "NativeLauncherActivity.java", f"new dev.k770.nativeui.{implementation}(sonyUi)"),
             "frontend": E(JAVA + front), "backends": [E(JAVA + p) for p in backs],
             "manifest_reviewed": BASE + "AndroidManifest.xml",
             "device_function_verified": False,
@@ -148,7 +155,7 @@ def build(a):
             rules[id_] = {"classification": category, "module": module,
                 "implemented_behavior": behavior, "remaining_or_runtime_limits": limits,
                 "original_function_parity": parity, "gap_kind": reason,
-                "evidence": [HOST, E(JAVA + front, '"' + id_ + '"')] + [E(JAVA + b) for b in backs]}
+                "evidence": [HOST, E(JAVA + ("sounds/SoundCatalog.java" if module=="sounds" else front), '"' + id_ + '"')] + [E(JAVA + b) for b in backs]}
 
     rule("Msg_Sett_WapPush Msg_Sett_WapPush_AllowPush Msg_Sett_WapPush_AcceptFrom", NATIVE, "push",
          "Private sender list, acceptance policy and opt-in passive service indication inbox.",
@@ -226,12 +233,15 @@ def build(a):
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
-    rule("FileManager", NATIVE, "files", "Native SAF folder browser; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
-         "User SAF enrollment required. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.")
+    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, themes and Use as wallpaper; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+         "Requires Android storage approval or a selected SAF tree. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.")
 
     rule("Settings_Status_Id Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
          "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
-    rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_Vibrator_Id Settings_KeySound_Id Settings_Brightness_Id", NATIVE, "settings",
+    rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
+    rule("Settings_Greeting_Id Settings_ScreenSaver_Id Settings_ClockSize_Id Display_SetLineTags_Id", NATIVE, "idle", "Startup and idle artwork, text, clock sizes and local line labels.", "Foreground launcher only. Does not change Android boot, lock or SIM identity.")
+    rule("Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_KeySound_Id", NATIVE, "sounds", "Firmware sound choices, preview, launcher key feedback and confirmed Android tone changes.", "Key clip mapping adapted. System permission, audio mode and channel policies apply.")
+    rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Vibrator_Id Settings_Brightness_Id", NATIVE, "settings",
          "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
          "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
     rule("SelectProfile_Id", NATIVE, "profiles", "Seven original named profiles with local volume/silent/vibration edits, non-Normal rename, confirmed reset and explicit Apply with Android readback and rollback attempts.",
@@ -239,9 +249,9 @@ def build(a):
     rule("MenuItem_Clock_SetTime MenuItem_Clock_SetDate MenuItem_Clock_SetTimeZone MenuItem_Clock_Nitz FlightMode_Id MenuItem_Bt_Activation MenuItem_Bt_PhoneName UINW_PS_PREF_SERVICE", NATIVE, "settings",
          "Real Android clock/date/zone/automatic-time, confirmed airplane/Bluetooth/mobile-data controls or Bluetooth rename.",
          "Clock/global/secure/radio changes can require Shizuku, approved access and device capability. Stored-value compatibility mode excludes manual clock/radio/APN operations. Runtime evidence is separate from this source census. FlightMode startup preference and original preferred GSM bearer choices differ from the implemented toggles.")
-    rule("Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
-         "Real alternative Android controls: screen timeout, secure lock delay, or API33+ per-app locale.",
-         "These do not install a Sony screensaver, reproduce Sony keypad/credential protection, or change bundled original language text. Alternate backend writes exist, but the named original function remains unfinished.", "not_implemented")
+    rule("Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id", UNAVAILABLE, "settings",
+         "Real alternative Android controls: secure lock delay, or API33+ per-app locale.",
+         "These do not reproduce Sony keypad/credential protection, or change bundled original language text. Alternate backend writes exist, but the named original function remains unfinished.", "not_implemented")
     rule("MenuItem_Clock_SetDST Settings_InputLanguage_Id Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
          "Read-only Android diagnostics and/or explicit unsupported explanation.",
          "No named DST override, Sony input-language switch, increasing ring, discovery/pairing/connected-device manager, tethering/powersave policy, APN account editor, carrier selection/search, SMS bearer, close-connection, Java/streaming profile operation. An API/carrier restriction may apply; unsupported wording alone is not proof that a native implementation is impossible.", "not_implemented", "unfinished_native_port_or_platform_limit")
@@ -299,7 +309,7 @@ def build(a):
                         original_function_parity="not_implemented", gap_kind="unfinished_native_port", evidence=[FALLBACK])
                 entry["native_function_backend_implemented"] = None if entry["classification"] == UNKNOWN else entry["classification"] == NATIVE
                 entry["implementation_evidence_level"] = "reviewed_handler_and_backend_source" if entry["classification"] == NATIVE else "named_function_not_established"
-                entry["alternate_backend_implemented"] = id_ in {"Settings_ScreenSaver_Id", "Settings_AutoKeylock_Id", "UIPhonelock_Id", "Settings_SetLanguage_Id"}
+                entry["alternate_backend_implemented"] = id_ in {"Settings_AutoKeylock_Id", "UIPhonelock_Id", "Settings_SetLanguage_Id"}
                 declarations.append(entry)
                 next_ancestors = ancestors + [id_]
             walk(child, child_path, next_ancestors, included, depth + 1)
@@ -331,7 +341,7 @@ def build(a):
     internal_rule("observed.calendar-more", ["Reschedule", "Edit", "Delete"], NATIVE, "organizer", org, 'a.minute=draftMinute;', "Existing appointment form edits day/time/subject, confirmed delete mutates local store; exact original More menu differs.")
     internal_rule("observed.calendar-general", ["Subject", "Start time"], NATIVE, "organizer", org, 'case "eventTime":draftMinute=OrganizerData.parseTime(value)', "Native subject and minute-of-day editors persist appointment fields; duration is absent.")
     internal_rule("observed.contacts-fields", ["Name", "New number"], NATIVE, "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native contact name/number editor and PhoneData provider writes; approved contacts access required.")
-    internal_rule("observed.file-manage", ["Copy", "Move", "Rename"], NATIVE, "files", files, 'if(action.equals("Copy")||action.equals("Cut"))', "Native rename and Copy/Cut/Paste file effects; Move uses verified cut. Directories cannot be copied/moved.")
+    internal_rule("observed.file-manage", ["Copy", "Move", "Rename"], NATIVE, "files", files, 'if(action.equals("Copy")||action.equals("Move"))', "Native rename and Copy/Cut/Paste file effects; Move uses verified cut. Directories cannot be copied/moved.")
     internal_rule("observed.file-folder-manage", ["Rename"], NATIVE, "files", files, 'if(action.equals("Rename"))', "Native SAF folder rename with session/provider checks.")
     internal_rule("observed.file-own-more", ["New folder", "Delete"], NATIVE, "files", files, 'if(action.equals("New file")||action.equals("New folder")', "Native folder creation and confirmed regular-file/empty-folder delete; SAF write grant required.")
     for menu_id in ["observed.file-root-more", "observed.file-own-more"]:
@@ -359,6 +369,10 @@ def build(a):
         for label in labels:
             internal_rule(menu, [label], NATIVE, "videodj", "videodj/SonyVideoDjApp.java", f'case "{label}":',
                           "Local timeline edit. Move requires multiple clips. Preview and silent export remain unverified.")
+    internal_rule("observed.wallpaper", ["Picture","From theme","None"], NATIVE, "display", "display/SonyDisplayApp.java", "case WALLPAPER:", "Sony preview and explicit wallpaper application.")
+    internal_rule("observed.wallpaper", ["Application"], REDIRECT, "display", "display/SonyDisplayApp.java", "ACTION_CHANGE_LIVE_WALLPAPER", "Android confirms the selected live wallpaper.")
+    internal_rule("observed.themes", ["Aperture","Clarity","Grid line","VanillaGlow"], NATIVE, "display", "display/ThemeStore.java", "THEMES=Arrays.asList", "Factory theme library. Flash renderers are bounded adaptations.")
+    internal_rule("observed.startup-screen", ["Picture","Default","None"], NATIVE, "idle", "idle/SonyIdleApp.java", "IdlePictures.DEFAULT", "Foreground launcher startup choice.")
     absent_menu_ids = {"observed.rss-profile", "observed.message-alert",
                        "observed.phone-languages", "observed.writing-languages",
                        "observed.date-format", "observed.wallpaper", "observed.themes", "observed.startup-screen", "observed.flight-pref",
@@ -419,7 +433,7 @@ def build(a):
          "Disposable contacts CRUD/recreation, approved role-denied/role-granted flows; authorized isolated incoming/outgoing call with answer/reject/end/hold/mute/speaker/DTMF/account selection. Source tests alone do not close this."),
         ("P0", "messages-sms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", "Qualify SMS provider/role/send/receive/status and draft recovery; verify the four chooser routes.",
          "Authorized isolated subscription; sent/delivery/failure callbacks and received-row/read/delete behavior, Unicode/long messages, activity/process loss, role denial. Keep explicit Send distinct from Open/Select/permission callbacks."),
-        ("P0", "settings-functional-gaps", "Settings_ScreenSaver_Id Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony screensaver/keylock/language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
+        ("P0", "settings-functional-gaps", "Settings_AutoKeylock_Id UIPhonelock_Id Settings_SetLanguage_Id SelectProfile_Id", "Implement Sony keylock/language behavior; qualify and extend seven-name profiles beyond the supported volume/silent/vibration fields. Retain secure Android credential ownership.",
          "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices."),
         ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Qualify app-local SMS settings and extend missing tone/MMS/carrier settings; distinguish SMSC/carrier capability from the implemented app-local overrides.",
          "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented."),
@@ -573,7 +587,7 @@ def readme(report):
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
-        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 256 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 320 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
         "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
     return "\n".join(lines)
 

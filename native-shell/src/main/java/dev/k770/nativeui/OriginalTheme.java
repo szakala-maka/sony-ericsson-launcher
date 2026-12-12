@@ -43,6 +43,7 @@ public final class OriginalTheme {
     }
     public int rgb(String property) throws IOException {
         String value=unique(property).get("Color");
+        if(value!=null&&value.matches("#[0-9a-fA-F]{6}"))value="0x"+value.substring(1);
         if(value==null||!value.matches("0[xX][0-9a-fA-F]{6}"))
             throw new IOException("Original theme color syntax not established: "+property);
         return 0xff000000|Integer.parseInt(value.substring(2),16);
@@ -66,6 +67,14 @@ public final class OriginalTheme {
         int at=0;while(at<block.length){int n=input.read(block,at,block.length-at);if(n<0)throw new EOFException("Truncated original THM");if(n==0){int c=input.read();if(c<0)throw new EOFException();block[at++]=(byte)c;}else at+=n;}
     }
     public static OriginalTheme read(InputStream input)throws IOException {
+        return parse(input,false);
+    }
+    /** The factory Aperture file contains one stray CA byte before Desktop_style.
+     * Permit the correction only for that exact XML. Keep archived bytes intact. */
+    public static OriginalTheme forDisplay(InputStream input)throws IOException {
+        return parse(input,true);
+    }
+    private static OriginalTheme parse(InputStream input,boolean display)throws IOException {
         Map<String,byte[]> members=new LinkedHashMap<>();int total=0;boolean ended=false;
         byte[] header=new byte[512];
         while(true){
@@ -76,10 +85,16 @@ public final class OriginalTheme {
             if(expected!=actual)throw new IOException("Original THM TAR checksum mismatch");
             String name=text(header,0,100),prefix=text(header,345,155);
             if(!prefix.isEmpty())name=prefix+"/"+name;
+            if(display&&name.startsWith("./"))name=name.substring(2);
+            if(display&&header[156]=='5'&&octal(header,124,12)==0){
+                if(name.isEmpty()||(!name.startsWith("/")&&!name.contains("..")&&name.indexOf(':')<0&&name.indexOf('\\')<0))continue;
+                throw new IOException("Invalid theme directory");
+            }
             if(name.isEmpty()||name.startsWith("/")||name.indexOf('\\')>=0||name.indexOf(':')>=0)
                 throw new IOException("Unsupported original THM member name");
-            for(String part:name.split("/",-1))if(part.equals("..")||part.isEmpty())throw new IOException("Unsafe original THM member name");
+            for(String part:name.split("/",-1))if(part.equals("..")||part.isEmpty()||(display&&part.equals(".")))throw new IOException("Unsafe original THM member name");
             int type=header[156]&255;int size=(int)octal(header,124,12);
+            if(members.size()>=512)throw new IOException("Too many theme members");
             if(type!=0&&type!='0')throw new IOException("Unsupported nonregular original THM member");
             if(size>LIMIT-total)throw new IOException("Original THM member exceeds bounded archive");
             byte[] data=new byte[size];fully(input,data);total+=size;
@@ -89,8 +104,21 @@ public final class OriginalTheme {
         if(!ended)throw new IOException("Missing original THM terminator");
         byte[] tail=new byte[512];int count;
         while((count=input.read(tail))!=-1){total+=count;if(total>LIMIT)throw new IOException("Original THM trailer exceeds bounds");for(int i=0;i<count;i++)if(tail[i]!=0)throw new IOException("Nonzero original THM trailer");}
-        byte[] xml=members.get("Theme.xml");if(xml==null)throw new IOException("Original Theme.xml unavailable");
+        byte[] xml=members.get("Theme.xml");
+        if(display && xml==null) for(String k:members.keySet()){
+            if(k.equalsIgnoreCase("theme.xml") || k.equalsIgnoreCase("./theme.xml")){
+                xml=members.get(k);break;
+            }
+        }
+        if(xml==null)throw new IOException("Original Theme.xml unavailable");
         try {
+            if(xml.length>256*1024)throw new IOException("Theme descriptor too large");
+            if(display && xml.length==3960 && xml[160]==(byte)0xca){
+                byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(xml);
+                if(new java.math.BigInteger(1,digest).toString(16).equals("61819be9ff45a58718986eae4222d0518918a7c3a9bbc3e3ef67dec877eac3fb")){
+                    xml=xml.clone();xml[160]=32;
+                }
+            }
             String xmlText=StandardCharsets.UTF_8.newDecoder()
                     .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
                     .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
@@ -105,7 +133,7 @@ public final class OriginalTheme {
             factory.setExpandEntityReferences(false);
             javax.xml.parsers.DocumentBuilder builder=factory.newDocumentBuilder();
             builder.setEntityResolver((publicId,systemId)->{throw new SAXException("External theme entity refused");});
-            Document document=builder.parse(new ByteArrayInputStream(xml));Element root=document.getDocumentElement();
+            Document document=builder.parse(new InputSource(new StringReader(xmlText.startsWith("\ufeff")?xmlText.substring(1):xmlText)));Element root=document.getDocumentElement();
             if(!root.getTagName().equals("Sony_Ericsson_theme"))throw new IOException("Unknown original theme root");
             Map<String,List<Map<String,String>>> properties=new LinkedHashMap<>();
             NodeList children=root.getChildNodes();

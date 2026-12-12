@@ -35,6 +35,8 @@ public final class NativeTabs {
     private final Map<String, Page> pages = new HashMap<>();
     private final NativeArtwork artwork;
     private final NativeChrome chrome;
+    private java.util.function.Function<String,String> summary;
+    public void displaySummary(java.util.function.Function<String,String> value){summary=value;}
     private final Paint pixels = new Paint();
     private final Paint text = new Paint();
     private final Paint scroll = new Paint();
@@ -126,7 +128,7 @@ public final class NativeTabs {
             int title = canvas.save();
             try {
                 canvas.translate(0, 32);
-                chrome.drawMenuTitle(canvas, name(page.tab));
+                chrome.drawTabTitle(canvas, name(page.tab));
             } finally { canvas.restoreToCount(title); }
             drawBody(canvas, navigation);
         } finally { canvas.restoreToCount(saved); }
@@ -152,17 +154,22 @@ public final class NativeTabs {
     private void drawBody(Canvas canvas, NativeNavigation navigation) throws IOException {
         List<OriginalMenu.Entry> entries = navigation.entries();
         int selected = navigation.selectedIndex();
-        int first = Math.max(0, selected - VISIBLE_ROWS + 1);
+        String detail=summary==null||navigation.selectedEntry()==null?"":summary.apply(navigation.selectedEntry().id());
+        int rows=detail.isEmpty()?VISIBLE_ROWS:VISIBLE_ROWS-1;
+        int first = Math.max(0, selected - rows + 1);
         int saved = canvas.save();
         try {
             canvas.clipRect(0, BODY_TOP, 231, NativeChrome.SOFTKEY_TOP);
-            for (int row = 0; row < VISIBLE_ROWS && first + row < entries.size(); row++) {
+            for (int row = 0; row < rows && first + row < entries.size(); row++) {
                 int index = first + row;
-                int y = BODY_TOP + row * ROW_HEIGHT;
+                int y = BODY_TOP + row * ROW_HEIGHT + (index>selected&&!detail.isEmpty()?ROW_HEIGHT:0);
+                boolean pair=index==selected&&!detail.isEmpty();
+                int height=pair?58:ROW_HEIGHT;
                 OriginalMenu.Entry entry = entries.get(index);
                 if (index == selected) {
-                    Bitmap highlight = artwork.themeImage("Highlight_small_image");
-                    canvas.drawBitmap(highlight, null, new Rect(0, y, 231, y + ROW_HEIGHT), pixels);
+                    Bitmap highlight = artwork.themeImage(pair?"Highlight_image":"Highlight_small_image");
+                    int inset=pair&&artwork.optional("Highlight_image")==null?18:0;
+                    canvas.drawBitmap(highlight, null, new Rect(inset, y, 231-inset, y + height), pixels);
                 }
                 Bitmap icon = icon(entry, "left");
                 int x = 3;
@@ -173,12 +180,21 @@ public final class NativeTabs {
                 text.setColor(artwork.color(index == selected ? "Highlight_text" : "Text"));
                 int label = canvas.save();
                 try {
-                    canvas.clipRect(x, y, 231, y + ROW_HEIGHT);
+                    canvas.clipRect(x, y, 231, y + height);
                     canvas.drawText(name(entry), x, y + 23, text);
+                    if(pair){text.setTextSize(21);canvas.drawText(detail,x,y+48,text);text.setTextSize(24);}
                 } finally { canvas.restoreToCount(label); }
             }
         } finally { canvas.restoreToCount(saved); }
         if (entries.size() > VISIBLE_ROWS) drawScrollbar(canvas, first, entries.size());
+    }
+
+    int indexAt(NativeNavigation nav,int y){
+        int selected=nav.selectedIndex();
+        boolean pair=summary!=null&&nav.selectedEntry()!=null&&!summary.apply(nav.selectedEntry().id()).isEmpty();
+        int first=Math.max(0,selected-VISIBLE_ROWS+1+(pair?1:0));
+        int index=first+(y-BODY_TOP)/ROW_HEIGHT;
+        return pair&&index>selected?index-1:index;
     }
 
     private void drawScrollbar(Canvas canvas, int first, int count) throws IOException {

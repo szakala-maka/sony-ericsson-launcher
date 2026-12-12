@@ -1,51 +1,68 @@
-# Native Sony Files
+# Native Sony File manager
 
-`dev.k770.nativeui.files.SonyFilesApp(SonyUi)` implements `SonyApp`, reports `appId() == "files"`, and accepts only the exact original menu ID `FileManager`. The root must register this app before routing the original entry to an Android fallback. This app never launches or depends on `FilesActivity`.
+`dev.k770.nativeui.files.SonyFilesApp(SonyUi)` implements `SonyApp`, reports `appId() == "files"`, and handles the exact original menu ID `FileManager`. The app uses the shared Sony Canvas, original font, theme, list highlight and physical editor. It has no dependency on `FilesActivity`.
 
 ## Integration contract
 
-- Reserve public `SonyFilesApp.REQUEST_TREE = 7301`. This is the only activity-result request code. The resulting `ACTION_OPEN_DOCUMENT_TREE` screen enrolls a folder permission; it never replaces the native file browser.
-- Forward `activityResult`, `resume`, `pause`, `save`, `restore`, and `destroy` using `SonyApp`. `permissionResult` deliberately does nothing: no storage runtime permission is requested.
-- Restore the app's saved Bundle before opening it after recreation. Its `session` token adopts the existing application-context worker session. `destroy()` distinguishes `Activity.isChangingConfigurations()` to retain that session across rotation. The instance must be destroyed when its Activity is destroyed, including if another Sony app is active.
-- Submitted writes finish once after a final Activity destruction; workers hold application context, not the Activity. An operation journal is committed before a write. After process loss a remaining journal marker produces an explicit uncertainty warning, clears a restored Cut selection, and never restarts the operation.
-- Forward permission-result callbacks even when Files is not currently active. Sharing and external viewers use normal `startActivity`; no additional result request codes or FileProvider are needed.
+Register Files and Display with the launcher. Forward `activityResult`, `permissionResult`, `resume`, `pause`, `save`, `restore` and `destroy` through the existing SonyApp callbacks. Forward results even while another app is active. Reserve these request codes.
 
-## Native workflow
+| Code | Callback | Purpose |
+| --- | --- | --- |
+| 7301 | activityResult | ACTION_OPEN_DOCUMENT_TREE folder enrollment |
+| 7302 | activityResult | Manage all files settings on Android 11 and later |
+| 7303 | permissionResult | READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE on Android 8–10 |
 
-The app paints the source theme, source font, original `DB_DATABROWSER_TXT` title, list highlight, lists, softkeys, confirmations, messages, and physical `SonyEditor` directly through `SonyUi`. Android widgets, dialogs, text editors, and file browser activities are absent. D-pad selects rows, Centre opens them, Left goes up, More opens actions, Back goes up or exits. The More menu offers Open, New file, New folder, Rename, Delete, Copy, Cut, Paste, Send, Details, Refresh, and Choose folder. Copy/Cut select an internal clipboard; navigating to another granted folder and Paste opens a native name editor.
+Keep the existing read permission through API 32 for shared media consumers. Declare `android.permission.MANAGE_EXTERNAL_STORAGE`, set the write permission's `android:maxSdkVersion="29"` and set `android:requestLegacyExternalStorage="true"` on the application for Android 10. Add the read-only sharing provider under the application.
 
-New file edits UTF-8 content on the native screen. Text preview's Edit action saves as a newly named file, preserving the original instead of risking a failed in-place truncation. Delete requires a native Yes/No confirmation and rechecks the selected identity/version on the worker. Empty folders may be deleted after a complete empty listing; non-empty folders are refused. Conflicting names are refused rather than overwritten, including case-insensitive conflicts and detected concurrent creation.
+```xml
+<provider android:name=".files.FilesShareProvider"
+          android:authorities="${applicationId}.files.share"
+          android:exported="false"
+          android:grantUriPermissions="true"/>
+```
 
-`FilesLabelsTest` decodes the original firmware LNG, independently of Android, and confirms the labels' provenance. The source contains File manager (1126), Open (1286), New folder (1257), Rename (152), Delete (140), Copy (329), Paste (1115), Send (260), Details (359), Refresh (240), More (2232), Select (2270), Back (2976), Cancel (2166), Save (302), OK (2243), Yes (429), No (207), Continue (1738), and Edit (362). **New file**, **Cut**, and **Choose folder** are explicit Android-storage adaptation labels; safety explanations and provider errors are also adaptation text. Application workflows use the shared Sony layout primitives, not recovered pixel-exact file-application state logic. No claim is made that these adapted states are reconstructed original firmware behavior.
+Open a regular `.thm` file, case insensitive, to call `ui.open("DisplayImportTheme", args)`. Select **More → Use as → Wallpaper** on a picture or its preview for `ui.open("DisplayImportWallpaper", args)`. Screen saver and Start-up screen send the same picture to their respective Sony previews. All bundles carry the display name in the string `name` and a string `uri`. SAF uses its content URI. A mounted file uses `Uri.fromFile(new File(path)).toString()` only for this in-process route. Display validates and previews the file before application. Files never puts a file URI in an external intent.
 
-## Storage and transfer safety
+## Access and navigation
 
-All provider queries, permission persistence, reads, image decoding, writes, renames, deletions, and transfer hashes run on a session executor. UI drawing and physical input remain on the main thread. Loading queries use cancellation signals and generation checks; transfer progress uses main-thread redraws without querying providers from draw/key handlers.
+- Select **All files access** to read the explanation, then **Continue** to open Android's per-app manage-all-files page using the launcher's actual package. If that activity is missing, Files tries the Android list of apps with this special access. It never prompts automatically. Files rechecks `Environment.isExternalStorageManager()` on return, regardless of the result code.
+- On API 26–29, Continue requests runtime read and write permissions. Read-only and denied grants are handled separately. Android 10 also requires legacy storage mode. **Choose folder** stays available when broad access is denied, revoked, unsupported or undesired.
+- Mounted storage comes from StorageManager. On API 26–29, the app uses the primary external directory and derives removable roots only from exact platform-provided app-directory suffixes. Read-only mounts are labelled. **Refresh** re-enumerates volumes. Android may still prohibit access to protected directories. Browsing uses actual storage contents and creates no stock folders.
+- **Choose folder** uses Android's picker solely to enroll a SAF tree. Files masks the actual returned permission flags, checks for a persistable grant, then verifies persisted read and write access independently. **Saved folder** reopens the most recently enrolled tree. A missing, incomplete or revoked tree produces a recovery message. Use Back to return to storage locations.
+- D-pad selects rows. Centre or the left softkey opens the selection. The right softkey opens **More** on a populated folder. In an empty folder the left softkey offers **More**. One Back closes the current submenu or preview, ascends one level, returns from a mounted root to storage locations, or exits from the locations list. Folder ascent restores the child selection where possible.
+- **More → Manage file → Copy / Move / Rename** acts on the selected file. Copy and Move open a destination list. Select a location, open a folder or add one with **New folder**, then press the right softkey **Paste** and confirm the filename. Back at the destination list cancels the selection. Folder rename appears directly under **More**. Delete requires explicit Yes/No confirmation and an empty folder for directory deletion.
+- **New file** creates UTF-8 text. Preview **Edit** saves under a new name to preserve the original. Native text preview accepts up to 32 KiB of UTF-8. Image preview samples still frames to roughly 640 pixels per dimension. Oversized, unsupported or invalid formats can require an external viewer. Text input is limited to 32,768 Java characters and names to 180.
+- **Send** and external preview show a Sony confirmation before launching Android with a read-only content URI and ClipData. SAF shares the provider URI. Mounted files get unique, exact grants via FilesShareProvider. Each open rechecks storage access, the original version and file type. The provider accepts only read mode, never resolves a caller-supplied path, and retains up to 64 grants in process memory. After process loss or eviction, send again.
 
-Folder enrollment masks the returned intent's actual read/write flags, requires that the provider offered a persistable grant, calls `takePersistableUriPermission` with only the returned flags, and checks the resulting persisted read and write capabilities independently. A read-only folder permits browse/preview/Copy and clearly refuses mutations. Revoked or unavailable folders produce a recovery message with native More > Choose folder; missing document/provider, incomplete/loading/error listings, and virtual/partial files fail explicitly.
+## Comparison with retained firmware
 
-`FilesTransfer` is a provider-independent safety core used by the SAF adapter. Before opening a destination for writing it checks source/folder document identities, a complete destination name/identity listing, the newly created identity against the source, folder, and every pre-existing identity, the exact returned name, writability, and a second conflict check. SAF identities use authority plus document ID, so tree URI aliases cannot hide source identity. The adapter rejects creation results from another authority. Source streams open before creation. Both streams must flush/close successfully before copy completion; reliable descriptor errors are checked by the adapter.
+The checked-in `menu.ml` at line 467 defines desktop item seven as `FileManager` with `DB_DATABROWSER_TXT`, the two desktop icons, the shortcut icon and an internal link. The retained `artifacts/native-offline-files/second/report.json` identifies an original UI capture in compatibility mode with authentic boot unverified. These frames guided the controls.
 
-Cut reads the closed destination back, compares byte count and SHA-256 against the bytes written, requires the original's known size/last-modified metadata and delete capability to remain stable, and re-reads the source bytes with SHA-256 as well. A synchronized one-way deletion gate rejects accepted cancellation and stops accepting cancellation once deletion starts. Source deletion is never reported as confirmed if the provider returns false or throws. Failures before that gate keep the source and warn about any partial or unconfirmed destination. Partial files are deliberately left for inspection; no automatic cleanup risks removing an aliased or uncertain provider document. Cut selection is consumed after every attempted transfer and must be explicitly selected again.
+| Retained frames | Observed behavior and Android treatment |
+| --- | --- |
+| 03–05 | **All files** showed category rows with Open / More and a Pictures grid with View / More. Files keeps the key roles and uses mounted roots and real directory lists. The firmware tabs and thumbnail grid are absent. |
+| 06–10, 23–27 | A picture had Send, Edit in PhotoDJ, Use as, Manage file, New folder and Delete. Manage file showed Copy, Move and Rename. The protected stock picture rejected copying. Files uses the observed management labels and Android access checks. PhotoDJ and firmware-specific protected-file policy are outside this workflow. |
+| 34–41, 50–58 | Copy to and Move to offered Memory Stick and Phone, then New folder and Add or Open / Paste. Files offers actual mounted or enrolled destinations and requires a filename confirmation to avoid overwriting. |
+| 68–75 | Delete file? and Delete folder? used Yes / No. Files additionally refuses recursive deletion. |
 
-## Explicit Android boundaries and limits
+The retained sequence shows **Use as**. The original files-deep-a step 159 also shows Wallpaper, Screen saver, Start-up screen and Contact picture. The first three are connected here. `FilesLabelsTest` verifies original English LNG resources including File manager (1126), Manage file (1204), Move (1241), Use as (1475), Wallpaper (56), Copy to (1118), Move to (1240), Delete file? (1137) and Delete folder? (1132). All files access, Storage locations, Choose folder, Saved folder and New file are adaptation labels.
 
-- Native preview supports UTF-8 text up to 32 KiB and Android-decodable still images, sampled to at most 640 pixels per dimension before drawing inside the 240x320 Sony LCD. Animated images show a still frame. Larger text reports the native limit; it does not silently redirect to a widget editor. Non-UTF-8 text or image/file formats the native decoder cannot handle offer a native confirmation before an external Android viewer.
-- Send first displays a native boundary explanation, then opens the Android share chooser with a read-only URI grant and ClipData. An unsupported-format viewer also receives only a read grant.
-- Directory Copy/Cut/Paste and recursive deletion are explicitly unsupported. Virtual or partial documents are refused. Text creation is limited by the physical editor to 32,768 Java characters; names to 180 characters.
-- SAF offers no atomic conditional create/delete or source-version lock. The app checks names before and after creation and content/metadata before Cut deletion, but a provider or concurrent writer can still race the final provider call. Unknown metadata keeps the source; a provider failure during deletion yields an uncertainty warning.
-- A provider that hangs inside an I/O call can delay its session worker. Cancellation never blocks the UI and is honored at the next safe point; it cannot force an uncooperative provider to return. No transfer is duplicated to work around a blocked provider.
+## Safety and recovery
+
+Worker sessions hold application context. Restore saved state before opening the app after recreation. A retained session token adopts ongoing work across rotation. Final destruction allows submitted writes to finish once. The operation journal is committed before writing. A remaining marker after process loss warns about uncertain outcomes. No write is replayed and a transfer selection is never reconstructed from an unverified path.
+
+Direct file operations check access, mounted root boundaries and resolved paths. Links and non-regular files are excluded from transfers. Mounted roots cannot be renamed or deleted. New files are created exclusively and the same open channel is retained through conflict checks. SAF identities use authority plus document ID. Folder metadata, selected versions, destination names and returned identities are checked on the worker. Errors and incomplete listings stop mutation.
+
+Move uses the shared transfer core across direct and SAF locations. Both streams must close successfully. Move verifies byte counts and SHA-256 by rereading the destination and original, rechecks identities and metadata, then passes a synchronized cancellation gate before deleting the source. Unknown source size or timestamp prevents deletion. Unconfirmed deletion is reported explicitly. A partial destination may remain for inspection. A stalled provider can delay cancellation until the next safe point. Neither backend provides a transaction against concurrent edits between the final check and mutation. Directory transfers and recursive deletion are unsupported.
 
 ## Validation
 
-Run from the project root:
+Run from the project root.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelity/files-native-tests/Test-FilesNative.ps1 -CompileAndroid
 ```
 
-Host verification: **57 transfer integrity checks passed** under `javac --release 8`; original file-label provenance passed against the checked-in `en.lng`; assigned Android sources compiled against the installed API 35 `android.jar` with Java 8 source/target. The Android compilation only follows the Files source dependencies into shared UI classes; it does not run a root Gradle build. JDK 17 emits the expected source-8 bootstrap-classpath warning.
+The host run passed 58 transfer integrity checks and 37 real temporary-filesystem checks, including Windows junction confinement, denied and read-only access, stale selections, name conflicts and verified moves between two test roots. The original-language checks passed. The assigned sources and their UI dependencies compiled against Android API 35 with Java 8 source and target. JDK 17 emitted its source-8 bootstrap-classpath warning.
 
-The hostile test store covers byte-exact Copy/Cut, readback corruption, same-size/timestamp source mutation, changed metadata, unknown size/timestamp, stream read/flush/close failures, null streams, aliased identities, name conflicts (including a concurrent one), refused directories/virtual documents, incomplete listings, cancel before/during copy/verification, the irreversible cancellation gate, and uncertain deletion/creation outcomes.
-
-No device actions, full app build, APK installation, rotation instrumentation, or visual screenshot verification were performed by this implementation sub-agent. Those integration/device checks belong to the parent task; host compilation is not evidence that the full device workflow has been exercised.
+The isolated test does not run Gradle, launch a device, grant Android permissions or apply a theme. Device integration checks should cover denial, grant, revocation on resume, SAF-only access, removable media removal, rotation, external grants, Display previews and the physical single-press Back path.

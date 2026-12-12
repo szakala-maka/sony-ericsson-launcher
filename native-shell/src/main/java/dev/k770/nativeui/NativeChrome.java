@@ -48,7 +48,7 @@ public final class NativeChrome {
     private final Paint adaptation = new Paint();
     private final Paint title = new Paint();
     private final int desktopTitleColor,menuTitleColor;
-    private final int leftColor, rightColor;
+    private final int leftColor, rightColor, clockColor;
     private long refreshedAt = -1;
     private int batteryPercent = -1, signalLevel = -1;
     private boolean charging, airplane;
@@ -69,12 +69,13 @@ public final class NativeChrome {
             if(!labels[i].equals(artwork.resources.textSlot(slots[i])))throw new IOException("Original chrome LNG slot changed: "+slots[i]);
             englishSlots.put(labels[i],slots[i]);
         }
-        leftColor = artwork.color("Softkey_text_left");
-        rightColor = artwork.color("Softkey_text_right");
+        clockColor = artwork.theme.rgb("Statusbar_clock");
+        leftColor = artwork.theme.rgb("Softkey_text_left");
+        rightColor = artwork.theme.rgb("Softkey_text_right");
         font(softkey, artwork.regular, 24, leftColor);
         font(clock, artwork.bold, 16, artwork.color("Statusbar_clock"));
         font(adaptation, artwork.regular, 14, artwork.color("Statusbar_clock"));
-        desktopTitleColor=artwork.color("Desktop_title_text");menuTitleColor=artwork.color("Title_text");
+        desktopTitleColor=artwork.theme.rgb("Desktop_title_text");menuTitleColor=artwork.theme.rgb("Title_text");
         font(title, artwork.regular, OriginalDesktopGeometry.TITLE_NOMINAL_SIZE,desktopTitleColor);
         pixels.setAntiAlias(false);
         pixels.setFilterBitmap(false);
@@ -135,6 +136,9 @@ public final class NativeChrome {
     /** Draw over the caller's original background; never clears the LCD body. */
     public void drawStatus(Canvas canvas, boolean standby, long nowMillis) {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
+        if(!standby)artwork.overlay(canvas,"Statusbar_image",0,0);
+        clock.setColor(artwork.themedColor("Statusbar_clock",clockColor));
+        adaptation.setColor(clock.getColor());
         refreshAndroidState();
         int saved = canvas.save();
         try {
@@ -182,6 +186,8 @@ public final class NativeChrome {
      */
     public void drawSoftkeys(Canvas canvas, String left, String center, String right) {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
+        int leftColor=artwork.themedColor("Softkey_text_left",this.leftColor);
+        int rightColor=artwork.themedColor("Softkey_text_right",this.rightColor);
         int saved = canvas.save();
         try {
             canvas.clipRect(0, SOFTKEY_TOP, 240, 320);
@@ -219,12 +225,18 @@ public final class NativeChrome {
 
     /** Optional desktop title helper; label is already decoded from original LNG. */
     public void drawTitle(Canvas canvas, String decodedOriginal) {
-        drawTitle(canvas,decodedOriginal,desktopTitleColor);
+        drawTitle(canvas,decodedOriginal,artwork.themedColor("Desktop_title_text",desktopTitleColor));
     }
 
     /** Nested application/menu title ink, verified separately from the desktop. */
     public void drawMenuTitle(Canvas canvas,String decodedOriginal){
-        drawTitle(canvas,decodedOriginal,menuTitleColor);
+        // Title_small_image is the single-row title strip. Tab pages already supply their own strip.
+        artwork.overlay(canvas,"Title_small_image",0,28);
+        drawTabTitle(canvas,decodedOriginal);
+    }
+
+    public void drawTabTitle(Canvas canvas,String decodedOriginal){
+        drawTitle(canvas,decodedOriginal,artwork.themedColor("Title_text",menuTitleColor));
     }
 
     private void drawTitle(Canvas canvas,String decodedOriginal,int color){

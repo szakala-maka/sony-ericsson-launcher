@@ -1,7 +1,6 @@
 package dev.k770.nativeui.files;
 
 import android.content.*;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
@@ -31,8 +30,12 @@ final class FilesSession {
     final ExecutorService worker=Executors.newSingleThreadExecutor();
     final List<String> path=new ArrayList<>();
     final List<FilesTransfer.Info> entries=new ArrayList<>();
-    String tree,title="File manager",message="Choose a folder to grant access.",result="";
-    String clipboardUri,clipboardName;boolean clipboardCut;
+    final List<LocalFiles.Root> roots=new ArrayList<>();
+    String savedTree,tree,title="File manager",message="Choose a folder to grant access.",result="";
+    String originTree;boolean clipboardCut;
+    final List<String> originPath=new ArrayList<>();
+    FilesTransfer.Info clipboardItem;
+    boolean ready,enrolling;
     boolean loading,busy,writable,closed,started;
     int generation,resultVersion,previewVersion,boundaryVersion;
     FilesTransfer.Info folder,previewEntry,boundaryEntry;
@@ -51,27 +54,28 @@ final class FilesSession {
         // Called only for a newly allocated session. Token restoration adopts LIVE before this point.
         if(state!=null) {
             tree=state.getString("tree");ArrayList<String> saved=state.getStringArrayList("path");if(saved!=null)path.addAll(saved);
-            clipboardUri=state.getString("clipboard_uri");clipboardName=state.getString("clipboard_name");clipboardCut=state.getBoolean("clipboard_cut");
+            // Across process death never recover a transfer selection from an unverified path.
+            // Align consumed event counters so a missing old preview cannot mask a new event.
+            resultVersion=state.getInt("seen_result");previewVersion=state.getInt("seen_preview");
+            boundaryVersion=state.getInt("seen_boundary");
         }
         worker.execute(()->{
-            String savedTree=prefs.getString("tree",null),pending=prefs.getString("pending",null),last=prefs.getString("result","");
+            String saved=prefs.getString("tree",null),pending=prefs.getString("pending",null),last=prefs.getString("result","");
             main.post(()->{
                 if(closed)return;
-                if(tree==null)tree=savedTree;
-                if(tree!=null&&path.isEmpty())try{path.add(DocumentsContract.buildDocumentUriUsingTree(Uri.parse(tree),DocumentsContract.getTreeDocumentId(Uri.parse(tree))).toString());}
-                    catch(Exception ignored){tree=null;path.clear();}
-                if(pending!=null){clipboardUri=null;clipboardName=null;clipboardCut=false;
+                savedTree=saved;ready=true;
+                if(tree!=null&&path.isEmpty())tree=null;
+                if(pending!=null){clearClipboard();
                     result="Previous operation was interrupted. Source deletion/destination state is uncertain. Inspect both locations before retrying. No operation was restarted.";
                     resultVersion++;message=result;
                 }else if(!last.isEmpty())message=last;
-                if(tree!=null)load();else notifyUi();
+                if(!enrolling)load();
             });
         });
     }
     Bundle save() {
         Bundle state=new Bundle();state.putString("session",token);state.putString("tree",tree);
-        state.putStringArrayList("path",new ArrayList<>(path));state.putString("clipboard_uri",clipboardUri);
-        state.putString("clipboard_name",clipboardName);state.putBoolean("clipboard_cut",clipboardCut);state.putBoolean("was_busy",busy);
+        state.putStringArrayList("path",new ArrayList<>(path));
         return state;
     }
     String current(){return path.isEmpty()?null:path.get(path.size()-1);}
@@ -82,15 +86,17 @@ final class FilesSession {
         return false;
     }
     private void requireAccess(String treeValue,boolean write) throws IOException {
+        if(AndroidFiles.direct(treeValue)){AndroidFiles.require(context,write);return;}
         if(treeValue==null||!grant(Uri.parse(treeValue),write))throw new IOException("Folder access is unavailable or revoked. Choose the folder again (More > Choose folder).");
     }
     void enroll(Uri chosen,int providerFlags) {
-        if(busy)return;
-        if(queryCancellation!=null)queryCancellation.cancel();generation++;loading=true;notifyUi();
+        if(busy||enrolling)return;
+        if(queryCancellation!=null)queryCancellation.cancel();generation++;enrolling=true;loading=true;notifyUi();
         int actual=providerFlags&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         worker.execute(()->{
             String error=null;boolean canWrite=false;String root=null;
             try {
+                if(!"content".equals(chosen.getScheme())||!DocumentsContract.isTreeUri(chosen))throw new IOException("Invalid folder permission.");
                 if((actual&Intent.FLAG_GRANT_READ_URI_PERMISSION)==0)throw new IOException("The provider did not grant read access. Choose the folder again.");
                 if((providerFlags&Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)==0)throw new IOException("The provider did not offer persistent folder access. Choose another provider.");
                 resolver.takePersistableUriPermission(chosen,actual);
@@ -101,39 +107,80 @@ final class FilesSession {
             }catch(Exception e){error=explain(e);}
             final String failure=error,rootValue=root;final boolean write=canWrite;
             main.post(()->{
-                if(closed)return;loading=false;
-                if(failure!=null){publish(failure);return;}
-                tree=chosen.toString();writable=write;path.clear();path.add(rootValue);
+                if(closed)return;enrolling=false;loading=false;
+                if(failure!=null){publish(failure);load();return;}
+                savedTree=tree=chosen.toString();writable=write;path.clear();path.add(rootValue);
                 message=write?"Folder access granted.":"Read-only folder grant. Browsing, preview and Copy are available.";load();
             });
         });
     }
+    void locations(){
+        if(busy||enrolling)return;
+        tree=null;path.clear();clearPreview();boundaryEntry=null;load();
+    }
+    void selectRoot(String value){
+        if(busy||enrolling||value==null)return;
+        try{
+            String here=AndroidFiles.direct(value)?value:DocumentsContract.buildDocumentUriUsingTree(
+                    Uri.parse(value),DocumentsContract.getTreeDocumentId(Uri.parse(value))).toString();
+            tree=value;path.clear();path.add(here);load();
+        }catch(RuntimeException invalid){savedTree=null;publish("Choose the folder again.");}
+    }
+    private void loadLocations(int version){
+        roots.clear();notifyUi();
+        worker.execute(()->{
+            List<LocalFiles.Root> found=new ArrayList<>();
+            String error=null;
+            try{
+                if(AndroidFiles.permitted(context,false)){
+                    found=AndroidFiles.roots(context);
+                    if(found.isEmpty())error="No shared storage is mounted. Refresh or choose a folder.";
+                }
+            }
+            catch(Exception unavailable){error="Cannot list mounted storage. Choose a folder instead.";}
+            final List<LocalFiles.Root> mounted=found;final String failure=error;
+            main.post(()->{
+                if(closed||version!=generation)return;
+                loading=false;roots.clear();roots.addAll(mounted);
+                if(failure!=null)publish(failure);else notifyUi();
+            });
+        });
+    }
     void load() {
-        if(closed||busy||tree==null||current()==null)return;
+        if(closed||busy||!ready||enrolling)return;
         int version=++generation;if(queryCancellation!=null)queryCancellation.cancel();
+        loading=true;folder=null;entries.clear();writable=false;
+        if(tree==null||current()==null){loadLocations(version);return;}
         CancellationSignal signal=new CancellationSignal();queryCancellation=signal;
-        final String chosen=tree,here=current();loading=true;folder=null;entries.clear();notifyUi();
+        final String chosen=tree,here=current();notifyUi();
         worker.execute(()->{
             List<FilesTransfer.Info> found=new ArrayList<>();FilesTransfer.Info metadata=null;String error=null;boolean canWrite=false;
             try {
-                requireAccess(chosen,false);canWrite=grant(Uri.parse(chosen),true);
-                SafFiles store=new SafFiles(resolver,signal);metadata=store.info(here);
+                requireAccess(chosen,false);
+                AndroidFiles store=new AndroidFiles(context,signal);metadata=store.info(here);
+                canWrite=AndroidFiles.direct(chosen)?AndroidFiles.permitted(context,true)&&metadata.writable:grant(Uri.parse(chosen),true);
                 if(!metadata.directory)throw new IOException("Folder is no longer available. Go up or choose a folder again.");
                 found=store.children(here);Collections.sort(found,Comparator.comparing((FilesTransfer.Info i)->!i.directory).thenComparing(i->i.name,String.CASE_INSENSITIVE_ORDER));
             }catch(Exception e){error=explain(e);}
             final List<FilesTransfer.Info> rows=found;final FilesTransfer.Info item=metadata;final String failure=error;final boolean write=canWrite;
             main.post(()->{
                 if(closed||version!=generation)return;loading=false;writable=write;entries.clear();
-                if(failure==null){folder=item;title=item.name;entries.addAll(rows);message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
-                else{folder=null;message=failure;}
+                if(failure==null){folder=item;title=item.name;
+                    for(FilesTransfer.Info entry:rows)if(clipboardItem==null||entry.directory)entries.add(entry);message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
+                else{folder=null;title="File manager";message=failure;}
                 notifyUi();
             });
         });
     }
     void enter(FilesTransfer.Info entry){if(busy||loading||!entry.directory)return;path.add(entry.uri);load();}
-    boolean up(){if(busy||loading||path.size()<2)return false;path.remove(path.size()-1);load();return true;}
+    boolean up(){
+        if(busy||enrolling)return true;
+        if(tree==null)return false;
+        if(path.size()<2)locations();else{path.remove(path.size()-1);load();}
+        return true;
+    }
     void publish(String value){message=value;result=value;resultVersion++;notifyUi();}
-    private interface Work {String run(SafFiles store) throws Exception;}
+    private interface Work {String run(AndroidFiles store) throws Exception;}
     private void mutate(String operation,Work action,Runnable completed) {
         if(closed||loading||busy||current()==null)return;
         busy=true;message=operation;notifyUi();final String chosen=tree;
@@ -142,7 +189,8 @@ final class FilesSession {
             try {
                 requireAccess(chosen,true);
                 if(!prefs.edit().putString("pending",operation).commit())throw new IOException("Could not save operation journal. No write started.");
-                started=true;outcome=action.run(new SafFiles(resolver));
+                started=true;
+                try(AndroidFiles store=new AndroidFiles(context,null)){outcome=action.run(store);}
             }catch(Exception e){outcome=(started?"Operation was not confirmed; inspect the folder before retrying. ":"")+explain(e);}
             // If this cannot commit, the pending marker remains: process recovery conservatively warns.
             boolean recorded=prefs.edit().remove("pending").putString("result",outcome).commit();
@@ -154,7 +202,7 @@ final class FilesSession {
             });
         });
     }
-    private FilesTransfer.Info createChecked(SafFiles store,String here,String mime,String name) throws Exception {
+    private FilesTransfer.Info createChecked(AndroidFiles store,String here,String mime,String name) throws Exception {
         FilesTransfer.Info parent=store.info(here);if(!parent.directory||!parent.creatable)throw new IOException("Folder does not allow creation.");
         Set<String> existing=FilesTransfer.checkNames(store,here,name,null);
         String uri=store.create(here,mime,name);if(uri==null)throw new IOException("Provider did not confirm creation; inspect this folder.");
@@ -176,37 +224,50 @@ final class FilesSession {
     }
     void rename(FilesTransfer.Info selected,String name) {
         final String here=current();mutate("Renaming "+selected.name,store->{
-            FilesTransfer.Info now=store.info(selected.uri);if(!now.identity.equals(selected.identity))throw new IOException("Selected document changed. Refresh.");
+            FilesTransfer.Info now=store.info(selected.uri);if(!sameSelection(selected,now))throw new IOException("Selected document changed. Refresh.");
             FilesTransfer.checkNames(store,here,name,null); // Even a case-only conflict refuses replacement.
-            Uri changed=DocumentsContract.renameDocument(resolver,Uri.parse(selected.uri),name);
-            if(changed==null)throw new IOException("Provider did not confirm rename. Inspect the folder.");
-            return "Renamed to "+store.info(changed.toString()).name+".";},()->{if(selected.uri.equals(clipboardUri)){clipboardUri=null;clipboardName=null;}});
+            String changed=store.rename(selected.uri,name);
+            return "Renamed to "+store.info(changed).name+".";},null);
+    }
+    private static boolean sameSelection(FilesTransfer.Info selected,FilesTransfer.Info now){
+        return selected.sameVersion(now)||(selected.directory&&now.directory&&selected.identity.equals(now.identity)
+                &&selected.name.equals(now.name)&&selected.modified==now.modified);
     }
     void delete(FilesTransfer.Info selected) {
         mutate("Deleting "+selected.name,store->{
             FilesTransfer.Info now=store.info(selected.uri);
-            if(!now.identity.equals(selected.identity)||!now.name.equals(selected.name)||now.size!=selected.size||now.modified!=selected.modified)
+            if(!sameSelection(selected,now))
                 throw new IOException("Selected document changed. Refresh and confirm deletion again.");
             if(!now.deletable)throw new IOException("Provider does not allow deletion.");
             // Refuse recursive deletion. A complete empty listing is required for a folder.
             if(now.directory&&!store.children(now.uri).isEmpty())throw new IOException("Non-empty folder deletion is unsupported. Remove its files individually first.");
             return store.delete(selected.uri)?"Deleted "+selected.name+".":"Deletion was not confirmed. Inspect the folder before retrying.";
-        },()->{if(selected.uri.equals(clipboardUri)){clipboardUri=null;clipboardName=null;}});
+        },null);
+    }
+    void chooseDestination(FilesTransfer.Info item,boolean move){
+        clipboardItem=item;clipboardCut=move;originTree=tree;originPath.clear();originPath.addAll(path);
+        locations();
+    }
+    void cancelDestination(){
+        tree=originTree;path.clear();path.addAll(originPath);clearClipboard();load();
+    }
+    private void clearClipboard(){
+        clipboardItem=null;clipboardCut=false;originTree=null;originPath.clear();
     }
     void paste(String name) {
-        if(clipboardUri==null||busy||loading)return;
-        final String source=clipboardUri,here=current();final boolean cut=clipboardCut;
+        if(clipboardItem==null||busy||loading)return;
+        final String source=clipboardItem.uri,here=current();final boolean cut=clipboardCut;
+        final FilesTransfer.Info selected=clipboardItem;
         FilesTransfer.Job job=new FilesTransfer.Job();transfer=job;
-        mutate(cut?"Moving file":"Copying file",store->FilesTransfer.run(store,source,here,name,cut,job),()->{
-            if(cut){clipboardUri=null;clipboardName=null;clipboardCut=false;}
-        });
+        mutate(cut?"Moving file":"Copying file",store->FilesTransfer.run(store,source,here,name,cut,job,selected),this::clearClipboard);
     }
     void preview(FilesTransfer.Info entry) {
         if(busy||loading)return;busy=true;message="Opening "+entry.name;notifyUi();
         worker.execute(()->{
             String text=null,error=null;Bitmap bitmap=null;boolean external=false;
             try {
-                SafFiles store=new SafFiles(resolver);FilesTransfer.Info info=store.info(entry.uri);
+                AndroidFiles store=new AndroidFiles(context,null);FilesTransfer.Info info=store.info(entry.uri);
+                if(!sameSelection(entry,info))throw new IOException("File changed. Refresh and select it again.");
                 if(!info.regular)throw new IOException("Virtual/partial documents cannot be previewed. Use a complete regular file.");
                 if(info.mime.startsWith("text/")||info.name.toLowerCase(Locale.ROOT).endsWith(".txt")) {
                     try(InputStream input=store.read(entry.uri);ByteArrayOutputStream output=new ByteArrayOutputStream()) {
@@ -214,10 +275,10 @@ final class FilesSession {
                         while((count=input.read(bytes))!=-1){if(output.size()+count>32768)throw new IOException("Native text preview supports UTF-8 files up to 32 KiB. This file is too large to preview here.");output.write(bytes,0,count);}
                         text=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(output.toByteArray())).toString();
                     }
-                }else if(info.mime.startsWith("image/")) {
+                }else if(info.mime.startsWith("image/")||LocalFiles.mime(info.name).startsWith("image/")) {
                     BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
                     try(InputStream input=store.read(entry.uri)){BitmapFactory.decodeStream(input,null,options);}
-                    if(options.outWidth<=0||options.outHeight<=0){external=true;}
+                    if(options.outWidth<=0||options.outHeight<=0||(long)options.outWidth*options.outHeight>100_000_000L){external=true;}
                     else {options.inJustDecodeBounds=false;options.inSampleSize=1;while(options.outWidth/options.inSampleSize>640||options.outHeight/options.inSampleSize>640)options.inSampleSize*=2;
                         try(InputStream input=store.read(entry.uri)){bitmap=BitmapFactory.decodeStream(input,null,options);}
                         if(bitmap==null)external=true;
@@ -235,9 +296,11 @@ final class FilesSession {
         });
     }
     void prepareBoundary(FilesTransfer.Info entry,String action) {
-        if(busy||loading)return;busy=true;notifyUi();worker.execute(()->{
+        if(busy||loading)return;busy=true;message="Checking "+entry.name;notifyUi();worker.execute(()->{
             String error=null;
-            try{FilesTransfer.Info now=new SafFiles(resolver).info(entry.uri);if(!now.regular)throw new IOException("Only complete regular files can be shared or opened externally.");}
+            try{FilesTransfer.Info now=new AndroidFiles(context,null).info(entry.uri);
+                if(!entry.sameVersion(now))throw new IOException("File changed. Refresh and select it again.");
+                if(!now.regular)throw new IOException("Only complete regular files can be shared or opened externally.");}
             catch(Exception e){error=explain(e);}
             final String failure=error;main.post(()->{busy=false;if(closed)return;
                 if(failure!=null)publish(failure);else{boundaryEntry=entry;boundaryAction=action;boundaryVersion++;notifyUi();}});

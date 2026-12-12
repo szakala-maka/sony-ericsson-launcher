@@ -20,6 +20,16 @@ public final class NativeArtwork {
     public final OriginalResources resources;
     public final OriginalTheme theme;
     public final Typeface regular, bold;
+    private dev.k770.nativeui.display.ThemeSkin skin;
+    private int revision;
+    public void install(dev.k770.nativeui.display.ThemeSkin prepared){skin=prepared;revision++;}
+    public int revision(){return revision;}
+    public dev.k770.nativeui.display.ThemeSkin skin(){return skin;}
+    public Bitmap optional(String key){return skin==null?null:skin.image(key);}
+    public int themedColor(String key,int fallback){return skin==null?fallback:skin.color(key,fallback);}
+    public void overlay(Canvas c,String key,int x,int y){
+        Bitmap b=optional(key);if(b!=null)c.drawBitmap(b,x,y,pixels);
+    }
 
     private final Map<String, Bitmap> icons = new HashMap<>();
     private final Map<Integer, Bitmap> numericIcons = new HashMap<>();
@@ -62,6 +72,10 @@ public final class NativeArtwork {
         standbyFrame = bitmap(WIDTH, HEIGHT);
         standbyPixels = new int[WIDTH * HEIGHT];
         frame(0);
+        try{install(new dev.k770.nativeui.display.ThemeStore(context).restore());}
+        catch(IOException|RuntimeException invalid){
+            android.util.Log.w("K770Theme","Using factory theme after an unreadable saved appearance",invalid);
+        }
     }
 
     private static Typeface font(AssetManager assets, String name) throws IOException {
@@ -148,6 +162,8 @@ public final class NativeArtwork {
      * A GIF property returns a cached first frame; use drawBackground for animation.
      */
     public Bitmap themeImage(String property) throws IOException {
+        Bitmap active=optional(property);
+        if(active!=null)return active;
         // Validate the property even when another property already cached its member.
         String source = theme.unique(property).get("Source");
         if (source == null) throw new IOException("Original property has no image source: " + property);
@@ -168,6 +184,7 @@ public final class NativeArtwork {
     }
 
     public int color(String property) throws IOException {
+        if(skin!=null&&skin.hasColor(property))return skin.color(property,0);
         return theme.rgb(property);
     }
 
@@ -196,11 +213,20 @@ public final class NativeArtwork {
      * Use themeImage("Background_image") for the separate navigation background.
      */
     public Bitmap background(boolean standby, int timeMs) {
-        return standby ? frame(timeMs) : desktop;
+        if(standby&&skin!=null&&skin.wallpaper!=null){
+            Bitmap out=bitmap(WIDTH,HEIGHT);skin.wallpaper.draw(new Canvas(out),timeMs);return out;
+        }
+        Bitmap main=optional("Desktop_image");
+        return standby ? frame(timeMs) : main==null?desktop:main;
     }
 
     /** Draw at native (0,0), without scaling/filtering; caller owns its Canvas transform. */
     public void drawBackground(Canvas canvas, boolean standby, long elapsedMs) {
-        canvas.drawBitmap(standby ? frame(elapsedMs) : desktop, 0, 0, pixels);
+        if(standby&&skin!=null&&skin.wallpaper!=null)skin.wallpaper.draw(canvas,elapsedMs);
+        else canvas.drawBitmap(standby?frame(elapsedMs):background(false,0),0,0,pixels);
+        if(standby){
+            overlay(canvas,"Standby_statusbar_image",0,0);
+            overlay(canvas,"Standby_softkey_image",0,290);
+        }
     }
 }
