@@ -54,6 +54,19 @@ final class MessageRepository {
     void saveItem(long id,boolean yes){Set<String> values=new HashSet<>(preferences.getStringSet("saved",new HashSet<>()));if(yes)values.add(Long.toString(id));else values.remove(Long.toString(id));preferences.edit().putStringSet("saved",values).apply();}
     synchronized void journal(String address,String body,long draftId){preferences.edit().putString("draft.address",address).putString("draft.body",body).putLong("draft.id",draftId).apply();}
     synchronized void clearJournal(){preferences.edit().remove("draft.address").remove("draft.body").remove("draft.id").apply();}
+    List<MessageContacts.Contact> contacts(){
+        if(!SmsAccess.canReadContacts(context))throw new SecurityException("Contacts permission required.");
+        MessageContacts.Builder rows=new MessageContacts.Builder();
+        // Bound provider work as well as retained rows. Never expose a silently truncated picker.
+        android.net.Uri uri=android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI.buildUpon().appendQueryParameter("limit",Integer.toString(MessageContacts.MAX_ROWS+1)).build();
+        try(Cursor c=context.getContentResolver().query(uri,new String[]{"contact_id","_id","display_name","data1"},null,null,"sort_key COLLATE LOCALIZED ASC, contact_id ASC, _id ASC")){
+            if(c==null)throw new IllegalStateException("Contacts provider unavailable");
+            int scanned=0;while(c.moveToNext()){
+                if(++scanned>MessageContacts.MAX_ROWS)throw new IllegalStateException("Too many contact numbers. Refine contacts in Phone first.");
+                rows.add(c.getLong(0),c.getLong(1),c.getString(2),c.getString(3));
+            }
+        }return rows.build();
+    }
     synchronized void clearJournalIfMatches(String address,String body,long id){if(address.equals(preferences.getString("draft.address",""))&&body.equals(preferences.getString("draft.body",""))&&id==preferences.getLong("draft.id",-1))clearJournal();}
     synchronized List<Message> localDrafts(){
         List<Message> out=new ArrayList<>();

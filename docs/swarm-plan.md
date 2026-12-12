@@ -1,5 +1,33 @@
 # Native launcher task graph
 
+## Resumed full-shell goal, 2026-12-12
+
+The user explicitly resumed the whole goal after v0.4.0. Publishing a preview
+does not finish this task. Source-backed original behavior, functional native
+backends, meaningful state/error handling, and original-screen comparisons are
+required per workflow. Unsupported leaves remain open, not accepted as complete.
+
+The implementation workers have finished. The local debug APK integrates 15
+modules. See native-validation.md for device evidence and fidelity/app-scope
+for the remaining menu inventory.
+
+| Area | Verified subset | Remaining work |
+| --- | --- | --- |
+| Email | Local controller and loopback TLS tests, account screen | Keystore recovery, real providers, original screen comparisons |
+| MusicDJ | Bank decoding, MIDI round trips, editor and picker | Playback, handset file exchange |
+| VideoDJ | Timeline, silent export, transcode and cleanup | Audio and original format comparison |
+| SMS and MMS | Contact picker, draft conversion, PDU fixtures | Carrier interoperability and permissions |
+| Java ME | Four original suites start through Android DEX | Complete interaction and hardware-dependent paths |
+
+Integration request codes: MusicDJ7741/7742; VideoDJ7761..7764;
+MMS7770/7771; Email none initially. Existing organizer7740 is preserved.
+No worker operates shared Git, Gradle, device state or memory. Root alone owns
+the original firmware guest and retains exact captures/actions/source hashes.
+Releases remain locally built, Android-only source export, public APK/checksum,
+no GitHub Actions. Existing unrelated workstation processes/projects are preserved.
+
+The historical milestone table below is retained as prior evidence.
+
 Current scope: full native Sony application shell. Primary Android counterparts
 do not satisfy calls/SMS/media/tools/settings. The preview table below describes
 the previous resource milestone, not complete application acceptance.

@@ -1,4 +1,37 @@
-# Native Android validation — 2026-12-11
+# Native Android validation
+
+## Integrated local build, 2026-12-12
+
+This debug APK retains the preview version label. Identify it by SHA-256
+`13ebd0d6b9c5c6b6753a7fbba66e1cb5a4a87875a004ef215f4d334ff1aa0c27`.
+Gradle 9.5 assembled the app and instrumentation APKs offline. Lint reported
+zero errors and 39 warnings. APK v2 signature verification passed. All eight
+prepared Java ME files matched their APK entries.
+
+K770_verify36 booted on API 36. The existing API 26 AVD failed during vendor
+policy initialization and was preserved. Device panel attachment timed out.
+Project instrumentation receipts are under artifacts/android-launcher/device/api36-*.
+Install both APKs on a disposable emulator with no default roles or granted
+sensitive permissions. These tests can create local drafts and caches.
+
+```powershell
+adb -s <serial> shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.IntegratedAppsDeviceTest
+```
+
+| Runner | Result |
+| --- | --- |
+| IntegratedAppsDeviceTest | VideoDJ timeline twice, MusicDJ insertion, Email accounts, MMS settings and composition, SMS conversion with text and recipient, Games and Applications |
+| SonyShellDeviceTest | 1,654 checks on the final run, zero failing groups, including held Menu on displayed Send review |
+| ShellImprovementsDeviceTest | 527 checks, zero failing groups |
+| OriginalResourceDeviceTest | 408 checks, including independent standby pixels |
+| jme.JmeStartupDeviceTest | All four packaged suites produced frames and accepted Down and Select through the runtime |
+| videodj.VideoDjDeviceTest | Silent export, transcode and cleanup passed during integration before the final UI changes |
+
+See individual fidelity notes for fixture boundaries. No real call,
+carrier message or external email was sent. The source census and these
+bounded tests cannot establish whole-screen or complete menu parity.
+
+## Historical validation, 2026-12-11
 
 This covers the native original-resource application in `native-shell`. The old widget/artwork prototype is historical and its tests do not establish original fidelity.
 

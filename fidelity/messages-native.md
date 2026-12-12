@@ -35,9 +35,9 @@ address, timestamp, status and full text. Physical Clear deletes the selected
 message after confirmation, or a code point in an editor.
 
 Local Write new now opens the observed four-choice popup: Text message, Picture
-msg, Voice message, Email. Only Text message is implemented. Each remaining
-choice gives an explicit native unavailable explanation and returns to the same
-selection. Merely opening/canceling the chooser, choosing an unsupported type or
+msg, Voice message, Email. Picture and Voice open MmsCompose with the corresponding
+voice flag. Email opens Msg_Email_WriteNew. Merely opening or canceling the
+chooser, choosing another composer or
 restoring chooser state does not touch the previous SMS journal. The measured
 visible-equivalent popup icons are 60504, 60776, 60847 and 60749; Text and Picture
 have known visually equivalent aliases, so these are not claims of unique
@@ -51,8 +51,13 @@ and enter body review with the supplied recipient retained. Draft, reply,
 forward and template entry also begin with body review. The title-free full SMS
 input profile uses the observed Continue/More softkeys. Continue opens “Send to”
 with “Enter phone no.” and “Contacts look-up,” initially selecting Contacts
-look-up as captured. Contacts lookup is explicitly unavailable until a native
-picker is implemented; it does not redirect to an Android app. Recipient uses
+look-up as captured. Contacts look-up requests READ_CONTACTS on demand. The native
+picker groups up to 5,000 phone rows by contact, skips invalid SMS numbers and
+filters by name, keypad digits or number. A single valid number opens Send
+review. Multiple numbers open a second list first. Pause discards provider
+rows. Resume checks access again and reloads the list, matching a restored
+number by contact and phone data IDs. Back and navigation invalidate old
+queries. No choice or permission callback sends a message. Recipient uses
 the observed Phone number small input profile (title “Phone number,” field
 “Number:”, recovered phone context icon 60185, OK/More softkeys). Body uses physical-key multi-tap SonyEditor in the observed
 T9-Off mode, with sentence-case multi-tap;
@@ -101,8 +106,9 @@ Body More uses the measured side-panel renderer over the current body. The
 T9-Off six-choice menu is Add symbol, Add item, To picture msg, Writing options,
 Copy & paste, Info; six Down presses wrap to Add symbol in the original capture.
 Spell word appeared only in the earlier T9-On reference and is omitted for the
-supported T9-Off state. No Save-as-draft/template rows are invented here. Except
-for Add symbol, the remaining actions show explicit native unavailable explanations (Writing
+supported T9-Off state. No Save-as-draft/template rows are invented here. To picture msg copies the text into a new MMS first slide and passes the number
+for MMS validation. The SMS journal remains available. This is a native adaptation.
+Except for Add symbol and this conversion, the remaining actions show explicit native unavailable explanations (Writing
 options describes the supported English multi-tap mode); their original
 submenus are not claimed implemented. The numeric and send-review More controls
 also give explicit unavailable notices, without reusing the body menu.
@@ -210,7 +216,7 @@ because Android channel behavior cannot honestly be controlled by such a local
 preference. This is an Android adaptation of the alert leaf, not a reconstruction
 of its original tone-selection UI.
 
-MMS/email, validity period, message type, signatures, cell broadcast and WAP push
+Validity period, message type, signatures, cell broadcast and WAP push
 settings are not claimed functional. This app does not intercept their original
 IDs or expose inert controls for them. The generic Settings module may still
 show an unsupported notice for those leaves.
@@ -241,7 +247,7 @@ Messages request IDs are 7710 (SMS role) and 7711 (runtime permissions).
 
 Permissions: READ_SMS, RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH;
 POST_NOTIFICATIONS for API33+ notification visibility. READ_PHONE_STATE is
-optional for voicemail number lookup. Internet/MMS-download support is absent.
+optional for voicemail number lookup. MMS download uses Android telephony after an explicit user action.
 The Activity is exported and needs a SENDTO filter for sms/smsto/mms/mmsto with
 DEFAULT and BROWSABLE categories. SENDTO always enters the native composer.
 
@@ -327,9 +333,12 @@ listener inserts duplicate copies.
 WAP_PUSH_DELIVER is protected by BROADCAST_WAP_PUSH and checks both MIME and role.
 Raw `data` and optional WAP `header` are preserved as private files under
 `files/mms-wap/`, with per-message receipt/subscription/transaction JSON metadata.
-Inbox exposes the pending MMS count as a separate informational row. This is not an MMS provider import,
-download, attachment viewer, MMS composer or interoperable MMS implementation.
-MMS content is not fetched, decoded or silently presented as supported.
+Inbox and Drafts always include a Multimedia messages row. Both open
+MmsInbox with a drafts flag. Drafts lists private drafts and Inbox lists all
+other private MMS records, including outgoing results. The WAP receiver indexes
+notifications locally. Download requires a separate selection and enrollment.
+MMS uses the Android carrier profile. Carrier interoperability and device UI
+are outside these host checks.
 
 RespondViaMessageService additionally requires SEND_RESPOND_VIA_MESSAGE. It
 accepts only actual RESPOND_VIA_MESSAGE intents with an SMS-family URI and a
@@ -366,10 +375,12 @@ against the actual receiver's decoder, including the empty delivery array
 persisted with reports Off and early delivery results. All checks send zero
 external SMS.
 
-`MessageComposeLifecycleTest` has 81 checks for the original four-choice popup,
-unsupported choices, draft archiving only on actual SMS entry, body-first
+`MessageComposeLifecycleTest` has 78 checks for the original four-choice popup,
+MMS and Email routes, draft archiving only on actual SMS entry, body-first
 external prefills, chooser/body/recipient restore, numeric input profile,
-sentence-case configuration. `MessageSendReviewTest` has
+sentence-case configuration. `MessageContactsTest` exercises denied and granted
+access, revocation, stale callbacks, keypad filtering, restored number selection,
+review without dispatch and both MMS folder routes. `MessageSendReviewTest` has
 34 checks for the captured T9-Off More rows, review rendering, no-send navigation,
 legacy-state migration, interrupted-dispatch recovery and guarded explicit Send. Exactly one deliberate Send
 in that host test reaches an **in-memory repository spy**, never SmsManager or

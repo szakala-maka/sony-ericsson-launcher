@@ -1,0 +1,104 @@
+package dev.k770.nativeui;
+
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.SystemClock;
+import java.io.InputStream;
+import java.lang.reflect.Field;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** Run on a disposable empty installation. No enrollment, playback, dispatch or provider edits. */
+public final class IntegratedAppsDeviceTest extends Instrumentation {
+    private NativeLauncherActivity stage;
+    private final StringBuilder log=new StringBuilder();
+    private interface Step { void run() throws Exception; }
+    private void ui(Step step) throws Exception {
+        AtomicReference<Throwable> error=new AtomicReference<>();
+        runOnMainSync(()->{try{step.run();}catch(Throwable e){error.set(e);}});
+        if(error.get()!=null)throw new AssertionError(error.get());
+    }
+    private Object field(String name)throws Exception{
+        SonyApp app=stage.activeApp();
+        Field f=app.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(app);
+    }
+    private void require(boolean value,String what){if(!value)throw new AssertionError(what);}
+    private void ready(String fieldName,String value)throws Exception{
+        long end=SystemClock.elapsedRealtime()+45000;
+        String[] actual={""};
+        do{
+            ui(()->actual[0]=fieldName==null?(stage.originalView==null?"loading":"ready"):String.valueOf(field(fieldName)));
+            if(actual[0].equals(value))return;
+            SystemClock.sleep(100);
+        }while(SystemClock.elapsedRealtime()<end);
+        throw new AssertionError("Expected "+value+", saw "+actual[0]);
+    }
+    private void route(String entry,String app)throws Exception{
+        ui(()->{stage.home();stage.openSonyApp(entry,new Bundle());
+            require(stage.activeApp()!=null&&app.equals(stage.activeApp().appId()),entry+" route");});
+        log.append(entry).append(" opened\n");
+    }
+    private void render(String name)throws Exception{
+        ui(()->{
+            Bitmap frame=stage.originalView.copyNativeFrame();
+            try{
+                require(stage.originalView.renderError()==null,name+" "+stage.originalView.renderError());
+                if(name.equals("timeline")){
+                    Bitmap original=stage.originalView.artwork.icon(62283);
+                    for(int y=6;y<28;y++)for(int x=6;x<234;x++){
+                        int p=original.getPixel(x,y);
+                        int expected=0xff000000|(((p>>>19)&31)*255/31<<16)|(((p>>>10)&63)*255/63<<8)|((p>>>3)&31)*255/31;
+                        int actual=frame.getPixel(x,y);
+                        if(actual!=expected)throw new AssertionError("VideoDJ "+x+","+y+" source="+Integer.toHexString(p)
+                                +" expected="+Integer.toHexString(expected)+" got="+Integer.toHexString(actual)
+                                +" screen="+field("screen")+" full="+stage.activeApp().drawsOverStatus());
+                    }
+                }
+            }finally{frame.recycle();}
+        });
+        log.append(name).append(" rendered\n");
+    }
+    @Override public void onCreate(Bundle args){super.onCreate(args);start();}
+    @Override public void onStart(){
+        Bundle result=new Bundle();int code=0;
+        try{
+            stage=(NativeLauncherActivity)startActivitySync(new Intent(getTargetContext(),NativeLauncherActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            ready(null,"ready");
+            route("VideoDJ","videodj");ready("screen","timeline");render("timeline");
+            ui(stage::activate);ready("screen","add");render("VideoDJ Add");
+            ui(stage::back);ready("screen","timeline");render("timeline");
+            route("MidiComposer","musicdj");ready("loading","false");ready("screen","composer");render("composer");
+            ui(stage::activate);ready("screen","picker");render("MusicDJ blocks");
+            ui(stage::activate);ready("screen","composer");render("MusicDJ inserted block");
+            route("Msg_Email_Settings","email");ready("page","ACCOUNTS");render("Email accounts");
+            route("Msg_Sett_MMS","mms");ready("page","SETTINGS");render("MMS settings");
+            route("MmsCompose","mms");ready("page","COMPOSE");render("MMS editor");
+            ui(()->{
+                stage.home();
+                Bundle prefill=new Bundle();
+                prefill.putString("address","5550100");prefill.putString("body","Private fixture");
+                stage.openSonyApp("Msg_WriteNew",prefill);
+                SonyApp sms=stage.activeApp();
+                require("messages".equals(sms.appId()),"SMS prefill");
+                for(int key:new int[]{SonyApp.RSK,SonyApp.DOWN,SonyApp.DOWN,SonyApp.SELECT})sms.key(key,0,0);
+            });
+            ready("page","COMPOSE");
+            ui(()->{
+                dev.k770.nativeui.mms.MmsMessage draft=(dev.k770.nativeui.mms.MmsMessage)field("message");
+                require("5550100".equals(draft.recipient)&&!draft.pending&&!draft.voice,"MMS draft recipient");
+                require(draft.slides.size()==1&&"Private fixture".equals(draft.slides.get(0).text),"MMS first slide");
+            });
+            render("SMS conversion to MMS draft");
+            route("Games","jme");render("Games");
+            route("Applications","jme");render("Applications");
+            for(String suite:new String[]{"solitaire","fotoquest","photomate","facewarp"}){
+                try(InputStream in=getTargetContext().getAssets().open("jme/"+suite+"/suite.jar")){
+                    require(in.read()=='P'&&in.read()=='K',"Missing suite "+suite);
+                }
+            }
+            log.append("PASS integrated app routes and rendering\n");code=-1;
+        }catch(Throwable failure){log.append(android.util.Log.getStackTraceString(failure));}
+        finally{if(stage!=null)runOnMainSync(stage::finish);result.putString("stream",log.toString());finish(code,result);}
+    }
+}

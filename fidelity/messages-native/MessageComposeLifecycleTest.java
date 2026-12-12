@@ -29,14 +29,14 @@ public final class MessageComposeLifecycleTest {
         eq(0,MessageRepository.archiveCalls,"opening chooser alone does not archive SMS");
         for(int choice=1;choice<4;choice++){
             app.open("Msg_WriteNew",null);for(int i=0;i<choice;i++)key(app,SonyApp.DOWN);key(app,SonyApp.LSK);app.draw(null);
-            eq("message",ui.profile,"unsupported original choice has native explanation "+choice);
-            check(ui.body.contains("not available"),"unsupported choice is explicit "+choice);
-            eq(before,file.disk,"unsupported choice preserves previous journal "+choice);
-            key(app,SonyApp.LSK);app.draw(null);eq("popup",ui.profile,"unavailable notice returns to chooser "+choice);eq(choice,ui.selected,"unavailable notice preserves selection "+choice);
+            eq(choice==3?"Msg_Email_WriteNew":"MmsCompose",ui.opened,"selected composer route "+choice);
+            eq(choice==2,ui.arguments.getBoolean("voice"),"voice mode "+choice);
+            eq(before,file.disk,"other composer preserves previous journal "+choice);
+            eq(choice,ui.selected,"chooser selection preserved "+choice);
         }
-        key(app,SonyApp.LSK);Bundle unsupportedState=app.save();
-        SonyUi restoredUi=new SonyUi(file.instance());SonyMessagesApp restored=new SonyMessagesApp(restoredUi);restored.restore(unsupportedState);restored.resume();restored.draw(null);
-        eq("popup",restoredUi.profile,"restore from unavailable choice safely returns to chooser");eq(3,restoredUi.selected,"restore retains unsupported choice selection");eq(before,file.disk,"restoring chooser never overwrites SMS journal");
+        key(app,SonyApp.LSK);Bundle chooserState=app.save();
+        SonyUi restoredUi=new SonyUi(file.instance());SonyMessagesApp restored=new SonyMessagesApp(restoredUi);restored.restore(chooserState);restored.resume();restored.draw(null);
+        eq("popup",restoredUi.profile,"restore from another composer safely returns to chooser");eq(3,restoredUi.selected,"restore retains composer selection");eq(before,file.disk,"restoring chooser never overwrites SMS journal");
         key(restored,SonyApp.BACK);eq(1,restoredUi.exits,"Back closes local chooser");eq(before,file.disk,"canceling chooser preserves journal");
         restored.open("Msg_WriteNew",null);key(restored,SonyApp.LSK);restored.draw(null);
         eq("messageEditor",restoredUi.profile,"Text message enters recovered full body editor first");eq("",restoredUi.heading,"body has no invented title");eq("",restoredUi.editor,"new SMS body starts empty");
@@ -48,7 +48,7 @@ public final class MessageComposeLifecycleTest {
         SonyUi bodyUi=new SonyUi(file.instance());SonyMessagesApp bodyApp=new SonyMessagesApp(bodyUi);bodyApp.restore(bodyState);bodyApp.resume();bodyApp.draw(null);
         eq("messageEditor",bodyUi.profile,"body lifecycle restore does not reopen type chooser");eq("Local body",bodyUi.editor,"body content survives restore");eq(9,bodyApp.save().getBundle("body").getInt("cursor"),"body cursor survives restore");eq(0,MessageRepository.sends,"type choice/body/restore never dispatch");
         key(bodyApp,SonyApp.LSK);bodyApp.draw(null);eq("list",bodyUi.profile,"Continue opens full Send to list");eq("Send to",bodyUi.heading,"observed recipient chooser title");eq(Arrays.asList("Enter phone no.","Contacts look-up"),bodyUi.rows,"observed recipient chooser choices");eq(1,bodyUi.selected,"Contacts look-up is selected by default as captured");eq("Select",bodyUi.left,"recipient chooser Select softkey");eq("",bodyUi.right,"recipient chooser has no invented right softkey label");
-        key(bodyApp,SonyApp.LSK);bodyApp.draw(null);check(bodyUi.body.contains("not available"),"missing contacts picker is explicit");key(bodyApp,SonyApp.LSK);bodyApp.draw(null);eq(1,bodyUi.selected,"contacts notice returns to same recipient selection");
+        key(bodyApp,SonyApp.LSK);bodyApp.draw(null);eq("Allow",bodyUi.left,"contacts permission offered");key(bodyApp,SonyApp.BACK);bodyApp.draw(null);eq(1,bodyUi.selected,"contacts Back returns to same recipient selection");
         Bundle recipientState=bodyApp.save();SonyUi recipientUi=new SonyUi(file.instance());SonyMessagesApp recipientApp=new SonyMessagesApp(recipientUi);recipientApp.restore(recipientState);recipientApp.resume();recipientApp.draw(null);eq("Send to",recipientUi.heading,"recipient chooser survives restore without sending");eq(1,recipientUi.selected,"recipient selection survives restore");eq("Local body",recipientApp.save().getBundle("body").getString("text"),"recipient chooser retains composed text");key(recipientApp,SonyApp.BACK);recipientApp.draw(null);eq("messageEditor",recipientUi.profile,"Back from recipient chooser returns to body review");
         key(bodyApp,SonyApp.UP);key(bodyApp,SonyApp.LSK);bodyApp.draw(null);eq("smallEditor",bodyUi.profile,"Enter phone no. uses observed small numeric input profile");eq("Phone number",bodyUi.heading,"observed numeric editor title");eq("Number:",bodyUi.body,"observed numeric editor field label");eq("OK",bodyUi.left,"numeric confirmation uses observed OK label");eq("More",bodyUi.right,"numeric editor uses observed More label");eq(60185,bodyUi.icons[0],"numeric entry uses recovered phone context icon");check(bodyApp.save().getBundle("number").getBoolean("numeric"),"recipient remains a numeric editor");eq(0,MessageRepository.sends,"Continue/contact lookup/numeric entry do not send");
         Bundle external=new Bundle();external.putString("body","External body only");bodyApp.open("Msg_WriteNew",external);bodyApp.draw(null);

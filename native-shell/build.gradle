@@ -1,4 +1,6 @@
 plugins { id 'com.android.application' }
+def suiteAssets = file('bundled-suites')
+if (!suiteAssets.isDirectory()) suiteAssets = file('../../artifacts/android-launcher/jme-study/prepared-assets')
 android {
     namespace 'dev.k770.nativeui'
     compileSdk 35
@@ -6,18 +8,21 @@ android {
         applicationId 'dev.k770.launcher'
         minSdk 26
         targetSdk 35
-        versionCode 7
-        versionName '0.4.0-shell'
+        versionCode 8
+        versionName '0.5.0-shell'
         testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
     buildFeatures { aidl true }
     sourceSets {
         main {
+            assets.srcDir suiteAssets
             java.srcDir '../app/src/main/java'
             java.include 'dev/k770/nativeui/**', 'dev/k770/launcher/FilesActivity.java', 'dev/k770/launcher/ToolsActivity.java', 'dev/k770/launcher/CalculatorEngine.java'
         }
         androidTest {
+            java.srcDir '../fidelity/videodj-native-tests'
+            java.include 'VideoDjDeviceTest.java'
             java.srcDir '../app/src/androidTest/java'
             java.include 'dev/k770/nativeui/**', 'dev/k770/launcher/FilesProviderSmokeTest.java', 'dev/k770/launcher/FixtureDocumentsProvider.java'
         }
@@ -29,3 +34,26 @@ dependencies {
     implementation 'dev.rikka.shizuku:provider:13.1.5'
 }
 layout.buildDirectory = file('../../artifacts/android-launcher/native-shell')
+
+// Keep the catalog and its executable contents together on a fresh checkout.
+def verifySuites = tasks.register('verifyBundledSuites') {
+    def prepared = suiteAssets
+    doLast {
+        ['facewarp','fotoquest','photomate','solitaire'].each { id ->
+            def folder = new File(prepared, "jme/$id")
+            def metadata = new File(folder, 'metadata.properties')
+            def archive = new File(folder, 'suite.jar')
+            if (!metadata.isFile() || !archive.isFile()) {
+                throw new GradleException("Missing $id. Run python jme-native-tests/prepare_originals.py from the emulator repository root.")
+            }
+            def props = new Properties()
+            metadata.withInputStream { props.load(it) }
+            new java.util.zip.ZipFile(archive).withCloseable { zip ->
+                if (props.app != id || !props.main || !zip.getEntry('classes.dex') || !zip.getEntry('META-INF/MANIFEST.MF')) {
+                    throw new GradleException("Incomplete Java ME suite: $id")
+                }
+            }
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn verifySuites }

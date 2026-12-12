@@ -80,16 +80,32 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 if(!optionMode.isEmpty())options=Arrays.asList("apps".equals(optionMode)?APP_OPTIONS:MAIN_OPTIONS);
             }
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
-            sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp);
-            for(String implementation:new String[]{"phone.SonyPhoneApp","messages.SonyMessagesApp","rss.SonyRssApp","imaging.SonyImagingApp","media.SonyMediaApp","codememo.SonyCodeMemoApp","organizer.SonyOrganizerApp","files.SonyFilesApp","profiles.SonyProfilesApp","settings.SonySettingsApp"}){
-                try{sonyApps.add((SonyApp)Class.forName("dev.k770.nativeui."+implementation).getConstructor(SonyUi.class).newInstance(sonyUi));}
-                catch(ReflectiveOperationException failure){android.util.Log.w("K770Native","Native application not built: "+implementation,failure);}
-            }
+            sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp,view::drawOriginalMenu);
+            // Compile-time registration keeps a missing application from silently disappearing.
+            sonyApps.add(new dev.k770.nativeui.phone.SonyPhoneApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.email.SonyEmailApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.mms.SonyMmsApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.messages.SonyMessagesApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.rss.SonyRssApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.musicdj.SonyMusicDjApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.videodj.SonyVideoDjApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.jme.SonyJmeApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.media.SonyMediaApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.codememo.SonyCodeMemoApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.organizer.SonyOrganizerApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.files.SonyFilesApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.profiles.SonyProfilesApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.settings.SonySettingsApp(sonyUi));
             if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
             if(homeWhileLoading)home();
             pendingState=null;if(hasWindowFocus())view.start();
-            Intent applicationIntent=pendingApplicationIntent==null?getIntent():pendingApplicationIntent;pendingApplicationIntent=null;handleApplicationIntent(applicationIntent);
+            // A recreated activity has already restored its editor. Replaying the
+            // launch intent would replace edits and create a second MMS draft.
+            Intent applicationIntent=pendingApplicationIntent;
+            pendingApplicationIntent=null;
+            if(applicationIntent!=null||state==null)handleApplicationIntent(applicationIntent==null?getIntent():applicationIntent);
             List<KeyEvent> keys=new ArrayList<>(pendingKeys);pendingKeys.clear();for(KeyEvent key:keys)dispatchKeyEvent(key);
         }catch(IOException|IllegalArgumentException failure){throw new IllegalStateException("Original Sony native launcher resources failed validation",failure);}
     }
@@ -155,7 +171,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(options!=null){back();return;}
         if(nav.screen()==NativeNavigation.Screen.HOME){nav.openMain();redraw();}
         else if(nav.screen()==NativeNavigation.Screen.APPS)showOptions(true);
-        else if(tabs.isTabPage(nav)){
+        else if(nav.emailMenu()||tabs.isTabPage(nav)){
             OriginalMenu.Entry entry=nav.selectedEntry();
             if(entry!=null)for(OriginalMenu.Label label:entry.labels())if("helptext".equals(label.type())){
                 try{helpText=label.requireText(originalView.artwork.resources);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
@@ -175,8 +191,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         tabs.enter(nav);
         if(action.kind==NativeNavigation.Kind.APPS)openApps();
         else if(action.kind==NativeNavigation.Kind.HANDOFF||action.kind==NativeNavigation.Kind.UNRESOLVED){
-            if("Applications".equals(action.entryId)||"Games".equals(action.entryId))openApps();
-            else if(action.entryId!=null)openSonyApp(action.entryId,new Bundle());
+            if(action.entryId!=null)openSonyApp(action.entryId,new Bundle());
         }
         redraw();
     }
@@ -248,13 +263,15 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             Bundle raw=intent.getBundleExtra("arguments"),args=new Bundle();
             if(raw!=null){
                 for(String key:new String[]{"message_id","thread_id"})if(raw.containsKey(key))args.putLong(key,raw.getLong(key));
-                for(String key:new String[]{"number","address","body"}){String value=raw.getString(key);if(value!=null)args.putString(key,value.substring(0,Math.min(value.length(),"body".equals(key)?10000:256)));}
+                for(String key:new String[]{"number","address","body","id","draft","recipient"}){String value=raw.getString(key);if(value!=null)args.putString(key,value.substring(0,Math.min(value.length(),"body".equals(key)?10000:256)));}
             }
             openSonyApp(id,args);return true;
         }
         if(Intent.ACTION_SENDTO.equals(intent.getAction())&&intent.getData()!=null){
             String scheme=intent.getData().getScheme();if(!Arrays.asList("sms","smsto","mms","mmsto").contains(scheme))return false;
-            openSonyApp("Msg_WriteNew",dev.k770.nativeui.messages.MessagesContract.composeArguments(intent));return true;
+            Bundle args=dev.k770.nativeui.messages.MessagesContract.composeArguments(intent);
+            if("mms".equals(scheme)||"mmsto".equals(scheme)){args.putString("recipient",args.getString("address",""));openSonyApp("MmsCompose",args);}
+            else openSonyApp("Msg_WriteNew",args);return true;
         }return false;
     }
     private static boolean reserved(int key){return key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_HOME||key==KeyEvent.KEYCODE_POWER||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_CALL||key==KeyEvent.KEYCODE_MENU||key>=KeyEvent.KEYCODE_0&&key<=KeyEvent.KEYCODE_9||key>=KeyEvent.KEYCODE_DPAD_UP&&key<=KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_DEL||key==KeyEvent.KEYCODE_STAR||key==KeyEvent.KEYCODE_POUND;}

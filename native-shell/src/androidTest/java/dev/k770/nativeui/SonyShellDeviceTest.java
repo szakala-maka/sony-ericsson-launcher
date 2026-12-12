@@ -37,9 +37,8 @@ public final class SonyShellDeviceTest extends Instrumentation {
     private static final String[] MAIN_IDS = {"PlayNow", "InternetServices", "Entertainment",
             "Camera", "Messaging", "MediaPlayer", "FileManager", "Phonebook",
             "MenuItem_SetTemporaryAlarm", "Calls", "Organizer", "Settings"};
-    private static final String[] MODULE_IDS = {"phone", "messages", "rss", "imaging", "media", "codememo", "organizer", "files", "settings"};
-    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "messages.SonyMessagesApp",
-            "rss.SonyRssApp", "imaging.SonyImagingApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "settings.SonySettingsApp"};
+    private static final String[] MODULE_IDS = {"phone", "email", "mms", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "settings"};
+    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"};
     private static final String[] DENIED = {Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
             Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.RECORD_AUDIO,
@@ -228,7 +227,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
     }
     private void modules() {
         List<SonyApp> modules = stage.nativeApplications();
-        check(modules.size() == MODULE_IDS.length, "all registered reflection-loaded modules present (none silently omitted)");
+        check(modules.size() == MODULE_IDS.length, "all registered directly constructed modules present (none silently omitted)");
         Set<String> ids = new HashSet<>();
         for (int i = 0; i < MODULE_IDS.length; i++) {
             SonyApp app = modules.get(i);
@@ -386,6 +385,12 @@ public final class SonyShellDeviceTest extends Instrumentation {
             key(KeyEvent.KEYCODE_BACK, 649);
             check(nav().screen() == NativeNavigation.Screen.HOME, "649ms BACK follows original grid RSK behavior");
             key(KeyEvent.KEYCODE_DPAD_CENTER); enter("Messaging"); enter("Messaging_Email"); choose("Msg_Email_Drafts");
+            check(nav().emailMenu() && nav().entries().size()==7, "observed seven-row Email menu");
+            stage.right();
+            check(!stage.helpText().isEmpty() && stage.helpTitle().equals("Drafts"), "Email Info resolves the selected original help label");
+            render("Email Drafts Info");
+            stage.back();
+            check(stage.helpText().isEmpty() && "Msg_Email_Drafts".equals(nav().selectedEntry().id()), "closing Email Info preserves focus");
             key(KeyEvent.KEYCODE_BACK, 650);
             check("Messaging_Email".equals(nav().selectedEntry().id()), "long BACK pops nested original route");
             key(KeyEvent.KEYCODE_ESCAPE);
@@ -404,22 +409,28 @@ public final class SonyShellDeviceTest extends Instrumentation {
             saved.putBundle("body", new SonyEditor("Local test draft", false).save()); saved.putLong("draft_id", -1);
             active("messages").restore(saved);
             key(KeyEvent.KEYCODE_BACK);
-            check("NUMBER".equals(active("messages").save().getString("page")), "short BACK reaches in-app RSK instead of exiting composer");
-            key(KeyEvent.KEYCODE_MENU); // NUMBER > BODY, single LSK on release
-            check("BODY".equals(active("messages").save().getString("page")), "short MENU is one in-app LSK");
-            key(KeyEvent.KEYCODE_MENU); // BODY > ACTIONS, selected action is Send
-            check("ACTIONS".equals(active("messages").save().getString("page")), "short MENU reaches composer actions with Send selected");
+            check("BODY_MORE".equals(active("messages").save().getString("page")), "short BACK reaches composer More");
+            key(KeyEvent.KEYCODE_ESCAPE);
+            check("BODY".equals(active("messages").save().getString("page")), "Escape returns to the message");
+            key(KeyEvent.KEYCODE_MENU);
+            check("RECIPIENT_CHOOSER".equals(active("messages").save().getString("page")), "short MENU continues to Send to");
+            key(KeyEvent.KEYCODE_DPAD_UP);
+            key(KeyEvent.KEYCODE_DPAD_CENTER);
+            check("NUMBER".equals(active("messages").save().getString("page")), "enter phone number retains the fixture");
+            key(KeyEvent.KEYCODE_MENU);
+            check("SEND_REVIEW".equals(active("messages").save().getString("page")), "OK opens review");
+            render("displayed Send review before holding MENU");
             SonyApp app = active("messages");
             Bundle before = app.save(); int outgoingBefore = outgoing.size();
             long up = SystemClock.uptimeMillis(), down = up - 700;
             stage.dispatchKeyEvent(new KeyEvent(down, down, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU, 0));
-            check("ACTIONS".equals(app.save().getString("page")) && stage.options() == null, "MENU down defers LSK/Send and shell options");
+            check("SEND_REVIEW".equals(app.save().getString("page")) && stage.options() == null, "MENU down defers LSK/Send and shell options");
             stage.dispatchKeyEvent(new KeyEvent(down, down + 650, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU, 1, 0,
                     KeyCharacterMap.VIRTUAL_KEYBOARD, 0, KeyEvent.FLAG_LONG_PRESS));
-            check("ACTIONS".equals(app.save().getString("page")), "held MENU repeat never activates Send");
+            check("SEND_REVIEW".equals(app.save().getString("page")), "held MENU repeat never activates Send");
             stage.dispatchKeyEvent(new KeyEvent(down, up, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MENU, 0));
             check(stage.options() != null && stage.options().contains("Choose Home launcher"), "long MENU opens launcher options");
-            check("ACTIONS".equals(app.save().getString("page")) && !((Boolean) field(app, "sending")), "long MENU never triggers messages LSK Send");
+            check("SEND_REVIEW".equals(app.save().getString("page")) && !((Boolean) field(app, "sending")), "long MENU never triggers messages LSK Send");
             check(outgoing.size() == outgoingBefore, "long MENU starts no send/role/permission activity");
             check(equal(before.getBundle("body").getString("text"), app.save().getBundle("body").getString("text")), "long MENU preserves draft body");
             render("held MENU options over composer"); key(KeyEvent.KEYCODE_ESCAPE);
@@ -562,7 +573,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
             addMonitor(blocker);
             stage = (NativeLauncherActivity) startActivitySync(new Intent(getTargetContext(), NativeLauncherActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             awaitOriginal();
-            // Loading succeeds only if every registered constructor succeeded; incomplete reflection is fatal.
+            // Loading succeeds only if every registered constructor succeeded; incomplete registration is fatal.
             ui(this::modules);
             test("original desktop and original icon pixels", () -> ui(this::grid));
             test("all original inline menus", () -> ui(this::originalMenus));

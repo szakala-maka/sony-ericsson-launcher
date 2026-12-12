@@ -76,6 +76,11 @@
             <intent-filter><action android:name="android.provider.Telephony.WAP_PUSH_DELIVER"/><data android:mimeType="application/vnd.wap.mms-message"/></intent-filter>
         </receiver>
         <receiver android:name=".messages.SmsStatusReceiver" android:exported="false"/>
+        <receiver android:name=".mms.MmsStatusReceiver" android:exported="false"/>
+        <provider android:name=".mms.MmsTransferProvider" android:authorities="${applicationId}.mms.transfer" android:exported="false" android:grantUriPermissions="true"/>
+        <activity android:name=".videodj.VideoDjPreviewActivity" android:exported="false"/>
+        <activity android:name=".jme.JmeActivity" android:exported="false" android:process=":jme"
+            android:screenOrientation="portrait" android:configChanges="orientation|screenSize|keyboardHidden|keyboard"/>
         <service android:name=".messages.RespondViaMessageService" android:exported="true" android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
             <intent-filter><action android:name="android.intent.action.RESPOND_VIA_MESSAGE"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="sms"/><data android:scheme="smsto"/><data android:scheme="mms"/><data android:scheme="mmsto"/></intent-filter>
         </service>

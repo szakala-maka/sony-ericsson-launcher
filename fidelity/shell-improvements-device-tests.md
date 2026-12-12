@@ -129,7 +129,8 @@ claiming these corrected references pass. The parent's subsequent
 `artifacts/android-launcher/device/shell-improvements-raster-final.txt` receipt
 reported PASS528/0. References were then updated for the measured SMS glyph
 x12/baseline92 and Name size25 changes, and blank popup-RSK checks were added;
-those final updates require their own device rerun.
+the updated runner passed 527 checks with zero failing groups on API 36.
+See artifacts/android-launcher/device/api36-ShellImprovementsDeviceTest.txt.
 
 This runner deliberately does not press Apply, send calls/SMS, change SIM/carrier
 settings, enroll access/roles, mutate MediaStore, record, or play a real playlist.

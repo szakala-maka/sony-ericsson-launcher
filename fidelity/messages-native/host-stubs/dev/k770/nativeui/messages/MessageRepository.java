@@ -22,6 +22,8 @@ final class MessageRepository {
         long id,thread,date;String address,body,error;int type,status;boolean read,saved;
         String summary(){return body==null?"":body;}
     }
+    static MessageContacts.Builder book=new MessageContacts.Builder();
+    List<MessageContacts.Contact> contacts(){return book.build();}
     List<Message> localDrafts(){return new ArrayList<>(archived);}
     List<Message> load(){return localDrafts();}
     Message find(long id){return null;}

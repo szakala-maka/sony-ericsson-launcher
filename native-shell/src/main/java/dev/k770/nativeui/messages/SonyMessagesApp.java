@@ -25,7 +25,7 @@ import java.util.Map;
 
 /** Native 240x320 message application. The original Messaging menu remains the host's. */
 public final class SonyMessagesApp implements SonyApp {
-    private enum Page { FOLDER,THREAD,READ,NUMBER,BODY,OPTIONS,CONFIRM,NOTICE,SETUP,TEMPLATES,TEMPLATE_EDIT,VOICEMAIL,SMS_SETTINGS,REPORT_SETTINGS,SERVICE_SETTINGS,VOICE_SETTINGS,ALERT_SETTINGS,SETTING_NUMBER,TYPE_CHOOSER,RECIPIENT_CHOOSER,SEND_REVIEW,BODY_MORE,EXIT_CHOOSER,SYMBOLS }
+    private enum Page { FOLDER,THREAD,READ,NUMBER,BODY,OPTIONS,CONFIRM,NOTICE,SETUP,TEMPLATES,TEMPLATE_EDIT,VOICEMAIL,SMS_SETTINGS,REPORT_SETTINGS,SERVICE_SETTINGS,VOICE_SETTINGS,ALERT_SETTINGS,SETTING_NUMBER,TYPE_CHOOSER,RECIPIENT_CHOOSER,SEND_REVIEW,BODY_MORE,EXIT_CHOOSER,SYMBOLS,CONTACT_ACCESS,CONTACTS,CONTACT_NUMBERS }
     // Visible equivalents measured in original firmware new-popup.png; aliases are not unique-ID proof.
     private static final int[] TYPE_ICONS={60504,60776,60847,60749};
     private static final String[] BODY_MORE_ROWS={"Add symbol","Add item","To picture msg","Writing options","Copy & paste","Info"};
@@ -55,6 +55,24 @@ public final class SonyMessagesApp implements SonyApp {
     private boolean reviewPresented;
     private int exitSelection;
     private int symbolSelection;
+    private List<MessageContacts.Contact> contacts=Collections.emptyList(),shownContacts=Collections.emptyList();
+    private String contactFilter="",contactProblem="";
+    private int contactSelection,contactNumberSelection,contactGeneration;
+    private long contactId=-1;
+    private boolean contactsLoading,contactRequested,contactDenied;
+    private long contactDataId=-1;
+    private void forgetContacts(){
+        contactGeneration++;contactsLoading=false;contacts=shownContacts=Collections.emptyList();
+    }
+    private void resumeContacts(){
+        if(contactsLoading)return;
+        if(page==Page.CONTACT_ACCESS&&contactDenied){
+            contactDenied=false;showNotice("Contacts permission denied.",Page.RECIPIENT_CHOOSER);
+        }else if(page==Page.CONTACTS||page==Page.CONTACT_NUMBERS||
+                page==Page.CONTACT_ACCESS&&SmsAccess.canReadContacts(ui.activity)){
+            contactRequested=false;openContacts();
+        }
+    }
     private final Runnable reload=()->refresh();
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener;
     private final ContentObserver observer=new ContentObserver(main){@Override public void onChange(boolean self){main.removeCallbacks(reload);main.postDelayed(reload,150);}};
@@ -63,7 +81,7 @@ public final class SonyMessagesApp implements SonyApp {
     @Override public String appId(){return "messages";}
     @Override public boolean open(String entry,Bundle args){
         if(!handles(entry))return false;
-        saveEditorLocally();session++;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
+        saveEditorLocally();session++;forgetContacts();contactRequested=contactDenied=false;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
         if(MessageSettingsPolicy.handles(entry)){page=settingsPage(entry);ui.invalidate();return true;}
         if("Msg_WriteNew".equals(entry)){
             String address=args==null?null:args.getString(MessagesContract.ADDRESS);
@@ -74,6 +92,7 @@ public final class SonyMessagesApp implements SonyApp {
         }else if("Msg_Templates".equals(entry)){page=Page.TEMPLATES;templates=repo.templates();}
         else if("Msg_VoiceMail".equals(entry)){page=Page.VOICEMAIL;}
         else {page=Page.FOLDER;if(args!=null){pendingMessage=args.getLong(MessagesContract.MESSAGE_ID,-1);pendingThread=args.getLong(MessagesContract.THREAD_ID,-1);}}
+        if(args!=null&&args.getBoolean("mmsEnrollment",false)){returnPage=Page.FOLDER;page=Page.SETUP;optionIndex=0;}
         refresh();ui.invalidate();return true;
     }
     private static boolean handles(String entry){return MessageSettingsPolicy.handles(entry)||"Msg_WriteNew".equals(entry)||"Msg_Inbox".equals(entry)||"Msg_Drafts".equals(entry)||"Msg_Outbox".equals(entry)||"Msg_SentItems".equals(entry)||"Msg_SavedItems".equals(entry)||"Msg_Templates".equals(entry)||"Msg_VoiceMail".equals(entry);}
@@ -85,8 +104,8 @@ public final class SonyMessagesApp implements SonyApp {
         String settingSymbol=MessageSettingsPolicy.labelSymbol(folder);if(settingSymbol!=null)symbol=settingSymbol;
         try{return ui.label(symbol);}catch(IOException e){return t("Messages");}
     }
-    @Override public void resume(){active=true;repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();}
-    @Override public void pause(){active=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
+    @Override public void resume(){active=true;resumeContacts();repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();}
+    @Override public void pause(){active=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
     @Override public void destroy(){destroyed=true;generation++;pause();}
     private void registerObserver(){if(observing||!SmsAccess.canRead(ui.activity))return;try{ui.activity.getContentResolver().registerContentObserver(Telephony.Sms.CONTENT_URI,true,observer);observing=true;}catch(SecurityException ignored){}}
     private void unregisterObserver(){if(observing){ui.activity.getContentResolver().unregisterContentObserver(observer);observing=false;}}
@@ -135,6 +154,9 @@ public final class SonyMessagesApp implements SonyApp {
         switch(page){
             case TYPE_CHOOSER:ui.popup(c,settingLabel("MENU_MSG_WRITE_NEW_MESSAGE_TXT"),translated("Text message","Picture msg","Voice message","Email"),typeSelection,TYPE_ICONS,t("Select"),"");break;
             case RECIPIENT_CHOOSER:ui.list(c,t("Send to"),translated("Enter phone no.","Contacts look-up"),recipientSelection,t("Select"),"");break;
+            case CONTACT_ACCESS:ui.message(c,t("Contacts look-up"),"Allow access to contacts to choose a recipient. Selecting a number only opens Send review.",0,t("Allow"),t("Back"));break;
+            case CONTACTS:drawContacts(c);break;
+            case CONTACT_NUMBERS:{MessageContacts.Contact contact=contactById();List<String> rows=new ArrayList<>();if(contact!=null)for(MessageContacts.Number value:contact.numbers)rows.add(value.value);ui.list(c,contact==null?t("Contacts"):contact.name,rows,contactNumberSelection,t("Select"),t("Back"));break;}
             case NUMBER:ui.smallEditor(c,t("Phone number"),t("Number:"),number,t("OK"),t("More"),60185);break;
             case BODY:ui.messageEditor(c,body,t("Continue"),t("More"));break;
             case BODY_MORE:ui.messageEditor(c,body,t("Continue"),t("More"));ui.messageMore(c,translated(BODY_MORE_ROWS),optionIndex,t("Select"),"");break;
@@ -155,6 +177,58 @@ public final class SonyMessagesApp implements SonyApp {
         }
     }
     private List<String> translated(String...strings){List<String> out=new ArrayList<>();for(String s:strings)out.add(t(s));return out;}
+    private void drawContacts(Canvas c)throws IOException{
+        if(contactsLoading){ui.message(c,t("Contacts look-up"),t("Loading..."),0,"",t("Back"));return;}
+        if(!contactProblem.isEmpty()){ui.message(c,t("Contacts look-up"),contactProblem,0,t("Retry"),t("Back"));return;}
+        List<String> rows=new ArrayList<>();for(MessageContacts.Contact contact:shownContacts)rows.add(contact.name.isEmpty()?contact.numbers.get(0).value:contact.name);
+        if(rows.isEmpty())ui.message(c,t("Contacts look-up"),contactFilter.isEmpty()?t("No contacts"):t("No match"),0,t("Refresh"),t("Back"));
+        else ui.list(c,t("Contacts look-up")+(contactFilter.isEmpty()?"":" "+contactFilter),rows,contactSelection,t("Select"),t("Back"));
+    }
+    private MessageContacts.Contact contactById(){for(MessageContacts.Contact contact:contacts)if(contact.id==contactId)return contact;return null;}
+    private void filterContacts(){shownContacts=MessageContacts.filter(contacts,contactFilter);contactSelection=Math.max(0,Math.min(contactSelection,shownContacts.size()-1));}
+    private void openContacts(){
+        forgetContacts();
+        if(!SmsAccess.canReadContacts(ui.activity)){page=Page.CONTACT_ACCESS;contactsLoading=false;return;}
+        page=Page.CONTACTS;contactProblem="";contactsLoading=true;final int request=++contactGeneration;final int openedSession=session;
+        MessageRepository.async(repo::contacts,(rows,error)->{
+            if(destroyed||!active||request!=contactGeneration||openedSession!=session||page!=Page.CONTACTS)return;
+            if(!SmsAccess.canReadContacts(ui.activity)){forgetContacts();page=Page.CONTACT_ACCESS;ui.invalidate();return;}
+            contactsLoading=false;if(error!=null){contacts=Collections.emptyList();shownContacts=Collections.emptyList();contactProblem=error;}
+            else{contacts=rows==null?Collections.emptyList():rows;filterContacts();
+                MessageContacts.Contact restored=contactById();
+                if(restored!=null&&shownContacts.contains(restored)){
+                    contactSelection=shownContacts.indexOf(restored);
+                    for(int i=0;i<restored.numbers.size();i++)if(restored.numbers.get(i).dataId==contactDataId){
+                        contactNumberSelection=i;page=Page.CONTACT_NUMBERS;break;
+                    }
+                }
+                if(page!=Page.CONTACT_NUMBERS)contactId=contactDataId=-1;
+            }
+            ui.invalidate();
+        });
+    }
+    private void chooseContactNumber(String value){
+        String recipient=MessageRules.recipient(value);if(recipient==null){showNotice("This contact number cannot receive an SMS.",Page.CONTACTS);return;}
+        forgetContacts();number.set(recipient);body.commit();page=Page.SEND_REVIEW;reviewPresented=false;saveEditorLocally();
+    }
+    private void contactKey(int key,int unicode,int repeat){
+        if(key==BACK||key==RSK||key==END){contactId=contactDataId=-1;
+            if(page==Page.CONTACT_NUMBERS)page=Page.CONTACTS;
+            else{forgetContacts();page=Page.RECIPIENT_CHOOSER;}return;}
+        if(!SmsAccess.canReadContacts(ui.activity)){forgetContacts();page=Page.CONTACT_ACCESS;return;}
+        if(page==Page.CONTACT_NUMBERS){MessageContacts.Contact contact=contactById();if(contact==null){page=Page.CONTACTS;return;}
+            if(key==UP||key==DOWN){contactNumberSelection=cycle(contactNumberSelection,key==UP?-1:1,contact.numbers.size());contactDataId=contact.numbers.get(contactNumberSelection).dataId;}
+            else if((key==LSK||key==SELECT)&&repeat==0)chooseContactNumber(contact.numbers.get(contactNumberSelection).value);return;
+        }
+        if(contactsLoading)return;
+        if(key==UP||key==DOWN)contactSelection=cycle(contactSelection,key==UP?-1:1,shownContacts.size());
+        else if(key==CLEAR){if(!contactFilter.isEmpty())contactFilter=contactFilter.substring(0,contactFilter.offsetByCodePoints(contactFilter.length(),-1));filterContacts();}
+        else if((key==LSK||key==SELECT)&&repeat==0){
+            if(!contactProblem.isEmpty()||shownContacts.isEmpty()){openContacts();return;}
+            MessageContacts.Contact contact=shownContacts.get(contactSelection);contactId=contact.id;
+            if(contact.numbers.size()==1)chooseContactNumber(contact.numbers.get(0).value);else{contactNumberSelection=0;contactDataId=contact.numbers.get(0).dataId;page=Page.CONTACT_NUMBERS;}
+        }else if(unicode>=32&&unicode<=Character.MAX_CODE_POINT&&Character.isLetterOrDigit(unicode)&&contactFilter.length()<64){contactFilter+=new String(Character.toChars(unicode));contactSelection=0;filterContacts();}
+    }
     private List<String> translate(List<String> strings){List<String> out=new ArrayList<>();for(String s:strings)out.add(t(s));return out;}
     private void drawFolder(Canvas c)throws IOException{
         List<String> rows=new ArrayList<>();
@@ -163,10 +237,9 @@ public final class SonyMessagesApp implements SonyApp {
             String label=isThread?address:m.summary();if(label.isEmpty())label=address;
             rows.add((isThread?unread(m.thread):!m.read&&m.type==Telephony.Sms.MESSAGE_TYPE_INBOX)?"* "+label:label);
         }
-        if(page==Page.FOLDER&&"Msg_Inbox".equals(folder)&&mmsCount()>0)rows.add(t("Multimedia messages")+" ("+mmsCount()+")");
+        if(mmsFolder())rows.add(t("Multimedia messages"));
         if(rows.isEmpty()){
             String text=loading?t("Please wait"):!problem.isEmpty()?problem:t("No messages");
-            if("Msg_Inbox".equals(folder)&&repo.preferences.getInt("mms.pending",0)>0)text+="\nMultimedia messages preserved: "+repo.preferences.getInt("mms.pending",0)+". MMS viewing is unavailable.";
             ui.message(c,title(),text,0,t("More"),t("Back"));
         }else{
             ui.list(c,page==Page.THREAD?t("Messages"):title(),rows,selected,t("Open"),t("More"));
@@ -187,20 +260,42 @@ public final class SonyMessagesApp implements SonyApp {
             if(key==UP||key==DOWN)typeSelection=cycle(typeSelection,key==UP?-1:1,4);
             else if(key==LSK||key==SELECT){
                 if(typeSelection==0){repo.archiveJournal();number.set("");body.set("");draftId=-1;page=Page.BODY;}
-                else showNotice(typeSelection==1?"Picture messaging is not available in this native app.":typeSelection==2?"Voice messaging is not available in this native app.":"Email is not available in this native app.",Page.TYPE_CHOOSER);
+                else if(typeSelection==3)ui.open("Msg_Email_WriteNew",new Bundle());
+                else{Bundle args=new Bundle();args.putBoolean("voice",typeSelection==2);ui.open("MmsCompose",args);}
             }else if(key==BACK||key==END||key==RSK){if(chooserExits)ui.exit();else page=chooserReturn;}
             ui.invalidate();return true;
         }
         if(page==Page.RECIPIENT_CHOOSER){
             if(key==UP||key==DOWN)recipientSelection=cycle(recipientSelection,key==UP?-1:1,2);
-            else if(key==LSK||key==SELECT){if(recipientSelection==0)page=Page.NUMBER;else showNotice("Contacts look-up is not available in this native message composer.",Page.RECIPIENT_CHOOSER);}
+            else if(key==LSK||key==SELECT){if(recipientSelection==0)page=Page.NUMBER;else{contactFilter="";contactSelection=0;contactId=contactDataId=-1;contactDenied=false;openContacts();}}
             else if(key==BACK||key==END||key==RSK)page=Page.BODY;
             ui.invalidate();return true;
         }
+        if(page==Page.CONTACT_ACCESS){
+            if(key==BACK||key==RSK||key==END){contactRequested=false;page=Page.RECIPIENT_CHOOSER;}
+            else if((key==LSK||key==SELECT)&&repeat==0&&!contactRequested){try{contactRequested=true;SmsAccess.requestContacts(ui.activity);}catch(RuntimeException denied){contactRequested=false;showNotice("Contacts permission is unavailable.",Page.RECIPIENT_CHOOSER);}}
+            ui.invalidate();return true;
+        }
+        if(page==Page.CONTACTS||page==Page.CONTACT_NUMBERS){contactKey(key,unicode,repeat);ui.invalidate();return true;}
         if(page==Page.BODY_MORE){
             if(key==UP||key==DOWN)optionIndex=cycle(optionIndex,key==UP?-1:1,BODY_MORE_ROWS.length);
             else if(key==BACK||key==END||key==RSK)page=Page.BODY;
-            else if(key==LSK||key==SELECT){if(optionIndex==0){body.commit();symbolSelection=0;page=Page.SYMBOLS;}else{String item=BODY_MORE_ROWS[optionIndex];showNotice("Writing options".equals(item)?"This editor uses English multi-tap with sentence case. T9 prediction and additional writing options are not available.":item+" is not available in this native message composer.",Page.BODY_MORE);}}
+            else if((key==LSK||key==SELECT)&&repeat==0){
+                if(optionIndex==0){
+                    body.commit();symbolSelection=0;page=Page.SYMBOLS;
+                }else if(optionIndex==2){
+                    body.commit();
+                    page=Page.BODY;
+                    saveEditorLocally();
+                    Bundle args=new Bundle();
+                    args.putString("body",body.text);
+                    args.putString("recipient",number.text);
+                    ui.open("MmsCompose",args);
+                }else{
+                    String item=BODY_MORE_ROWS[optionIndex];
+                    showNotice("Writing options".equals(item)?"This editor uses English multi-tap with sentence case. T9 prediction and additional writing options are not available.":item+" is not available in this native message composer.",Page.BODY_MORE);
+                }
+            }
             ui.invalidate();return true;
         }
         if(page==Page.SYMBOLS){
@@ -332,16 +427,16 @@ public final class SonyMessagesApp implements SonyApp {
     private void closeVoicemail(){voicemailGeneration++;voicemailLoading=false;ui.exit();}
     private static int cycle(int value,int delta,int count){return count<=0?0:(value+delta+count)%count;}
     private boolean hasJournal(){return !repo.preferences.getString("draft.address","").isEmpty()||!repo.preferences.getString("draft.body","").isEmpty();}
-    private int mmsCount(){return repo.preferences.getInt("mms.pending",0);}
-    private int extraRows(){return page!=Page.FOLDER?0:"Msg_Drafts".equals(folder)&&hasJournal()?1:"Msg_Inbox".equals(folder)&&mmsCount()>0?1:0;}
+    private boolean mmsFolder(){return page==Page.FOLDER&&("Msg_Inbox".equals(folder)||"Msg_Drafts".equals(folder));}
+    private int extraRows(){return mmsFolder()?("Msg_Drafts".equals(folder)&&hasJournal()?2:1):0;}
     private void restoreJournal(){number.set(repo.preferences.getString("draft.address",""));body.set(repo.preferences.getString("draft.body",""));draftId=repo.preferences.getLong("draft.id",-1);}
-    private static boolean composePage(Page value){return value==Page.NUMBER||value==Page.BODY||value==Page.SEND_REVIEW||value==Page.RECIPIENT_CHOOSER||value==Page.BODY_MORE||value==Page.EXIT_CHOOSER||value==Page.SYMBOLS;}
+    private static boolean composePage(Page value){return value==Page.NUMBER||value==Page.BODY||value==Page.SEND_REVIEW||value==Page.RECIPIENT_CHOOSER||value==Page.BODY_MORE||value==Page.EXIT_CHOOSER||value==Page.SYMBOLS||value==Page.CONTACT_ACCESS||value==Page.CONTACTS||value==Page.CONTACT_NUMBERS;}
     private boolean isComposing(){return composePage(page)||page==Page.NOTICE&&composePage(noticeReturn);}
     private void saveEditorLocally(){if(isComposing()&&!sending)repo.journal(number.text,body.text,draftId);}
     private MessageRepository.Message selectedMessage(){int index=selected-(page==Page.FOLDER&&"Msg_Drafts".equals(folder)&&hasJournal()?1:0);return index>=0&&index<visible.size()?visible.get(index):null;}
     private void openSelected(){
         if(page==Page.FOLDER&&"Msg_Drafts".equals(folder)&&hasJournal()&&selected==0){restoreJournal();page=Page.BODY;return;}
-        if(page==Page.FOLDER&&"Msg_Inbox".equals(folder)&&mmsCount()>0&&selected==visible.size()){showNotice("Multimedia messages preserved: "+mmsCount()+".\nMMS downloading and viewing are unavailable.",Page.FOLDER);return;}
+        if(mmsFolder()&&selected==visible.size()+extraRows()-1){Bundle args=new Bundle();args.putBoolean("drafts","Msg_Drafts".equals(folder));ui.open("MmsInbox",args);return;}
         MessageRepository.Message m=selectedMessage();if(m==null)return;
         if(m.type==Telephony.Sms.MESSAGE_TYPE_DRAFT){number.set(m.address);body.set(m.body);draftId=m.id;page=Page.BODY;saveEditorLocally();}
         else if(page==Page.FOLDER&&"Msg_Inbox".equals(folder)){threadId=m.thread;page=Page.THREAD;selected=0;rebuild();}
@@ -402,16 +497,25 @@ public final class SonyMessagesApp implements SonyApp {
     private void showNotice(String text,Page back){notice=text;noticeReturn=back;if(back==Page.SEND_REVIEW)reviewPresented=false;page=Page.NOTICE;scroll=0;ui.invalidate();}
     private void goBack(){switch(page){case THREAD:page=Page.FOLDER;selected=0;rebuild();break;case READ:page=threadId>0&&"Msg_Inbox".equals(folder)?Page.THREAD:Page.FOLDER;scroll=0;rebuild();break;case OPTIONS:case SETUP:page=returnPage;selected=returnSelection;break;case NOTICE:page=noticeReturn;scroll=0;break;case VOICEMAIL:closeVoicemail();break;default:ui.exit();}}
     @Override public void activityResult(int request,int result,Intent data){if(request==SmsAccess.ROLE_REQUEST){registerObserver();refresh();ui.invalidate();}}
-    @Override public void permissionResult(int request,String[] permissions,int[] grants){if(request==SmsAccess.PERMISSION_REQUEST){registerObserver();refresh();ui.invalidate();}}
+    @Override public void permissionResult(int request,String[] permissions,int[] grants){if(request==SmsAccess.CONTACTS_REQUEST){if(destroyed||!contactRequested||page!=Page.CONTACT_ACCESS)return;
+            contactRequested=false;contactDenied=!SmsAccess.canReadContacts(ui.activity);
+            if(active){resumeContacts();ui.invalidate();}}else if(request==SmsAccess.PERMISSION_REQUEST){registerObserver();refresh();ui.invalidate();}}
     @Override public Bundle save(){
         saveEditorLocally();Bundle state=new Bundle();state.putString("folder",folder);state.putString("page",page.name());
         state.putBundle("number",number.save());state.putBundle("body",body.save());state.putLong("draft_id",draftId);state.putLong("message_id",messageId);state.putLong("thread_id",threadId);
         state.putInt("selected",selected);state.putInt("scroll",scroll);state.putInt("option_index",optionIndex);
         state.putString("setting_target",settingTarget);state.putString("setting_parent",settingParent.name());state.putBundle("setting_number",settingNumber.save());
+        state.putString("contact_filter",contactFilter);state.putInt("contact_position",contactSelection);
+        state.putLong("contact_id",contactId);state.putLong("contact_data",contactDataId);
+        state.putBoolean("contact_requested",contactRequested);state.putBoolean("contact_denied",contactDenied);
         state.putInt("type_selection",typeSelection);state.putInt("recipient_selection",recipientSelection);state.putInt("exit_selection",exitSelection);state.putInt("symbol_selection",symbolSelection);state.putBoolean("chooser_exits",chooserExits);state.putString("chooser_return",chooserReturn.name());state.putString("notice_return",noticeReturn.name());state.putBoolean("send_in_progress",sending);return state;
     }
     @Override public void restore(Bundle state){
-        if(state==null)return;session++;voicemailGeneration++;voicemailLoading=false;reviewPresented=false;folder=state.getString("folder","Msg_Inbox");
+        if(state==null)return;session++;forgetContacts();
+        contactFilter=state.getString("contact_filter","");contactSelection=state.getInt("contact_position",0);
+        contactId=state.getLong("contact_id",-1);contactDataId=state.getLong("contact_data",-1);
+        contactRequested=state.getBoolean("contact_requested");contactDenied=state.getBoolean("contact_denied");
+        voicemailGeneration++;voicemailLoading=false;reviewPresented=false;folder=state.getString("folder","Msg_Inbox");
         number.restore(state.getBundle("number"));body.restore(state.getBundle("body"));draftId=state.getLong("draft_id",-1);messageId=state.getLong("message_id",-1);threadId=state.getLong("thread_id",-1);
         selected=state.getInt("selected");scroll=state.getInt("scroll");optionIndex=state.getInt("option_index");
         settingTarget=state.getString("setting_target","");settingNumber.restore(state.getBundle("setting_number"));settingParent="voicemail".equals(settingTarget)?Page.VOICE_SETTINGS:Page.SERVICE_SETTINGS;
@@ -430,6 +534,6 @@ public final class SonyMessagesApp implements SonyApp {
         // A killed process may already have handed this SMS to the modem. Show the
         // Outbox for inspection instead of restoring an apparently unsent review.
         if(state.getBoolean("send_in_progress")){folder="Msg_Outbox";page=Page.FOLDER;selected=0;}
-        templates=repo.templates();refresh();
+        templates=repo.templates();refresh();if(active)resumeContacts();
     }
 }

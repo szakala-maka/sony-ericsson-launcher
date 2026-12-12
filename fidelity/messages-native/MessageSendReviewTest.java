@@ -23,6 +23,17 @@ public final class MessageSendReviewTest {
         eq(Arrays.asList("Add symbol","Add item","To picture msg","Writing options","Copy & paste","Info"),f.ui.rows,"six T9-Off choices match captured menu; no Spell word or invented save row");eq("Select",f.ui.left,"source More Select softkey");eq("",f.ui.right,"no invented More right label");
         for(int i=0;i<6;i++)key(f.app,SonyApp.DOWN);f.app.draw(null);eq(0,f.ui.selected,"six Down keys wrap as observed in firmware");
         key(f.app,SonyApp.DOWN);key(f.app,SonyApp.LSK);f.app.draw(null);check(f.ui.body.contains("not available"),"unsupported More action is explicit");key(f.app,SonyApp.LSK);f.app.draw(null);eq(1,f.ui.selected,"unavailable More action returns to same selection");key(f.app,SonyApp.BACK);f.app.draw(null);eq("messageEditor",f.ui.profile,"Back closes More without changing body");
+        Fixture convert=new Fixture();
+        key(convert.app,SonyApp.RSK);key(convert.app,SonyApp.DOWN);key(convert.app,SonyApp.DOWN);
+        convert.app.key(SonyApp.SELECT,0,1);
+        check(!"MmsCompose".equals(convert.ui.opened),"held key cannot create an MMS draft");
+        key(convert.app,SonyApp.SELECT);
+        eq("MmsCompose",convert.ui.opened,"To picture msg opens the MMS composer");
+        eq("Review body",convert.ui.arguments.getString("body"),"first slide receives the SMS body");
+        eq("5554",convert.ui.arguments.getString("recipient"),"recipient passed for validation");
+        eq("Review body",convert.app.save().getBundle("body").getString("text"),"SMS body remains intact");
+        eq("Review body",convert.ui.activity.preferences.getString("draft.body",""),"SMS journal survives conversion");
+        eq(0,MessageRepository.sends,"conversion never sends");
         f.review();eq("SEND_REVIEW",f.app.save().getString("page"),"numeric OK enters a distinct review state");eq(0,MessageRepository.sends,"Continue and numeric OK never dispatch");
         key(f.app,SonyApp.LSK);eq("SEND_REVIEW",f.app.save().getString("page"),"queued Send before displaying review is ignored");
         f.app.draw(null);eq("messageReview",f.ui.profile,"review uses recovered shared renderer");eq("Send message",f.ui.heading,"original review title");eq("To: 5554",f.ui.body,"review shows actual preserved recipient");eq("Send",f.ui.left,"only review LSK is labelled Send");eq("More",f.ui.right,"review More label is retained");

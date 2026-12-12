@@ -82,9 +82,16 @@ public final class NativeLauncherView extends View {
             if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
                 lcd.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);
             else artwork.drawBackground(lcd,standby,elapsed);
-            chrome.drawStatus(lcd,standby,now);
+            // VideoDJ owns the entire LCD: original bank 62283 starts its preview
+            // at y6, above the status strip used by ordinary Sony applications.
+            boolean fullScreenApp=host.activeApp()!=null&&host.activeApp().drawsOverStatus()&&host.options()==null;
+            if(!fullScreenApp)chrome.drawStatus(lcd,standby,now);
             if(host.options()!=null)drawOptions();
-            else if(host.activeApp()!=null){int appClip=lcd.save();lcd.clipRect(0,28,240,320);host.activeApp().draw(lcd);lcd.restoreToCount(appClip);}
+            else if(host.activeApp()!=null){
+                int appClip=lcd.save();
+                try{lcd.clipRect(0,fullScreenApp?0:28,240,320);host.activeApp().draw(lcd);}
+                finally{lcd.restoreToCount(appClip);}
+            }
             else if(!host.helpText().isEmpty())drawHelp();
             else if(!host.number().isEmpty())drawNumber();
             else switch(nav.screen()){
@@ -161,11 +168,12 @@ public final class NativeLauncherView extends View {
             if(index==selected)target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
             Bitmap icon=entryIcon(entry,"left");int x=4;
             if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
-            font(22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            if(nav.emailMenu())x=30;
+            font(nav.emailMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
             int clip=target.save();target.clipRect(x,y,232,y+32);target.drawText(entryName(entry),x,y+24,text);target.restoreToCount(clip);
         }
         target.restoreToCount(saved);
-        chrome.drawSoftkeys(target,original("Select"),null,original("Back"));
+        chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()?"Info":"Back"));
     }
     private void selection(int y,int height)throws IOException{
         Bitmap highlight=artwork.themeImage("Highlight_small_image");

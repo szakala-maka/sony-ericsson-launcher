@@ -12,6 +12,9 @@ import java.util.ArrayList;
 
 final class SmsAccess {
     static final int ROLE_REQUEST=7710, PERMISSION_REQUEST=7711;
+    static final int CONTACTS_REQUEST=7790;
+    static boolean canReadContacts(Context c){return c.checkSelfPermission(Manifest.permission.READ_CONTACTS)==PackageManager.PERMISSION_GRANTED;}
+    static void requestContacts(Activity a){a.requestPermissions(new String[]{Manifest.permission.READ_CONTACTS},CONTACTS_REQUEST);}
     static boolean isDefault(Context c){return c.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(c));}
     static boolean canRead(Context c){return c.checkSelfPermission(Manifest.permission.READ_SMS)==PackageManager.PERMISSION_GRANTED;}
     static boolean canSend(Context c){return isDefault(c)&&c.checkSelfPermission(Manifest.permission.SEND_SMS)==PackageManager.PERMISSION_GRANTED;}

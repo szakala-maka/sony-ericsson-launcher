@@ -21,7 +21,11 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 - Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
 - Native scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 
-The requested full shell replacement remains **incomplete**. MMS/email, several original settings and commands, MusicDJ/VideoDJ and original Java apps/games still need implementation. Device checks cover bounded workflows; they do not prove complete 1:1 fidelity. Original font rasterization, compositing, transitions and dynamic visibility remain open. The zero-delay original GIF currently assumes 50 ms per frame. See [application coverage](fidelity/app-scope/README.md), [validation](docs/native-validation.md) and [the fidelity contract](fidelity/README.md).
+- SMS contact lookup, picture and voice MMS drafts and explicit transport, plus Email accounts, local folders and explicit TLS mail operations. Carrier and server compatibility depend on the device and account.
+- MusicDJ uses the four original MIDI banks. VideoDJ supports a local timeline and silent AVC/MP4 export. The Android export differs from the original 3GP output.
+- Games and Applications open the bundled Java ME catalogs. Standby Right opens installed Android apps. See [the adapter notes](fidelity/jme-native.md) for missing features and Photo Mate compatibility changes.
+
+The full shell remains **incomplete**. Original commands, font rasterization, compositing, transitions and dynamic visibility still need work. The zero-delay original GIF currently assumes 50 ms per frame. See [application coverage](fidelity/app-scope/README.md), [validation](docs/native-validation.md) and [the fidelity contract](fidelity/README.md).
 
 ## Physical controls
 
@@ -43,12 +47,14 @@ Bottom labels and menu entries also accept touch. Original phone screens retain 
 
 Android 8/API26 minimum; SDK35, JDK17+, installed Gradle9.5 and AGP9.3.1. Official Shizuku API/provider 13.1.5 support optional privileged access; no native libraries or firmware runtime. Local build only, no GitHub Actions.
 
-From this directory:
+From the standalone launcher checkout, build with the included prepared Java ME suites.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Build-Launcher.ps1
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Launcher.ps1 -Serial YOUR_DEVICE_SERIAL
 ```
+
+In the full emulator workspace, run `python jme-native-tests/prepare_originals.py` from its root first, then run these commands from `android-launcher`. The standalone checkout uses `native-shell/bundled-suites` and does not require the emulator.
 
 APK: `../artifacts/android-launcher/native-shell/outputs/apk/debug/native-shell-debug.apk`. Open **K770 Native Launcher**, press Menu → Choose Home launcher, and select it. Installed application ID is `dev.k770.launcher`; the development APK updates the old prototype when signed with the same local debug key.
 

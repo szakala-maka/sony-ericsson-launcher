@@ -22,7 +22,7 @@ public final class SonyUi {
     private final Paint font=new Paint(),pixels=new Paint();
     private final Map<String,Bitmap> firmwareSized=new HashMap<>();
     public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router){
-        this(activity,artwork,chrome,redraw,exit,router,c->{if(activity instanceof NativeLauncherActivity){NativeLauncherView view=((NativeLauncherActivity)activity).originalView;if(view!=null)view.drawOriginalMenu(c);}});
+        this(activity,artwork,chrome,redraw,exit,router,c->{});
     }
     public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router,Backdrop menuBackdrop){
         this.activity=activity;this.artwork=artwork;this.chrome=chrome;this.redraw=redraw;this.exit=exit;this.router=router;
@@ -88,6 +88,53 @@ public final class SonyUi {
         int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
         if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),138,32,pixels);
         drawEditorText(c,editor,11,92,218,7,17,25,32,-7,290,1);c.restoreToCount(save);softkeys(c,left,right);
+    }
+    /** Full original account-field profile observed in pim-followup-01/step-041. */
+    public void emailFieldEditor(Canvas c,String label,SonyEditor editor,String left,String right,boolean secret)throws IOException{
+        int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),138,32,pixels);
+        text(c,label,11,92,25,artwork.color("Input_text"));
+        if(secret){
+            // Mask at the source-codepoint boundary without replacing credential text.
+            SonyEditor shown=new SonyEditor();StringBuilder mask=new StringBuilder();
+            int safeCursor=Math.max(0,Math.min(editor.text.length(),editor.cursor));
+            int cursorPoints=editor.text.codePointCount(0,safeCursor),count=editor.text.codePointCount(0,editor.text.length());
+            for(int i=0;i<count;i++)mask.append('*');shown.set(mask.toString());shown.cursor=cursorPoints;
+            drawEditorText(c,shown,11,124,218,6,17,25,32,-7,290,1);
+        }else drawEditorText(c,editor,11,124,218,6,17,25,32,-7,290,1);
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    /** Captured two-line settings rows; source scroll/disabled variants remain separate. */
+    /** Email Inbox reference, settings-finish-full-shell-06/email-settings-list.png. */
+    public void emailFolder(Canvas c,String heading,List<String> subjects,List<String> people,
+                            List<Boolean> unread,int selected,String left,String right)throws IOException{
+        title(c,heading);
+        int first=Math.max(0,selected-2),save=c.save();
+        c.clipRect(0,64,240,290);
+        for(int i=first;i<subjects.size()&&i<first+4;i++){
+            int y=64+(i-first)*61;
+            if(i==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(18,y,212,y+58),pixels);
+            if(unread.get(i))c.drawBitmap(artwork.icon(60749),4,y+4,pixels);
+            int color=artwork.color(i==selected?"Highlight_text":"Text");
+            int clip=c.save();c.clipRect(31,y,230,y+58);
+            text(c,subjects.get(i),unread.get(i)?46:31,y+24,25,color);
+            text(c,people.get(i),31,y+49,22,color);
+            c.restoreToCount(clip);
+        }
+        if(subjects.size()<=3){
+            int y=subjects.isEmpty()?150:89+subjects.size()*61;
+            int clip=c.save();c.clipRect(57,y,175,y+1);c.drawColor(artwork.color("Text"));c.restoreToCount(clip);
+        }
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public void settingsPairs(Canvas c,String heading,List<String> labels,List<String> values,int selected,String left,String right)throws IOException{
+        if(labels.size()!=values.size())throw new IllegalArgumentException("Setting labels/values must pair");
+        title(c,heading);int first=Math.max(0,selected-3),save=c.save();c.clipRect(0,64,240,290);
+        for(int i=first;i<labels.size()&&i<first+4;i++){
+            int y=64+(i-first)*61;if(i==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(18,y,212,y+58),pixels);
+            int color=artwork.color(i==selected?"Highlight_text":"Text"),clip=c.save();c.clipRect(4,y,230,y+61);
+            text(c,labels.get(i),4,y+24,25,color);text(c,values.get(i),4,y+49,22,color);c.restoreToCount(clip);
+        }c.restoreToCount(save);softkeys(c,left,right);
     }
     public void messageReview(Canvas c,String recipient,String left,String right)throws IOException{
         c.drawBitmap(artwork.themeImage("Input_small_image"),0,64,pixels);title(c,text("Send message"));

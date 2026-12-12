@@ -1,0 +1,38 @@
+{
+  "kind": "original-factory-MusicDJ-data",
+  "source_inventory_sha256": "273b0cf3c9b4dcf79251474f4591caea1f8be36efd7a4ff92e41bdef7df1efb0",
+  "resources": [
+    {
+      "path": "fs/tpa/preset/system/multimedia/midi/drums.mid",
+      "original_export_path": "original-fs/tpa/preset/system/multimedia/midi/drums.mid",
+      "bytes": 12613,
+      "sha256": "d4561b7148dca0b05bd99933262f3b9fcc8503d693896c29e59ed4fd085702cd"
+    },
+    {
+      "path": "fs/tpa/preset/system/multimedia/midi/bass.mid",
+      "original_export_path": "original-fs/tpa/preset/system/multimedia/midi/bass.mid",
+      "bytes": 9845,
+      "sha256": "306f7d4067bd0984bd6670e61700c4d451f1d69130c86f7cd22ab6c576bd6343"
+    },
+    {
+      "path": "fs/tpa/preset/system/multimedia/midi/comp.mid",
+      "original_export_path": "original-fs/tpa/preset/system/multimedia/midi/comp.mid",
+      "bytes": 12372,
+      "sha256": "ca6e6a495616557702249b9163baacc423a90617c1a0920f1bd6345f2364e5cf"
+    },
+    {
+      "path": "fs/tpa/preset/system/multimedia/midi/acc.mid",
+      "original_export_path": "original-fs/tpa/preset/system/multimedia/midi/acc.mid",
+      "bytes": 14275,
+      "sha256": "d9d0ba2f171b22047efe0f3a1c32eaa8b40e86244b1dc78cc49ecd8c59a93373"
+    },
+    {
+      "path": "fs/tpa/user/music/MusicDJ demo.mid",
+      "original_export_path": "original-fs/tpa/user/music/MusicDJ demo.mid",
+      "bytes": 10796,
+      "sha256": "976b5d5a24ada4f2a255bc438d80afb5fcd403a6d7cbbf784d5f9fe21bb628c7"
+    }
+  ],
+  "contains_firmware_executable": false,
+  "contains_generated_patterns": false
+}

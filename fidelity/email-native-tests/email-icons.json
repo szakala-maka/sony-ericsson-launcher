@@ -1,0 +1,108 @@
+{
+  "email-settings-list": {
+    "sha256": "3f862d834e255c5926e775ff9930a05fbf5505a7b2c42bd0cbedc1711c2f4e95",
+    "icons": [
+      {
+        "id": 60749,
+        "x": 4,
+        "y": 68,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 359,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 359,
+        "record_sha256": "fbd78a0c600f9eeb3319b2579e6d8e7bde40b873dc78b1c5cd03c71a8e4881bd"
+      }
+    ]
+  },
+  "email-root-actual": {
+    "sha256": "70b5361c059940365d9da81df5c0aedf0aca9999cdac7775aa170df80d2ab557",
+    "icons": [
+      {
+        "id": 60078,
+        "x": 4,
+        "y": 68,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 364,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 364,
+        "record_sha256": "5962774c4828b88f19f33f9764c1978706afb4103600400f85644fca3992113d"
+      },
+      {
+        "id": 60072,
+        "x": 4,
+        "y": 99,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 191,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 191,
+        "record_sha256": "102643e18399c29dbba508ddb94e397bedf9ed7b76eb8060f1bf5a5537af5b16"
+      },
+      {
+        "id": 60071,
+        "x": 4,
+        "y": 130,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 388,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 388,
+        "record_sha256": "b4e0b955600251ec65d18867de9c313b7e4a2b8e78f57aff31e46b1f827434f0"
+      },
+      {
+        "id": 60074,
+        "x": 4,
+        "y": 161,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 191,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 191,
+        "record_sha256": "4e0f12340b6ad7eac82c1ea8943650fe33f4815ffc18f07d622460272d3a6ee6"
+      },
+      {
+        "id": 60076,
+        "x": 4,
+        "y": 192,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 279,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 279,
+        "record_sha256": "e204b7f825fe5b46d35f05f14eb2eec8327ef577cf42bf051537c074185c9e6c"
+      },
+      {
+        "id": 60075,
+        "x": 4,
+        "y": 223,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 372,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 372,
+        "record_sha256": "83cdf827cee3254a3afbe5f5278694cb209aebf46a2b403491df5de7436b2479"
+      },
+      {
+        "id": 60077,
+        "x": 4,
+        "y": 254,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 170,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 170,
+        "record_sha256": "5309d269b6aeeeda9f02f809453996507f46fad8209ede8d83daa9bf02f3cf9f"
+      }
+    ]
+  }
+}

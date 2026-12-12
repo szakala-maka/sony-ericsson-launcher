@@ -12,6 +12,7 @@ public interface SonyApp {
     String appId();
     boolean open(String originalEntryId,Bundle arguments);
     void draw(Canvas canvas)throws IOException;
+    default boolean drawsOverStatus(){return false;}
     boolean key(int key,int unicode,int repeat);
     default void resume(){}
     default void pause(){}

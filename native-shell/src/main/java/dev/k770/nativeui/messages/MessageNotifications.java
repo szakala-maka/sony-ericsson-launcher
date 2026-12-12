@@ -14,7 +14,7 @@ final class MessageNotifications {
     private MessageNotifications(){}
     static void incoming(Context c,long id,long thread,String sender){if(!new MessageSettings(c).alerts())return;Bundle args=new Bundle();args.putLong(MessagesContract.MESSAGE_ID,id);args.putLong(MessagesContract.THREAD_ID,thread);show(c,id,"New message",sender==null?"Inbox":sender,"Msg_Inbox",args);}
     static void failure(Context c,long id,String reason){Bundle args=new Bundle();args.putLong(MessagesContract.MESSAGE_ID,id);show(c,id,"Message not sent",reason,"Msg_Outbox",args);}
-    static void mms(Context c){if(new MessageSettings(c).alerts())show(c,-770,"Multimedia message received","MMS content preserved; viewing is unavailable","Msg_Inbox",new Bundle());}
+    static void mms(Context c){if(new MessageSettings(c).alerts())show(c,-770,"Multimedia message received","Open Multimedia messages in Inbox to review","Msg_Inbox",new Bundle());}
     static void composer(Context c,Bundle args){show(c,-771,"Message reply","Open to review and send","Msg_WriteNew",args);}
     private static void show(Context c,long id,String title,String body,String entry,Bundle args){
         try{NotificationManager manager=c.getSystemService(NotificationManager.class);if(manager==null)return;

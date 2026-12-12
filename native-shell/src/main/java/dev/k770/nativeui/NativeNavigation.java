@@ -117,6 +117,10 @@ public final class NativeNavigation {
                             && !"DesktopCallListLink_Hook_Id".equals(entry.id());
                     reason = "Observed 12-cell visual profile; PlayNow selected over OperatorWebPage; "
                             + "Calls is visual fallback identity, original Calls hook instance unresolved";
+                } else if ("Menu_Email_Id".equals(menu.id())
+                        && ("Msg_Email_AutoConfig".equals(entry.id()) || "Msg_Email_Debug".equals(entry.id()))) {
+                    included = false;
+                    reason = "Seven-row Email profile observed in settings-finish-full-shell-06/email-root-actual";
                 } else if ("Menu_Messaging_Id".equals(menu.id()) && "Messaging_Settings".equals(entry.id())
                         && containsId(menu.entries(), "Messaging_Unified_Settings")) {
                     included = false;
@@ -137,6 +141,7 @@ public final class NativeNavigation {
     }
 
     public Screen screen() { return current.screen; }
+    public boolean emailMenu() { return current.menu != null && "Menu_Email_Id".equals(current.menu.id()); }
     public OriginalMenu.Menu currentMenu() { return current.menu; }
     public OriginalMenu.Entry currentOwner() { return current.owner; }
     public List<ProfileDecision> profileDecisions() { return decisions; }
