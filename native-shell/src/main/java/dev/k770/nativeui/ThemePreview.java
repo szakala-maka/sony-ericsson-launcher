@@ -34,6 +34,7 @@ public final class ThemePreview {
     }
 
     public void draw(Canvas canvas,ThemeSkin candidate,Screen screen,String name,long elapsed,long now)throws IOException {
+        if(candidate!=null)candidate.advance(elapsed);
         view.artwork.preview(candidate,canvas,c->{
             c.drawColor(Color.BLACK,PorterDuff.Mode.SRC);
             if(screen==Screen.STANDBY){

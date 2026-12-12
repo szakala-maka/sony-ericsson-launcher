@@ -124,8 +124,8 @@ def build(a):
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
-        "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
-        "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
+        "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/ThemeAnimation.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
+        "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
         "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/PictureMotion.java","files/FilesSession.java","files/StorageLocations.java","files/MemoryStatus.java","files/MemoryStatusScan.java","files/FolderView.java"]),
         "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
@@ -251,7 +251,7 @@ def build(a):
     rule("Settings_RightNow_Id", NATIVE, "activity", "Persistent Activity menu or Pop-up choice for newly observed SMS and missed calls on standby.", "Read-only provider counts with existing access. No background monitor or carrier enrollment.")
     rule("DemoMode_Id", NATIVE, "demo", "Original bundled K770 Demo tour MP4 with explicit playback.", "Android codec and physical audio behavior require device checks.")
     rule("SetShortcuts_Id", NATIVE, "shortcuts", "Four standby directions, original menu tree and Android launcher component selection.", "Android defaults and More options are adaptations. Physical Qin dispatch remains unverified.")
-    rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
+    rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper folders, animated picture grid, factory and imported THM preview, animated skin images, theme information, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
     rule("Settings_Greeting_Id Settings_ScreenSaver_Id Settings_ClockSize_Id Display_SetLineTags_Id", NATIVE, "idle", "Startup and idle artwork, text, clock sizes and local line labels.", "Foreground launcher only. Does not change Android boot, lock or SIM identity.")
     rule("Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_KeySound_Id", NATIVE, "sounds", "Firmware sound choices, preview, launcher key feedback and confirmed Android tone changes.", "Key clip mapping adapted. System permission, audio mode and channel policies apply.")
     rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Vibrator_Id Settings_Brightness_Id", NATIVE, "settings",

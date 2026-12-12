@@ -15,8 +15,7 @@ import java.util.concurrent.*;
 /** Physical-key wallpaper and theme selection. Parsing and wallpaper IPC run off the UI thread. */
 public final class SonyDisplayApp implements SonyApp {
     private static final int PICK_THEME=7800, PICK_PICTURE=7801;
-    private static final String[] WALLPAPER={"Picture","From theme","Application","None"};
-    private enum Page { WALLPAPER, THEMES, PICTURES, APPLICATION, PREVIEW, NOTICE, REMOVE, LOADING, APPLYING }
+    private enum Page { WALLPAPER, THEMES, MORE, INFORMATION, FOLDERS, PICTURES, APPLICATION, PREVIEW, NOTICE, REMOVE, LOADING, APPLYING }
     private final SonyUi ui;
     private final ThemeStore store;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -38,23 +37,55 @@ public final class SonyDisplayApp implements SonyApp {
     private List<String> keys=Collections.emptyList();
     private ThemeStore.Choice choice;
     private final Paint paint=new Paint();
-    private int thumbPage=-1,thumbRequest;
-    private Bitmap[] thumbs=new Bitmap[9];
+    private int thumbPage=-1,playing=-1,option,scroll;
+    private volatile int thumbRequest;
+    private long playStart;
+    private String information;
+    private final Bitmap[] thumbs=new Bitmap[9];
+    private final ThemeStore.Thumbnail[] loaded=new ThemeStore.Thumbnail[9];
+    private final dev.k770.nativeui.files.PictureMotion reveal=new dev.k770.nativeui.files.PictureMotion();
+    private String t(int slot)throws IOException{return ui.artwork.language.slot(slot);}
+
+    private void resetGrid(){
+        thumbPage=-1;thumbRequest++;playing=-1;
+        Arrays.fill(loaded,null);Arrays.fill(thumbs,null);
+    }
     private void loadGrid(){
         int start=(row/9)*9;
         if(start==thumbPage)return;
-        thumbPage=start;thumbs=new Bitmap[9];
-        int token=++thumbRequest;
+        resetGrid();thumbPage=start;
+        int token=thumbRequest;
         List<String> snapshot=keys;
         worker.execute(()->{
-            Bitmap[] result=new Bitmap[9];
-            for(int i=0;i<9&&start+i<=snapshot.size();i++){
+            int remaining=ThemeAnimation.PIXEL_BUDGET;
+            for(int i=0;i<9&&start+i<=snapshot.size()&&token==thumbRequest;i++){
                 if(i+start==0)continue;
-                try{result[i]=store.thumbnail(snapshot.get(start+i-1));}
-                catch(IOException|RuntimeException missing){/* Selection reports an unreadable image. */}
+                try{
+                    int cell=i;
+                    ThemeStore.Thumbnail result=store.thumbnail(snapshot.get(start+i-1),remaining);
+                    if(result.animation!=null)remaining-=result.animation.pixelCost;
+                    main.post(()->{if(!closed&&token==thumbRequest){loaded[cell]=result;ui.invalidate();}});
+                }catch(IOException|RuntimeException missing){/* Selection reports an unreadable image. */}
             }
-            main.post(()->{if(!closed&&token==thumbRequest){thumbs=result;ui.invalidate();}});
         });
+    }
+    private void pictures(Canvas c)throws IOException{
+        loadGrid();
+        long now=ui.motionTime();
+        int caption=reveal.grid(keys,thumbPage,row,now);
+        if(now>=0&&(playing!=row||now<playStart)){playing=row;playStart=now;}
+        for(int i=0;i<9;i++){
+            int index=thumbPage+i;
+            ThemeStore.Thumbnail item=loaded[i];
+            thumbs[i]=null;
+            if(item==null||!reveal.visible(index,thumbPage==0?i-1:i,now))continue;
+            if(index==row&&item.animation!=null&&now>=0){
+                item.animation.advance(now-playStart);
+                thumbs[i]=item.animation.bitmap;
+            }else thumbs[i]=item.still;
+        }
+        ui.pictureGrid(c,caption==0?t(6568):store.label(keys.get(caption-1)),row,keys.size()+1,
+                thumbPage,thumbs,row>0&&store.canDelete(keys.get(row-1))?t(2998):t(2976));
     }
 
     public SonyDisplayApp(SonyUi ui){this.ui=ui;store=new ThemeStore(ui.activity.getApplicationContext());}
@@ -76,7 +107,7 @@ public final class SonyDisplayApp implements SonyApp {
         return ThemeStore.NONE.equals(pic)?3:ThemeStore.FROM.equals(pic)||pic.startsWith("theme:")?1:0;
     }
     private void show(Page target){
-        thumbPage=-1;thumbRequest++;
+        resetGrid();information=null;
         page=base=target;row=0;choice=null;samples=null;keys=Collections.emptyList();
         if(target==Page.THEMES||target==Page.PICTURES){
             boolean theme=target==Page.THEMES;
@@ -85,8 +116,8 @@ public final class SonyDisplayApp implements SonyApp {
         }else if(target==Page.WALLPAPER)row=current();
         ui.invalidate();
     }
-    private String heading(){
-        return base==Page.THEMES?"Themes":base==Page.PICTURES?"Pictures":"Wallpaper";
+    private String heading()throws IOException{
+        return t(base==Page.THEMES?1451:base==Page.PICTURES?3421:3451);
     }
     private void message(String text){choice=null;samples=null;notice=text;page=Page.NOTICE;ui.invalidate();}
     private static String label(String s,boolean theme){
@@ -147,6 +178,11 @@ public final class SonyDisplayApp implements SonyApp {
         boolean theme=base==Page.THEMES;
         Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType(theme?"*/*":"image/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if(base==Page.FOLDERS){
+            picker.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                    android.provider.DocumentsContract.buildDocumentUri(
+                            "com.android.externalstorage.documents","primary:DCIM/Camera"));
+        }
         request=theme?PICK_THEME:PICK_PICTURE;
         try{ui.activity.startActivityForResult(picker,request);}
         catch(ActivityNotFoundException|SecurityException e){request=0;message("No file picker available. Use File manager.");}
@@ -169,7 +205,11 @@ public final class SonyDisplayApp implements SonyApp {
         generation++;choice=null;samples=null;
         if(fromFiles){ui.open("FileManager",new Bundle());return;}
         if(page!=base)page=base;
-        else if(page==Page.PICTURES||page==Page.APPLICATION)show(Page.WALLPAPER);
+        else if(page==Page.PICTURES){show(Page.FOLDERS);row=1;}
+        else if(page==Page.FOLDERS||page==Page.APPLICATION){
+            int selected=page==Page.FOLDERS?0:2;
+            show(Page.WALLPAPER);row=selected;
+        }
         else ui.exit();
         ui.invalidate();
     }
@@ -205,7 +245,21 @@ public final class SonyDisplayApp implements SonyApp {
         }
         if(key==BACK||key==END){cancel();return true;}
         if(page==Page.LOADING||page==Page.APPLYING)return true;
-        if(page==Page.PREVIEW&&choice.sync&&(key==UP||key==DOWN)&&repeat==0){
+        if(page==Page.INFORMATION){
+            if(key==DOWN)scroll=Math.min(scroll+1,Math.max(0,ui.wrap(information,20,230).size()-9));
+            else if(key==UP)scroll=Math.max(0,scroll-1);
+            else if(repeat==0&&(key==LSK||key==SELECT||key==RSK||key==CLEAR))cancel();
+        }else if(page==Page.MORE){
+            String keyName=keys.get(row-1);
+            int count=store.canDelete(keyName)?3:2;
+            if(key==UP||key==DOWN)option=(option+(key==UP?count-1:1))%count;
+            else if(repeat==0&&(key==RSK||key==CLEAR))cancel();
+            else if(repeat==0&&(key==SELECT||key==LSK)){
+                if(option==0)prepare(keyName,true,null,null);
+                else if(option==1)details(keyName);
+                else if(count==3)page=Page.REMOVE;
+            }
+        }else if(page==Page.PREVIEW&&choice.sync&&(key==UP||key==DOWN)&&repeat==0){
             includeLock=!includeLock;
         }else if(page==Page.PICTURES&&(key==UP||key==DOWN||key==LEFT||key==RIGHT)){
             int count=keys.size()+1;
@@ -213,19 +267,21 @@ public final class SonyDisplayApp implements SonyApp {
             else if(key==UP)row=row>=3?row-3:row+3*((count-1-row)/3);
             else row=row+3<count?row+3:row%3;
         }else if((key==UP||key==DOWN)&&page==base){
-            int count=page==Page.WALLPAPER?4:page==Page.APPLICATION?2:keys.size()+1;
+            int count=page==Page.WALLPAPER?4:(page==Page.APPLICATION||page==Page.FOLDERS)?2:keys.size()+1;
             row=(row+(key==UP?count-1:1))%count;
         }else if(repeat==0){
             if(key==RSK||key==CLEAR){
-                if(page==base&&row>0&&row<=keys.size()&&store.canDelete(keys.get(row-1)))page=Page.REMOVE;
+                if(page==Page.THEMES&&row>0&&key==RSK){page=Page.MORE;option=0;}
+                else if(page==base&&row>0&&row<=keys.size()&&store.canDelete(keys.get(row-1)))page=Page.REMOVE;
                 else cancel();
             }else if(key==SELECT||key==LSK){
                 switch(page){
                     case WALLPAPER:
-                        if(row==0)show(Page.PICTURES);
+                        if(row==0)show(Page.FOLDERS);
                         else if(row==2)show(Page.APPLICATION);
                         else prepare(row==1?ThemeStore.FROM:ThemeStore.NONE,false,null,null);
                         break;
+                    case FOLDERS:if(row==0)browse();else show(Page.PICTURES);break;
                     case APPLICATION:live();break;
                     case THEMES:case PICTURES:
                         if(row==0)browse();else prepare(keys.get(row-1),page==Page.THEMES,null,null);
@@ -255,7 +311,7 @@ public final class SonyDisplayApp implements SonyApp {
         if(adjusting){
             ui.centered(c,"Move with D-pad   "+skin.wallpaper.scaleLabel(),21,18,Color.WHITE);
             ui.centered(c,"* / #  Zoom      0  Reset",284,18,Color.WHITE);
-            ui.text(c,"Done",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
+            ui.chrome.previewKeys(c,t(2194),null,t(2166));
             return;
         }
         if(samples==null)ui.centered(c,canFrame()?"5  Adjust picture":name,21,18,Color.WHITE);
@@ -263,46 +319,55 @@ public final class SonyDisplayApp implements SonyApp {
             ui.text(c,"< "+(preview+1)+"/"+SCREENS.length+" >",4,21,17,Color.WHITE);
             int saved=c.save();c.clipRect(69,0,237,28);
             ui.text(c,name,69,21,18,Color.WHITE);c.restoreToCount(saved);
-            ui.text(c,"0 Full",93,312,17,Color.WHITE);
+
         }
         ui.centered(c,choice.sync?(includeLock?"Up/down: Home + lock":"Up/down: Home only"):"Keeps current wallpaper",284,16,Color.WHITE);
-        ui.text(c,"Set",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
+        ui.chrome.previewKeys(c,t(1412),samples==null?null:"0 Full",t(2166));
+    }
+    private void details(String key){
+        page=Page.LOADING;int token=++generation;
+        worker.execute(()->{
+            try{
+                String text=store.details(key);
+                main.post(()->{
+                    if(token!=generation||closed)return;
+                    information=text;scroll=0;page=Page.INFORMATION;ui.invalidate();
+                });
+            }catch(IOException|RuntimeException e){
+                main.post(()->{if(!closed&&token==generation)message("Cannot read theme. "+e.getMessage());});
+            }
+        });
     }
     private void library(Canvas c)throws IOException{
-        ui.artwork.overlay(c,"Title_small_image",0,28);
-        c.drawBitmap(ui.artwork.icon(60012),68,35,null);
-        ui.text(c,"Themes",99,57,22,ui.artwork.color("Title_text"));
         int first=Math.max(0,row-6),end=Math.min(keys.size()+1,first+7);
-        for(int i=first;i<end;i++){
-            int y=64+(i-first)*31;
-            if(i==row)c.drawBitmap(ui.artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),null);
-            String label=i==0?"Browse...":store.label(keys.get(i-1));
-            c.drawBitmap(ui.artwork.icon(i==0?58934:59942),4,y+4,null);
-            if(i!=0)c.drawBitmap(ui.artwork.icon(59952),31,y+4,null);
-            int x=i==0?31:58;
-            int save=c.save();c.clipRect(x,y,232,y+31);
-            ui.text(c,label,x,y+24,24,ui.artwork.color(i==row?"Highlight_text":"Text"));c.restoreToCount(save);
-        }
-        int y=80+(end-first)*31;
-        if(y<288){paint.setColor(ui.artwork.color("Text"));c.drawRect(57,y,175,y+1,paint);}
-        ui.softkeys(c,row==0?"Open":"Set",row>0&&store.canDelete(keys.get(row-1))?"Delete":"");
+        String[] labels=new String[end-first];
+        for(int i=first;i<end;i++)labels[i-first]=i==0?t(1090)+"...":store.label(keys.get(i-1));
+        ui.themeRows(c,t(1451),labels,first,row,keys.size()+1);
+        ui.softkeys(c,row==0?t(1286):t(1412),row>0?t(2232):"");
     }
     @Override public void draw(Canvas c)throws IOException{
         switch(page){
             case WALLPAPER:
                 int[] icons=new int[4];Arrays.fill(icons,60983);icons[current()]=58914;
-                ui.choiceRows(c,"Wallpaper",WALLPAPER,icons,row,0,"Select","","");break;
-            case APPLICATION:ui.list(c,"Application",Arrays.asList("K770 live wallpaper","Android wallpapers"),row,"Select","Back");break;
-            case PICTURES:
-                loadGrid();
-                ui.pictureGrid(c,row==0?"From file":store.label(keys.get(row-1)),row,keys.size()+1,thumbPage,
-                        thumbs,row>0&&store.canDelete(keys.get(row-1))?"Delete":"Back");
-                break;
+                ui.displayChoices(c,t(3451),new String[]{t(3449),t(3450),t(3447),t(3448)},icons,row);break;
+            case FOLDERS:
+                ui.displayChoices(c,t(3451),new String[]{t(1098),t(3421)},new int[]{58928,58940},row);break;
+            case APPLICATION:ui.list(c,t(3447),Arrays.asList("K770 live wallpaper","Android wallpapers"),row,t(2270),t(2976));break;
+            case PICTURES:pictures(c);break;
             case THEMES:library(c);break;
+            case MORE:
+                library(c);
+                List<String> options=new ArrayList<>(Arrays.asList(t(1309),t(1190)));
+                if(store.canDelete(keys.get(row-1)))options.add(t(2998));
+                ui.messageMore(c,options,option,t(2270),"");break;
+            case INFORMATION:ui.message(c,t(1190),information,scroll,t(2243),"");break;
             case PREVIEW:preview(c);break;
-            case NOTICE:ui.message(c,heading(),notice,0,"OK","");break;
-            case REMOVE:ui.message(c,heading(),"Delete "+store.label(keys.get(row-1))+"?",0,"Yes","No");break;
-            default:ui.message(c,heading(),page==Page.LOADING?"Opening...":"Applying...",0,"","");break;
+            case NOTICE:ui.message(c,heading(),notice,0,t(2243),"");break;
+            case REMOVE:ui.message(c,heading(),t(2998)+" "+store.label(keys.get(row-1))+"?",0,t(2291),t(2238));break;
+            default:
+                if(base==Page.THEMES)library(c);
+                else ui.title(c,heading());
+                c.drawBitmap(ui.artwork.icon(60246),87,127,null);ui.softkeys(c,"","");break;
         }
     }
     @Override public Bundle save(){
@@ -314,7 +379,7 @@ public final class SonyDisplayApp implements SonyApp {
     @Override public void restore(Bundle state){
         if(state==null){show(Page.WALLPAPER);return;}
         Page target=Page.valueOf(state.getString("base","WALLPAPER"));
-        show(target);row=Math.min(Math.max(0,state.getInt("row")),target==Page.WALLPAPER?3:target==Page.APPLICATION?1:keys.size());
+        show(target);row=Math.min(Math.max(0,state.getInt("row")),target==Page.WALLPAPER?3:(target==Page.APPLICATION||target==Page.FOLDERS)?1:keys.size());
         request=state.getInt("request");fromFiles=state.getBoolean("fromFiles");
     }
     @Override public void pause(){
@@ -322,5 +387,5 @@ public final class SonyDisplayApp implements SonyApp {
         if(page==Page.PREVIEW&&ui.activity instanceof NativeLauncherActivity
                 &&((NativeLauncherActivity)ui.activity).activeApp()!=this){choice=null;samples=null;page=base;}
     }
-    @Override public void destroy(){closed=true;generation++;choice=null;samples=null;}
+    @Override public void destroy(){closed=true;generation++;resetGrid();choice=null;samples=null;}
 }

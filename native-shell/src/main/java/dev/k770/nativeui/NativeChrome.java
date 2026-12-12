@@ -199,19 +199,30 @@ public final class NativeChrome {
      */
     public void drawSoftkeys(Canvas canvas, String left, String center, String right) {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
-        int leftColor=artwork.themedColor("Softkey_text_left",this.leftColor);
-        int rightColor=artwork.themedColor("Softkey_text_right",this.rightColor);
+        drawKeys(canvas,left,center,right,false);
+    }
+    public void previewKeys(Canvas canvas,String left,String center,String right){
+        drawKeys(canvas,left,center,right,true);
+    }
+    private void drawKeys(Canvas canvas,String left,String center,String right,boolean preview){
+        int leftColor=preview?0xffffffff:artwork.themedColor("Softkey_text_left",this.leftColor);
+        int rightColor=preview?0xffffffff:artwork.themedColor("Softkey_text_right",this.rightColor);
         int saved = canvas.save();
         try {
             canvas.clipRect(0, SOFTKEY_TOP, 240, 320);
-            if(pressed<0&&left!=null&&!left.isEmpty()){
+            if(!preview&&pressed<0&&left!=null&&!left.isEmpty()){
                 artwork.overlay(canvas,"Softkey_left_pressed_image",0,SOFTKEY_TOP);
                 leftColor=artwork.themedColor("Softkey_text_left_pressed",leftPressedColor);
-            }else if(pressed>0&&right!=null&&!right.isEmpty()){
+            }else if(!preview&&pressed>0&&right!=null&&!right.isEmpty()){
                 artwork.overlay(canvas,"Softkey_right_pressed_image",0,SOFTKEY_TOP);
                 rightColor=artwork.themedColor("Softkey_text_right_pressed",rightPressedColor);
             }
             float leftWidth = width(left), centerWidth = width(center), rightWidth = width(right);
+            float total=centerWidth==0?leftWidth+rightWidth:2*Math.max(leftWidth,rightWidth)+centerWidth;
+            if(total>228){
+                softkey.setTextScaleX(228/total);
+                leftWidth=width(left);centerWidth=width(center);rightWidth=width(right);
+            }
             float leftEnd = 120 - centerWidth / 2 - 3;
             float rightStart = 120 + centerWidth / 2 + 3;
             if (center == null || center.isEmpty()) {
@@ -223,6 +234,7 @@ public final class NativeChrome {
                     Math.max(0, 120 - centerWidth / 2), Math.min(240, 120 + centerWidth / 2 + 1));
             label(canvas, right, 238, Paint.Align.RIGHT, rightColor, rightStart, 240);
         } finally {
+            softkey.setTextScaleX(1);
             canvas.restoreToCount(saved);
         }
     }
@@ -249,6 +261,13 @@ public final class NativeChrome {
     }
 
     /** Nested application/menu title ink, verified separately from the desktop. */
+    public void drawPickerTitle(Canvas canvas,String decodedOriginal){
+        artwork.overlay(canvas,"Title_small_image",0,28);
+        int saved=canvas.save();
+        canvas.translate(-1,1);
+        drawTitle(canvas,decodedOriginal,artwork.themedColor("Title_text",menuTitleColor));
+        canvas.restoreToCount(saved);
+    }
     public void drawMenuTitle(Canvas canvas,String decodedOriginal){
         // Title_small_image is the single-row title strip. Tab pages already supply their own strip.
         artwork.overlay(canvas,"Title_small_image",0,28);
@@ -268,8 +287,11 @@ public final class NativeChrome {
                     OriginalDesktopGeometry.OWNER_TOP + OriginalDesktopGeometry.HEADER_HEIGHT);
             title.setTextAlign(Paint.Align.CENTER);
             title.setColor(color);
+            float width=title.measureText(decodedOriginal);
+            if(width>234)title.setTextScaleX(234/width);
             canvas.drawText(decodedOriginal, 120, 51, title);
         } finally {
+            title.setTextScaleX(1);
             canvas.restoreToCount(saved);
         }
     }

@@ -27,7 +27,15 @@ Original bytes come from the extracted FS `tpa/preset/system/settings/STARTUP_IM
 
 The importer accepts a user-selected content URI or a local picture passed internally by File manager. It caps the stream at 16 MiB and source size at 100 million pixels, downsamples, applies EXIF orientation, and saves an LCD-sized private still after confirmation. A system recreation during decoding returns to the selection page. A completed preview can be restored while its temporary file exists. Cancelling leaves the previous preference in place.
 
+## Phone language
+
+The four headings use menu symbols. The rows use explicit LNG slots from `IdleLabel`, including 3406/3404 for Small/Large, 3420/3410/3419 for Picture/Default/None and 3309/3311 for Line 1/2. Preview uses 3943 on a softkey and 3944 in the list. Camera album uses the shorter 1098. Azerbaijani Show (6192) is blank, so it uses the Display verb (1984). Selection and preview use stable options. The saved picture names, None/Text preference values and user text remain unchanged across language switches.
+
+Launcher additions retain their English wording in English. Other packs use the closest original actions, including Insert text (5595), Set timeout (7739) for the Android timeout link, Timeout (3286) for the saver delay and sec. (2269) for its units. Import status and errors use Please wait, Saving failed, Cannot open item and File not found. These are launcher mappings. The firmware captures do not establish this wording for those actions. The shared picture grid owns its heading and Select label. Stock file names and Android picker language are independent of these mappings.
+
 ## Checks
+
+The host test resolves idle labels in all six packs and checks choice order with and without saved text. It estimates row, heading and paired softkey widths using the packaged regular font. It reports missing glyph coverage separately. Android fallback fonts, Arabic shaping, actual clipping and physical key dispatch require device checks.
 
 From the Android launcher directory run `python fidelity/idle-native-tests/verify_idle.py --api35` with JDK 17 and the configured Android SDK. Omit `--api35` for the host checks alone. These exercise the production standby state machine and resource decoders. They do not simulate Android storage providers or launcher input dispatch.
 

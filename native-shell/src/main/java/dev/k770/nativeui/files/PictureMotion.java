@@ -1,12 +1,12 @@
 package dev.k770.nativeui.files;
 
 /** Selection changes immediately. The name follows and the page fills in decode order. */
-final class PictureMotion {
+public final class PictureMotion {
     private Object browser;
     private int first, primary, target, caption;
     private long opened, changed, last;
 
-    int grid(Object owner,int page,int selected,long now){
+    public int grid(Object owner,int page,int selected,long now){
         // A comparison frame must neither restart nor consume a live transition.
         if(now<0)return selected;
         if(browser!=owner||first!=page||now<last){
@@ -31,7 +31,7 @@ final class PictureMotion {
 
     // files16/retreat: first the selected picture, then the remaining pictures
     // in reading order. Directory cells already have artwork on the first frame.
-    boolean visible(int index,int rank,long now){
+    public boolean visible(int index,int rank,long now){
         if(now<0)return true;
         int order=index==primary?0:index<primary?rank+1:rank;
         return now-opened>=120+order*65;

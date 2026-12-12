@@ -10,6 +10,7 @@ import java.util.*;
 /** One validated, fully prepared appearance. No I/O while composing the LCD. */
 public final class ThemeSkin {
     private final Map<String,Bitmap> images=new HashMap<>();
+    private final List<ThemeAnimation> animations=new ArrayList<>();
     private final Map<String,Integer> colors=new HashMap<>();
     public final WallpaperArt wallpaper;
     public final DesktopMovie desktop;
@@ -21,6 +22,10 @@ public final class ThemeSkin {
         descriptor=t;wallpaper=w;desktop=d;changesWallpaper=changes;this.warning=warning;
     }
     public Bitmap image(String name){return images.get(name);}
+    /** UI thread, once before composing a frame. Time is absolute since playback began. */
+    public void advance(long elapsedMs){
+        for(int i=0;i<animations.size();i++)animations.get(i).advance(elapsedMs);
+    }
     public int color(String name,int fallback){Integer c=colors.get(name);return c==null?fallback:c;}
     public boolean hasColor(String name){return colors.containsKey(name);}
     static String source(OriginalTheme t,String key)throws IOException{
@@ -49,7 +54,7 @@ public final class ThemeSkin {
         if(art==null&&!standby.isEmpty())art=WallpaperArt.decode(member(t,standby));
         if(art==null&&!t.declarations("Standby").isEmpty())art=WallpaperArt.solid(t.rgb("Standby"));
         ThemeSkin skin=new ThemeSkin(t,art,desktop,art!=null,warning);
-        int pixels=0;
+        int pixels=0,animationBudget=ThemeAnimation.PIXEL_BUDGET;
         for(String tag:t.propertyNames()){
             if(t.declarations(tag).size()!=1)continue;
             Map<String,String> a=t.unique(tag);
@@ -57,7 +62,8 @@ public final class ThemeSkin {
             if(!tag.endsWith("_image")||tag.equals("Standby_image")||!a.containsKey("Source"))continue;
             String name=a.get("Source");
             if(name.isEmpty())continue;
-            Bitmap b=WallpaperArt.bitmap(member(t,name),640);
+            byte[] data=member(t,name);
+            Bitmap b=WallpaperArt.bitmap(data,640);
             pixels+=b.getWidth()*b.getHeight();
             if(pixels>3*1024*1024)throw new IOException("Theme artwork exceeds memory budget");
             int width=b.getWidth(),height=b.getHeight();
@@ -77,7 +83,16 @@ public final class ThemeSkin {
                 case "Desktop_highlight_image":tag="Desktop_higlight_image"; // fall through
                 case "Desktop_higlight_image":width=91;height=69;break;
             }
-            if(width!=b.getWidth()||height!=b.getHeight())b=Bitmap.createScaledBitmap(b,width,height,false);
+            // Also bound object overhead for descriptors repeating very small GIFs.
+            ThemeAnimation animation=skin.animations.size()<64
+                    ?ThemeAnimation.prepare(data,width,height,animationBudget):null;
+            if(animation!=null){
+                animationBudget-=animation.pixelCost;
+                skin.animations.add(animation);
+                b=animation.bitmap;
+            }else if(width!=b.getWidth()||height!=b.getHeight()){
+                b=Bitmap.createScaledBitmap(b,width,height,false);
+            }
             b.setDensity(Bitmap.DENSITY_NONE);
             skin.images.put(tag,b);
         }

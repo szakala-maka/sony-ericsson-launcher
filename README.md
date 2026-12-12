@@ -4,6 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Display and animated themes
+
+![Display on Android](docs/display-0.17.0.gif)
+
+Open **Settings > Display > Wallpaper > Picture** for Camera album or
+Pictures. In **Themes**, use **More > Information** to inspect a theme.
+Imported GIF artwork can animate inside the menu, editor and popup screens.
+See [the controls and compatibility limits](docs/release-0.17.0.md).
+
 ## File manager and picture playback
 
 ![Android File manager motion](docs/files-0.16.0.gif)

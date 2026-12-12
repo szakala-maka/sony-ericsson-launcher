@@ -3,13 +3,17 @@ package dev.k770.nativeui.idle;
 import dev.k770.nativeui.OriginalGif;
 import dev.k770.nativeui.OriginalIcon;
 import dev.k770.nativeui.OriginalLanguage;
+import java.awt.Font;
+import java.awt.font.FontRenderContext;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
+import java.util.Arrays;
 import javax.imageio.ImageIO;
 import static dev.k770.nativeui.idle.IdleStandby.Screen.*;
+import static dev.k770.nativeui.idle.IdleLabel.*;
 
 public final class IdleTest {
     private static void check(boolean valid, String context) {
@@ -60,9 +64,69 @@ public final class IdleTest {
         return file;
     }
 
+    private static void languages(Path sony) throws Exception {
+        Path system = sony.resolve("fs/tpa/preset/system");
+        Font regular = Font.createFont(Font.TRUETYPE_FONT, system.resolve("fonts/Sans-Serif_Europe_Reg.ttf").toFile());
+        FontRenderContext context = new FontRenderContext(null, true, true);
+        for (boolean startup : new boolean[]{true, false}) {
+            for (boolean custom : new boolean[]{true, false}) {
+                IdleLabel[] rows = pictureChoices(startup, custom);
+                check(rows.length == (startup ? 3 : 2) + (custom ? 1 : 0), "choice count");
+                check(rows[0] == PICTURE && (!startup || rows[1] == DEFAULT), "picture rows");
+                check(rows[startup ? 2 : 1] == NO_PICTURE && (!custom || rows[rows.length-1] == CUSTOM_TEXT), "text rows");
+            }
+        }
+        String[] english = {"Small", "Large", "Picture", "Default", "None", "Text", "Line 1", "Line 2",
+                "Camera album", "Pictures", "From file", "Select", "Back", "More", "Edit", "Hide", "Show",
+                "Preview", "Preview", "View", "Save", "Cancel", "OK", "Insert text", "Set timeout", "Timeout",
+                "sec.", "Please wait", "Saving failed", "Cannot open item", "Cannot open item", "File not found"};
+        check(english.length == IdleLabel.values().length, "idle slot coverage");
+        for (String tag : Arrays.asList("en", "ar", "az", "ru", "tr", "uk")) {
+            OriginalLanguage pack = OriginalLanguage.parse(Files.readAllBytes(system.resolve("language/" + tag + ".lng")));
+            String[] labels = new String[english.length];
+            for (IdleLabel label : IdleLabel.values()) {
+                String value = label.resolve(tag.equals("en"), id -> pack.slot(id).text);
+                if (tag.equals("en"))
+                    check(pack.slot(label.slot).text.equals(english[label.ordinal()]), "wrong LNG slot " + label);
+                if (label == SHOW && tag.equals("az")) {
+                    check("Göstər".equals(value), "Azerbaijani Display verb");
+                }
+                check(!value.trim().isEmpty(), tag + " " + label);
+                labels[label.ordinal()] = value;
+            }
+            for (IdleLabel row : new IdleLabel[]{SMALL, LARGE, PICTURE, DEFAULT, NO_PICTURE, CUSTOM_TEXT, CAMERA_ALBUM, PICTURES})
+                width(regular, context, tag, row.toString(), labels[row.ordinal()], 25, 201);
+            for (IdleLabel[] pair : new IdleLabel[][]{{SELECT_KEY, PREVIEW_KEY}, {SELECT_KEY, MORE_KEY}, {SELECT_KEY, BACK_KEY},
+                    {EDIT_KEY, SHOW}, {EDIT_KEY, HIDE}, {SAVE, CANCEL}, {SELECT_KEY, CANCEL}, {SELECT_KEY, VIEW}})
+                width(regular, context, tag, Arrays.toString(pair), labels[pair[0].ordinal()] + labels[pair[1].ordinal()], 24, 236);
+            for (int id : new int[]{3585, 3722, 3405, 3626}) {
+                String title = pack.slot(id).text;
+                check(!title.trim().isEmpty(), tag + " title " + id);
+                width(regular, context, tag, "title " + id, title, 22, 240);
+            }
+            for (IdleLabel item : new IdleLabel[]{SCREEN_TIMEOUT, PREVIEW_ITEM, DELAY, CUSTOM_TEXT})
+                width(regular, context, tag, item.toString(), labels[item.ordinal()], 22, 228);
+            for (IdleLabel line : new IdleLabel[]{LINE_ONE, LINE_TWO})
+                width(regular, context, tag, line.toString(), labels[line.ordinal()], 25, 198);
+            System.out.printf("%s: %d widths measured, %d require fallback glyphs%n", tag, measured, skipped);
+            measured = skipped = 0;
+        }
+        System.out.println("PASS six Display packs, softkey slots and choice order");
+    }
+
+    private static int measured, skipped;
+    // AWT metrics are a warning only. Android can use fallback glyphs and fit shared chrome.
+    private static void width(Font regular, FontRenderContext context, String tag, String label, String text, int size, int max) {
+        if (regular.canDisplayUpTo(text) >= 0) { skipped++; return; }
+        measured++;
+        double width = regular.deriveFont((float)size).getStringBounds(text, context).getWidth();
+        if (width > max) System.out.printf("Check %s %s %.1f px before fitting (budget %d)%n", tag, label, width, max);
+    }
+
     public static void main(String[] args) throws Exception {
         standby();
         Path sony = Paths.get(args[0]), idle = sony.resolve("idle");
+        languages(sony);
         OriginalGif start = OriginalGif.decode(original(idle, "STARTUP_IMAGE_SEMC",
                 "3ed491338007a5784d75edafc4735847dce89b3fcba6f19bdacb01a757216f41"));
         check(start.width == 240 && start.height == 320 && start.frameCount() == 17 && start.loopCount == -1, "startup");

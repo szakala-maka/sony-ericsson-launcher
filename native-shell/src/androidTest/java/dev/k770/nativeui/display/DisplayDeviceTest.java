@@ -36,7 +36,12 @@ public final class DisplayDeviceTest extends Instrumentation {
         throw new AssertionError("Waiting for "+page+" saw "+actual[0]);
     }
     private Bitmap frame(String label)throws Exception{
-        Bitmap b=stage.originalView.copyNativeFrame();
+        return export(label,stage.originalView.copyNativeFrame());
+    }
+    private Bitmap sample(String label,int millis)throws Exception{
+        return export("display-"+label,MotionDeviceChecks.display(stage.originalView,millis));
+    }
+    private Bitmap export(String label,Bitmap b)throws Exception{
         check(stage.originalView.renderError()==null,label+" "+stage.originalView.renderError());
         File dir=new File(stage.getFilesDir(),"display-checks");
         if(!dir.isDirectory()&&!dir.mkdirs())throw new IOException("fixture dir");
@@ -229,6 +234,60 @@ public final class DisplayDeviceTest extends Instrumentation {
         System.arraycopy(xml.getBytes("US-ASCII"),0,tar,512,xml.length());
         return tar;
     }
+    private static void member(ByteArrayOutputStream out,String name,byte[] body)throws Exception{
+        byte[] header=new byte[512];
+        System.arraycopy(name.getBytes("US-ASCII"),0,header,0,name.length());
+        System.arraycopy(String.format(Locale.ROOT,"%011o",body.length).getBytes("US-ASCII"),0,header,124,11);
+        Arrays.fill(header,148,156,(byte)32);header[156]='0';
+        int sum=0;for(byte b:header)sum+=b&255;
+        System.arraycopy(String.format(Locale.ROOT,"%06o",sum).getBytes("US-ASCII"),0,header,148,6);
+        header[154]=0;
+        out.write(header);out.write(body);out.write(new byte[(512-body.length%512)%512]);
+    }
+    private void animatedTheme(ThemeStore store)throws Exception{
+        ByteArrayOutputStream out=new ByteArrayOutputStream();
+        String xml="<Sony_Ericsson_theme version='4.5'><Standby Color='0x102030'/>"
+                +"<Background_image Source='loop.gif'/><Morelist_highlight_image Source='loop.gif'/></Sony_Ericsson_theme>";
+        member(out,"Theme.xml",xml.getBytes("US-ASCII"));
+        try(InputStream in=stage.getAssets().open("sony/idle/Sony Ericsson.gif")){
+            member(out,"loop.gif",ThemeStore.read(in,ThemeStore.THEME_LIMIT));
+        }
+        out.write(new byte[1024]);
+        ThemeStore.Choice sample=store.prepare(null,true,out.toByteArray(),"Test animation.thm");
+        ui(()->{
+            NativeLauncherView view=stage.originalView;
+            NativeArtwork art=view.artwork;
+            ThemeSkin before=art.skin();
+            int revision=art.revision();
+            ThemePreview preview=new ThemePreview(stage);
+            Bitmap a=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+            Bitmap b=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+            preview.draw(new Canvas(a),sample.skin,ThemePreview.Screen.MORE,"Test",0,1700000000000L);
+            Bitmap bar=sample.skin.image("Morelist_highlight_image");
+            int gen=bar.getGenerationId();
+            sample.skin.advance(129);
+            check(gen==bar.getGenerationId(),"GIF does not change before delay");
+            preview.draw(new Canvas(b),sample.skin,ThemePreview.Screen.MORE,"Test",650,1700000000000L);
+            check(sample.skin.image("Morelist_highlight_image")==bar&&gen!=bar.getGenerationId(),"same mutable GIF, new generation");
+            check(!Bitmap.createBitmap(a,44,102,168,28).sameAs(Bitmap.createBitmap(b,44,102,168,28)),"scaled More animation");
+            check(art.skin()==before&&art.revision()==revision,"animated preview isolated");
+            try{
+                art.install(sample.skin);
+                SonyUi tools=new SonyUi(stage,art,view.chrome,()->{},()->{},(route,args)->{});
+                Canvas progress=new Canvas(a);
+                tools.transferBar(progress,50,100);
+                check(a.getPixel(9,274)==art.color("Progress_bar_outline"),"transfer border");
+                check(a.getPixel(119,280)==art.color("Progress_bar_slider")&&a.getPixel(120,280)==art.color("Progress_bar_fill"),"transfer half width");
+                tools.transferBar(progress,1,-1);
+                check(a.getPixel(120,280)==art.color("Progress_bar_slider"),"unknown size");
+                view.freezeComparison(1700000000000L,0);
+                Bitmap first=frame("display-active0");
+                view.freezeComparison(1700000000000L,650);
+                check(!first.sameAs(frame("display-active1")),"installed navigation animation");
+            }finally{art.install(before);view.freezeComparison(-1,-1);}
+        });
+        log.append("PASS animated THM preview, scaled popup cache, installed background and isolation\n");
+    }
     private void run()throws Exception{
         Context base=getTargetContext();
         String id="display-test-"+UUID.randomUUID();
@@ -251,11 +310,38 @@ public final class DisplayDeviceTest extends Instrumentation {
             ui(()->{
                 open("Settings_Background_Id","display");
                 check("WALLPAPER".equals(stage.activeApp().save().getString("page")),"Wallpaper");
+                PhoneLanguage language=stage.originalView.artwork.language;
+                int prior=language.selected();
+                try{
+                    for(int i=1;i<=6;i++){
+                        language.select(i);
+                        frame("display-lang"+i);
+                        open("Settings_Greeting_Id","idle");
+                        frame("display-start"+i);
+                        open("Display_SetTheme_Id","display");
+                        frame("display-library"+i);
+                        open("Settings_Background_Id","display");
+                    }
+                }finally{language.select(prior);}
+                frame("display-wallpaper");
                 stage.activeApp().key(SonyApp.UP,0,0);stage.activate();
+                check("FOLDERS".equals(stage.activeApp().save().getString("page")),"Wallpaper folders");
+                frame("display-folders");
+                stage.activeApp().key(SonyApp.DOWN,0,0);stage.activate();
                 check("PICTURES".equals(stage.activeApp().save().getString("page")),"picture chooser");
             });
             SystemClock.sleep(1300);
-            ui(()->{frame("pictures");stage.activate();});
+            ui(()->{
+                frame("pictures");
+                SonyApp app=stage.activeApp();
+                app.key(SonyApp.RIGHT,0,0);app.key(SonyApp.RIGHT,0,0);
+                for(int i=0;i<20;i++)sample("pictures"+i,i*100);
+                Bitmap x=sample("thumbnailA",2050),y=sample("thumbnailB",2700);
+                check(!Bitmap.createBitmap(x,6,168,70,50).sameAs(Bitmap.createBitmap(y,6,168,70,50)),"selected animated GIF");
+                app.key(SonyApp.LEFT,0,0);app.key(SonyApp.LEFT,0,0);
+                stage.back();check("FOLDERS".equals(app.save().getString("page"))&&app.save().getInt("row")==1,"return to Pictures folder");
+                stage.activate();stage.activate();
+            });
             ready("PREVIEW");
             ui(()->{
                 Bitmap before=frame("picture-preview");
@@ -271,6 +357,28 @@ public final class DisplayDeviceTest extends Instrumentation {
                 check(stage.originalView.artwork.skin()==original,"unapplied framing stays private");
             });
             waitForIdleSync();
+            ui(()->{
+                open("Display_SetTheme_Id","display");
+                SonyApp app=stage.activeApp();
+                for(int i=0;i<3;i++)app.key(SonyApp.UP,0,0);
+                Bitmap start=sample("theme0",0);
+                for(int i=1;i<=12;i++)sample("theme"+i,i*50);
+                check(!start.sameAs(sample("themes",650)),"Themes staged reveal");
+                app.key(SonyApp.DOWN,0,0);
+                for(int i=0;i<6;i++)sample("focus"+i,700+40*i);
+                frame("display-clarity");
+                stage.right();frame("display-more");
+                check("MORE".equals(app.save().getString("page")),"theme options");
+                app.key(SonyApp.DOWN,0,0);stage.activate();
+            });
+            ready("INFORMATION");
+            ui(()->{
+                frame("display-info");
+                stage.back();
+                check(stage.activeApp().save().getInt("row")==2,"information returns to Clarity");
+            });
+            check(store.details("Clarity").contains("Creative Design Center"),"original author");
+            animatedTheme(store);
             ui(()->{
                 open("Display_SetTheme_Id","display");
                 stage.activate();

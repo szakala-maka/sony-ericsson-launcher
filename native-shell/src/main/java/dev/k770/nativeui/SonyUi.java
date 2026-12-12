@@ -22,7 +22,16 @@ public final class SonyUi {
     MenuMotion motion;
     private final Paint font=new Paint(),pixels=new Paint();
     private int sizedRevision;
-    private final Map<String,Bitmap> firmwareSized=new HashMap<>();
+    private static final class Scaled {
+        final Bitmap image;
+        int sourceGeneration;
+        Scaled(int width,int height){
+            image=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888);
+            image.setDensity(Bitmap.DENSITY_NONE);
+        }
+    }
+    private final Map<String,Scaled> firmwareSized=new HashMap<>();
+    private int[] originalPixels=new int[0],scaledPixels=new int[0];
     public SonyUi(Activity activity,NativeArtwork artwork,NativeChrome chrome,Runnable redraw,Runnable exit,Router router){
         this(activity,artwork,chrome,redraw,exit,router,c->{});
     }
@@ -105,29 +114,49 @@ public final class SonyUi {
         title(c,title);List<String> lines=wrap(body,20,230);int first=Math.min(Math.max(0,scroll),Math.max(0,lines.size()-9));
         for(int row=0;row<9&&first+row<lines.size();row++)text(c,lines.get(first+row),4,84+row*23,20,artwork.color("Text"));softkeys(c,left,right);
     }
+    /** Amount copied, independent of later verification or removal of the source. */
+    public void transferBar(Canvas c,long bytes,long total)throws IOException{
+        pixels.setColor(artwork.color("Progress_bar_outline"));c.drawRect(9,274,231,286,pixels);
+        pixels.setColor(artwork.color("Progress_bar_fill"));c.drawRect(10,275,230,285,pixels);
+        pixels.setColor(artwork.color("Progress_bar_slider"));
+        if(total>0){
+            int width=(int)Math.round(220d*Math.max(0,Math.min(bytes,total))/total);
+            c.drawRect(10,275,10+width,285,pixels);
+        }else if(total<0){
+            long time=motionTime();
+            int left=time<0?98:10+Math.abs(176-(int)(time/6%352));
+            c.drawRect(left,275,left+44,285,pixels);
+        }
+    }
+
     /** Three-column Pictures grid from the Sony wallpaper and idle image picker. */
     public void pictureGrid(Canvas c,String name,int selected,int count,int first,Bitmap[] page,String right)throws IOException{
         pixels.setColor(0xffcdcbd6);c.drawRect(0,28,240,96,pixels);
         c.drawBitmap(artwork.icon(60012),3,35,null);
-        text(c,"Pictures",33,58,22,Color.BLACK);
-        if(selected>0)c.drawBitmap(artwork.icon(59952),3,62,null);
-        text(c,name,31,83,18,Color.BLACK);
+        text(c,artwork.language.slot(3421),33,58,22,Color.BLACK);
+        if(selected>0)c.drawBitmap(artwork.icon(60014),2,62,null);
+        int caption=c.save();c.clipRect(31,60,234,96);
+        text(c,name,31,83,18,Color.BLACK);c.restoreToCount(caption);
         pixels.setColor(Color.BLACK);c.drawRect(0,96,240,290,pixels);
         for(int i=0;i<page.length&&i+first<count;i++){
-            int x=41+75*(i%3),y=137+56*(i/3);
+            int x=41+75*(i%3),y=137+57*(i/3);
             if(i+first==selected){
                 pixels.setStyle(Paint.Style.STROKE);pixels.setColor(Color.WHITE);
                 c.drawRect(x-37.5f,y-28.5f,x+37.5f,y+28.5f,pixels);
                 pixels.setStyle(Paint.Style.FILL);
             }
             if(i+first==0)c.drawBitmap(artwork.icon(58934),x-12,y-12,null);
-            else if(page[i]!=null){
+            else if(page[i]==null){
+                pixels.setStyle(Paint.Style.STROKE);pixels.setColor(0xff525552);
+                c.drawRect(x-35.5f,y-26.5f,x+35.5f,y+26.5f,pixels);
+                pixels.setStyle(Paint.Style.FILL);
+            }else{
                 Bitmap b=page[i];float s=Math.min(72f/b.getWidth(),54f/b.getHeight());
                 int w=Math.round(b.getWidth()*s),h=Math.round(b.getHeight()*s);
                 c.drawBitmap(b,null,new Rect(x-w/2,y-h/2,x-w/2+w,y-h/2+h),null);
             }
         }
-        softkeys(c,"Select",right);
+        softkeys(c,artwork.language.slot(2270),right);
     }
     public void editor(Canvas c,String title,SonyEditor editor,String left,String right)throws IOException{
         // Original Input1 is 240x266: its header starts at y24 and ends above
@@ -203,6 +232,46 @@ public final class SonyUi {
         }else drawEditorText(c,editor,11,124,218,6,17,25,32,-7,290,1);
         c.restoreToCount(save);softkeys(c,left,right);
     }
+    // The Display picker uses a narrower bar than ordinary app lists.
+    public void displayChoices(Canvas c,String title,String[] labels,int[] icons,int selected)throws IOException{
+        chrome.drawPickerTitle(c,title);
+        displayRows(c,title,labels,icons,0,selected,labels.length);
+        softkeys(c,artwork.language.slot(2270),"");
+    }
+    public void themeRows(Canvas c,String title,String[] labels,int first,int selected,int count)throws IOException{
+        artwork.overlay(c,"Title_small_image",0,28);
+        font.setTextSize(22);
+        int start=artwork.language.english()?68:Math.max(3,Math.round((209-font.measureText(title))/2));
+        c.drawBitmap(artwork.icon(60012),start,35,null);
+        text(c,title,start+31,58,22,artwork.color("Title_text"));
+        displayRows(c,title,labels,null,first,selected,count);
+    }
+    private void displayRows(Canvas c,String title,String[] labels,int[] icons,int first,int selected,int count)throws IOException{
+        int bar=c.save();
+        c.clipRect(0,64,231,289);
+        MenuMotion.Rows fx=highlight(c,title+"-"+(icons==null?"themes":labels.length),selected,first,count,15);
+        c.restoreToCount(bar);
+        for(int i=0;i<labels.length;i++){
+            int y=64+i*31,layer=beginRow(c,fx,i,y),index=first+i;
+            boolean two=icons==null&&index!=0;
+            c.drawBitmap(artwork.icon(icons!=null?icons[i]:two?59942:58934),4,y+4,pixels);
+            if(two)c.drawBitmap(artwork.icon(59952),31,y+4,pixels);
+            int x=two?58:31;
+            c.clipRect(x,y,231,y+31);
+            font.setTextSize(25);
+            int pan=fx!=null&&index==selected?fx.pan(index,labels[i],font.measureText(labels[i])+x-231):0;
+            text(c,labels[i],x-pan,y+24,25,artwork.color(index==selected?"Highlight_text":"Text"));
+            c.restoreToCount(layer);
+        }
+        int end=80+labels.length*31;
+        if(fx!=null){int line=fx.dividerY();end=line<0?-1:end+line-226;}
+        if(end>0&&end<290){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
+        if(count>7){
+            int h=Math.max(9,224*7/count),y=65+first*(224-h)/(count-7);
+            pixels.setColor(artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,pixels);
+        }
+    }
+
     /** Captured two-line settings rows; source scroll/disabled variants remain separate. */
     public void areaRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
                          String left,String right)throws IOException{
@@ -217,7 +286,11 @@ public final class SonyUi {
             if(icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
             int clip=c.save();c.clipRect(3,y,232,y+32);
             int color=disabledFrom>0&&i>=disabledFrom?0xffaaaaaa:artwork.color(i==selected?"Highlight_text":"Text");
-            text(c,labels[i],icons[i]==0?4:31,y+24,25,color);c.restoreToCount(layer);
+            int x=icons[i]==0?4:31;
+            font.setTextSize(25);
+            int pan=fx!=null&&i==selected?fx.pan(i,labels[i],font.measureText(labels[i])+x-231):0;
+            c.clipRect(x,y,232,y+32);
+            text(c,labels[i],x-pan,y+24,25,color);c.restoreToCount(layer);
         }
         int end=80+labels.length*31;
         if(end<268){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
@@ -441,7 +514,11 @@ public final class SonyUi {
                 41,panelY("more"+top,top+6+(selected-first)*31),pixels);
         for(int i=first;i<rows.size()&&i<first+6;i++){
             int y=top+6+(i-first)*31;
-            text(c,rows.get(i),33,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+            font.setTextSize(25);
+            float width=font.measureText(rows.get(i));
+            if(width>168)font.setTextScaleX(168/width);
+            text(c,rows.get(i),45,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+            font.setTextScaleX(1);
             if(i<32&&(arrowMask&(1<<i))!=0){
                 pixels.setColor(0xff777777);
                 for(int dx=0;dx<8;dx++)c.drawRect(217+dx,y+11+dx/2,218+dx,y+21-dx/2,pixels);
@@ -480,12 +557,22 @@ public final class SonyUi {
     }
     public Bitmap firmwareSized(String property,int width,int height)throws IOException{
         if(sizedRevision!=artwork.revision()){firmwareSized.clear();sizedRevision=artwork.revision();}
-        String key=property+":"+width+":"+height;Bitmap result=firmwareSized.get(key);
-        if(result==null){Bitmap source=artwork.themeImage(property);int[] sourcePixels=new int[source.getWidth()*source.getHeight()],scaled=new int[width*height];source.getPixels(sourcePixels,0,source.getWidth(),0,0,source.getWidth(),source.getHeight());
+        String key=property+":"+width+":"+height;
+        Bitmap source=artwork.themeImage(property);
+        Scaled result=firmwareSized.get(key);
+        int generation=source.getGenerationId();
+        if(result==null||result.sourceGeneration!=generation){
+            if(result==null){result=new Scaled(width,height);firmwareSized.put(key,result);}
+            int sw=source.getWidth(),sh=source.getHeight();
+            if(originalPixels.length<sw*sh)originalPixels=new int[sw*sh];
+            if(scaledPixels.length<width*height)scaledPixels=new int[width*height];
+            source.getPixels(originalPixels,0,sw,0,0,sw,sh);
             // Original popup probes support edge-anchored nearest sampling, not Skia's centre sampling.
-            for(int y=0;y<height;y++)for(int x=0;x<width;x++)scaled[y*width+x]=sourcePixels[(y*source.getHeight()/height)*source.getWidth()+x*source.getWidth()/width];
-            result=Bitmap.createBitmap(scaled,width,height,Bitmap.Config.ARGB_8888);result.setDensity(Bitmap.DENSITY_NONE);firmwareSized.put(key,result);
-        }return result;
+            for(int y=0;y<height;y++)for(int x=0;x<width;x++)scaledPixels[y*width+x]=originalPixels[(y*sh/height)*sw+x*sw/width];
+            result.image.setPixels(scaledPixels,0,width,0,0,width,height);
+            result.sourceGeneration=generation;
+        }
+        return result.image;
     }
     private void drawEditorText(Canvas c,SonyEditor editor,int originX,int firstBaseline,int width,int rows,int caretHeight)throws IOException{
         drawEditorText(c,editor,originX,firstBaseline,width,rows,caretHeight,22,24,0,283);

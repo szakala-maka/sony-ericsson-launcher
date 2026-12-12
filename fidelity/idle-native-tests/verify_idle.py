@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="idle-check-") as temp:
         javac = ["javac", "--release", "8", "-encoding", "UTF-8", "-d", temp]
-        subprocess.run([*javac, SRC / "idle/IdleStandby.java", HERE / "IdleTest.java",
+        subprocess.run([*javac, SRC / "idle/IdleStandby.java", SRC / "idle/IdleLabel.java", HERE / "IdleTest.java",
                         *[SRC / f"Original{name}.java" for name in ("Language", "Gif", "Icon", "Png")]], check=True)
         subprocess.run(["java", "-cp", temp, "dev.k770.nativeui.idle.IdleTest", MAIN / "assets/sony"], check=True)
         if args.api35:

@@ -2,6 +2,68 @@
 
 The seven named Display entries are handled by SonyDisplayApp, SonyIdleApp and SonySettingsApp. Original menu order and tab focus remain in NativeNavigation. The second row shows the focused setting where available. Hardware Back is independent from RSK.
 
+## Display motion and theme images in v0.17.0
+
+A new offline firmware run recorded the Display, Wallpaper and Themes screens.
+The guest ran in compatibility mode. In the Themes burst, the hourglass was
+visible at 93 ms, the blank list at 468 ms, Browse's original store entry
+and part of Aperture at 515 ms, and the final rows by 812 ms. The rule
+continued moving through 906 ms. Down moved the highlight from Aperture to
+Clarity across the samples at 125, 187, 234 and 281 ms. The launcher
+uses the shared menu animation clock. It does not impose guest loading
+latency. Timing on the physical K770 is unknown.
+
+Wallpaper uses LNG 3451 and options 3449, 3450, 3447, 3448. The original
+Picture submenu shows Camera album and Pictures, with icons 58928 and
+58940. The offline guest returned No files. Android delegates Camera album
+to the system document picker with a starting URI hint. Pictures uses a
+local library and the File manager's measured reveal and caption model.
+A separate 12 MiB animation pixel budget applies to each thumbnail page.
+Unselected images are stills. From file opens the Android image picker.
+
+The original Themes list has Set. The launcher adds More for Preview,
+Information and confirmed removal of unused imports. The summary reads
+archive declarations without changing the active skin. Imported animated
+images update in place. The main LCD and temporary preview use independent
+playback clocks. Resized panels watch the source bitmap generation, so
+a changing highlight does not leave a cached first frame on screen.
+[Playback checks and limits](theme-animation-tests/README.md) cover the
+fallback policy. The three Progress_bar colors now track copied bytes,
+with a moving indicator for unknown lengths. Completion still requires
+verification. Candidate text, its selection and scrollbar use Input_popup
+colors when provided. Popup_dim supplies the file overlay tint.
+
+### API 36 comparison
+
+DisplayDeviceTest passed 799 checks, including a synthetic theme with
+the bundled Sony Ericsson GIF bound to Background_image and
+Morelist_highlight_image. The test checks the mutable Android bitmap
+generation, a resized popup sample, live navigation and preview isolation.
+The regular test uses an isolated system wallpaper callback. Six language
+packs rendered Wallpaper, Themes and Start-up screen. The Arabic layout
+retains left-side row icons. Full bidirectional layout and every
+translated option have not been verified.
+
+Run `python fidelity/display-native-tests/compare_display.py ORIGINAL FRAMES`
+with Pillow and NumPy, using the developer display17 capture directory and
+the Android display-checks directory. Only RGB at y28 through y289 is
+compared. System status and softkeys are excluded. This includes all body
+pixels, including the replaced store shortcut.
+
+| Firmware reference | Android frame | Equal pixels out of 62,880 |
+| --- | --- | ---: |
+| themes | display-themes | 54,179 |
+| focus | display-clarity | 54,013 |
+| wallpaper | display-wallpaper | 55,312 |
+| pick | display-folders | 56,218 |
+
+All four 118-pixel rules matched. The remaining differences include the
+selection bar blend, text raster and substituted labels. The offline probe
+reached the final focus capture and later timed out waiting for a command.
+The guest closed and both input flash hashes were unchanged. An earlier
+key sequence landed in Ring volume. Its original 5 was restored before
+capturing Display. This is a screen comparison, not a clean boot test.
+
 ## Preview and settings artwork in v0.11.0
 
 Left and Right cycle through six samples. Press 0 to hide controls. In full screen the softkeys, Centre and Back restore controls. The normal preview still requires Set to commit, and Back cancels. Restoring a saved activity returns to the list. The samples share the launcher's standby, menu, tab and SMS renderers. They use independent navigation and a temporary editor containing "Sony Ericsson". The editor has no address, message store or send operation. Drawing restores the installed artwork in a finally block and uses a separate popup cache. This six-screen browser is a launcher feature.

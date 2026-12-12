@@ -16,14 +16,17 @@ final class WritingPanel {
     private void fill(Canvas c,int x,int y,int w,int h,int color){
         ink.setColor(color);c.drawRect(x,y,x+w,y+h,ink);
     }
-    private void scroll(Canvas c,int x,int y,int height,int first,int visible,int count){
+    private void scroll(Canvas c,int x,int y,int height,int first,int visible,int count,boolean input){
         if(count<=visible)return;
         int length=Math.max(9,(height-2)*visible/count);
         int start=y+1+(height-length-2)*first/(count-visible);
-        fill(c,x,y,9,height,0xffb4b6d5);
+        String prefix=input?"Input_popup_":"Popup_";
+        int track=ui.artwork.themedColor(prefix+"scrollbar_background",0xffb4b6d5);
+        int face=ui.artwork.themedColor(prefix+"scrollbar_slider",0xff737173);
+        fill(c,x,y,9,height,track);
         fill(c,x+1,start,7,length,0xff525052);
         fill(c,x+1,start,6,length-1,0xffc5c6c5);
-        fill(c,x+2,start+1,5,length-2,0xff737173);
+        fill(c,x+2,start+1,5,length-2,face);
     }
     void menu(Canvas c,String title,List<String> rows,int selected,int radio,boolean options)throws IOException{
         int first=Math.max(0,selected-5);
@@ -42,20 +45,24 @@ final class WritingPanel {
             ui.text(c,rows.get(i),radio>=0?45:18,y+20,25,ui.artwork.color(i==selected?"Popup_highlight_text":"Popup_text"));
         }
         if(rows.size()<6)fill(c,64,102+31*rows.size(),104,1,ui.artwork.color("Popup_text"));
-        scroll(c,217,81,190,first,6,rows.size());
+        scroll(c,217,81,190,first,6,rows.size(),false);
         c.restoreToCount(save);ui.softkeys(c,ui.text("Select"),options?ui.text("Info"):"");
     }
     void candidates(Canvas c,List<String> choices,int pick,boolean small,SonyEditor editor,Locale locale,int start)throws IOException{
         int first=Math.max(0,pick-2),count=Math.min(3,choices.size());
         int top=small?114:130,width=88;
-        bold.setColor(ui.artwork.color("Input_text"));
+        int normal=ui.artwork.themedColor("Input_popup_text",ui.artwork.color("Input_text"));
+        int selected=ui.artwork.themedColor("Input_popup_highlight_text",normal);
         for(int i=0;i<count;i++)width=Math.max(width,Math.min(220,(int)Math.ceil(bold.measureText(editor.capitalizeAt(choices.get(i+first),locale,start)))+18));
         int left=120-width/2,end=left+width-(choices.size()>3?11:1),height=count*29+3;
         fill(c,left,top,width,height,ui.artwork.color("Input_popup_frame"));
         fill(c,left+1,top+1,width-2,height-2,ui.artwork.color("Input_popup"));
         int save=c.save();c.clipRect(left+1,top+1,end,top+height-1);
         fill(c,left+1,ui.movingPanelY("words",top+1+29*(pick-first)),end-left-1,29,ui.artwork.themedColor("Input_popup_highlight",0xff949194));
-        for(int i=0;i<count;i++)c.drawText(editor.capitalizeAt(choices.get(first+i),locale,start),left+2,top+23+29*i,bold);
-        c.restoreToCount(save);scroll(c,end,top+1,height-3,first,count,choices.size());
+        for(int i=0;i<count;i++){
+            bold.setColor(first+i==pick?selected:normal);
+            c.drawText(editor.capitalizeAt(choices.get(first+i),locale,start),left+2,top+23+29*i,bold);
+        }
+        c.restoreToCount(save);scroll(c,end,top+1,height-3,first,count,choices.size(),true);
     }
 }

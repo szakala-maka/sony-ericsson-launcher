@@ -35,6 +35,10 @@ public final class MotionDeviceChecks {
         require(image.sameAs(view.copyNativeFrame()),"settled pixels "+time);
         return image;
     }
+    public static Bitmap display(NativeLauncherView view,int ms){
+        if(ms==0)view.motion.reset();
+        return view.copyMotionFrame(ms);
+    }
     public static void verify(NativeLauncherActivity host)throws Exception{
         new MotionDeviceChecks(host).run();
     }

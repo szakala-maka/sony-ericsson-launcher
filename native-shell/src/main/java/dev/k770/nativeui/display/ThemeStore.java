@@ -70,15 +70,41 @@ public final class ThemeStore {
         if(!key.matches((theme?"t":"p")+"-[0-9a-f]{64}"))throw new IOException("Unknown display file");
         return new AtomicFile(new File(folder,key)).openRead();
     }
-    Bitmap thumbnail(String key)throws IOException{
+    static final class Thumbnail {
+        final Bitmap still;
+        final ThemeAnimation animation;
+        Thumbnail(Bitmap still,ThemeAnimation animation){this.still=still;this.animation=animation;}
+    }
+    Thumbnail thumbnail(String key,int remaining)throws IOException{
         try(InputStream in=open(key,false)){
             byte[] data=read(in,PHOTO_LIMIT);
-            if("Sony Ericsson.gif".equals(key)){
-                dev.k770.nativeui.OriginalGif gif=dev.k770.nativeui.OriginalGif.decode(data);
-                return Bitmap.createBitmap(gif.copyArgb(gif.frameCount()/2),gif.width,gif.height,Bitmap.Config.ARGB_8888);
-            }
-            return WallpaperArt.bitmap(data,128);
+            Bitmap still=WallpaperArt.bitmap(data,128);
+            return new Thumbnail(still,ThemeAnimation.prepare(data,still.getWidth(),still.getHeight(),remaining));
         }
+    }
+    String details(String key)throws IOException{
+        byte[] bytes;
+        try(InputStream in=open(key,true)){bytes=read(in,THEME_LIMIT);}
+        OriginalTheme theme=OriginalTheme.forDisplay(new ByteArrayInputStream(bytes));
+        StringBuilder text=new StringBuilder(label(key)).append("\nTHM ").append(theme.version)
+                .append("\n").append(bytes.length).append(" bytes");
+        for(String tag:new String[]{"Author_firstname","Author_lastname","Author_organisation"}){
+            if(theme.declarations(tag).size()!=1)continue;
+            String value=theme.unique(tag).get("value");
+            if(value!=null&&!value.trim().isEmpty())
+                text.append('\n').append(value.substring(0,Math.min(value.length(),96)).replaceAll("[\\p{Cc}\\p{Cf}]"," "));
+        }
+        int colors=0,images=0;
+        for(String tag:theme.propertyNames())if(theme.declarations(tag).size()==1){
+            if(theme.unique(tag).containsKey("Color"))colors++;
+            if(tag.endsWith("_image")&&theme.unique(tag).containsKey("Source"))images++;
+        }
+        text.append('\n').append(colors).append(" colors\n").append(images).append(" images");
+        for(String tag:new String[]{"Standby_image","Desktop_style"}){
+            String source=ThemeSkin.source(theme,tag);
+            if(!source.isEmpty())text.append('\n').append(source.substring(0,Math.min(96,source.length())));
+        }
+        return text.toString();
     }
     private OriginalTheme loadTheme(String key)throws IOException{
         try(InputStream in=open(key,true)){return OriginalTheme.forDisplay(in);}

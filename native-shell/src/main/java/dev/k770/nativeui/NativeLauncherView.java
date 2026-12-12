@@ -37,6 +37,8 @@ public final class NativeLauncherView extends View {
     private final Paint pixels=new Paint(),text=new Paint();
     private final int[] quantized=new int[240*320];
     private final long started=SystemClock.uptimeMillis();
+    private int skinRevision=-1;
+    private long skinStart;
     private long menuStart=-1,standbyStart=-1;
     private boolean flashDesktop;
     final MenuMotion motion=new MenuMotion();
@@ -96,6 +98,11 @@ public final class NativeLauncherView extends View {
             menuStart=mainMenu?(frozenAnimation>=0?0:menuStart<0?elapsed:menuStart):-1;
             standbyStart=standby?(frozenAnimation>=0?0:standbyStart<0?elapsed:standbyStart):-1;
             flashDesktop=mainMenu&&artwork.skin()!=null&&artwork.skin().desktop!=null;
+            if(skinRevision!=artwork.revision()){
+                skinRevision=artwork.revision();
+                skinStart=SystemClock.uptimeMillis()-started;
+            }
+            if(artwork.skin()!=null)artwork.skin().advance(frozenAnimation>=0?elapsed:elapsed-skinStart);
             if(dialing)artwork.drawBackground(lcd,true,elapsed);
             else if(flashDesktop)artwork.skin().desktop.draw(lcd,elapsed-menuStart,nav.selectedIndex());
             else if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())

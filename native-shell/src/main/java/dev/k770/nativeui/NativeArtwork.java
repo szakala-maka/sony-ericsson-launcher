@@ -170,7 +170,7 @@ public final class NativeArtwork {
 
     /**
      * Exact theme binding, standard RGB samples, with no gamma/profile transform.
-     * A GIF property returns a cached first frame; use drawBackground for animation.
+     * Installed theme images advance during composition. Default standby uses drawBackground.
      */
     public Bitmap themeImage(String property) throws IOException {
         Bitmap active=optional(property);

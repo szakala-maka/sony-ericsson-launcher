@@ -617,6 +617,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
         },
         {
@@ -653,6 +656,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -13347,7 +13353,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "display",
-      "implemented_behavior": "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.",
+      "implemented_behavior": "Sony wallpaper folders, animated picture grid, factory and imported THM preview, animated skin images, theme information, persistence and Android system wallpaper application.",
       "remaining_or_runtime_limits": "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -13359,7 +13365,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 64,
+          "line": 95,
           "anchor": "\"Settings_Background_Id\""
         },
         {
@@ -13367,6 +13373,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -13439,7 +13448,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "display",
-      "implemented_behavior": "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.",
+      "implemented_behavior": "Sony wallpaper folders, animated picture grid, factory and imported THM preview, animated skin images, theme information, persistence and Android system wallpaper application.",
       "remaining_or_runtime_limits": "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -13451,7 +13460,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 63,
+          "line": 94,
           "anchor": "\"Display_SetTheme_Id\""
         },
         {
@@ -13459,6 +13468,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -13543,7 +13555,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 31,
+          "line": 32,
           "anchor": "\"Settings_Greeting_Id\""
         },
         {
@@ -13551,6 +13563,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -13613,7 +13628,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 31,
+          "line": 32,
           "anchor": "\"Settings_ScreenSaver_Id\""
         },
         {
@@ -13621,6 +13636,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -13683,7 +13701,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 32,
+          "line": 33,
           "anchor": "\"Settings_ClockSize_Id\""
         },
         {
@@ -13691,6 +13709,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -13864,7 +13885,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 32,
+          "line": 33,
           "anchor": "\"Display_SetLineTags_Id\""
         },
         {
@@ -13872,6 +13893,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -23146,7 +23170,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 183,
+          "line": 189,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -23215,7 +23239,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 392,
+          "line": 398,
           "anchor": "session.view.sort=menuSelected"
         },
         {
@@ -23284,7 +23308,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 411,
+          "line": 417,
           "anchor": "memory.open(session.places"
         },
         {
@@ -23353,7 +23377,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 412,
+          "line": 418,
           "anchor": "show(place.title"
         },
         {
@@ -23422,7 +23446,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 183,
+          "line": 189,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -23491,7 +23515,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 633,
+          "line": 639,
           "anchor": "startActivity(photoIntent(item))"
         },
         {
@@ -23600,7 +23624,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 566,
+          "line": 572,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -23669,7 +23693,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 566,
+          "line": 572,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -23738,7 +23762,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 577,
+          "line": 583,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23807,7 +23831,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 577,
+          "line": 583,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23876,7 +23900,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 577,
+          "line": 583,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23945,7 +23969,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 583,
+          "line": 589,
           "anchor": "if(action.equals(\"Rename\"))"
         },
         {
@@ -29518,7 +29542,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 224,
+          "line": 279,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -29526,6 +29550,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -29569,7 +29596,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 224,
+          "line": 279,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -29577,6 +29604,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -29620,7 +29650,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 155,
+          "line": 191,
           "anchor": "ACTION_CHANGE_LIVE_WALLPAPER"
         },
         {
@@ -29628,6 +29658,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -29671,7 +29704,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-          "line": 224,
+          "line": 279,
           "anchor": "case WALLPAPER:"
         },
         {
@@ -29679,6 +29712,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -29759,6 +29795,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
         },
         {
@@ -29808,6 +29847,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
@@ -29861,6 +29903,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
         },
         {
@@ -29912,6 +29957,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java"
         },
         {
@@ -29953,7 +30001,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 71,
+          "line": 77,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -29961,6 +30009,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "module": "idle",
@@ -29989,7 +30040,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 71,
+          "line": 77,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -29997,6 +30048,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "module": "idle",
@@ -30025,7 +30079,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 71,
+          "line": 77,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -30033,6 +30087,9 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleStandby.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java"
         }
       ],
       "module": "idle",
@@ -35251,7 +35308,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 468,
+          "line": 474,
           "anchor": "storageRows[storageTab]=selected"
         },
         {
@@ -45445,8 +45502,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 81758,
-      "sha256": "8755da5c491de96df8b443d1ccde10a10aaac042700bd686b9d27d1eb91fac1b"
+      "bytes": 81882,
+      "sha256": "a224593e581c60983a65c98427937e8a4f16592920845244cdfe3f1e19c44a8a"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -45526,7 +45583,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "98184090e8efa2cbe75a01b85d2772cdf8836adc8ad1980e11d5f9bad2a13cf6"
+      "sha256": "b355a1d59352fb468fd0749b91782e4f291851e2671783d02a1414ffc3b89597"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -45560,13 +45617,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "bytes": 11190,
-      "sha256": "49a8223c229552eeab57baf0983e33e1a07603696c914bab7304615a07fc8aae"
+      "bytes": 11199,
+      "sha256": "791faaef5ff505714d31db39add5bbb8e29ba233c3b293a5aa4c5f8bd70c52d6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 17169,
-      "sha256": "11d955bd57ab0dacd4fa2c79e6267065296f42aca3ba87950c45e0771950b9d9"
+      "bytes": 18325,
+      "sha256": "a36a5d7085d4aaa4f49927d78800da772008489680979a64309c67122ecdcc33"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -45575,8 +45632,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 28796,
-      "sha256": "cba1ed2cd542c88307233f34716efdd0977864eb9e2d10f10ceafca9019b8654"
+      "bytes": 29145,
+      "sha256": "978c4d4517a4c76daa2d543c3b86f77af52bc5c5ccebf2baf8039eea37c1f4b0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -45685,8 +45742,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 37159,
-      "sha256": "bde4749c781f45e00d928ad3e162655f7e56609b0ab88820812236b17a498ef3"
+      "bytes": 41508,
+      "sha256": "886e6b0b7d2d20b53eb87613bed25af849324caab7101a4ef682e0deefab6cd0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -45695,8 +45752,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/ThemePreview.java",
-      "bytes": 3005,
-      "sha256": "e654639923f3ca000878efea373ba2f402d4f8bb1e92d5e99a7ff7e76ef601d3"
+      "bytes": 3061,
+      "sha256": "c34b39623d8a1c77742654f43618f63964a7b2a93ea0c4b378865eb904c98d3e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/activity/ActivityMenu.java",
@@ -45770,8 +45827,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyDisplayApp.java",
-      "bytes": 17354,
-      "sha256": "00adada00d5f54f4d994d1bbfe0525499dc9940118e952b9a53e2fa23b70c042"
+      "bytes": 20883,
+      "sha256": "7d7f3b183c60833b58bd72e49f34f6fbc9c5309ae8ee14afbc35cd510384ea60"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/SonyWallpaperService.java",
@@ -45779,14 +45836,19 @@
       "sha256": "c297e81e6734d912b5297eb60a1179b6236adbbd4082d1c4b5d6a5936afe6fb1"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeAnimation.java",
+      "bytes": 3559,
+      "sha256": "1b5cd4421f949ab5dd2cdafae1d1d915c84852e8a93d95d9cc85a4840e2a228f"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeSkin.java",
-      "bytes": 6936,
-      "sha256": "7f678da677dc98bcaca7cdd3df1249df9619bc129642c04c3763ce3974ee4d5a"
+      "bytes": 7742,
+      "sha256": "87c9cd5267dbef49b4c16ab49cbbd6646d308c44c9679ca24a4fcbdc37077edf"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/ThemeStore.java",
-      "bytes": 10056,
-      "sha256": "e96b5cbac8b4f92fc5686d7b9aaa4b0e991095528d1397121f616ea35e83714d"
+      "bytes": 11578,
+      "sha256": "9d17926d2e24ec9ed3a7c0b31e90b2cf987ee149c3ee181093819ee49dd8b919"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/display/WallpaperArt.java",
@@ -45880,8 +45942,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java",
-      "bytes": 1639,
-      "sha256": "2d44845281851e52580889af9942d9d9608c3fd7f42ba524c9141949105057bc"
+      "bytes": 1660,
+      "sha256": "136a7ec40099b2078e29af63bb8a8e73cde4a700abf80e191d94ad14a3da7b5c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
@@ -45890,13 +45952,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "bytes": 46899,
-      "sha256": "ccf251764ebc299eba73028e8bdb382ba0f660e195d91d037607690b929b8752"
+      "bytes": 47108,
+      "sha256": "069c4c90ac85a12372e29702759773ceb0f8377f539acacbbecaf7963daa999d"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java",
       "bytes": 2089,
       "sha256": "d1af6e36ec551e041628e547c46ddd1d66b344c120f784634392fc2a12b2bec9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java",
+      "bytes": 1866,
+      "sha256": "770c8c8fadcb5849706159b48d0ad393ede8dabd5f05737ca9bd56016a96e514"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdlePictures.java",
@@ -45910,8 +45977,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-      "bytes": 22803,
-      "sha256": "6dfe44d8cf61d24f29b1ef5b49bcfe0d703c0024b7e77a8cbdf09e1335190754"
+      "bytes": 23634,
+      "sha256": "b54231c5465cb6c5153f9ec5b325566048d4d51b7096f73f588a9c04879463ec"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
@@ -46825,8 +46892,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java",
-      "bytes": 3703,
-      "sha256": "cdbc2803f686099ce95508b7aefe3bd0fd52be142b4b93f8f1f5c133f9f0e89e"
+      "bytes": 4143,
+      "sha256": "d4cb20b54055a4726a8cc7c4d2e0dcb025576dad6a945ca99890e17ad1216523"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",

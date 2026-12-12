@@ -19,9 +19,10 @@ import android.view.KeyEvent;
 import dev.k770.nativeui.SonyApp;
 import dev.k770.nativeui.SonyEditor;
 import dev.k770.nativeui.SonyUi;
+import dev.k770.nativeui.PhoneLanguage;
+import static dev.k770.nativeui.idle.IdleLabel.*;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -36,6 +37,8 @@ public final class SonyIdleApp implements SonyApp {
     private enum Page { ROOT, MORE, DELAY, FOLDERS, GRID, EDIT, PREVIEW, PICKING, LOADING, IMPORT, ERROR }
     private static boolean firstLaunch = true;
     private final SonyUi ui;
+    private final PhoneLanguage language;
+    private final IdleLabel.Slots slots;
     private final SharedPreferences prefs;
     private final IdlePictures images;
     private final IdleStandby standby;
@@ -43,7 +46,8 @@ public final class SonyIdleApp implements SonyApp {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private Page page = Page.ROOT, from = Page.ROOT;
-    private String route = START, error;
+    private String route = START;
+    private IdleLabel error;
     private int row, more, folder, grid, delay, generation;
     private SonyEditor editor;
     private long previewStart, frameTime;
@@ -52,6 +56,8 @@ public final class SonyIdleApp implements SonyApp {
 
     public SonyIdleApp(SonyUi ui) {
         this.ui = ui;
+        language = ui.artwork.language;
+        slots = language::slot;
         prefs = ui.activity.getSharedPreferences("sony-idle", Context.MODE_PRIVATE);
         images = new IdlePictures(ui.activity.getApplicationContext());
         // Default is checked on factory settings, but playback needs an explicit choice.
@@ -206,18 +212,26 @@ public final class SonyIdleApp implements SonyApp {
                 ? "MENU_SCEEEN_SAVER_TXT" : CLOCK.equals(route) ? "LS_CLOCK_SIZE_TXT" : "MENU_LINETAGS_TXT");
     }
 
-    private String[] choices() {
-        if (CLOCK.equals(route)) return new String[]{"Small", "Large"};
-        boolean text = TEXT.equals(value(route));
-        if (START.equals(route)) return text ? new String[]{"Picture", "Default", NONE, TEXT}
-                : new String[]{"Picture", "Default", NONE};
-        return text ? new String[]{"Picture", NONE, TEXT} : new String[]{"Picture", NONE};
+    private String t(IdleLabel label) throws IOException {
+        return label.resolve(language.english(), slots);
+    }
+
+    private IdleLabel[] choices() {
+        if (CLOCK.equals(route)) return new IdleLabel[]{SMALL, LARGE};
+        return pictureChoices(START.equals(route), TEXT.equals(value(route)));
+    }
+
+    private String[] choiceLabels() throws IOException {
+        IdleLabel[] options = choices();
+        String[] result = new String[options.length];
+        for (int i = 0; i < options.length; i++) result[i] = t(options[i]);
+        return result;
     }
 
     private void radios(Canvas c, String title, String[] labels, int checked, int selected, String right) throws IOException {
         int[] icons = new int[labels.length];
         for (int i = 0; i < labels.length; i++) icons[i] = i == checked ? 58914 : 60983;
-        ui.choiceRows(c, title, labels, icons, selected, 0, "Select", right, "");
+        ui.choiceRows(c, title, labels, icons, selected, 0, t(SELECT_KEY), right, "");
     }
 
     @Override public boolean drawsOverStatus() { return page == Page.PREVIEW || page == Page.IMPORT; }
@@ -226,47 +240,49 @@ public final class SonyIdleApp implements SonyApp {
         switch (page) {
             case ROOT:
                 if (LINES.equals(route)) {
-                    ui.settingsPairs(c, title(), Arrays.asList("Line 1", "Line 2"),
-                            Arrays.asList(line(0), line(1)), row, "Edit", visibleLine() == row ? "Hide" : "Show");
-                } else radios(c, title(), choices(), checked(), row, CLOCK.equals(route) ? "Preview" : "More");
+                    ui.settingsPairs(c, title(), Arrays.asList(t(LINE_ONE), t(LINE_TWO)),
+                            Arrays.asList(line(0), line(1)), row, t(EDIT_KEY), t(visibleLine() == row ? HIDE : SHOW));
+                } else radios(c, title(), choiceLabels(), checked(), row, t(CLOCK.equals(route) ? PREVIEW_KEY : MORE_KEY));
                 break;
             case MORE:
-                ui.list(c, title(), START.equals(route) ? Arrays.asList("Preview", TEXT) :
-                        Arrays.asList("Preview", TEXT, "Screen timeout", "Delay"), more, "Select", "Back");
+                ui.list(c, title(), START.equals(route) ? Arrays.asList(t(PREVIEW_ITEM), t(CUSTOM_TEXT)) :
+                        Arrays.asList(t(PREVIEW_ITEM), t(CUSTOM_TEXT), t(SCREEN_TIMEOUT), t(DELAY)),
+                        more, t(SELECT_KEY), t(BACK_KEY));
                 break;
             case DELAY:
                 String[] times = new String[DELAYS.length];
-                for (int i = 0; i < times.length; i++) times[i] = DELAYS[i] + " s";
-                radios(c, "Delay", times, delayIndex(), delay, "Back");
+                String unit = t(SECONDS);
+                for (int i = 0; i < times.length; i++) times[i] = DELAYS[i] + " " + unit;
+                radios(c, t(DELAY), times, delayIndex(), delay, t(BACK_KEY));
                 break;
             case FOLDERS:
-                ui.choiceRows(c, title(), new String[]{"Camera album", "Pictures"}, new int[]{58928, 58940},
-                        folder, 0, "Select", "", "");
+                ui.choiceRows(c, title(), new String[]{t(CAMERA_ALBUM), t(PICTURES)}, new int[]{58928, 58940},
+                        folder, 0, t(SELECT_KEY), "", "");
                 break;
             case GRID: drawGrid(c); break;
             case EDIT:
-                if (LINES.equals(route)) ui.smallEditor(c, title(), "Line " + (row + 1), editor, "Save", "Cancel");
+                if (LINES.equals(route)) ui.smallEditor(c, title(), t(row == 0 ? LINE_ONE : LINE_TWO), editor, t(SAVE), t(CANCEL));
                 else {
                     boolean blank = editor.text.trim().isEmpty();
-                    ui.editor(c, blank ? "Enter text" : title(), editor, blank ? "" : "Save", "Cancel");
+                    ui.editor(c, blank ? t(ENTER_TEXT) : title(), editor, blank ? "" : t(SAVE), t(CANCEL));
                 }
                 break;
             case PREVIEW: preview(c); break;
             case IMPORT:
                 c.drawColor(Color.BLACK);
                 IdlePictures.center(c, pending.picture);
-                ui.softkeys(c, "Select", "Cancel");
+                ui.softkeys(c, t(SELECT_KEY), t(CANCEL));
                 break;
-            case ERROR: ui.message(c, title(), error, 0, "OK", ""); break;
-            default: ui.message(c, title(), "Opening picture...", 0, "", "Cancel");
+            case ERROR: ui.message(c, title(), t(error), 0, t(OK), ""); break;
+            default: ui.message(c, title(), t(OPENING), 0, "", t(CANCEL));
         }
     }
 
     private void drawGrid(Canvas c) throws IOException {
-        String[] names={"From file","Call","Contour","Sony Ericsson","Sony Ericsson"};
+        String[] names={t(FROM_FILE),"Call","Contour","Sony Ericsson","Sony Ericsson"};
         Bitmap[] thumbs=new Bitmap[names.length];
         for(int i=1;i<names.length;i++)thumbs[i]=images.still(IdlePictures.STOCK[i-1]);
-        ui.pictureGrid(c,names[grid],grid,names.length,0,thumbs,grid==0?"Back":"View");
+        ui.pictureGrid(c,names[grid],grid,names.length,0,thumbs,t(grid==0 ? BACK_KEY : VIEW));
     }
 
     private void preview(Canvas c) throws IOException {
@@ -281,16 +297,19 @@ public final class SonyIdleApp implements SonyApp {
                 ink.setTextSize(22);
                 ui.text(c, time, 235 - ink.measureText(time), 255, 22, ui.artwork.color("Standby_time"));
             }
-            ui.softkeys(c, "Select", "Back");
+            ui.softkeys(c, t(SELECT_KEY), t(BACK_KEY));
             return;
         }
         String choice;
         if (from == Page.GRID) choice = IdlePictures.STOCK[grid - 1];
         else if (row == 0) choice = checked() == 0 ? value(route) : IdlePictures.STOCK[0];
-        else if ("Default".equals(choices()[row])) choice = IdlePictures.DEFAULT;
-        else choice = choices()[row];
+        else choice = pictureValue(choices()[row]);
         display(c, route, choice, elapsed);
-        if (from == Page.GRID) ui.softkeys(c, "Select", "Back");
+        if (from == Page.GRID) ui.softkeys(c, t(SELECT_KEY), t(BACK_KEY));
+    }
+
+    private static String pictureValue(IdleLabel option) {
+        return option == DEFAULT ? IdlePictures.DEFAULT : option == CUSTOM_TEXT ? TEXT : NONE;
     }
 
     private static int move(int index, int delta, int count) {
@@ -370,8 +389,8 @@ public final class SonyIdleApp implements SonyApp {
             prefs.edit().putBoolean("large", row == 1).apply();
             ui.exit();
         } else if (row == 0) page = Page.FOLDERS;
-        else if (TEXT.equals(choices()[row])) edit();
-        else choose("Default".equals(choices()[row]) ? IdlePictures.DEFAULT : NONE);
+        else if (choices()[row] == CUSTOM_TEXT) edit();
+        else choose(pictureValue(choices()[row]));
     }
 
     @Override public boolean key(int key, int unicode, int repeat) {
@@ -425,7 +444,7 @@ public final class SonyIdleApp implements SonyApp {
                     if (images.accept(pending, customName())) {
                         pending = null;
                         choose(customName());
-                    } else fail("Cannot save picture");
+                    } else fail(SAVE_FAILED);
                     break;
                 default: break;
             }
@@ -442,7 +461,7 @@ public final class SonyIdleApp implements SonyApp {
         }
     }
 
-    private void fail(String message) {
+    private void fail(IdleLabel message) {
         error = message;
         page = Page.ERROR;
         ui.invalidate();
@@ -455,7 +474,7 @@ public final class SonyIdleApp implements SonyApp {
         try {
             ui.activity.startActivityForResult(intent, PICK);
         } catch (RuntimeException unavailable) {
-            fail("Cannot open pictures");
+            fail(PICK_FAILED);
         }
     }
 
@@ -485,7 +504,7 @@ public final class SonyIdleApp implements SonyApp {
                 });
             } catch (IOException | RuntimeException error) {
                 main.post(() -> {
-                    if (!destroyed && generation == token) fail("Cannot open picture");
+                    if (!destroyed && generation == token) fail(OPEN_FAILED);
                 });
             }
         });
@@ -504,7 +523,7 @@ public final class SonyIdleApp implements SonyApp {
         state.putInt("delay", delay);
         if (page == Page.EDIT) state.putBundle("editor", editor.save());
         if (page == Page.IMPORT) state.putString("pending", pending.file.getName());
-        if (page == Page.ERROR) state.putString("error", error);
+        if (page == Page.ERROR) state.putString("error", error.english);
         return state;
     }
 
@@ -524,11 +543,15 @@ public final class SonyIdleApp implements SonyApp {
                 editor = new SonyEditor();
                 editor.restore(state.getBundle("editor"));
                 break;
-            case ERROR: error = state.getString("error"); break;
+            case ERROR:
+                error = OPEN_FAILED;
+                for (IdleLabel label : new IdleLabel[]{SAVE_FAILED, PICK_FAILED, MISSING})
+                    if (label.english.equals(state.getString("error"))) error = label;
+                break;
             case LOADING: page = from; break; // Released URI. Allow the user to select it again.
             case IMPORT:
                 try { pending = images.restore(state.getString("pending", "")); }
-                catch (IOException missing) { fail("Picture no longer available"); }
+                catch (IOException missing) { fail(MISSING); }
                 break;
             default: break;
         }

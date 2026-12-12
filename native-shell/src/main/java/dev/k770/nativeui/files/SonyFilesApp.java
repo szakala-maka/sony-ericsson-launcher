@@ -139,6 +139,7 @@ public final class SonyFilesApp implements SonyApp {
         if(destroyed||!foreground||session==null||!session.busy){ticking=false;return;}
         ui.invalidate();main.postDelayed(this,250);
     }};
+    private int dim(){return 0x60000000|(ui.artwork.themedColor("Popup_dim",0xff989898)&0xffffff);}
     private String progress() {
         FilesTransfer.Job job=session.transfer;
         if(job==null)return session.message;
@@ -154,12 +155,17 @@ public final class SonyFilesApp implements SonyApp {
             else ui.title(canvas,title());
             if(!slideShow)hourglass(canvas);return;
         }
-        if(session.busy){ui.message(canvas,title(),progress(),0,"",session.transfer!=null&&!session.transfer.deletionStarted?label("Cancel"):"");return;}
+        if(session.busy){
+            FilesTransfer.Job job=session.transfer;
+            ui.message(canvas,title(),progress(),0,"",job!=null&&!job.deletionStarted?label("Cancel"):"");
+            if(job!=null)ui.transferBar(canvas,job.bytes,job.size);
+            return;
+        }
         if(MEMORY.equals(mode)){
             drawLocations(canvas);memory.draw(canvas);return;
         }
         if((LOCATION_MORE.equals(mode)||LOCATION_SORT.equals(mode))&&session.tree==null&&!session.loading){
-            drawLocations(canvas);canvas.drawColor(0x60989898);
+            drawLocations(canvas);canvas.drawColor(dim());
             boolean sort=LOCATION_SORT.equals(mode);
             ui.messageMore(canvas,Arrays.asList(label("Send"),label(SORT),label("Memory status"),label(INFO)),
                     sort?1:menuSelected,label("Select"),"",2);
@@ -186,12 +192,12 @@ public final class SonyFilesApp implements SonyApp {
         if(PREVIEW.equals(mode)){drawPreview(canvas);return;}
         if(MORE.equals(mode)) {
             if(SLIDES.equals(submenu)&&viewingPicture()){
-                drawPreview(canvas);canvas.drawColor(0x60989898);
+                drawPreview(canvas);canvas.drawColor(dim());
                 List<String> rows=new ArrayList<>();
                 for(String action:topActions())rows.add(label(action));
                 ui.messageMore(canvas,rows,parentIndex,label("Select"),"");
                 Paint paint=new Paint();
-                paint.setColor(0x60989898);canvas.drawRect(28,126,240,289,paint);
+                paint.setColor(dim());canvas.drawRect(28,126,240,289,paint);
                 paint.setColor(ui.artwork.color("Morelist_frame"));canvas.drawRect(116,202,240,274,paint);
                 paint.setColor(ui.artwork.color("Morelist"));canvas.drawRect(117,203,238,272,paint);
                 canvas.drawBitmap(ui.firmwareSized("Morelist_highlight_image",120,33),118,ui.movingPanelY("slides",207+31*menuSelected),null);
@@ -245,7 +251,7 @@ public final class SonyFilesApp implements SonyApp {
     /** The four-row flyout in files-deep-a steps 116, 125 and 131. */
     private void drawSort(Canvas canvas)throws IOException{
         Paint paint=new Paint();
-        paint.setColor(0x60989898);canvas.drawRect(28,95,240,289,paint);
+        paint.setColor(dim());canvas.drawRect(28,95,240,289,paint);
         paint.setColor(ui.artwork.color("Morelist_frame"));canvas.drawRect(125,142,240,275,paint);
         paint.setColor(ui.artwork.color("Morelist"));canvas.drawRect(126,143,238,273,paint);
         int save=canvas.save();canvas.clipRect(126,143,238,273);
