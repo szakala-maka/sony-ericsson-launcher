@@ -148,9 +148,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
     @Override protected void onResume(){super.onResume();resumed=true;if(activityMenu!=null)activityMenu.start();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
-    @Override protected void onPause(){resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
+    @Override protected void onPause(){clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else if(idle!=null)idle.resetStandby();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else{clearPress();if(idle!=null)idle.resetStandby();}}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(nav==null){pendingApplicationIntent=intent;return;}if(!handleApplicationIntent(intent)&&Intent.ACTION_MAIN.equals(intent.getAction()))home();}
     @Override protected void onSaveInstanceState(Bundle out){
         if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
@@ -361,10 +361,27 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }return false;
     }
     private static boolean reserved(int key){return key==KeyEvent.KEYCODE_BACK||key==KeyEvent.KEYCODE_HOME||key==KeyEvent.KEYCODE_POWER||key==KeyEvent.KEYCODE_ENDCALL||key==KeyEvent.KEYCODE_CALL||key==KeyEvent.KEYCODE_MENU||key>=KeyEvent.KEYCODE_0&&key<=KeyEvent.KEYCODE_9||key>=KeyEvent.KEYCODE_DPAD_UP&&key<=KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_DEL||key==KeyEvent.KEYCODE_STAR||key==KeyEvent.KEYCODE_POUND;}
+    private int pressedCode=-1;
+    private void clearPress(){
+        if(originalView!=null&&pressedCode!=-1){
+            originalView.chrome.pressed(0);pressedCode=-1;originalView.invalidate();
+        }
+    }
+    private void pressFeedback(KeyEvent event,int code){
+        if(event.getAction()==KeyEvent.ACTION_UP){
+            if(code==pressedCode)clearPress();
+            return;
+        }
+        if(event.getAction()!=KeyEvent.ACTION_DOWN||event.getRepeatCount()!=0||captureSoftkey!=0)return;
+        int side=code==KeyEvent.KEYCODE_MENU||code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)?-1:
+                code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)?1:0;
+        if(side!=0){pressedCode=code;originalView.chrome.pressed(side);originalView.invalidate();}
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
         if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
-        if(idle!=null&&idle.consumeKey(event))return true;
+        if(idle!=null&&idle.consumeKey(event)){clearPress();return true;}
+        pressFeedback(event,code);
         if(sounds!=null&&(handled(code,event)||activeApp!=null&&event.getUnicodeChar()>=32))sounds.onKeyEvent(event);
         if(code==KeyEvent.KEYCODE_BACK){
             if(event.getAction()==KeyEvent.ACTION_UP&&!event.isCanceled())back();

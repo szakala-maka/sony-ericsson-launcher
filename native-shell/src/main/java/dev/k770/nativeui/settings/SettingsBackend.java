@@ -26,9 +26,7 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.provider.Telephony;
 import android.telephony.TelephonyManager;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -223,13 +221,8 @@ final class SettingsBackend {
             + "\nTime zone: " + TimeZone.getDefault().getID() + "\n" + battery();
     }
     String clock(String value, boolean date) throws Exception {
-        SimpleDateFormat parser = new SimpleDateFormat(date ? "yyyyMMdd" : "HHmm", Locale.ROOT); parser.setLenient(false);
-        if (!value.matches(date ? "[0-9]{8}" : "[0-9]{4}")) throw new IllegalArgumentException(date ? "Enter YYYYMMDD" : "Enter HHMM (24 hour)");
-        Date parsed = parser.parse(value);
-        Calendar now = Calendar.getInstance(), edit = Calendar.getInstance(); edit.setTime(parsed); now.setLenient(false);
-        if (date) { now.set(Calendar.YEAR, edit.get(Calendar.YEAR)); now.set(Calendar.MONTH, edit.get(Calendar.MONTH)); now.set(Calendar.DAY_OF_MONTH, edit.get(Calendar.DAY_OF_MONTH)); }
-        else { now.set(Calendar.HOUR_OF_DAY, edit.get(Calendar.HOUR_OF_DAY)); now.set(Calendar.MINUTE, edit.get(Calendar.MINUTE)); now.set(Calendar.SECOND, 0); now.set(Calendar.MILLISECOND, 0); }
-        return checked(privileged.requireService().setClock(SettingsPolicy.clock(now.getTimeInMillis())));
+        long target=ClockDraft.epoch(value,date,java.time.ZonedDateTime.now());
+        return checked(privileged.requireService().setClock(target));
     }
     String zone(String zone) throws Exception { return checked(privileged.requireService().setTimeZone(SettingsPolicy.zone(zone))); }
     String appLanguage() {

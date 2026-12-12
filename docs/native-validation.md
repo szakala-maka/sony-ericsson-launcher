@@ -1,5 +1,7 @@
 # Native Android validation
 
+For v0.10.0, [clock checks](../fidelity/settings-native.md) cover all minutes of the day, field order, leap years and daylight-saving transitions. DisplayDeviceTest checks partial-entry recovery, the local format preferences, canceled Android changes and physical pressed-softkey feedback. [ShellImprovementsDeviceTest](../fidelity/shell-improvements-device-tests.md) exercises the synthetic phonebook and recipient workflows. The synthetic rows do not exercise Android contact access or live messaging.
+
 For v0.9.0, see [Activity menu](../fidelity/activity-native.md), [Demo tour](../fidelity/demo-native.md), [Display](../fidelity/display-native.md) and [File manager](../fidelity/files-native.md). ActivityDeviceTest and DisplayDeviceTest export synthetic fixtures to private activity-checks and display-checks directories. The storage category example uses six temporary folders. The popup test supplies focus and event samples. The browser test intercepts all three outgoing routes.
 
 For v0.8.0, see [standby shortcuts](../fidelity/shortcuts-native.md), [picture controls](../fidelity/files-native.md), [theme imports](../fidelity/thm-import.md) and [wallpaper framing](../fidelity/display-native.md). Run DisplayDeviceTest on a disposable emulator. The fixture temporarily changes one standby assignment and the Android app layout preference, restores both in a finally block and intercepts the external app launch.

@@ -12,7 +12,6 @@ import dev.k770.nativeui.SonyEditor;
 import dev.k770.nativeui.SonyUi;
 import java.io.IOException;
 import java.io.InputStream;
-import java.text.SimpleDateFormat;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,8 +50,9 @@ public final class SonySettingsApp implements SonyApp {
     private static final class Page {
         String route, title = "Settings", body = "", left = "Select";
         List<Item> items = new ArrayList<>();
-        SonyEditor editor; Save save;
-        int selected, scroll, generation, brightness;
+        SonyEditor editor; Save save; ClockPanel clock;
+        int selected, scroll, generation, brightness, checked=-1;
+        boolean radio,positioned;
         boolean busy;
         Page(String route) { this.route = route; }
     }
@@ -79,7 +79,12 @@ public final class SonySettingsApp implements SonyApp {
     public static boolean supports(String id) { return ENTRIES.contains(id); }
     @Override public boolean open(String id, Bundle arguments) {
         if (!supports(id)) return false;
-        active = true; entry = id; history.clear(); page = new Page(id); reload(); return true;
+        active = true; entry = id; history.clear(); page = new Page(id);
+        if(id.equals("MenuItem_Clock_SetTime")||id.equals("MenuItem_Clock_SetDate")){
+            page.clock=new ClockPanel(ui,id.endsWith("SetDate"));
+            page.title=page.clock.draft.date?"Date":"Time";ui.invalidate();
+        }else reload();
+        return true;
     }
     private void push(String route) {
         history.push(page); page = new Page(route); reload();
@@ -87,7 +92,7 @@ public final class SonySettingsApp implements SonyApp {
     private void back() {
         if (history.isEmpty()) { active = false; ui.exit(); return; }
         page = history.pop();
-        if (page.editor == null && !"$message".equals(page.route)) reload();
+        if (page.editor == null && !"$message".equals(page.route)&&!"$regions".equals(page.route)) reload();
         ui.invalidate();
     }
     private void show(String title, String body) {
@@ -113,7 +118,7 @@ public final class SonySettingsApp implements SonyApp {
         return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
     }
     private void reload() {
-        if (destroyed) return;
+        if (destroyed || page.clock!=null || "$regions".equals(page.route)) return;
         Page target = page; final int generation = ++target.generation;
         target.busy = true; ui.invalidate();
         worker.execute(() -> {
@@ -123,6 +128,9 @@ public final class SonySettingsApp implements SonyApp {
             main.post(() -> {
                 if (destroyed || target.generation != generation) return;
                 target.brightness=loaded.brightness;
+                target.radio=loaded.radio;target.checked=loaded.checked;
+                if(!target.positioned&&loaded.radio&&loaded.checked>=0)target.selected=loaded.checked;
+                target.positioned=true;
                 target.title = loaded.title; target.body = loaded.body; target.items = loaded.items; target.left = loaded.left;
                 target.selected = Math.min(target.selected, Math.max(0, target.items.size() - 1)); target.busy = false; ui.invalidate();
                 if(reloadAfterBusy&&page==target){reloadAfterBusy=false;reload();}
@@ -250,27 +258,47 @@ public final class SonySettingsApp implements SonyApp {
             case "$keylock":
                 p.title = "Lock delay"; setting(p, "lock_screen_lock_after_timeout", " ms", new int[]{0, 5000, 15000, 30000, 60000, 300000},
                     new String[]{"Immediately", "5 seconds", "15 seconds", "30 seconds", "1 minute", "5 minutes"}); break;
-            case "MenuItem_Clock_SetTime": case "MenuItem_Clock_SetDate": {
-                boolean date = p.route.endsWith("SetDate");
-                String value = new SimpleDateFormat(date ? "yyyyMMdd" : "HHmm", Locale.ROOT).format(new Date());
-                current(p, value + "\n" + (date ? "Edit as YYYYMMDD" : "Edit as HHMM (24 hour)") + "\nAutomatic time: " + backend.read("auto_time"));
-                item(p, "Edit", () -> edit(p.title, value, true, date ? 8 : 4, input -> perform(p.title, () -> backend.clock(input, date))));
-                link(p, "Automatic time", "$autotime"); accessLinks(p); break;
+            case "$clockOptions":
+                p.title="Time & date";
+                link(p,"Automatic time","$autotime");link(p,"Auto time zone","$autozone");
+                accessLinks(p);break;
+            case "MenuItem_Clock_Nitz":case "$autozone":case "$autotime":{
+                boolean time="$autotime".equals(p.route);
+                p.title=time?"Automatic time":"Auto time zone";
+                String setting=time?"auto_time":"auto_time_zone",current=backend.read(setting);
+                p.radio=true;p.checked="0".equals(current)?0:"1".equals(current)?1:-1;
+                for(String option:new String[]{"Off","On"}){
+                    String value=option.equals("On")?"1":"0";
+                    item(p,option,()->confirmSetting(p.title,"Set "+p.title.toLowerCase(Locale.ROOT)+" to "+option+"?",
+                            ()->backend.write(setting,value)));
+                }
+                break;
             }
-            case "MenuItem_Clock_Nitz":
-                current(p, "Automatic time: " + backend.read("auto_time") + "\nAutomatic time zone: " + backend.read("auto_time_zone"));
-                link(p, "Automatic time", "$autotime"); link(p, "Automatic time zone", "$autozone"); accessLinks(p); break;
-            case "$autotime": p.title = "Automatic time"; toggle(p, "auto_time"); break;
-            case "$autozone": p.title = "Automatic time zone"; toggle(p, "auto_time_zone"); break;
-            case "MenuItem_Clock_SetTimeZone": {
-                current(p, TimeZone.getDefault().getID() + "\nAutomatic time zone: " + backend.read("auto_time_zone"));
-                List<String> zones = new ArrayList<>(Arrays.asList(TimeZone.getAvailableIDs())); Collections.sort(zones);
-                for (String zone : zones) item(p, zone, () -> perform(p.title, () -> backend.zone(zone)));
-                accessLinks(p); break;
+            case "MenuItem_Clock_SetTimeZone":{
+                p.radio=true;
+                long now=System.currentTimeMillis();
+                int current=TimeZone.getDefault().getOffset(now)/60000;
+                java.util.SortedMap<Integer,List<String>> groups=new java.util.TreeMap<>(Collections.reverseOrder());
+                for(String id:TimeZone.getAvailableIDs()){
+                    int offset=TimeZone.getTimeZone(id).getOffset(now)/60000;
+                    groups.computeIfAbsent(offset,k->new ArrayList<>()).add(id);
+                }
+                for(Map.Entry<Integer,List<String>> group:groups.entrySet()){
+                    int offset=group.getKey();
+                    String label=ClockDraft.offset(offset);
+                    if(offset==current)p.checked=p.items.size();
+                    List<String> zones=group.getValue();Collections.sort(zones);
+                    item(p,label,()->zoneChoices(label,zones));
+                }
+                break;
             }
-            case "MenuItem_Clock_SetDST":
-                p.body = TimeZone.getDefault().getID() + "\nDaylight saving now: " + (TimeZone.getDefault().inDaylightTime(new Date()) ? "Yes" : "No")
-                    + "\nAndroid calculates daylight saving from the selected time zone. A separate DST override is not available."; p.left = "Refresh"; break;
+            case "MenuItem_Clock_SetDST":{
+                p.radio=true;TimeZone zone=TimeZone.getDefault();
+                p.checked=zone.inDaylightTime(new Date())?1:0;
+                for(String label:new String[]{"Standard time","Daylight saving"})
+                    item(p,label,()->show("Daylight saving",zone.getID()+"\nAndroid follows the selected region's daylight saving rules. Change the region under Time zone."));
+                break;
+            }
             case "Settings_SetLanguage_Id":
                 current(p, backend.appLanguage());
                 String[] tags = {"", "en", "de", "es", "fr", "it", "pt", "ro", "pl", "ru", "uk", "tr", "ar", "zh", "ja"};
@@ -304,19 +332,53 @@ public final class SonySettingsApp implements SonyApp {
             default: p.body = "This original setting is not supported on Android."; p.left = "OK";
         }
     }
+    private void confirmSetting(String title,String message,Task task){
+        history.push(page);
+        page=new Page("$confirm");page.title=title;page.body=message;page.left="Yes";
+        page.save=ignored->perform(title,task);
+    }
+    private void zoneChoices(String offset,List<String> zones){
+        history.push(page);page=new Page("$regions");page.title=offset;page.radio=true;
+        String current=TimeZone.getDefault().getID();
+        for(String id:zones){
+            if(current.equals(id))page.checked=page.selected=page.items.size();
+            int slash=id.lastIndexOf('/');
+            String city=(slash<0?id:id.substring(slash+1)).replace('_',' ');
+            item(page,city,()->{
+                java.text.SimpleDateFormat time=new java.text.SimpleDateFormat("HH:mm",Locale.ROOT);
+                time.setTimeZone(TimeZone.getTimeZone(id));
+                confirmSetting("Time zone",id+"\nNew local time "+time.format(new Date())+"\nAccept update?",()->backend.zone(id));
+            });
+        }
+    }
+    private void drawRadio(Canvas c)throws IOException{
+        int first=Math.max(0,Math.min(page.selected-1,page.items.size()-7));
+        int size=Math.min(7,page.items.size()-first);
+        String[] labels=new String[size];int[] icons=new int[size];
+        for(int i=0;i<size;i++){
+            labels[i]=page.items.get(first+i).label;
+            icons[i]=first+i==page.checked?58914:60983;
+        }
+        ui.choiceRows(c,page.title,labels,icons,page.selected-first,0,"Select","$regions".equals(page.route)?"":"More","");
+        if(page.items.size()>7){
+            android.graphics.Paint ink=new android.graphics.Paint();
+            ink.setColor(ui.artwork.color("Scrollbar_background"));c.drawRect(231,64,240,290,ink);
+            int h=Math.max(9,224*7/page.items.size()),y=65+(224-h)*first/(page.items.size()-7);
+            ink.setColor(ui.artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,ink);
+        }
+    }
     private void enroll(String type) {
         try { backend.enroll(type); }
         catch (RuntimeException e) { show("Access", failure(e)); }
     }
     @Override public void draw(Canvas canvas) throws IOException {
         if (page.busy) { ui.message(canvas, page.title, "Please wait...", 0, "", ui.text("Back")); return; }
+        if(page.clock!=null){page.clock.draw(canvas);return;}
+        if(page.radio){drawRadio(canvas);return;}
         if(page.brightness>0){
             ui.title(canvas,page.title);
             android.graphics.Paint ink=new android.graphics.Paint();
-            ink.setColor(ui.artwork.themedColor("Input",0xffeeebf7));
-            canvas.drawRoundRect(1,66,239,284,14,14,ink);
-            ink.setColor(ui.artwork.themedColor("Input_popup",0xffd5d5dd));
-            canvas.drawRoundRect(1,66,239,116,14,14,ink);canvas.drawRect(1,88,239,116,ink);
+            canvas.drawBitmap(ui.artwork.themeImage("Input_small_image"),0,64,null);
             for(int i=1;i<=5;i++){
                 ink.setColor(ui.artwork.color("Popup_text"));ink.setAlpha(i<=page.brightness?255:50);
                 int x=26+(i-1)*38;canvas.drawRect(x,266-i*19,x+35,266,ink);
@@ -325,12 +387,27 @@ public final class SonySettingsApp implements SonyApp {
         }
         if (page.editor != null) { ui.editor(canvas, page.title, page.editor, ui.text("Save"), ui.text("Back")); return; }
         if (page.items.isEmpty()) {
-            ui.message(canvas, page.title, page.body, page.scroll, page.left, ui.text("Back")); return;
+            ui.message(canvas, page.title, page.body, page.scroll, page.left, ui.text("$confirm".equals(page.route)?"No":"Back")); return;
         }
         List<String> labels = new ArrayList<>(); for (Item item : page.items) labels.add(item.label);
         ui.list(canvas, page.title, labels, page.selected, ui.text("Select"), ui.text("Back"));
     }
+    private final ClockPanel.Host clockActions=new ClockPanel.Host(){
+        public void back(){SonySettingsApp.this.back();}
+        public void options(){push("$clockOptions");}
+        public void request(String value,boolean date,String label){
+            String title=page.title;
+            confirmSetting(title,"Set Android "+(date?"date":"time")+" to "+label+"?",()->backend.clock(value,date));
+        }
+    };
     @Override public boolean key(int key, int unicode, int repeat) {
+        if(page.clock!=null){page.clock.key(key,unicode,repeat,clockActions);return true;}
+        if(repeat!=0&&(key==LSK||key==SELECT))return true;
+        if(!page.busy&&page.radio&&key==RSK&&!"$regions".equals(page.route)){push("$clockOptions");return true;}
+        if(!page.busy&&page.radio&&page.items.size()>7&&(key==LEFT||key==RIGHT)){
+            page.selected=Math.max(0,Math.min(page.items.size()-1,page.selected+(key==RIGHT?7:-7)));
+            ui.invalidate();return true;
+        }
         if(!page.busy&&page.brightness>0){
             if(key==UP||key==RIGHT)page.brightness=Math.min(5,page.brightness+1);
             else if(key==DOWN||key==LEFT)page.brightness=Math.max(1,page.brightness-1);
@@ -372,6 +449,10 @@ public final class SonySettingsApp implements SonyApp {
     }
     @Override public Bundle save() {
         Bundle state = new Bundle(); state.putString("entry", entry); state.putString("route", page.route); state.putInt("selected", page.selected);
+        state.putBoolean("radioReady",page.radio&&!page.busy);
+        ClockPanel clock=page.clock;
+        for(Page previous:history)if(previous.clock!=null)clock=previous.clock;
+        if(clock!=null)state.putBundle("clock",clock.save());
         if (page.editor != null) {
             state.putBundle("editor", page.editor.save()); state.putString("editorTitle", page.title);
             state.putString("editOwner", history.isEmpty() ? entry : history.peek().route);
@@ -381,15 +462,15 @@ public final class SonySettingsApp implements SonyApp {
     @Override public void restore(Bundle state) {
         if (state == null) return;
         String id = state.getString("entry", "ShellSetup"); if (!open(id, null)) return;
+        if(page.clock!=null){
+            page.clock.restore(state.getBundle("clock"));
+            return;
+        }
         // Recreate safe read screens; pending writes/confirmations are never replayed.
         String route = state.getString("route", id);
         if ("$editor".equals(route) && state.getBundle("editor") != null) {
             String owner = state.getString("editOwner", id);
-            if ("MenuItem_Clock_SetDate".equals(owner) || "MenuItem_Clock_SetTime".equals(owner)) {
-                boolean date = owner.endsWith("SetDate"); String title = state.getString("editorTitle", "Time");
-                edit(title, "", true, date ? 8 : 4, input -> perform(title, () -> backend.clock(input, date)));
-                page.editor.restore(state.getBundle("editor"));
-            } else if ("MenuItem_Bt_PhoneName".equals(owner)) {
+            if ("MenuItem_Bt_PhoneName".equals(owner)) {
                 String title = state.getString("editorTitle", "Phone name");
                 edit(title, "", false, 64, input -> perform(title, () -> backend.bluetoothName(input)));
                 page.editor.restore(state.getBundle("editor"));
@@ -397,7 +478,7 @@ public final class SonySettingsApp implements SonyApp {
             return;
         }
         if (!"$editor".equals(route) && !"$message".equals(route) && !"$confirm".equals(route) && (ENTRIES.contains(route) || SAFE_ROUTES.contains(route))) {
-            if (!id.equals(route)) push(route); page.selected = Math.max(0, state.getInt("selected"));
+            if (!id.equals(route)) push(route); page.selected = Math.max(0, state.getInt("selected"));page.positioned=true;
         }
     }
     private static final Set<String> SAFE_ROUTES = new HashSet<>(Arrays.asList("$shizuku", "$wifi", "$data", "$rotate", "$rotation", "$timeout", "$displayOptions", "$brightness", "$brightnessmode", "$keylock", "$vibrate", "$haptic", "$autotime", "$autozone"));

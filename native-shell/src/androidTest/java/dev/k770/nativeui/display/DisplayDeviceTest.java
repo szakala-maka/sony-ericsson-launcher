@@ -143,6 +143,75 @@ public final class DisplayDeviceTest extends Instrumentation {
             stage.home();
         }
     }
+    private void clockEditor()throws Exception{
+        SharedPreferences prefs=stage.getSharedPreferences("sony-clock",0);
+        int oldTime=prefs.getInt("time",-1),oldDate=prefs.getInt("date",-1);
+        try{
+            prefs.edit().putInt("time",0).putInt("date",0).commit();
+            ui(()->{
+                open("MenuItem_Clock_SetTime","settings");
+                SonyApp app=stage.activeApp();
+                press(KeyEvent.KEYCODE_1);
+                Bundle state=app.save();
+                app.restore(state);
+                check("1".equals(app.save().getBundle("clock").getString("pending")),"pending digit restored");
+                press(KeyEvent.KEYCODE_3);press(KeyEvent.KEYCODE_4);press(KeyEvent.KEYCODE_7);
+                int[] parts=app.save().getBundle("clock").getIntArray("parts");
+                check(parts[3]==13&&parts[4]==47,"original 13:47 draft");
+                frame("clock-time");
+                stage.right();frame("clock-format");
+                press(KeyEvent.KEYCODE_DPAD_DOWN);stage.activate();
+                check(prefs.getInt("time",-1)==1,"12 hours");
+                frame("clock-twelve");
+                stage.left();check("$confirm".equals(app.save().getString("route")),"clock confirmation");
+                frame("clock-confirm");
+                app.restore(app.save());
+                check("MenuItem_Clock_SetTime".equals(app.save().getString("route")),"clock confirmation not replayed");
+                stage.left();stage.back();check(app.save().containsKey("clock"),"Back preserves editor");
+                open("MenuItem_Clock_SetDate","settings");
+                app=stage.activeApp();
+                for(int digit:new int[]{0,2,1,2,2,0,2,6})press(KeyEvent.KEYCODE_0+digit);
+                parts=app.save().getBundle("clock").getIntArray("parts");
+                check(parts[0]==2026&&parts[1]==12&&parts[2]==2,"date field order");
+                frame("clock-date");stage.right();frame("date-format");
+                press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
+                check(prefs.getInt("date",-1)==12,"date format selection");
+                frame("clock-iso");stage.home();
+                stage.originalView.freezeComparison(1700000000000L,0);
+                frame("clock-standby");stage.navigation().openMain();frame("clock-status");
+                stage.home();
+            });
+            for(String suffix:new String[]{"SetTimeZone","SetDST","Nitz"}){
+                ui(()->{stage.home();stage.openSonyApp("MenuItem_Clock_"+suffix,new Bundle());});
+                long end=SystemClock.uptimeMillis()+20000;boolean[] ready={false};
+                do{
+                    ui(()->ready[0]=stage.activeApp().save().getBoolean("radioReady"));
+                    if(ready[0])break;
+                    SystemClock.sleep(40);
+                }while(SystemClock.uptimeMillis()<end);
+                check(ready[0],"ready "+suffix);
+                ui(()->{
+                    frame("clock-"+suffix);
+                    if(suffix.equals("SetTimeZone")){
+                        stage.activate();frame("clock-cities");stage.activate();
+                        check("$confirm".equals(stage.activeApp().save().getString("route")),"zone confirmation");
+                        stage.back();check("$regions".equals(stage.activeApp().save().getString("route")),"zone cancel");
+                    }
+                    if(suffix.equals("Nitz")){
+                        stage.activate();check("$confirm".equals(stage.activeApp().save().getString("route")),"auto zone confirmation");
+                        stage.back();
+                    }
+                    stage.home();
+                });
+            }
+        }finally{
+            SharedPreferences.Editor restore=prefs.edit();
+            if(oldTime<0)restore.remove("time");else restore.putInt("time",oldTime);
+            if(oldDate<0)restore.remove("date");else restore.putInt("date",oldDate);
+            restore.commit();
+        }
+        log.append("PASS Sony time/date drafts, format changes, zone and automatic setting cancellation\n");
+    }
     private static byte[] colorArchive()throws Exception{
         String xml="<Sony_Ericsson_theme version='4.5'>"
                 +"<Background Color='0x102030'/><Desktop Color='0x123456'/>"
@@ -230,6 +299,7 @@ public final class DisplayDeviceTest extends Instrumentation {
             });
             SystemClock.sleep(1200);
             ui(()->{frame("brightness");stage.back();stage.home();});
+            clockEditor();
             final int[] writes={0};
             for(String key:ThemeStore.THEMES){
                 ThemeStore.Choice choice=store.prepare(key,true,null,key);
@@ -240,6 +310,14 @@ public final class DisplayDeviceTest extends Instrumentation {
                     stage.home();NativeLauncherView view=stage.originalView;view.artwork.install(choice.skin);
                     view.freezeComparison(1700000000000L,0);
                     Bitmap first=frame(key+"-home");
+                    KeyEvent down=new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_MENU);
+                    stage.dispatchKeyEvent(down);
+                    Bitmap held=frame(key+"-pressed");
+                    check(!held.sameAs(first),key+" physical left pressed art or text");
+                    KeyEvent release=KeyEvent.changeAction(down,KeyEvent.ACTION_UP);
+                    stage.dispatchKeyEvent(KeyEvent.changeFlags(release,release.getFlags()|KeyEvent.FLAG_CANCELED));
+                    check(stage.activeApp()==null&&stage.options()==null,key+" canceled Menu never activates");
+                    check(view.copyNativeFrame().sameAs(first),key+" original softkeys after release");
                     stage.activityMenu().show();frame(key+"-activity");stage.activityMenu().hide();
                     view.freezeComparison(1700000000000L,1300);
                     Bitmap second=frame(key+"-next");

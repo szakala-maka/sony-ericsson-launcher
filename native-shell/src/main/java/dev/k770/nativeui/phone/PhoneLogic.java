@@ -9,16 +9,31 @@ public final class PhoneLogic {
 
     // Row zero is New contact. Search forward once, wrapping through actual contacts only.
     static int jump(int row,int size,int unicode,java.util.function.IntFunction<String> nameAt){
-        char key=Character.toLowerCase((char)unicode);
-        String group=key>='2'&&key<='9'?GROUPS[key-'0']:"";
         for(int step=0;step<size;step++){
             int index=(row+step)%size;
-            String name=nameAt.apply(index);
-            if(name==null||name.isEmpty())continue;
-            char initial=Character.toLowerCase(name.charAt(0));
-            if(initial==key||group.indexOf(initial)>=0)return index+1;
+            if(!initial(nameAt.apply(index),unicode).isEmpty())return index+1;
         }
         return row;
+    }
+
+    // A wrapping hit can land on the same row. A miss must never flash that row's initial.
+    static String initial(String name,int unicode){
+        if(name==null||name.isEmpty()||unicode<32)return "";
+        int key=Character.toLowerCase(unicode),letter=Character.toLowerCase(name.codePointAt(0));
+        if(letter!=key&&(key<'2'||key>'9'||GROUPS[key-'0'].indexOf(letter)<0))return "";
+        return new String(Character.toChars(Character.toUpperCase(letter)));
+    }
+
+    // Only the displayed name and preferred number enter the recipient-free SMS body.
+    static String contactText(String name,String number){
+        String label=name==null?"":name.trim();
+        String value=number==null?"":number.trim();
+        if(value.isEmpty()||value.equals(label))return label;
+        return label.isEmpty()?value:label+"\n"+value;
+    }
+
+    static int contactTop(int index,int selected){
+        return 64+32*(index-Math.max(0,selected-5))+(index>selected?26:0);
     }
 
     // Keep provider order, with Android's super-primary first as the fallback.

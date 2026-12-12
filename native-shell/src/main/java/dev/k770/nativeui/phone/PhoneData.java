@@ -25,7 +25,20 @@ import java.util.concurrent.Executors;
 final class PhoneData {
     static final class Number {
         final long dataId, rawId; final String value;
-        Number(long dataId,long rawId,String value){this.dataId=dataId;this.rawId=rawId;this.value=value;}
+        final int type;
+        Number(long dataId,long rawId,String value,int type){
+            this.dataId=dataId;this.rawId=rawId;this.value=value==null?"":value;this.type=type;
+        }
+        // Original number-type chooser, pim-followup-01 step 796.
+        int icon(){
+            switch(type){
+                case Phone.TYPE_MOBILE:case Phone.TYPE_WORK_MOBILE:return 60268;
+                case Phone.TYPE_HOME:return 60259;
+                case Phone.TYPE_WORK:case Phone.TYPE_COMPANY_MAIN:return 60305;
+                case Phone.TYPE_FAX_HOME:case Phone.TYPE_FAX_WORK:case Phone.TYPE_OTHER_FAX:return 60258;
+                default:return 60272;
+            }
+        }
     }
     static final class Contact {
         final long id; final String name,lookup; final List<Number> numbers=new ArrayList<>();
@@ -71,9 +84,9 @@ final class PhoneData {
             if(c==null)throw new IllegalStateException("No contacts provider");
             while(c.moveToNext())rows.put(c.getLong(0),new Contact(c.getLong(0),c.getString(1),c.getString(2)));
         }
-        try(Cursor c=resolver.query(Phone.CONTENT_URI,new String[]{Phone._ID,Phone.CONTACT_ID,Phone.RAW_CONTACT_ID,Phone.NUMBER},null,null,Phone.IS_SUPER_PRIMARY+" DESC, "+Phone._ID+" ASC")){
+        try(Cursor c=resolver.query(Phone.CONTENT_URI,new String[]{Phone._ID,Phone.CONTACT_ID,Phone.RAW_CONTACT_ID,Phone.NUMBER,Phone.TYPE},null,null,Phone.IS_SUPER_PRIMARY+" DESC, "+Phone._ID+" ASC")){
             if(c==null)throw new IllegalStateException("No phone provider");
-            while(c.moveToNext()){Contact contact=rows.get(c.getLong(1));if(contact!=null)contact.numbers.add(new Number(c.getLong(0),c.getLong(2),c.getString(3)));}
+            while(c.moveToNext()){Contact contact=rows.get(c.getLong(1));if(contact!=null)contact.numbers.add(new Number(c.getLong(0),c.getLong(2),c.getString(3),c.getInt(4)));}
         }
         return new ArrayList<>(rows.values());
     },result);}

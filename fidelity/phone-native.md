@@ -63,22 +63,31 @@ New-contact drafts retain no identity from a previously viewed contact.
 
 ### Phonebook keypad and local default
 
-The original captures in `artifacts/native-offline-exhaustive/pim-followup-01`
-(895, 903?915, 931?937) and `research/offline-deep-pim-followup/observations.md`
-show 3 selecting E and 2 returning to A. Step 936 briefly shows A. The native
-list jumps without a query field or transient indicator. Keys 2?9 use standard
-Latin keypad groups plus literal digit initials. Each fresh press advances to
-the next matching initial with wraparound, skipping New contact. This cycling
-rule and the other groups are inferred. Letter keys still match directly.
-Empty lists and unmatched keys keep their selection.
+Retained LCDs in `artifacts/native-offline-exhaustive/pim-followup-01`
+show 3 selecting E and 2 returning to A. Step 936 briefly shows A beside
+the magnifier (60334 at 2,35). Step 937 restores Contacts. A matching
+initial replaces the title for one second, an inferred duration. Navigation,
+pause and reload clear it. Back exits directly. Keys 2 through 9 use Latin
+keypad groups plus literal digit initials. Fresh presses cycle with wraparound,
+skipping New contact. Letter keys match directly. Misses leave selection alone.
 
-For a highlighted contact with multiple phone rows, the right softkey opens
-More. Default number shows a checked choice, initially the provider's first
-row (super-primary first). Select returns to Contacts with the chosen number
-beside the name. Open highlights that row without changing provider order.
-Back cancels and the Call key does nothing inside these two menus. The picker
-uses text markers and the shared list layout. Long labels can clip. The
-original type icons, expanded preview and unrelated More actions are omitted.
+Step 796 identifies Mobile 60268, Home 60259, Work 60305, Fax 60258 and
+Other 60272. Android Phone.TYPE maps work mobile to Mobile, company main
+to Work, all fax variants to Fax and unmapped types to Other. New numbers
+still default to Mobile. The selected row expands to show its preferred
+number (904, 936). Default number uses radio icons 58914 and 60983 (903).
+Changing the local choice keeps provider order. Open highlights that row.
+
+More opens for any existing contact. With multiple numbers, Default number
+remains the third option. Send contact follows it, or follows Edit for a
+single number or name only. The original menu shows Send contact (900).
+The Android adaptation opens Msg_WriteNew with just the display name and
+preferred number as editable body text. The recipient stays empty. No
+vCard, attachment, automatic send or provider update is requested. Messages
+owns local draft retention and Back behavior after the handoff. The Call
+key is ignored in More and Default number. Back returns directly to Contacts.
+The menu layout, absent video calling and omitted number arrows differ
+from the capture. Long rows can clip.
 
 Only explicit selection stores a private Android preference keyed by contact
 ID with the phone-data ID as value. No phone text is copied, no provider
@@ -203,11 +212,19 @@ changing a real contact, or placing any telephone call:
 python android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/tests/test_phone_domain.py
 ```
 
-**PASS — 64 checks.** Covers keypad jumps, default row lookup, number normalization and malformed-input rejection,
+**PASS — 82 checks.** Covers keypad jumps, default row lookup, number normalization and malformed-input rejection,
 post-dial characters, length limits, number/service-code classification,
 duration boundaries, history-type classification, and random one-shot
 notification capabilities across distinct/equal-valued call identities,
 forged tokens, consumed tokens, removed calls, and service teardown.
+
+Run the adjacent `tests/test_phone_icons.py` with Pillow and NumPy and
+the retained captures present. All 12 placements passed opaque-pixel
+comparison after bank channel conversion and LCD quantization. This checks
+asset attribution. Rendered alpha, typography and device behavior remain
+unverified. Device checks should include 2/3 transient title, Back during
+feedback, Send contact with and without a preferred number, and an empty
+recipient. Leave the draft without sending.
 
 Direct Java compilation of all phone sources and their shared-source
 dependencies with `javac -encoding UTF-8 --release 8`, installed Android API 35
@@ -217,8 +234,10 @@ pre-34 `setAudioRoute()` produce expected API 35 deprecation warnings. A
 separate `-Xlint:all` pass before the final small lifecycle changes reported
 deprecation warnings only.
 
-Parent integration must still validate the manifest/package build and actual
-provider/role/device behavior. Meaningful device checks include user-denied
+The API 36 shell fixture used a synthetic two-number contact, a local permission
+stub and isolated preferences. It checked the transient E indicator, mobile and
+home rows, a preferred-number change and the editable SMS handoff with an
+empty recipient. Real provider and role behavior still need handset testing. Meaningful device checks include user-denied
 and approved role/permission flows, create/edit/add-number/cancel-delete/
 confirm-delete on an explicitly disposable contact, presentation-restricted
 history, process/activity recreation, no-SIM feedback, locked/unlocked incoming

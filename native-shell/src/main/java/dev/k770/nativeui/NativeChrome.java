@@ -15,7 +15,7 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.telephony.SignalStrength;
 import android.telephony.TelephonyManager;
-import android.text.format.DateFormat;
+import dev.k770.nativeui.settings.SonyClock;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -51,7 +51,12 @@ public final class NativeChrome {
     private final int leftColor, rightColor, clockColor;
     private long refreshedAt = -1;
     private int batteryPercent = -1, signalLevel = -1;
-    private boolean charging, airplane;
+    private boolean charging, airplane, silent;
+    private final int leftPressedColor,rightPressedColor;
+    private int pressed;
+
+    /** -1 left, +1 right. A release or loss of focus clears only the visual feedback. */
+    void pressed(int side){pressed=side;}
     private String networkText = "?";
 
     public NativeChrome(Context context, NativeArtwork artwork) throws IOException {
@@ -72,6 +77,8 @@ public final class NativeChrome {
         clockColor = artwork.theme.rgb("Statusbar_clock");
         leftColor = artwork.theme.rgb("Softkey_text_left");
         rightColor = artwork.theme.rgb("Softkey_text_right");
+        leftPressedColor=artwork.theme.rgb("Softkey_text_left_pressed");
+        rightPressedColor=artwork.theme.rgb("Softkey_text_right_pressed");
         font(softkey, artwork.regular, 24, leftColor);
         font(clock, artwork.bold, 16, artwork.color("Statusbar_clock"));
         font(adaptation, artwork.regular, 14, artwork.color("Statusbar_clock"));
@@ -82,6 +89,7 @@ public final class NativeChrome {
         pixels.setDither(false);
         for (int id : BATTERY_IDS) loadIcon(id, 39, 24);
         loadIcon(CHARGING_ID, 39, 24);
+        loadIcon(61091,26,24);
         loadIcon(RADIO_DISABLED_ID, 29, 24);
         for (int id = SIGNAL_ZERO_ID; id <= SIGNAL_ZERO_ID + 5; id++) loadIcon(id, 29, 24);
     }
@@ -158,6 +166,7 @@ public final class NativeChrome {
                 canvas.drawText(networkText, 2, 20, adaptation);
                 canvas.restoreToCount(clipped);
             }
+            if(silent&&(airplane||signalLevel>=0))canvas.drawBitmap(icons.get(61091),32,2,pixels);
             if (batteryPercent >= 0) {
                 int step = Math.min(10, Math.max(0, (batteryPercent + 5) / 10));
                 canvas.drawBitmap(icons.get(BATTERY_IDS[step]), 200, 2, pixels);
@@ -170,8 +179,7 @@ public final class NativeChrome {
                 int clipped = canvas.save();
                 canvas.clipRect(114, 7, 195, 23);
                 clock.setTextAlign(Paint.Align.RIGHT);
-                String pattern = DateFormat.is24HourFormat(context) ? "HH:mm" : "h:mm";
-                canvas.drawText(DateFormat.format(pattern, new Date(nowMillis)).toString(), 195, 20, clock);
+                canvas.drawText(SonyClock.time(context,nowMillis,true), 195, 20, clock);
                 canvas.restoreToCount(clipped);
             }
         } finally {
@@ -191,6 +199,13 @@ public final class NativeChrome {
         int saved = canvas.save();
         try {
             canvas.clipRect(0, SOFTKEY_TOP, 240, 320);
+            if(pressed<0&&left!=null&&!left.isEmpty()){
+                artwork.overlay(canvas,"Softkey_left_pressed_image",0,SOFTKEY_TOP);
+                leftColor=artwork.themedColor("Softkey_text_left_pressed",leftPressedColor);
+            }else if(pressed>0&&right!=null&&!right.isEmpty()){
+                artwork.overlay(canvas,"Softkey_right_pressed_image",0,SOFTKEY_TOP);
+                rightColor=artwork.themedColor("Softkey_text_right_pressed",rightPressedColor);
+            }
             float leftWidth = width(left), centerWidth = width(center), rightWidth = width(right);
             float leftEnd = 120 - centerWidth / 2 - 3;
             float rightStart = 120 + centerWidth / 2 + 3;
@@ -274,6 +289,11 @@ public final class NativeChrome {
         } catch (SecurityException | IllegalArgumentException unavailable) {
             // Unknown stays unknown; no fabricated full/empty battery.
         }
+        silent=false;
+        try{
+            android.media.AudioManager audio=context.getSystemService(android.media.AudioManager.class);
+            if(audio!=null)silent=audio.getRingerMode()==android.media.AudioManager.RINGER_MODE_SILENT;
+        }catch(RuntimeException unavailable){/* No icon when the current mode is unavailable. */}
         airplane = false;
         try {
             airplane = Settings.Global.getInt(context.getContentResolver(),

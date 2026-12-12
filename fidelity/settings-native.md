@@ -10,6 +10,16 @@ The existing five-tab menu and its tab geometry remain owned by the launcher.
 These are native Android implementations under the original visual shell, not
 recovered firmware implementations of the individual settings applications.
 
+## Time and date on a keypad
+
+Open Settings > General > Time & date. Left and Right select a field. Up and Down step its value. Type two digits per field, including the numeric month, and four digits for a full year. In 12-hour mode use Up or Down to switch am and pm, or enter 1 for am and 2 for pm. The right softkey opens Format. Time format follows Android initially. The launcher can use 12 hours or 24 hours independently. The date picker offers 13 patterns. Choosing a format changes the launcher immediately, including standby, clock preview and status time. It does not write Android settings.
+
+Save opens a separate Android clock confirmation. The hash key opens automatic time and access options. The region picker groups Android IDs by their current GMT offset. Select a region to see the proposed local time before confirming. Repeated confirm keys are ignored and a saved draft never replays a pending write. Nonexistent or ambiguous local times at daylight-saving transitions are rejected. Daylight saving shows the actual state and explains the region rule. Android controls the transition.
+
+Original settings/first frames 010 and 011 and settings/second 005 through 014 show the Input2 sheet at y64, a 110 by 80 icon at (10,80), field selection and Format. The clock uses bank 60204 and the calendar uses 60203. Comparing Android LCD exports with the captured 13:47 and 02-Dec-2026 drafts matched all 2513 and 3079 opaque icon pixels respectively. The full 240 by 96 upper artwork strips matched 22146 and 22048 of 23040 pixels. Text rasterization, exact focus timing and translucent edges remain approximate. Date patterns come from original English slots 2184 through 2190, 2230, 2231, 2292, 2295, 2297 and 2298. Choice order and the Android default entry are adaptations.
+
+Run `python android-launcher/fidelity/settings-native-tests/verify_settings.py` from the full project for the API 35 compile and host checks. The DisplayDeviceTest instrumentation saves and restores launcher format choices and cancels all Android write prompts. Actual Android clock changes and privileged service availability are unverified.
+
 ## Native controls
 
 | Original entry ID | Operation and actual readback |
@@ -21,12 +31,12 @@ recovered firmware implementations of the individual settings applications.
 | `Settings_Vibrator_Id` | Actual ring-vibration setting, haptic-feedback setting, and vibrate-only ringer mode. OEMs may ignore legacy ring-vibration policy. |
 | `Settings_KeySound_Id` | Android `sound_effects_enabled`, read after write; Android UI effects policy does not install firmware keypad audio. |
 | `Settings_Brightness_Id` | Native controls for brightness 1..255 and auto-brightness, with related screen timeout and global rotation options. Automatic/OEM brightness can override the stored level. |
-| `Settings_ScreenSaver_Id` | Android screen-off timeout 15 seconds..30 minutes. This adapts the original screensaver entry to Android sleep, without claiming to install the firmware screensaver. |
+| `Settings_ScreenSaver_Id` | The idle module owns the screen saver. Its Screen timeout option opens Android sleep duration controls from 15 seconds to 30 minutes. |
 | `Settings_AutoKeylock_Id`, `UIPhonelock_Id` | Real Keyguard configured/locked state and secure lock delay 0..30 minutes after screen off. Shizuku is required for the secure setting. Does not remove, configure or bypass credentials, and device policy may override the delay. |
-| `MenuItem_Clock_SetTime` | Sony numeric editor, strict HHMM in 24-hour time; changes system time through Shizuku after checking auto-time is off; verifies wall clock within 10 seconds. |
-| `MenuItem_Clock_SetDate` | Sony numeric editor, strict YYYYMMDD, 2000..2099; preserves current local time; same actual clock check. Invalid dates and DST gaps are rejected. |
-| `MenuItem_Clock_SetTimeZone` | Enumerates real Android/Java time-zone IDs; requires auto-zone off; Shizuku changes zone and verifies `persist.sys.timezone`. |
-| `MenuItem_Clock_Nitz` | Separate actual Android `auto_time` and `auto_time_zone` controls; original network-time UI adapted to Android's automatic-time policies. |
+| `MenuItem_Clock_SetTime` | Field editor with a separate format picker. Explicit confirmation and Shizuku are required to change Android time. Automatic time must be off. |
+| `MenuItem_Clock_SetDate` | Field editor in the selected order. A confirmed change preserves local time and validates calendar dates, DST transitions and the 2000 to 2099 backend range. |
+| `MenuItem_Clock_SetTimeZone` | Select a current GMT offset and then a region. The confirmation shows the region ID and proposed local time. Shizuku verifies the change with persist.sys.timezone. |
+| `MenuItem_Clock_Nitz` | Automatic time zone Off or On, with a separate confirmation. More also offers automatic time and access settings. |
 | `Settings_SetLanguage_Id` | Android 13+ per-app locale via `LocaleManager`, read back after writing. Explicitly states that original firmware text remains in the bundled language. Does not pretend to change the global device language. |
 | `FlightMode_Id` | Android airplane-mode status/toggle, adapted from the original flight-mode settings entry. Requires Shizuku and a separate Sony confirmation. |
 | `MenuItem_Bt_Activation` | Real adapter state and Bluetooth on/off. Normal Android API before Android 13 where permitted; Shizuku otherwise. Nearby devices consent is explicit on Android 12+. |

@@ -3347,7 +3347,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 93,
+          "line": 97,
           "anchor": "\"Msg_WriteNew\""
         },
         {
@@ -3358,7 +3358,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 301,
+          "line": 321,
           "anchor": "ui.open(\"MmsCompose\""
         },
         {
@@ -3378,7 +3378,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 300,
+          "line": 320,
           "anchor": "ui.open(\"Msg_Email_WriteNew\""
         }
       ],
@@ -3448,7 +3448,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 48,
+          "line": 51,
           "anchor": "\"Msg_Inbox\""
         },
         {
@@ -3459,7 +3459,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 573,
+          "line": 623,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4453,7 +4453,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 105,
+          "line": 109,
           "anchor": "\"Msg_Drafts\""
         },
         {
@@ -4464,7 +4464,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 573,
+          "line": 623,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4542,7 +4542,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 105,
+          "line": 109,
           "anchor": "\"Msg_Outbox\""
         },
         {
@@ -4618,7 +4618,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 105,
+          "line": 109,
           "anchor": "\"Msg_SentItems\""
         },
         {
@@ -4694,7 +4694,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 105,
+          "line": 109,
           "anchor": "\"Msg_SavedItems\""
         },
         {
@@ -4820,7 +4820,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 100,
+          "line": 104,
           "anchor": "\"Msg_VoiceMail\""
         },
         {
@@ -4903,7 +4903,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 99,
+          "line": 103,
           "anchor": "\"Msg_Templates\""
         },
         {
@@ -5344,7 +5344,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -5493,7 +5493,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6101,7 +6101,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6795,7 +6795,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6870,7 +6870,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7191,7 +7191,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7471,7 +7471,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 75,
+          "line": 80,
           "anchor": "\"Phonebook\""
         },
         {
@@ -7482,17 +7482,17 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 226,
+          "line": 275,
           "anchor": "case EDIT_PICK:startEdit"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
-          "line": 128,
+          "line": 141,
           "anchor": "resolver.applyBatch"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
-          "line": 99,
+          "line": 112,
           "anchor": "RAW_CONTACT_IS_READ_ONLY"
         }
       ],
@@ -7675,7 +7675,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 74,
+          "line": 79,
           "anchor": "\"Calls\""
         },
         {
@@ -9065,7 +9065,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 39,
+          "line": 38,
           "anchor": "\"MenuItem_Clock_SetTime\""
         },
         {
@@ -9145,7 +9145,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 39,
+          "line": 38,
           "anchor": "\"MenuItem_Clock_SetDate\""
         },
         {
@@ -9225,7 +9225,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 39,
+          "line": 38,
           "anchor": "\"MenuItem_Clock_SetTimeZone\""
         },
         {
@@ -9305,7 +9305,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 39,
+          "line": 38,
           "anchor": "\"MenuItem_Clock_SetDST\""
         },
         {
@@ -9392,7 +9392,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 39,
+          "line": 38,
           "anchor": "\"MenuItem_Clock_Nitz\""
         },
         {
@@ -9532,7 +9532,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 40,
+          "line": 39,
           "anchor": "\"Settings_SetLanguage_Id\""
         },
         {
@@ -9619,7 +9619,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 40,
+          "line": 39,
           "anchor": "\"Settings_InputLanguage_Id\""
         },
         {
@@ -10303,7 +10303,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 40,
+          "line": 39,
           "anchor": "\"FlightMode_Id\""
         },
         {
@@ -10450,7 +10450,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 38,
+          "line": 37,
           "anchor": "\"Settings_AutoKeylock_Id\""
         },
         {
@@ -10733,7 +10733,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 38,
+          "line": 37,
           "anchor": "\"UIPhonelock_Id\""
         },
         {
@@ -11430,7 +11430,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 35,
+          "line": 34,
           "anchor": "\"Settings_Status_Id\""
         },
         {
@@ -11752,7 +11752,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 35,
+          "line": 34,
           "anchor": "\"Settings_Battery_Id\""
         },
         {
@@ -11883,7 +11883,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 36,
+          "line": 35,
           "anchor": "\"Settings_Sounds_RingVolume_Id\""
         },
         {
@@ -12035,7 +12035,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 36,
+          "line": 35,
           "anchor": "\"Sound_SetSilentMode_Id\""
         },
         {
@@ -12121,7 +12121,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 37,
+          "line": 36,
           "anchor": "\"Settings_Sounds_IncreasingRingSignal_Id\""
         },
         {
@@ -12200,7 +12200,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 37,
+          "line": 36,
           "anchor": "\"Settings_Vibrator_Id\""
         },
         {
@@ -12923,7 +12923,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 30,
+          "line": 31,
           "anchor": "\"Settings_Greeting_Id\""
         },
         {
@@ -12993,7 +12993,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 30,
+          "line": 31,
           "anchor": "\"Settings_ScreenSaver_Id\""
         },
         {
@@ -13063,7 +13063,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 31,
+          "line": 32,
           "anchor": "\"Settings_ClockSize_Id\""
         },
         {
@@ -13140,7 +13140,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 38,
+          "line": 37,
           "anchor": "\"Settings_Brightness_Id\""
         },
         {
@@ -13226,7 +13226,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 31,
+          "line": 32,
           "anchor": "\"Display_SetLineTags_Id\""
         },
         {
@@ -16096,7 +16096,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Handsfree\""
         },
         {
@@ -16543,7 +16543,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Activation\""
         },
         {
@@ -16630,7 +16630,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Visibility\""
         },
         {
@@ -16717,7 +16717,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_MyDevices\""
         },
         {
@@ -16804,7 +16804,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Connected\""
         },
         {
@@ -16891,7 +16891,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Handsfree\""
         },
         {
@@ -16978,7 +16978,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Internet\""
         },
         {
@@ -17065,7 +17065,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_Multilink\""
         },
         {
@@ -17152,7 +17152,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 41,
+          "line": 40,
           "anchor": "\"MenuItem_Bt_PhoneName\""
         },
         {
@@ -17989,7 +17989,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"TechMode\""
         },
         {
@@ -18069,7 +18069,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"UINW_NET_NEW_SEARCH\""
         },
         {
@@ -18149,7 +18149,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"UINW_NET_SELECT_NET\""
         },
         {
@@ -18229,7 +18229,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"UINW_NET_SEARCH_MODE\""
         },
         {
@@ -18316,7 +18316,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"UINW_NET_PREFERRED_LIST\""
         },
         {
@@ -18403,7 +18403,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 42,
+          "line": 41,
           "anchor": "\"UINW_NET_SYSTEM_MODE_SWITCH\""
         },
         {
@@ -18536,7 +18536,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"InternetAccount\""
         },
         {
@@ -18616,7 +18616,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"UINW_PS_PREF_SERVICE\""
         },
         {
@@ -18696,7 +18696,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"UINW_PS_SMS_PREF_BEARER\""
         },
         {
@@ -18776,7 +18776,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"UINW_PS_CLOSE_CONNECTION\""
         },
         {
@@ -18923,7 +18923,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"WAP_ProfileSettings\""
         },
         {
@@ -19010,7 +19010,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"JavaSettings\""
         },
         {
@@ -19089,7 +19089,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 43,
+          "line": 42,
           "anchor": "\"Streaming_MediaPlayer\""
         },
         {
@@ -19237,7 +19237,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 192,
+          "line": 205,
           "anchor": "drawSettings(c)"
         },
         {
@@ -20551,7 +20551,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 36,
+          "line": 35,
           "anchor": "\"Settings_Sounds_RingVolume_Id\""
         },
         {
@@ -20628,7 +20628,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 36,
+          "line": 35,
           "anchor": "\"Sound_SetSilentMode_Id\""
         },
         {
@@ -20712,7 +20712,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 37,
+          "line": 36,
           "anchor": "\"Settings_Sounds_IncreasingRingSignal_Id\""
         },
         {
@@ -20789,7 +20789,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-          "line": 37,
+          "line": 36,
           "anchor": "\"Settings_Vibrator_Id\""
         },
         {
@@ -21947,7 +21947,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 112,
+          "line": 104,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -21983,7 +21983,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 112,
+          "line": 104,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -23487,7 +23487,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 380,
+          "line": 400,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -23523,7 +23523,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 380,
+          "line": 400,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -23559,7 +23559,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 380,
+          "line": 400,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -24739,7 +24739,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 345,
+          "line": 365,
           "anchor": "Page.SYMBOLS"
         },
         {
@@ -24815,7 +24815,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 291,
+          "line": 311,
           "anchor": "Page.BODY_COPY"
         },
         {
@@ -24851,7 +24851,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 349,
+          "line": 369,
           "anchor": "Writing tips"
         },
         {
@@ -27742,7 +27742,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 70,
+          "line": 71,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -27778,7 +27778,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 70,
+          "line": 71,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -27814,7 +27814,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-          "line": 70,
+          "line": 71,
           "anchor": "IdlePictures.DEFAULT"
         },
         {
@@ -29381,7 +29381,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 112,
+          "line": 104,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -42362,8 +42362,8 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 20698,
-      "sha256": "aa6273afdd0f1b0345b52d39aa6a073914209cb9c8b92a303ebbe01d7dd07e82"
+      "bytes": 21205,
+      "sha256": "8a264a665db908a731c20b9b4775a5522552b5669cc86f20fefcb1bb3ea13eb8"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
@@ -42407,8 +42407,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 26849,
-      "sha256": "fb43e313a694a10b2af86232134ba5755788de8ad59e5f0d48638336e7f5bb76"
+      "bytes": 28157,
+      "sha256": "a9b7f2b412088afb136319adc70e4a99792c1dabe26a931ecda46eeabaaaa76b"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -42422,8 +42422,8 @@
     },
     {
       "path": "android-launcher/fidelity/phone-native.md",
-      "bytes": 14159,
-      "sha256": "8fbca76f6a54092ed7f43832ebde736a895fd88b6272d5c298f871febbca3386"
+      "bytes": 15143,
+      "sha256": "408471feacbede39eb81e786cde02716e9a1ce5ae611e8b46b9ef7420e7d3063"
     },
     {
       "path": "android-launcher/fidelity/profiles-native.md",
@@ -42437,8 +42437,8 @@
     },
     {
       "path": "android-launcher/fidelity/settings-native.md",
-      "bytes": 16598,
-      "sha256": "9dd4123e5e5c4a7168a4eb4e3964287c0fc422afe8f1a1f1cfea4d624bb238a4"
+      "bytes": 18714,
+      "sha256": "4018aae81c7864cd3279eb136fd05bd284eb42bf14fdc159929966a1b845c92a"
     },
     {
       "path": "android-launcher/fidelity/shell-device-tests.md",
@@ -42447,8 +42447,8 @@
     },
     {
       "path": "android-launcher/native-shell/build.gradle",
-      "bytes": 2675,
-      "sha256": "acbb445a064a9eaa85bae204473e08365802ac405f8c78c2048fe5220fdd31cc"
+      "bytes": 2676,
+      "sha256": "71589cc784b491d41081057f5339cbb88ebc2dd60547139f59d9048cb249afb4"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -42472,18 +42472,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 15562,
-      "sha256": "52705e9c582e38cd91bb3168249b9166a0920240f774c937bcf661b1321cfadc"
+      "bytes": 16796,
+      "sha256": "b754accb214c57562380545a3e7e28ac03f6ec67131d228cd8f6e33bfb2ecec6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "bytes": 35619,
-      "sha256": "21ac54bf8669c94df13f51558763d9b1047d1490feedab122116329804fbb3a6"
+      "bytes": 36564,
+      "sha256": "aa103639941e1de65b1747742c6c9b9a3728e67687634dfaaf729a3cc664a68d"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 21060,
-      "sha256": "2bca63f047387bbd686e526154badf00e979a8572c722a53bcf83d8d271c71c3"
+      "bytes": 20942,
+      "sha256": "44357cfd40b128d7f8ebf4d9cbcf8d8f8f2a6d2dfd697d147628286184155c97"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -42582,8 +42582,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 26365,
-      "sha256": "efedd5c2cf6036957d643578be541cf2467a33febdf5065ab0a4b03e38c077be"
+      "bytes": 26599,
+      "sha256": "c4641aafd282f25d8e66f722d2b3b761eb43bef893514a0c5c79948e13911cfd"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/activity/ActivityMenu.java",
@@ -42777,8 +42777,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/SonyIdleApp.java",
-      "bytes": 22844,
-      "sha256": "3a0ebe33cbc88f5d389f8d12ea753b9be53c19786f629f775847411ad7efaf26"
+      "bytes": 22803,
+      "sha256": "6dfe44d8cf61d24f29b1ef5b49bcfe0d703c0024b7e77a8cbdf09e1335190754"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
@@ -43202,8 +43202,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "bytes": 62160,
-      "sha256": "24571ccd09b7d6d7ac77ee0308260d5d052eef8f2af954950fa51f829a4540d5"
+      "bytes": 65419,
+      "sha256": "46ab42f2f58cf49de484c4c4ede8cd9f1d3a43326e8a101c20ab2f2f670f541e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
@@ -43327,8 +43327,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/NativeCallActivity.java",
-      "bytes": 9078,
-      "sha256": "d705e847e43615f1738923de62291db6f5ad6dec62690cc1cd8fb373e6dc5b54"
+      "bytes": 9326,
+      "sha256": "acaf9d0eeec08c797f428a6d8a3483938411f03add6705cd795102a367b10db8"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneCallActionReceiver.java",
@@ -43337,13 +43337,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
-      "bytes": 9847,
-      "sha256": "c33b57e1c9bc1f25bc4f690a5591844472dffc4a4f745b92cbd9e1cf7b24d2ee"
+      "bytes": 10448,
+      "sha256": "9b97a6f3fcf2f1a2bad03020de45e58925edd5f7c500776b1386faef843273a7"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneLogic.java",
-      "bytes": 2921,
-      "sha256": "12090b92434e25c64044966d8f8c9d4f825cca51a0b268e5a87a175501d8d7ee"
+      "bytes": 3572,
+      "sha256": "1670b563695a2920ed5e2a20b424ea163c5538c4e7b2fa3be2fa00b66ae5b12b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyInCallService.java",
@@ -43352,8 +43352,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "bytes": 39124,
-      "sha256": "30c5fbc8224d206578bef91048345b288ca11af1f0638ad8f2a0b41922c72421"
+      "bytes": 41965,
+      "sha256": "7fba56b4931e8f249fd9d5bd8a9ab0ea143490dc4cad1fb4bf8293259445d866"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/profiles/AndroidProfileDevice.java",
@@ -43441,6 +43441,16 @@
       "sha256": "e10482056c68bbb17d08bf28ddfb59e1157baf07e89dde4953ccb7d1a883091b"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ClockDraft.java",
+      "bytes": 5457,
+      "sha256": "1da0fcb65902418b154cce42e08f39b0b8de66f94438d6f9e9107139a9c4ab23"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ClockPanel.java",
+      "bytes": 5085,
+      "sha256": "f43648be122305156d542e1836fd7b7613562227cbbddbb50d5c44d9a4a55ea3"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java",
       "bytes": 8122,
       "sha256": "07d94d805c618ba9624f96dbcc80c84da316933672cc3e5140b8f98a54cb7d5b"
@@ -43452,8 +43462,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java",
-      "bytes": 19346,
-      "sha256": "936bce60406832fe250201329f20e18f6a28954708886a28adecf85f1a72b107"
+      "bytes": 18509,
+      "sha256": "2eb34f034a5a95e1f355aa8c7ed74e419bf0dfb64a6beac99a1f46cb983237dc"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java",
@@ -43471,9 +43481,14 @@
       "sha256": "5aaa36b4c9df52aac3695894950ba1252d521b3dc45a5d03813a675151290c7b"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonyClock.java",
+      "bytes": 1485,
+      "sha256": "2b799936d2cb07cdd4de8b748f0a8bfec67f6128e72acb7035a091cfaa494bba"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-      "bytes": 27725,
-      "sha256": "a398a42d0978e92cd1394870f69a83ee2e34814ab26566bc15566c0a80951363"
+      "bytes": 31608,
+      "sha256": "1cb7328762e5d2919a5a42156a69936d7b3ed06ddd3e3d7d65889b75506bf9c1"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/shortcuts/SonyShortcutsApp.java",

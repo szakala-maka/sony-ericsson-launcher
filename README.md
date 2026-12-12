@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Clock, contacts and messaging
+
+![Time and date editors, phonebook and SMS review options](docs/clock-0.10.0.png)
+
+- **Settings > General > Time & date** opens the [Sony clock editors](fidelity/settings-native.md). Change fields with the D-pad or type digits. Press **Format** to customize the clock or date on standby. Press **#** for automatic time and access settings.
+- In Contacts, press a number key to jump by initial. Choose **More > Send contact** to draft a text containing the name and preferred number. Add the recipient yourself.
+- In a text message, the phone number editor and Send message review both have **More** menus. Edit the number or body, remove the recipient, or choose a contact. Only the displayed **Send** softkey dispatches the message.
+
 ## Activity menu and File manager
 
 ![My shortcuts, Internet, File manager and Demo tour](docs/activity-0.9.0.png)

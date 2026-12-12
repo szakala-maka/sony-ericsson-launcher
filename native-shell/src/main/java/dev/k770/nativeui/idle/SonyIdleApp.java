@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import dev.k770.nativeui.settings.SonyClock;
 import android.text.format.DateFormat;
 import android.view.KeyEvent;
 import dev.k770.nativeui.SonyApp;
@@ -75,7 +76,7 @@ public final class SonyIdleApp implements SonyApp {
     private int visibleLine() { return prefs.getInt("visible", -1); }
     private int delayIndex() { return prefs.getInt("delay", 2); }
     public int clockSize() {
-        return prefs.getBoolean("large", false) ? (DateFormat.is24HourFormat(ui.activity) ? 100 : 75) : 22;
+        return prefs.getBoolean("large", false) ? (SonyClock.wide(ui.activity) ? 100 : 75) : 22;
     }
 
     public boolean drawLargeClock(Canvas c, String time) throws IOException {
@@ -85,7 +86,7 @@ public final class SonyIdleApp implements SonyApp {
     }
 
     private void largeClock(Canvas c, String time, long now) throws IOException {
-        boolean wide = DateFormat.is24HourFormat(ui.activity);
+        boolean wide = SonyClock.wide(ui.activity);
         ink.setColor(ui.artwork.color("Standby_time"));
         ink.setAlpha(96);
         ink.setShadowLayer(1, 0, -1, 0x66000000);
@@ -274,7 +275,7 @@ public final class SonyIdleApp implements SonyApp {
             long now = System.currentTimeMillis();
             ui.artwork.drawBackground(c, true, elapsed);
             ui.chrome.drawStatus(c, true, now);
-            String time = DateFormat.format(DateFormat.is24HourFormat(ui.activity) ? "HH:mm" : "h:mm", new Date(now)).toString();
+            String time = SonyClock.time(ui.activity,now,row!=1);
             if (row == 1) largeClock(c, time, now);
             else {
                 ink.setTextSize(22);

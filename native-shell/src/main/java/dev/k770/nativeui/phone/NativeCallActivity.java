@@ -38,7 +38,11 @@ public final class NativeCallActivity extends Activity {
                 if(closed)return;
                 try{NativeChrome chrome=new NativeChrome(this,art);lcd=new LcdView();
                     SonyUi ui=new SonyUi(this,art,chrome,()->{updateLockscreen();if(lcd!=null)lcd.invalidate();},this::finish,
-                            (id,args)->{if(phone!=null)phone.open(id,args);});
+                            (id,args)->{
+                                if("Msg_WriteNew".equals(id)){
+                                    startActivity(dev.k770.nativeui.messages.MessagesContract.launch(this,id,args));
+                                }else if(phone!=null)phone.open(id,args);
+                            });
                     lcd.ui=ui;phone=new SonyPhoneApp(ui);setContentView(lcd);openIntent(getIntent());
                     if(restored!=null)phone.restore(restored.getBundle("phone"));
                     if(resumed)phone.resume();lcd.requestFocus();

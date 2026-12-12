@@ -2,6 +2,12 @@
 
 The seven named Display entries are handled by SonyDisplayApp, SonyIdleApp and SonySettingsApp. Original menu order and tab focus remain in NativeNavigation. The second row shows the focused setting where available. Hardware Back is independent from RSK.
 
+## Feedback and clock in v0.10.0
+
+The launcher uses Softkey_text_left_pressed and Softkey_text_right_pressed while a mapped physical softkey is down. Clarity and Grid line also provide original pressed strips. A canceled Menu release clears the visual without activating an action. Pause and loss of focus clear the state too. The four bundled themes were exercised with Menu down and canceled release on API 36. Physical handset button latency remains unmeasured.
+
+The silent ringer indicator uses 61091 at (32,2), confirmed against the original Time frame. It appears for Android silent mode when there is room beside the signal indicator. Android vibration mode is distinct. Brightness now uses the original Input_small_image panel. The clock-size preview follows [Time and date](settings-native.md).
+
 ## Imported color themes
 
 The Activity menu uses the Home_screen image, tab, highlight, text and scrollbar bindings. Explicit solid colors can supply missing Activity, popup title, input, status bar, softkey and title artwork. A desktop color takes precedence over a generic navigation background if no desktop image is present. DisplayDeviceTest builds a small color-only THM in memory, reopens it after applying and checks that the existing framed picture is preserved without a system wallpaper request. Custom Flash scripts, unknown theme properties and arbitrary handset-specific layouts remain unsupported.

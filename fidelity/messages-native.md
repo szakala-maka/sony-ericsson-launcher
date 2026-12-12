@@ -120,8 +120,25 @@ Add item follows frame 682. Templates inserts My signature or a saved text
 template at the caret only on explicit selection. Unsupported EMS items
 show a notice. Info explains the supported keys. Short * cycles Aa, A and a
 using the indicators in frames 557, 559 and 561. Writing options describes the
-supported English multi-tap mode. The numeric and send-review More controls
-also give explicit unavailable notices, without reusing the body menu.
+supported English multi-tap mode.
+
+The retained numeric and review frames show More on the right softkey.
+The open menus below are native adaptations. Their exact SMS rows and order
+are unverified. Both use the shared More panel over the current screen.
+
+* From the body press Continue, Up, Select to enter Phone number. More opens
+  Copy all, Paste and Contacts look-up. The first two follow the voicemail
+  numeric editor in `pim-followup-01/step-209.png`. They share the private body
+  buffer. Paste normalizes a phone number and checks the entire result at the
+  caret before editing. A contact selection fills the editor for inspection.
+* Press OK with a valid number to review. More opens Edit number, Remove
+  recipient, Contacts look-up and Edit message. Remove clears the draft address
+  and returns to Send to, keeping the body. Lookup replaces the address only
+  on selection and displays the new review. Edit message keeps the recipient.
+* Back closes one panel. Cancelling lookup returns to its originating menu.
+  Showing a review behind More or while paused cannot enable Send. Closing
+  More requires a fresh review draw and a new left softkey press. Restoring
+  menu selection never executes the action or restores clipboard contents.
 
 Add symbol opens the recovered first 7×7 page through `symbolPalette`, using the
 actual shared `OriginalSymbolPalette` table: 49 UTF-16 units at original MAIN
@@ -397,18 +414,20 @@ external prefills, chooser/body/recipient restore, numeric input profile,
 sentence-case configuration. `MessageContactsTest` exercises denied and granted
 access, revocation, stale callbacks, keypad filtering, restored number selection,
 review without dispatch and both MMS folder routes. `MessageSendReviewTest` has
-34 checks for the captured T9-Off More rows, review rendering, no-send navigation,
+47 checks for the captured T9-Off More rows, review rendering, no-send navigation,
 legacy-state migration, interrupted-dispatch recovery and guarded explicit Send. Exactly one deliberate Send
 in that host test reaches an **in-memory repository spy**, never SmsManager or
-an Android device. `MessageExitTest` adds 32 checks for exit navigation, cursor
+an Android device. `MessageRecipientMoreTest` adds 35 checks for numeric and
+review menus, private paste, contact cancellation and selection, draft changes,
+restore and Send gating with zero dispatches. `MessageExitTest` adds 32 checks for exit navigation, cursor
 preservation, save/discard/cancel, restore without storage side effects and one
 explicit provider-spy draft write. `MessageSymbolsTest` adds 424 checks against
 the actual shared palette's 98 source bytes and SHA256, all 37 literal insertions
 and 12 PUA rejections through the actual controller, cursor/journal behavior,
 capacity, cancel, restore and the restricted first-page navigation. The source
 bytes come from the pinned verification report, not a duplicate palette stub.
-The complete isolated runner currently passes 735 Java
-checks plus source-label/route checks and actual Java8/API35 package compilation.
+The isolated runner passes 780 counted Java checks plus the contacts and copy
+suites, source-label/route checks and actual Java8/API35 package compilation.
 
 Standalone javac API35 compilation of this package plus its actual shared UI
 sources passes with Java8 source/target (deprecation/bootstrap warnings only).

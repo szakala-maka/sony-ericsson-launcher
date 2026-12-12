@@ -285,16 +285,19 @@ public final class SonyUi {
     }
     /** Original editor More side panel; caller first draws the editor it overlays. */
     public void messageMore(Canvas c,List<String> rows,int selected,String left,String right)throws IOException{
-        pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,95,240,289,pixels);
-        pixels.setColor(artwork.color("Morelist"));c.drawRect(29,96,238,288,pixels);
-        artwork.overlay(c,"Morelist_image",28,95);
-        int first=Math.max(0,selected-5),save=c.save();c.clipRect(29,96,231,288);
+        // Original three-row panel starts at 188, six-row at 95. Keep the final row fixed.
+        int top=95+31*Math.max(0,6-rows.size());
+        pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,top,240,289,pixels);
+        pixels.setColor(artwork.color("Morelist"));c.drawRect(29,top+1,238,288,pixels);
+        if(artwork.optional("Morelist_image")!=null)
+            c.drawBitmap(firmwareSized("Morelist_image",212,288-top),28,top,pixels);
+        int first=Math.max(0,selected-5),save=c.save();c.clipRect(29,top+1,231,288);
         for(int i=first;i<rows.size()&&i<first+6;i++){
-            int row=i-first,y=101+row*31;
+            int y=top+6+(i-first)*31;
             if(i==selected)c.drawBitmap(firmwareSized("Morelist_highlight_image",176,33),41,y,pixels);
-            text(c,rows.get(i),33,125+row*31,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+            text(c,rows.get(i),33,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
         }c.restoreToCount(save);
-        if(rows.size()>6){pixels.setColor(artwork.color("Morelist_scrollbar_background"));c.drawRect(231,97,239,288,pixels);int height=Math.max(10,191*6/rows.size()),top=97+(191-height)*first/(rows.size()-6);pixels.setColor(artwork.color("Morelist_scrollbar_slider"));c.drawRect(232,top,238,top+height,pixels);}
+        if(rows.size()>6){pixels.setColor(artwork.color("Morelist_scrollbar_background"));c.drawRect(231,97,239,288,pixels);int height=Math.max(10,191*6/rows.size()),slider=97+(191-height)*first/(rows.size()-6);pixels.setColor(artwork.color("Morelist_scrollbar_slider"));c.drawRect(232,slider,238,slider+height,pixels);}
         softkeys(c,left,right);
     }
     /** Recovered Write-new popup profile. Rows may omit icons (numeric ID 0). */

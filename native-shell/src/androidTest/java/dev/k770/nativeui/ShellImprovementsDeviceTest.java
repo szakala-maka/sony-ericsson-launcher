@@ -52,7 +52,7 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
     private final List<SonyApp> fixtures = new ArrayList<>();
     private final Map<String, Map<String, ?>> personalPrefs = new LinkedHashMap<>();
     private final ArrayList<String> exports = new ArrayList<>();
-    private static final Set<String> EXPORT_NAMES = new HashSet<>(Arrays.asList("chooser.png","blankSMS.png","bodyA.png","bodyAnewlineA.png","bodyMore.png","review.png","smallnote.png","contact-name.png","symbolPalette.png","fontProbe.png"));
+    private static final Set<String> EXPORT_NAMES = new HashSet<>(Arrays.asList("chooser.png","blankSMS.png","bodyA.png","bodyAnewlineA.png","bodyMore.png","review.png","smallnote.png","contact-name.png","symbolPalette.png","fontProbe.png","numeric-more.png","review-more.png","phone-jump.png","phone-default.png","phone-share.png"));
     private NativeLauncherActivity stage;
     private FixtureActivity storage;
     private SonyUi ui;
@@ -106,6 +106,12 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         final Set<String> names = java.util.Collections.synchronizedSet(new HashSet<>());
         File directory;
         int creates;
+        boolean syntheticContacts;
+        @Override public int checkSelfPermission(String permission){
+            if(syntheticContacts&&android.Manifest.permission.READ_CONTACTS.equals(permission))
+                return android.content.pm.PackageManager.PERMISSION_GRANTED;
+            return super.checkSelfPermission(permission);
+        }
         void initialize(Context base) throws Exception {
             attachBaseContext(base);
             directory = Files.createTempDirectory(base.getCacheDir().toPath(), prefix).toFile();
@@ -370,6 +376,14 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         exportFrame("review.png");test("SMS review original panel/envelope raster",this::checkReviewPanel);check(!(Boolean)field(app,"sending"),"rendering review never sends");
         key(app,SonyApp.SELECT);key(app,SonyApp.CALL);check("SEND_REVIEW".equals(app.save().getString("page"))&&!(Boolean)field(app,"sending"),"review Select/Call cannot dispatch SMS");
         saved=app.save();app.pause();app.restore(saved);app.resume();check("SEND_REVIEW".equals(app.save().getString("page"))&&!(Boolean)field(app,"sending"),"review lifecycle restore never sends");
+        key(app,SonyApp.RSK);check("REVIEW_MORE".equals(app.save().getString("page")),"review More");
+        exportFrame("review-more.png");key(app,SonyApp.SELECT);
+        check("NUMBER".equals(app.save().getString("page")),"edit number");
+        key(app,SonyApp.RSK);check("NUMBER_MORE".equals(app.save().getString("page")),"number More");
+        exportFrame("numeric-more.png");key(app,SonyApp.BACK);
+        check("NUMBER".equals(app.save().getString("page")),"cancel one level");
+        key(app,SonyApp.SELECT);key(app,SonyApp.RSK);key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+        check("RECIPIENT_CHOOSER".equals(app.save().getString("page"))&&!(Boolean)field(app,"sending"),"remove recipient leaves unsent body");
         // Never press LSK/Send on SEND_REVIEW, including synthetic repeats.
         Bundle external=new Bundle();external.putString(MessagesContract.ADDRESS,"5550100");external.putString(MessagesContract.BODY,"Prefilled test body");
         stage.openSonyApp("Msg_WriteNew",external);check("BODY".equals(app.save().getString("page"))&&"5550100".equals(app.save().getBundle("number").getString("text"))&&"Prefilled test body".equals(app.save().getBundle("body").getString("text")),"external prefill bypasses type chooser into body");
@@ -381,6 +395,48 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         app.pause();app.restore(exit);app.resume();Bundle restoredExit=app.save();check("EXIT_CHOOSER".equals(restoredExit.getString("page"))&&restoredExit.getInt("exit_selection")==2,"exit chooser restores state/focus without replaying selected action");
         check(beforeExit.equals(prefs.getAll())&&!(Boolean)field(app,"busy")&&!(Boolean)field(app,"sending"),"exit chooser recreation does not persist, discard or send");
         key(app,SonyApp.BACK);check("BODY".equals(app.save().getString("page"))&&"Prefilled test body".equals(app.save().getBundle("body").getString("text")),"Back safely cancels exit dialog and preserves body");stage.home();
+    }
+
+    @SuppressWarnings("unchecked")
+    private void syntheticContact()throws Exception{
+        if(SonyInCallService.hasCalls()){log.append("SKIP phone fixture during active call\n");return;}
+        Bundle[] routed={null};
+        onUi(()->{
+            SonyUi isolated=new SonyUi(storage,stage.originalView.artwork,stage.originalView.chrome,
+                    ()->{},()->{},(route,args)->{if("Msg_WriteNew".equals(route))routed[0]=args;});
+            SonyPhoneApp app=new SonyPhoneApp(isolated);
+            SonyApp previous=stage.activeApp();
+            Field active=NativeLauncherActivity.class.getDeclaredField("activeApp");active.setAccessible(true);
+            try{
+                // No open, resume, observer or provider query. Construct private, in-memory rows.
+                Class<?> row=Class.forName("dev.k770.nativeui.phone.PhoneData$Contact");
+                Class<?> number=Class.forName("dev.k770.nativeui.phone.PhoneData$Number");
+                Object entry=construct(row,new Class<?>[]{long.class,String.class,String.class},91L,"Eva","fixture");
+                List<Object> numbers=(List<Object>)field(entry,"numbers");
+                for(int i=0;i<2;i++)numbers.add(construct(number,new Class<?>[]{long.class,long.class,String.class,int.class},
+                        100L+i,101L,"555010"+i,i==0?2:1));
+                ((List<Object>)field(app,"contacts")).add(entry);
+                Field page=SonyPhoneApp.class.getDeclaredField("page");page.setAccessible(true);page.setInt(app,1);
+                active.set(stage,app);storage.syntheticContacts=true;
+                type(app,"3");check("E".equals(field(app,"searchInitial")),"phonebook jump to E");
+                exportFrame("phone-jump.png");key(app,SonyApp.RSK);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+                check(page.getInt(app)==15,"default number page");exportFrame("phone-default.png");
+                key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+                check(storage.getSharedPreferences("phone_defaults",0).getLong("contact.91",-1)==101,"synthetic preferred number");
+                key(app,SonyApp.RSK);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);
+                exportFrame("phone-share.png");key(app,SonyApp.SELECT);
+            }finally{storage.syntheticContacts=false;active.set(stage,previous);app.destroy();}
+        });
+        waitForIdleSync();
+        onUi(()->{
+            check(routed[0]!=null&&"Eva\n5550101".equals(routed[0].getString(MessagesContract.BODY))
+                    &&!routed[0].containsKey(MessagesContract.ADDRESS),"contact shares preferred number without recipient");
+            stage.openSonyApp("Msg_WriteNew",routed[0]);SonyApp sms=stage.activeApp();
+            Bundle state=sms.save();
+            check("BODY".equals(state.getString("page"))&&"Eva\n5550101".equals(state.getBundle("body").getString("text"))
+                    &&state.getBundle("number").getString("text","").isEmpty()&&!(Boolean)field(sms,"sending"),"editable unsent contact draft");
+            stage.home();
+        });
     }
 
     private void smallEditorExports() throws Exception {
@@ -637,6 +693,7 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
             test("safe SMS chooser/body/recipient/review and exports",()->onUi(this::smsComposeFlow));
             test("original symbol palette and safe insertion",()->onUi(this::symbolPaletteFlow));
             test("unsaved isolated Note/contact-name exports",()->onUi(this::smallEditorExports));
+            test("synthetic contacts and unsent SMS handoff",this::syntheticContact);
             test("caret-free original regular-font diagnostic",()->onUi(this::fontProbe));
             test("profiles local workflows and restore",this::profiles);
             test("passive music and local empty playlist",this::music);

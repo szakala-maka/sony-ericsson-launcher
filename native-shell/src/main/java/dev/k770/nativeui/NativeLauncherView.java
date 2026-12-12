@@ -5,7 +5,7 @@ import android.graphics.*;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.provider.Settings;
-import android.text.format.DateFormat;
+import dev.k770.nativeui.settings.SonyClock;
 import android.view.MotionEvent;
 import android.view.View;
 import java.io.IOException;
@@ -143,15 +143,14 @@ public final class NativeLauncherView extends View {
         lcd.drawText(operator,120,54,text);text.clearShadowLayer();
         if(host.idle()!=null)host.idle().drawLineTag(lcd);
         font(22,artwork.color("Standby_time"),Paint.Align.RIGHT);
-        String pattern=DateFormat.is24HourFormat(getContext())?"HH:mm":"h:mm";
-        String formattedTime=DateFormat.format(pattern,new Date(now)).toString();
+        String formattedTime=SonyClock.time(getContext(),now,false);
         if(host.idle()==null||!host.idle().drawLargeClock(lcd,formattedTime)){
             text.setShadowLayer(1,1,1,artwork.themedColor("Standby_time_outline",0));
-            lcd.drawText(formattedTime,235,255,text);text.clearShadowLayer();
+            lcd.drawText(SonyClock.time(getContext(),now,true),235,255,text);text.clearShadowLayer();
         }
         font(18,artwork.color("Standby_time"),Paint.Align.RIGHT);
         if(artwork.skin()!=null)text.setShadowLayer(1,1,1,artwork.themedColor("Standby_time_outline",0xff000000));
-        lcd.drawText(new java.text.SimpleDateFormat("dd-MMM-yyyy",Locale.getDefault()).format(new Date(now)),235,281,text);
+        lcd.drawText(SonyClock.date(getContext(),now),235,281,text);
         chrome.drawSoftkeys(lcd,original("Calls"),null,original("Menu"));
     }
     private Bitmap entryIcon(OriginalMenu.Entry entry,String pos)throws IOException{

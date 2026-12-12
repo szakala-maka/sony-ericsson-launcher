@@ -59,7 +59,8 @@ def main():
              "-classpath", os.pathsep.join(str(p) for p in [android, *jars]),
              "-sourcepath", os.pathsep.join([str(JAVA), str(generated)]), "-d", classes,
              *sorted(OWNED.glob("*.java")), generated / "dev/k770/nativeui/settings/ISettingsService.java",
-             HERE / "SettingsPolicyTest.java"])
+             HERE / "SettingsPolicyTest.java", HERE / "ClockDraftTest.java"])
+        run([jdk / "java.exe", "-cp", classes, "dev.k770.nativeui.settings.ClockDraftTest"])
         run([jdk / "java.exe", "-cp", classes, "dev.k770.nativeui.settings.SettingsPolicyTest"])
     print("PASS Java 8/API 35 + official Shizuku 13.1.5 compilation; temporary outputs removed", flush=True)
 

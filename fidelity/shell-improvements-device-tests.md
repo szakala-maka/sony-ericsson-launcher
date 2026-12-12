@@ -156,6 +156,11 @@ paths in the `screenshots` result list:
 | `bodyA.png` | First physical multi-tap `2` produces `A` |
 | `bodyAnewlineA.png` | Explicit `A\nA` body to inspect multiline geometry |
 | `bodyMore.png` | Body More overlay with six observed T9-off rows |
+| `numeric-more.png` | Copy all, Paste and Contacts look-up on a fixture number |
+| `review-more.png` | Review actions with no Send selected |
+| `phone-jump.png` | Temporary E indicator and synthetic mobile row |
+| `phone-default.png` | Two in-memory numbers and the local default picker |
+| `phone-share.png` | Send contact before opening a recipient-free draft |
 | `review.png` | Typed fixture recipient `5550100`; Send never pressed |
 | `smallnote.png` | Blank unsaved isolated Note editor |
 | `contact-name.png` | Blank unsaved new contact-name editor, when no live call |

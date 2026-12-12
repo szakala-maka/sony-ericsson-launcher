@@ -58,9 +58,10 @@ def main():
         lifecycle.mkdir()
         stub_root = HERE / "host-stubs"
         controller_sources = [OWNED / (name + ".java") for name in ("SonyMessagesApp", "MessageContacts", "MessageRules", "MessageSettings", "MessageSettingsPolicy", "MessageDispatchPolicy")]
-        lifecycle_tests = [HERE / (name + ".java") for name in ("MessageSettingsTest", "MessageSettingsLifecycleTest", "MessageComposeLifecycleTest", "MessageContactsTest", "MessageSendReviewTest", "MessageCopyTest", "MessageExitTest", "MessageSymbolsTest")]
+        controller_tests = ("MessageSettingsLifecycleTest", "MessageComposeLifecycleTest", "MessageContactsTest", "MessageSendReviewTest", "MessageRecipientMoreTest", "MessageCopyTest", "MessageExitTest")
+        lifecycle_tests = [HERE / (name + ".java") for name in ("MessageSettingsTest", *controller_tests, "MessageSymbolsTest")]
         subprocess.run([str(jdk / "javac.exe"), "-encoding", "UTF-8", "-source", "8", "-target", "8", "-classpath", str(android), "-sourcepath", os.pathsep.join((str(stub_root), str(JAVA))), "-d", str(lifecycle), *map(str, sorted(stub_root.rglob("*.java"))), *map(str, controller_sources), str(JAVA / "dev/k770/nativeui/SonyApp.java"), str(JAVA / "dev/k770/nativeui/SonyEditor.java"), str(JAVA / "dev/k770/nativeui/OriginalSymbolPalette.java"), *map(str, lifecycle_tests)], check=True)
-        for test in ("MessageSettingsLifecycleTest", "MessageComposeLifecycleTest", "MessageContactsTest", "MessageSendReviewTest", "MessageCopyTest", "MessageExitTest"):
+        for test in controller_tests:
             subprocess.run([str(jdk / "java.exe"), "-cp", os.pathsep.join((str(lifecycle), str(android))), "dev.k770.nativeui.messages." + test], check=True)
         subprocess.run([str(jdk / "java.exe"), "-cp", os.pathsep.join((str(lifecycle), str(android))), "dev.k770.nativeui.messages.MessageSymbolsTest", palette["hex"], palette["sha256"]], check=True)
     print("PASS Java8/API35 javac of actual Messages and shared UI; no device actions or actual SMS sends", flush=True)
