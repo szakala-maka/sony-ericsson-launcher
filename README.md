@@ -4,6 +4,22 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Calls and Time & cost
+
+![Calls, history tabs, number actions and timers on the Android emulator](docs/calls-0.22.0.gif)
+
+- Press **Calls** on standby. Use **Left** and **Right** for All, Missed,
+  Dialled and Answered. **View** opens details and **More** offers actions
+  for the selected number. Withheld numbers have no callback or draft actions.
+- **Send message** opens an editable SMS. **Save number** starts a contact
+  draft. **Edit before call** opens number entry. Only the Call key or a
+  softkey labelled Call starts a call.
+- **Settings > Calls > Time & cost** shows call timers, sent message counts
+  and mobile data. Android history access needs approval. Counter resets
+  leave Android records intact.
+
+See [the controls and limits](docs/release-0.22.0.md).
+
 ## Applications and Android apps
 
 ![Opening Android apps, filtering and creating a folder with the keypad](docs/apps-0.21.0.gif)

@@ -415,6 +415,11 @@ public final class SonyUi {
         }
         c.restoreToCount(save);softkeys(c,left,right);
     }
+    public MenuMotion.Rows callHistoryMotion(int tab,int focusY,int count){
+        if(motion==null||!motion.enabled())return null;
+        motion.list.sample("CallHistory",tab,4,focusY,count);
+        return motion.list;
+    }
     public MenuMotion.Rows alarmMotion(int tab,int focusY,int count){
         if(motion==null||!motion.enabled())return null;
         MenuMotion.Rows rows=motion.list;

@@ -94,6 +94,9 @@ public final class NativeLauncherView extends View {
         NativeNavigation nav=host.navigation();
         NativeLauncherActivity stage=host instanceof NativeLauncherActivity?(NativeLauncherActivity)host:null;
         boolean dialing=stage!=null&&!host.number().isEmpty()&&host.activeApp()==null&&host.options()==null;
+        boolean emptyCalls=host.activeApp() instanceof dev.k770.nativeui.phone.SonyPhoneApp
+                &&((dev.k770.nativeui.phone.SonyPhoneApp)host.activeApp()).emptyCallList()
+                &&nav.screen()==NativeNavigation.Screen.HOME&&host.options()==null;
         boolean standby=host.activeApp()==null&&nav.screen()==NativeNavigation.Screen.HOME&&host.options()==null&&host.number().isEmpty();
         renderError=null;
         try{
@@ -107,7 +110,7 @@ public final class NativeLauncherView extends View {
                 skinStart=SystemClock.uptimeMillis()-started;
             }
             if(artwork.skin()!=null)artwork.skin().advance(frozenAnimation>=0?elapsed:elapsed-skinStart);
-            if(dialing)artwork.drawBackground(lcd,true,elapsed);
+            if(dialing||emptyCalls)artwork.drawBackground(lcd,true,elapsed);
             else if(flashDesktop)artwork.skin().desktop.draw(lcd,elapsed-menuStart,nav.selectedIndex());
             else if(host.activeApp()!=null||nav.screen()==NativeNavigation.Screen.LIST||nav.screen()==NativeNavigation.Screen.APPS||host.options()!=null||!host.number().isEmpty())
                 lcd.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);
@@ -130,6 +133,10 @@ public final class NativeLauncherView extends View {
             if(overlay){ /* Idle renderer owns the LCD until the next key. */ }
             else if(host.options()!=null)drawOptions();
             else if(host.activeApp()!=null){
+                if(emptyCalls){
+                    int homeClip=lcd.save();lcd.clipRect(0,28,240,290);
+                    drawHome(lcd,now);lcd.restoreToCount(homeClip);
+                }
                 int appClip=lcd.save();
                 try{lcd.clipRect(0,fullScreenApp?0:28,240,320);host.activeApp().draw(lcd);}
                 finally{lcd.restoreToCount(appClip);}
@@ -291,7 +298,7 @@ public final class NativeLauncherView extends View {
         if(count>0){
             int y=effect==null?focus:effect.y;
             pixels.setAlpha(effect==null?255:effect.alpha(selected-firstRow));
-            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect((nav.securityMenu()||nav.languageMenu()||nav.setupMenu())?15:0,y,(nav.securityMenu()||nav.languageMenu()||nav.setupMenu())?215:231,y+32),pixels);
+            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect((nav.securityMenu()||nav.languageMenu()||nav.setupMenu()||nav.countersMenu())?15:0,y,(nav.securityMenu()||nav.languageMenu()||nav.setupMenu()||nav.countersMenu())?215:231,y+32),pixels);
             pixels.setAlpha(255);
         }
         for(int row=0;row<7&&row+firstRow<count;row++){
@@ -303,14 +310,14 @@ public final class NativeLauncherView extends View {
             Bitmap icon=entryIcon(entry,"left");int x=4;
             if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
             if(nav.emailMenu())x=30;
-            font(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||nav.setupMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            font(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||nav.setupMenu()||nav.countersMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
             int clip=target.save();target.clipRect(x,y,232,y+32);
             String title=entryName(entry);
             int pan=effect!=null&&index==selected?effect.pan(index,title,text.measureText(title)+x-232):0;
             target.drawText(title,x-pan,y+24,text);target.restoreToCount(clip);
             if(layer>=0)target.restoreToCount(layer);
         }
-        if(nav.securityMenu()||nav.languageMenu()||nav.setupMenu()){
+        if(nav.securityMenu()||nav.languageMenu()||nav.setupMenu()||nav.countersMenu()){
             int end=80+31*count;
             pixels.setColor(artwork.color("Text"));target.drawRect(57,end,175,end+1,pixels);
         }
@@ -319,7 +326,8 @@ public final class NativeLauncherView extends View {
         else if(nav.setupMenu()){
             boolean carrier=selected==0;
             chrome.drawSoftkeys(target,carrier?original("Info"):original("Select"),null,carrier?original("More"):null);
-        }else chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()||nav.securityMenu()?"Info":"Back"));
+        }else if(nav.countersMenu())chrome.drawSoftkeys(target,original("Select"),null,null);
+        else chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()||nav.securityMenu()?"Info":"Back"));
     }
     private void selection(int y,int height)throws IOException{
         Bitmap highlight=artwork.themeImage("Highlight_small_image");

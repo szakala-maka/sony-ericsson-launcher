@@ -141,6 +141,9 @@ public final class PhoneDomainTest {
         eq("59:59",PhoneLogic.duration(3599));
         eq("1:00:00",PhoneLogic.duration(3600));
         eq("25:01:01",PhoneLogic.duration(90061));
+        eq("+12025550144",PhoneLogic.historyNumber("+1 (202) 555-0144"));
+        for(String invalid:new String[]{null,"","-1"," -2","-3","sip:a@b","123/4","123,45","123;45",
+                "123p4","123w4","*123#","##21#","01+2","abc","+"})eq("",PhoneLogic.historyNumber(invalid));
         eq("Answered",PhoneLogic.callType(1));
         eq("Dialled",PhoneLogic.callType(2));
         eq("Missed calls",PhoneLogic.callType(3));

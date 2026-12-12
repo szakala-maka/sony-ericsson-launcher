@@ -261,3 +261,27 @@ Official references consulted:
 - [Official provider manifest example](https://github.com/RikkaApps/Shizuku-API/blob/master/demo/src/main/AndroidManifest.xml).
 - [Maven Central API metadata](https://repo.maven.apache.org/maven2/dev/rikka/shizuku/api/maven-metadata.xml).
 - [AOSP Android 12 alarm shell implementation](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-12.0.0_r1/apex/jobscheduler/service/java/com/android/server/alarm/AlarmManagerService.java), confirming `set-time` and `set-timezone` arguments. OEM command availability remains subject to device checks.
+
+## Time & cost
+
+The menu follows settings-deep-b steps 265 and 271. It lists Call timers,
+Messages counter and Data counters. The XML also declares Call costs,
+absent from those two captures, so the profile omits it. The first two
+entries use the [history counters](counter-tests/README.md).
+
+The Data counters panel follows steps 272 and 273, with two scroll
+positions. Android TrafficStats reports sent and received bytes across
+mobile interfaces since boot. The upper group subtracts readings taken
+at page entry or at the last in-page reset. Closing and reopening starts
+a new sample. The time values measure elapsed time, including sleep.
+No modem session history or billing data is inferred. Unsupported or
+decreasing readings show Unavailable. More also offers the Android
+data usage screen when the OS exposes it.
+
+Run the integrated test on a disposable Android emulator with the paired
+debug and instrumentation APKs installed. Use
+`adb -s $serial shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.CallsDeviceTest`.
+It runs the real controller and renderer with synthetic call, SMS and MMS
+metadata, exercises stale and denied reads and checks draft handoffs.
+It opens the production Data counters panel, reads totals and returns
+without launching Android settings. No phone or SMS roles are enrolled.

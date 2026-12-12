@@ -95,6 +95,16 @@ public final class PhoneLogic {
         if (out.length() > 128) return "";
         return out.toString();
     }
+    // A provider can supply a sentinel, a SIP address or post-dial instructions.
+    // Only offer actions for an ordinary phone number, never a partial rewrite.
+    static String historyNumber(String value){
+        if(value==null||value.length()>128)return "";
+        String raw=value.trim();
+        if(raw.startsWith("-")||raw.indexOf('/')>=0)return "";
+        String number=dialable(raw);
+        if(!hasNumber(number)||serviceCode(number)||number.indexOf(',')>=0||number.indexOf(';')>=0)return "";
+        return number;
+    }
     public static boolean hasNumber(String value) {
         if(value==null)return false;
         for (int i = 0; i < value.length(); i++) if (Character.isDigit(value.charAt(i))) return true;

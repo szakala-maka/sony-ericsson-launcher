@@ -91,7 +91,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "counters.SonyCountersApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -111,7 +111,8 @@ def build(a):
     DISPATCH = E(JAVA + "NativeLauncherActivity.java", "openSonyApp(action.entryId,new Bundle())")
     FALLBACK = E(JAVA + "NativeLauncherActivity.java", 'This firmware application has not been implemented')
     MODULES = {
-        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java"]),
+        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java"]),
+        "counters": ("counters/SonyCountersApp.java", ["counters/AndroidCounters.java", "counters/CounterTotals.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
         "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java"]),
         "musicdj": ("musicdj/SonyMusicDjApp.java", ["musicdj/MusicComposition.java", "musicdj/MusicMidi.java", "musicdj/OriginalMusicPatterns.java", "musicdj/MusicStore.java"]),
@@ -139,7 +140,7 @@ def build(a):
         "tips": ("tips/SonyTipsApp.java", ["tips/TipsBook.java"]),
         "demo": ("demo/SonyDemoApp.java", ["demo/DemoActivity.java","demo/DemoSession.java"]),
         "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java","MenuMotion.java","NativeTabs.java"]),
-        "settings": ("settings/SonySettingsApp.java", ["writing/WritingSettings.java","PhoneLanguage.java","SonyLanguagePack.java","settings/BasicSetup.java","setup/SetupArtwork.java","settings/FlightMenu.java","settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
+        "settings": ("settings/SonySettingsApp.java", ["settings/MobileCounters.java","writing/WritingSettings.java","PhoneLanguage.java","SonyLanguagePack.java","settings/BasicSetup.java","setup/SetupArtwork.java","settings/FlightMenu.java","settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
         "profiles": ("profiles/SonyProfilesApp.java", ["profiles/ProfileModel.java", "profiles/ProfileStore.java", "profiles/ProfileApply.java", "profiles/AndroidProfileDevice.java", "settings/NativeSettingAccess.java"]),
@@ -211,7 +212,12 @@ def build(a):
     rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/SonyPhoneApp.java", "case EDIT_PICK:startEdit"),
                                           E(JAVA + "phone/PhoneData.java", "resolver.applyBatch"),
                                           E(JAVA + "phone/PhoneData.java", "RAW_CONTACT_IS_READ_ONLY")])
-    rule("Calls", NATIVE, "phone", "Filtered native call history and explicit dial/Telecom flow.",
+    rule("UICLH_MenuItem_CallInfo_CallTime UICLH_MenuItem_CallInfo_SMSCounter", NATIVE, "counters",
+         "Read-only Android call timers and sent SMS/MMS counters. Explicit launcher-only resets.",
+         "Requires access. Retained provider history only, up to 5000 rows per kind. No carrier billing.")
+    rule("UINW_PS_DATA_COUNTERS", NATIVE, "settings", "Mobile byte totals and deltas, Android data usage link.",
+         "Android traffic counters can be unavailable. Since opening and since boot replace original session accounting.")
+    rule("Calls", NATIVE, "phone", "Four call history tabs, number actions, message drafts and explicit dial/Telecom flow.",
          "Default dialer role, contacts/call-log/call permissions and enabled account/SIM gate operations. No live call, provider mutation or incoming-call qualification established here. SIM contacts, service codes, conference/video UI remain absent.")
     rule("Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", NATIVE, "messages",
          "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
@@ -316,7 +322,7 @@ def build(a):
                 labels = [{"attributes": dict(n.attrib), "literal_text": "".join(n.itertext()).strip()} for n in child.findall("label")]
                 links = [{"attributes": dict(n.attrib), "body": (n.text or "").strip()} for n in child.findall("link")]
                 named = any(n.get("type") == "name" for n in child.findall("label"))
-                selected = (named or bool(branches)) and id_ not in {"OperatorWebPage", "DesktopCallListLink_Hook_Id", "Messaging_Settings"}
+                selected = (named or bool(branches)) and id_ not in {"OperatorWebPage", "DesktopCallListLink_Hook_Id", "Messaging_Settings", "UICLH_MenuItem_CallInfo_CallCost"}
                 included = bool(reachable and selected and (id_ == "MainMenu" or (ancestors and ancestors[0] == "MainMenu")))
                 if id_ == "MainMenu":
                     included = True

@@ -39,7 +39,7 @@ public final class SonySettingsApp implements SonyApp {
         "Settings_SetLanguage_Id", "Settings_InputLanguage_Id", "FlightMode_Id",
         "MenuItem_Bt_Activation", "MenuItem_Bt_Visibility", "MenuItem_Bt_MyDevices", "MenuItem_Bt_Connected", "MenuItem_Bt_Handsfree", "MenuItem_Bt_Internet", "MenuItem_Bt_Multilink", "MenuItem_Bt_PhoneName",
         "TechMode", "UINW_NET_NEW_SEARCH", "UINW_NET_SELECT_NET", "UINW_NET_SEARCH_MODE", "UINW_NET_PREFERRED_LIST", "UINW_NET_SYSTEM_MODE_SWITCH",
-        "InternetAccount", "UINW_PS_PREF_SERVICE", "UINW_PS_SMS_PREF_BEARER", "UINW_PS_CLOSE_CONNECTION", "WAP_ProfileSettings", "JavaSettings", "Streaming_MediaPlayer"
+        "InternetAccount", "UINW_PS_DATA_COUNTERS", "UINW_PS_PREF_SERVICE", "UINW_PS_SMS_PREF_BEARER", "UINW_PS_CLOSE_CONNECTION", "WAP_ProfileSettings", "JavaSettings", "Streaming_MediaPlayer"
     )));
     private interface Task { String run() throws Exception; }
     private interface Save { void accept(String value); }
@@ -50,7 +50,7 @@ public final class SonySettingsApp implements SonyApp {
     private static final class Page {
         String route, title = "Settings", body = "", left = "Select";
         List<Item> items = new ArrayList<>();
-        SonyEditor editor; Save save; ClockPanel clock; BasicSetup setup; FlightMenu flight; dev.k770.nativeui.writing.WritingSettings writing;
+        SonyEditor editor; Save save; ClockPanel clock; MobileCounters mobile; BasicSetup setup; FlightMenu flight; dev.k770.nativeui.writing.WritingSettings writing;
         int selected, scroll, generation, brightness, checked=-1;
         boolean radio,positioned,standbyToggle;
         boolean busy;
@@ -81,7 +81,9 @@ public final class SonySettingsApp implements SonyApp {
         if (!supports(id)) return false;
         active = true; entry = id; history.clear(); page = new Page(id);
         page.standbyToggle="Sound_SetSilentMode_Id".equals(id)&&arguments!=null&&arguments.getBoolean("standbyToggle");
-        if(id.equals("Settings_InputLanguage_Id")){
+        if(id.equals("UINW_PS_DATA_COUNTERS")){
+            page.mobile=new MobileCounters(ui);ui.invalidate();
+        }else if(id.equals("Settings_InputLanguage_Id")){
             page.writing=new dev.k770.nativeui.writing.WritingSettings(ui);ui.invalidate();
         }else if(id.equals("FlightMode_Id")){
             page.flight=new FlightMenu(ui,arguments!=null&&arguments.getBoolean("startup"),()->push("$flightControls"));
@@ -127,7 +129,7 @@ public final class SonySettingsApp implements SonyApp {
         return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
     }
     private void reload() {
-        if (destroyed || page.writing!=null || page.flight!=null || page.setup!=null || page.clock!=null || "$regions".equals(page.route)) return;
+        if (destroyed || page.mobile!=null || page.writing!=null || page.flight!=null || page.setup!=null || page.clock!=null || "$regions".equals(page.route)) return;
         Page target = page; final int generation = ++target.generation;
         target.busy = true; ui.invalidate();
         worker.execute(() -> {
@@ -396,6 +398,7 @@ public final class SonySettingsApp implements SonyApp {
     };
     @Override public boolean drawsOverStatus(){return page.setup!=null&&page.setup.full()||page.flight!=null&&page.flight.coversStatus();}
     @Override public void draw(Canvas canvas) throws IOException {
+        if(page.mobile!=null){page.mobile.draw(canvas);return;}
         if(page.writing!=null){page.writing.draw(canvas);return;}
         if(page.flight!=null){page.flight.draw(canvas);return;}
         if(page.setup!=null){page.setup.draw(canvas);return;}
@@ -436,6 +439,7 @@ public final class SonySettingsApp implements SonyApp {
         }
     };
     @Override public boolean key(int key, int unicode, int repeat) {
+        if(page.mobile!=null)return page.mobile.key(key,repeat);
         if(page.writing!=null){page.writing.key(key,repeat);return true;}
         if(page.flight!=null){page.flight.key(key,repeat);return true;}
         if(page.setup!=null){page.setup.key(key,unicode,repeat);return true;}
@@ -488,6 +492,7 @@ public final class SonySettingsApp implements SonyApp {
     @Override public Bundle save() {
         Bundle state = new Bundle(); state.putString("entry", entry); state.putString("route", page.route); state.putInt("selected", page.selected);
         state.putBoolean("radioReady",page.radio&&!page.busy);
+        if(page.mobile!=null)state.putBundle("mobile",page.mobile.save());
         if(page.writing!=null)state.putBundle("writing",page.writing.save());
         if(page.flight!=null)state.putBundle("flight",page.flight.save());
         if(page.setup!=null)state.putBundle("setup",page.setup.save());
@@ -503,6 +508,7 @@ public final class SonySettingsApp implements SonyApp {
     @Override public void restore(Bundle state) {
         if (state == null) return;
         String id = state.getString("entry", "ShellSetup"); if (!open(id, state.getBundle("flight"))) return;
+        if(page.mobile!=null){page.mobile.restore(state.getBundle("mobile"));return;}
         if(page.writing!=null){page.writing.restore(state.getBundle("writing"));return;}
         if(page.flight!=null){if(state.getBundle("flight")!=null)page.flight.restore(state.getBundle("flight"));return;}
         if(page.setup!=null){page.setup.restore(state.getBundle("setup"));return;}

@@ -45,11 +45,32 @@ final class PhoneData {
         Contact(long id,String name,String lookup){this.id=id;this.name=name==null?"":name;this.lookup=lookup;}
     }
     static final class Recent {
-        final String name,number; final int type,presentation; final long date,duration;
-        Recent(String name,String number,int type,int presentation,long date,long duration){
-            this.name=name;this.number=number;this.type=type;this.presentation=presentation;this.date=date;this.duration=duration;
+        final String name,number;
+        final int type,presentation;
+        final long id,date,duration;
+        Recent(long id,String name,String number,int type,int presentation,long date,long duration){
+            this.id=id;this.type=type;this.presentation=presentation;
+            this.date=date;this.duration=Math.max(0,duration);
+            // Never retain cached names or numbers hidden by the provider.
+            boolean visible=presentation==CallLog.Calls.PRESENTATION_ALLOWED;
+            this.name=visible?line(name,256):"";
+            this.number=visible?line(number,128):"";
         }
-        String label(){return presentation!=CallLog.Calls.PRESENTATION_ALLOWED?"Private number":name==null||name.isEmpty()?number:name;}
+        private static String line(String value,int limit){
+            if(value==null||value.length()>limit)return "";
+            for(int i=0;i<value.length();i++){
+                char c=value.charAt(i);
+                if(Character.isISOControl(c)||c=='\u2028'||c=='\u2029'||c>='\u202a'&&c<='\u202e'
+                        ||c>='\u2066'&&c<='\u2069')return "";
+            }
+            return value.trim();
+        }
+        String label(){
+            if(presentation==CallLog.Calls.PRESENTATION_RESTRICTED)return "Private number";
+            if(!name.isEmpty())return name;
+            return number.isEmpty()?"Unknown":number;
+        }
+        String target(){return PhoneLogic.historyNumber(number);}
     }
     interface Result<T>{void done(T value,String error);}
     interface Work<T>{T run()throws Exception;}
@@ -92,10 +113,15 @@ final class PhoneData {
     },result);}
     void recents(int type,Result<List<Recent>> result){submit(()->{
         List<Recent> rows=new ArrayList<>();
-        try(Cursor c=resolver.query(CallLog.Calls.CONTENT_URI,new String[]{CallLog.Calls.CACHED_NAME,CallLog.Calls.NUMBER,CallLog.Calls.TYPE,CallLog.Calls.NUMBER_PRESENTATION,CallLog.Calls.DATE,CallLog.Calls.DURATION},type==0?null:CallLog.Calls.TYPE+"=?",type==0?null:new String[]{Integer.toString(type)},CallLog.Calls.DATE+" DESC")){
+        try(Cursor c=resolver.query(CallLog.Calls.CONTENT_URI,new String[]{CallLog.Calls.CACHED_NAME,CallLog.Calls.NUMBER,CallLog.Calls.TYPE,CallLog.Calls.NUMBER_PRESENTATION,CallLog.Calls.DATE,CallLog.Calls.DURATION,CallLog.Calls._ID},type==0?null:CallLog.Calls.TYPE+"=?",type==0?null:new String[]{Integer.toString(type)},CallLog.Calls.DATE+" DESC, "+CallLog.Calls._ID+" DESC")){
             if(c==null)throw new IllegalStateException("No call-log provider");
             // Bound the in-memory list; the provider query itself stays off the UI thread.
-            while(rows.size()<500&&c.moveToNext())rows.add(new Recent(c.getString(0),c.getString(1),c.getInt(2),c.getInt(3),c.getLong(4),c.getLong(5)));
+            while(rows.size()<500&&c.moveToNext()){
+                int presentation=c.getInt(3);
+                boolean visible=presentation==CallLog.Calls.PRESENTATION_ALLOWED;
+                rows.add(new Recent(c.getLong(6),visible?c.getString(0):null,visible?c.getString(1):null,
+                        c.getInt(2),presentation,c.getLong(4),c.getLong(5)));
+            }
         }
         return rows;
     },result);}

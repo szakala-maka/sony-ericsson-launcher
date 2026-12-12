@@ -117,6 +117,10 @@ public final class NativeNavigation {
                             && !"DesktopCallListLink_Hook_Id".equals(entry.id());
                     reason = "Observed 12-cell visual profile; PlayNow selected over OperatorWebPage; "
                             + "Calls is visual fallback identity, original Calls hook instance unresolved";
+                } else if ("Menu_Calls_TimeAndCost_id".equals(menu.id())
+                        && "UICLH_MenuItem_CallInfo_CallCost".equals(entry.id())) {
+                    included = false;
+                    reason = "Only timers, messages and data counters appear in settings-deep-b steps 265 and 271";
                 } else if ("Menu_Email_Id".equals(menu.id())
                         && ("Msg_Email_AutoConfig".equals(entry.id()) || "Msg_Email_Debug".equals(entry.id()))) {
                     included = false;
@@ -145,6 +149,7 @@ public final class NativeNavigation {
     public boolean emailMenu() { return current.menu != null && "Menu_Email_Id".equals(current.menu.id()); }
     public boolean languageMenu(){return current.menu!=null&&"Menu_Language_Id".equals(current.menu.id());}
     public boolean setupMenu(){return current.menu!=null&&"Menu_SetupWizard_Id".equals(current.menu.id());}
+    public boolean countersMenu(){return current.menu!=null&&"Menu_Calls_TimeAndCost_id".equals(current.menu.id());}
     public boolean securityMenu(){
         return current.menu!=null&&("Menu_Security_Id".equals(current.menu.id())||"Menu_Security_Locks_Id".equals(current.menu.id()));
     }

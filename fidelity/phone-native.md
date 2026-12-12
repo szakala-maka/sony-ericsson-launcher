@@ -154,7 +154,29 @@ provider order. Recreation closes the menu. Check on a disposable device
 contact by switching 000 to 001, reopening, cancelling, restoring 000 and
 removing a preferred row. Also check read denial and an empty phonebook.
 
-Call history displays the latest 500 records, including cached name/number,
+### Call lists and number actions
+
+The standby Calls key opens a permission explanation before requesting
+call-log access. A denial, provider error or pending query never masquerades
+as the original empty-list message. See [the popup evidence](call-history-label-tests/README.md)
+and [tab evidence](call-history-view-tests/README.md). Only the empty
+message is verified against a call-list LCD. The five visible rows,
+expanded timestamp and More menu are adaptations. Call timers are
+documented [separately](counter-tests/README.md).
+
+The history controller fetches each filter independently. A new request
+invalidates older responses. Switching tabs drops the previous rows.
+An in-place refresh blocks number actions while waiting and follows the
+provider ID. Losing that ID or a change to the number or presentation
+closes an open action menu. Back dismisses one panel. Pausing discards
+rows, retaining the current tab and ID per tab. Withheld caller data is
+discarded at the cursor. Service strings, Android negative sentinels,
+SIP addresses and sequences with post-dial instructions cannot be used
+as callback or message targets. A contact draft or number editor returns
+to the history selection on cancellation. SMS opens the existing native
+composer with only the address supplied. Send still needs review.
+
+Call history displays the latest 500 records per filter, including cached name/number,
 presentation restrictions, call type, timestamp and recorded duration.
 Left/right switches all/missed/dialled/answered; private numbers cannot be
 called back. History detail and contact-number selection do not automatically
