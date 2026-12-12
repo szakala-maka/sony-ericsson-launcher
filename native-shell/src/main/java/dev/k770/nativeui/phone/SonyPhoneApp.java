@@ -36,7 +36,7 @@ import java.util.Map;
 public final class SonyPhoneApp implements SonyApp {
     public static final int REQUEST_PERMISSIONS=7701,REQUEST_DIALER=7702;
     private static final int DIAL=0,CONTACTS=1,CONTACT=2,RECENTS=3,RECENT=4,OPTIONS=5,
-            EDIT_NAME=6,EDIT_NUMBER=7,DELETE=8,NOTICE=9,ACCOUNTS=10,CALL_OPTIONS=11,EMERGENCY=12,EDIT_PICK=13;
+            EDIT_NAME=6,EDIT_NUMBER=7,DELETE=8,NOTICE=9,ACCOUNTS=10,CALL_OPTIONS=11,EMERGENCY=12,EDIT_PICK=13,CONTACT_MORE=14,DEFAULT_NUMBER=15;
     private final SonyUi ui;
     private final PhoneData data;
     private final Handler main=new Handler(Looper.getMainLooper());
@@ -87,8 +87,18 @@ public final class SonyPhoneApp implements SonyApp {
         if(SonyInCallService.hasCalls()&&page!=CALL_OPTIONS&&page!=NOTICE&&page!=ACCOUNTS){drawCall(c);return;}
         switch(page){
             case DIAL:drawDial(c);break;
-            case CONTACTS:{List<String> rows=new ArrayList<>();rows.add(t("New contact"));for(PhoneData.Contact row:contacts)rows.add(row.name.isEmpty()?t("No name"):row.name);
-                if(loading)rows.add(t("Loading..."));ui.list(c,t("Contacts"),rows,contactSelected,t("Open"),t("Back"));break;}
+            case CONTACTS:{List<String> rows=new ArrayList<>();rows.add(t("New contact"));for(PhoneData.Contact row:contacts){
+                    String name=row.name.isEmpty()?t("No name"):row.name;
+                    if(rows.size()==contactSelected&&!row.numbers.isEmpty())name+="  "+row.numbers.get(preferred(row)).value;
+                    rows.add(name);
+                }
+                if(loading)rows.add(t("Loading..."));ui.list(c,t("Contacts"),rows,contactSelected,t("Open"),canChooseDefault()?t("More"):t("Back"));break;}
+            case CONTACT_MORE:ui.list(c,t("More"),contactActions(),selected,t("Select"),t("Back"));break;
+            case DEFAULT_NUMBER:{
+                List<String> rows=new ArrayList<>();
+                int checked=preferred(contact);
+                for(PhoneData.Number phone:contact.numbers)rows.add((rows.size()==checked?"(*) ":"( ) ")+phone.value);
+                ui.list(c,t("Default number"),rows,selected,t("Select"),t("Back"));break;}
             case CONTACT:{if(contact==null){ui.message(c,t("Contacts"),t("Loading..."),0,"",t("Back"));break;}
                 List<String> rows=new ArrayList<>();for(PhoneData.Number number:contact.numbers)rows.add(number.value);
                 if(rows.isEmpty())rows.add(t("No number"));rows.add(t("Edit"));rows.add(t("Delete"));
@@ -151,12 +161,17 @@ public final class SonyPhoneApp implements SonyApp {
             else if(repeat==0&&"0123456789*#".indexOf((char)unicode)>=0&&unicode!=0)callResult(SonyInCallService.dtmf((char)unicode));
             ui.invalidate();return true;
         }
+        if(page==CONTACTS&&key==RSK&&canChooseDefault()){
+            contact=contacts.get(contactSelected-1);selected=0;page=CONTACT_MORE;ui.invalidate();return true;
+        }
         if(key==BACK||key==RSK){back(key);ui.invalidate();return true;}
         if((page==EDIT_NAME||page==EDIT_NUMBER)&&(key==UP||key==DOWN)){editor.key(key,unicode,repeat);ui.invalidate();return true;}
         if(key==UP||key==DOWN){int delta=key==UP?-1:1;
             if(page==CONTACTS)contactSelected=cycle(contactSelected,delta,contacts.size()+1);
             else if(page==RECENTS)recentSelected=cycle(recentSelected,delta,recents.size());
             else if(page==CONTACT)selected=cycle(selected,delta,numberCount()+2);
+            else if(page==CONTACT_MORE)selected=cycle(selected,delta,contactActions().size());
+            else if(page==DEFAULT_NUMBER)selected=cycle(selected,delta,numberCount());
             else if(page==EDIT_PICK)selected=cycle(selected,delta,numberCount()+1);
             else if(page==OPTIONS)selected=cycle(selected,delta,optionLabels().size());
             else if(page==CALL_OPTIONS)selected=cycle(selected,delta,callOptions().size());
@@ -178,9 +193,8 @@ public final class SonyPhoneApp implements SonyApp {
             ui.invalidate();return true;
         }
         if(page==CONTACTS&&unicode>=32){
-            char needle=Character.toLowerCase((char)unicode);for(int step=1;step<=contacts.size();step++){
-                int index=(Math.max(0,contactSelected-1)+step)%contacts.size();String name=contacts.get(index).name;
-                if(!name.isEmpty()&&Character.toLowerCase(name.charAt(0))==needle){contactSelected=index+1;break;}}
+            if(repeat==0||unicode<'2'||unicode>'9')
+                contactSelected=PhoneLogic.jump(contactSelected,contacts.size(),unicode,i->contacts.get(i).name);
             ui.invalidate();return true;
         }
         return key!=0||unicode>=32;
@@ -190,13 +204,25 @@ public final class SonyPhoneApp implements SonyApp {
         case DIAL:if((key==CALL||key==LSK)&&!dial.text.isEmpty())beginCall(dial.text);else if(key!=CALL)options(DIAL);else{page=RECENTS;loadRecents();request(Manifest.permission.READ_CALL_LOG);}break;
         case CONTACTS:
             if(contactSelected==0)startEdit(null,null);
-            else if(contactSelected<=contacts.size()){contact=contacts.get(contactSelected-1);selected=0;page=CONTACT;}
+            else if(contactSelected<=contacts.size()){contact=contacts.get(contactSelected-1);openContact();}
             break;
         case CONTACT:
             if(contact==null){if(restoreContact<0)page=CONTACTS;break;}
             if(selected<numberCount()){if(key==CALL||key==LSK)beginCall(contact.numbers.get(selected).value);else{dial.set(PhoneLogic.dialable(contact.numbers.get(selected).value));page=DIAL;}}
             else if(selected==numberCount()){if(contact.numbers.isEmpty())startEdit(contact,null);else{page=EDIT_PICK;selected=0;}}else{page=DELETE;scroll=0;}
             break;
+        case CONTACT_MORE:
+            if(key==CALL||loading)break;
+            if(selected==0)openContact();
+            else if(selected==1){page=EDIT_PICK;selected=0;}
+            else if(selected==2){page=DEFAULT_NUMBER;selected=preferred(contact);}
+            else{page=DELETE;scroll=0;}
+            break;
+        case DEFAULT_NUMBER:
+            if(key==CALL||loading||selected>=numberCount())break;
+            if(!has(Manifest.permission.READ_CONTACTS)){page=CONTACTS;request(Manifest.permission.READ_CONTACTS);break;}
+            defaults().edit().putLong(defaultKey(contact),contact.numbers.get(selected).dataId).apply();
+            page=CONTACTS;break;
         case EDIT_PICK:startEdit(contact,selected<numberCount()?contact.numbers.get(selected):null);break;
         case RECENTS:
             if(!recents.isEmpty()&&recentSelected<recents.size()){recent=recents.get(recentSelected);page=RECENT;scroll=0;if(key==CALL)beginCall(displayNumber(recent));}break;
@@ -220,7 +246,7 @@ public final class SonyPhoneApp implements SonyApp {
     private void back(int key){switch(page){
         case DIAL:if(key==RSK&&!dial.text.isEmpty())dial.key(CLEAR,0,0);else ui.exit();break;
         case CONTACTS:case RECENTS:ui.exit();break;
-        case CONTACT:page=CONTACTS;break;
+        case CONTACT:case CONTACT_MORE:case DEFAULT_NUMBER:page=CONTACTS;break;
         case EDIT_PICK:page=CONTACT;selected=numberCount();break;
         case RECENT:page=RECENTS;break;
         case OPTIONS:page=optionsFrom;break;
@@ -231,6 +257,22 @@ public final class SonyPhoneApp implements SonyApp {
         case ACCOUNTS:accountCall=null;page=DIAL;break;
         case CALL_OPTIONS:case EMERGENCY:page=DIAL;break;
     }}
+    private boolean canChooseDefault(){
+        return contactSelected>0&&contactSelected<=contacts.size()
+                &&contacts.get(contactSelected-1).numbers.size()>1&&has(Manifest.permission.READ_CONTACTS);
+    }
+    private List<String> contactActions(){
+        return Arrays.asList(t("Open contact"),t("Edit contact"),t("Default number"),t("Delete contact"));
+    }
+    private android.content.SharedPreferences defaults(){
+        return ui.activity.getSharedPreferences("phone_defaults",android.content.Context.MODE_PRIVATE);
+    }
+    private String defaultKey(PhoneData.Contact row){return "contact."+row.id;}
+    private int preferred(PhoneData.Contact row){
+        long saved=row.numbers.size()>1?defaults().getLong(defaultKey(row),-1):-1;
+        return PhoneLogic.preferredIndex(saved,row.numbers.size(),i->row.numbers.get(i).dataId);
+    }
+    private void openContact(){selected=Math.max(0,preferred(contact));page=CONTACT;}
     private int numberCount(){return contact==null?0:contact.numbers.size();}
     private String displayNumber(PhoneData.Recent row){return row.presentation==android.provider.CallLog.Calls.PRESENTATION_ALLOWED&&row.number!=null?row.number:"";}
     private void options(int from){optionsFrom=from;page=OPTIONS;selected=0;}
@@ -268,9 +310,13 @@ public final class SonyPhoneApp implements SonyApp {
     private boolean has(String permission){return ui.activity.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
     private boolean request(String... permissions){List<String> missing=new ArrayList<>();for(String p:permissions)if(!has(p))missing.add(p);
         if(missing.isEmpty())return true;ui.activity.requestPermissions(missing.toArray(new String[0]),REQUEST_PERMISSIONS);return false;}
-    private boolean isContactPage(){return page==CONTACTS||page==CONTACT;}
+    private boolean isContactPage(){return page==CONTACTS||page==CONTACT||page==CONTACT_MORE||page==DEFAULT_NUMBER;}
     private void loadContacts(){
-        if(!has(Manifest.permission.READ_CONTACTS)){loading=false;return;}
+        if(!has(Manifest.permission.READ_CONTACTS)){
+            contactsVersion++;loading=false;contacts.clear();contactSelected=0;
+            if(isContactPage()){contact=null;page=CONTACTS;}
+            return;
+        }
         final int version=++contactsVersion;loading=true;data.contacts((rows,error)->{
             if(version!=contactsVersion)return;loading=false;
             if(error!=null){if(isContactPage()||restoreContact>=0)show("Contacts",error,restoreEdit?EDIT_NUMBER:CONTACTS);return;}
@@ -286,7 +332,24 @@ public final class SonyPhoneApp implements SonyApp {
                 else if(missingNumber&&(page==EDIT_NAME||page==EDIT_NUMBER))show("Contacts","The number being edited was removed. Reopen Edit before saving.",CONTACT);
             }
             if(contact!=null){PhoneData.Contact found=null;for(PhoneData.Contact item:rows)if(item.id==contact.id){found=item;break;}
-                if(found==null&&page==CONTACT){contact=null;page=CONTACTS;}else if(found!=null){contact=found;selected=Math.min(selected,numberCount()+1);}}
+                if(page==CONTACT_MORE||page==DEFAULT_NUMBER){
+                    // Refresh by identity. Never apply the old cursor to a replacement row.
+                    if(found==null||found.numbers.size()<2){page=CONTACTS;contact=found;}
+                    else{
+                        contactSelected=rows.indexOf(found)+1;
+                        if(page==DEFAULT_NUMBER){
+                            long id=contact.numbers.get(selected).dataId;
+                            List<PhoneData.Number> numbers=found.numbers;
+                            selected=PhoneLogic.preferredIndex(id,numbers.size(),i->numbers.get(i).dataId);
+                            if(found.numbers.get(selected).dataId!=id)page=CONTACTS;
+                        }
+                        contact=found;
+                    }
+                }else if(found==null&&page==CONTACT){contact=null;page=CONTACTS;}
+                else if(found!=null){
+                    contact=found;
+                    if(page==CONTACT)selected=Math.min(selected,numberCount()+1);
+                }}
             ui.invalidate();
         });
     }
@@ -393,7 +456,7 @@ public final class SonyPhoneApp implements SonyApp {
         if(isContactPage()||restoreContact>=0)loadContacts();else if(page==RECENTS)loadRecents();main.post(tick);ui.invalidate();}
     @Override public void pause(){if(!active)return;active=false;SonyInCallService.unlisten(callListener);data.stopObserving();main.removeCallbacks(tick);main.removeCallbacks(refresh);}
     @Override public void destroy(){pause();destroyed=true;data.close();}
-    @Override public Bundle save(){Bundle state=new Bundle();state.putInt("page",page);state.putBundle("dial",dial.save());state.putBundle("editor",editor.save());
+    @Override public Bundle save(){Bundle state=new Bundle();state.putInt("page",page==CONTACT_MORE||page==DEFAULT_NUMBER?CONTACTS:page);state.putBundle("dial",dial.save());state.putBundle("editor",editor.save());
         state.putString("editName",editName);state.putString("editNumber",editNumber);
         boolean editing=page==EDIT_NAME||page==EDIT_NUMBER;
         // A new-contact draft must not inherit the previously viewed contact ID.
@@ -416,6 +479,12 @@ public final class SonyPhoneApp implements SonyApp {
     public void touch(float x,float y){
         if(y>=290){key(x<80?LSK:x>=160?RSK:SELECT,0,0);return;}
         if(SonyInCallService.hasCalls()&&page!=CALL_OPTIONS&&page!=NOTICE)return;
+        if(page==CONTACT_MORE||page==DEFAULT_NUMBER){
+            if(y<64||y>=64+7*31)return;
+            int item=Math.max(0,selected-6)+(int)((y-64)/31);
+            if(item<(page==CONTACT_MORE?contactActions().size():numberCount())){selected=item;key(SELECT,0,0);}
+            return;
+        }
         if(y<63)return;int row=(int)((y-63)/32),index;
         switch(page){
             case CONTACTS:index=Math.max(0,contactSelected-6)+row;if(index<=contacts.size()){contactSelected=index;key(SELECT,0,0);}break;

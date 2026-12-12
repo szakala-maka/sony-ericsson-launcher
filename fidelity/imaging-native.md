@@ -41,7 +41,7 @@ Sony fonts, `NativeChrome` status/title/softkeys, and `SonyUi` original-language
 lookups on a logical 240x320 LCD. No screenshots, replacement icons, Android
 action bars, Android editor widgets, or browser/camera redirection are used.
 The engine surface is restricted to the LCD content rectangle. Menu/soft-left
-maps to Sony LSK, short Back/soft-right to RSK, held Back/Escape to Sony BACK;
+maps to Sony LSK, soft-right to RSK, Back/Escape to Sony BACK;
 DPAD, Enter/center, camera key and Delete are mapped explicitly. Touch softkeys
 also work. Ordinary generated status explanations describe real engine state.
 

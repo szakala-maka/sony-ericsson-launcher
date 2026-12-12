@@ -37,10 +37,10 @@ The full shell remains **incomplete**. Original commands, font rasterization, co
 | Lists | Up/Down: selection; centre/left softkey: open; Back: previous menu |
 | Settings tab pages | Left/Right: original tabs; Up/Down: rows; right softkey: original Info when present; Back: main menu |
 | Android apps | Type name/T9 digits: filter; centre: launch; right softkey: favourites, info and refresh |
-| Qin F22 | Short Menu: left softkey; short Back: context right softkey; hold Menu: launcher options; hold Back or Escape: navigate back |
+| Qin F22 | Menu operates the left softkey. Hold Menu for options. Back or Escape navigates back. F2 or the mapped right softkey opens the displayed action. |
 | Anywhere | End: hang up/standby; F1/F2 or Soft Left/Right: softkeys |
 
-Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Short softkeys act on release, so holding Menu cannot first activate Send or Call. Holding Back for about650ms navigates to the previous menu immediately while the button is still held; release does not perform a second action. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
+Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Short softkeys act on release, so holding Menu cannot first activate Send or Call. Press Back once to navigate. It never doubles as the right softkey. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
 
 Bottom labels and menu entries also accept touch. Original phone screens retain their LCD geometry instead of reflowing into Android widgets.
 

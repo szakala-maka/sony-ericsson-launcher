@@ -16,6 +16,34 @@ public final class MmsNativeTest {
     private static byte[] wire(String headers,String location){return append(hex(headers),(location+"\0").getBytes(StandardCharsets.US_ASCII));}
     private static MmsMessage draft(){MmsMessage m=new MmsMessage();m.recipient="+15550000000";MmsMessage.Slide s=new MmsMessage.Slide();s.text="Hello €\nsecond line";m.slides.add(s);return m;}
     public static void main(String[] args)throws Exception{
+        MmsPicture off=new MmsPicture(1200,900,0);
+        ok(!off.resize&&off.width==1200&&off.height==900,"Off preserves source");
+        ok(off.decision(0)==MmsPicture.Decision.ACCEPT&&off.decision(1)==MmsPicture.Decision.CONFIRM
+                &&off.decision(2)==MmsPicture.Decision.BLOCK,"creation policy for large pictures");
+        ok(MmsPicture.scaling(4)==0&&MmsPicture.creation(-1)==1,"invalid settings fall back to Off and Alert");
+        ok(MmsPicture.sourceLimit(0)==MmsMessage.MAX_BYTES&&MmsPicture.sourceLimit(2)>MmsMessage.MAX_BYTES,"larger input only for scaling");
+        for(int mode=1;mode<=3;mode++){
+            int width=640>>(mode-1);
+            MmsPicture landscape=new MmsPicture(4000,3000,mode);
+            ok(landscape.resize&&landscape.width==width&&landscape.height==width*3/4,"4:3 preset "+mode);
+            ok(4000/landscape.sample>=width&&3000/landscape.sample>=landscape.height,"decode retains detail");
+            ok(landscape.decision(2)==MmsPicture.Decision.ACCEPT,"Limited evaluates final size");
+            MmsPicture small=new MmsPicture(99,80,mode);
+            ok(!small.resize&&small.width==99&&small.height==80,"no upscale or recompression");
+        }
+        MmsPicture portrait=new MmsPicture(900,1200,2);
+        ok(portrait.width==180&&portrait.height==240,"portrait fits selected bounds");
+        MmsPicture panorama=new MmsPicture(12000,1,3);
+        ok(panorama.width==160&&panorama.height==1,"panorama remains nonempty");
+        rejects(()->new MmsPicture(0,20,1),"invalid image");
+        rejects(()->new MmsPicture(8000,6000,2),"source pixel budget");
+        MmsMessage original=draft();original.slides.get(0).textTop=true;
+        original.slides.get(0).media=hex("12 34");original.slides.get(0).mime="image/png";
+        rejects(()->MmsPicture.attach(original,0,"image/jpeg",new byte[100],100),"combined text and image checked");
+        MmsMessage replacement=MmsPicture.attach(original,0,"image/jpeg",hex("ff d8"),100);
+        ok(Arrays.equals(original.slides.get(0).media,hex("12 34"))&&original.slides.get(0).mime.equals("image/png")
+                &&replacement.slides.get(0).textTop&&replacement.slides.get(0).text.equals(original.slides.get(0).text)
+                &&replacement.slides.get(0).mime.equals("image/jpeg"),"staged replacement preserves draft and layout");
         // Literal OMA header vectors, independent of encoder: notification, send-confirm,
         // retrieve-conf with one WSP part: text/plain (0x83), Content-Location t.txt.
         byte[] notification=wire("8c 82 98 54 31 00 8d 92 89 03 80 61 00 8e 02 04 00 88 02 81 01 83","http://mmsc.carrier.invalid/message/1");
@@ -40,7 +68,7 @@ public final class MmsNativeTest {
         p.data="<smil><body><par><img src='http://attacker.invalid/x'/></par></body></smil>".getBytes(StandardCharsets.UTF_8);rejects(()->MmsPdu.presentation(evil,new MmsMessage()),"external SMIL source never fetched");
         for(String url:new String[]{"file:///x","content://x","http://127.0.0.1/a","http://localhost/x","http://169.254.169.254/x","http://[::1]/x","http://2130706433/","http://u:p@host/x","https://host/x#frag","http://host/x\r\nX: bad"})rejects(()->MmsLocation.check(url),"unsafe location "+url.split(":")[0]);
         ok(MmsLocation.check("http://10.2.3.4/mms?id=1").equals("http://10.2.3.4/mms?id=1"),"private carrier MMSC supported");
-        Path root=Files.createTempDirectory("sony-mms-fixtures-");MmsStore store=new MmsStore(root.toFile());store.save(m);String id=m.id;MmsMessage reopened=new MmsStore(root.toFile()).load(id);ok(reopened.slides.size()==2&&Arrays.equals(reopened.slides.get(1).media,image.media),"atomic private blobs reopen");
+        Path root=Files.createTempDirectory("sony-mms-fixtures-");MmsStore store=new MmsStore(root.toFile());store.save(m);String id=m.id;MmsMessage reopened=new MmsStore(root.toFile()).load(id);ok(reopened.slides.size()==2&&!reopened.slides.get(0).textTop&&reopened.slides.get(1).textTop&&Arrays.equals(reopened.slides.get(1).media,image.media),"atomic private blobs reopen");
         Files.write(root.resolve(id+".mms.new"),new byte[]{0});ok(store.load(id).recipient.equals(m.recipient),"interrupted replacement does not replace committed record");
         rejects(()->store.load("../bad"),"path traversal refused");rejects(()->store.load("C:/bad"),"absolute path refused");
         ok(store.folder(true).size()==1&&store.folder(false).isEmpty(),"draft is isolated from inbox");

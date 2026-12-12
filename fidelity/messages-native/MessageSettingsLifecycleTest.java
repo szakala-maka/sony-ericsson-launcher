@@ -35,7 +35,7 @@ public final class MessageSettingsLifecycleTest {
         check(restored.open("Msg_Sett_SMS_ServiceCentre",null),"connectivity service centre leaf opens");restored.draw(null);check(restoredUi.rows.get(0).contains("Network default"),"direct leaf offers explicit Network default");
         check(restored.open("Msg_Sett_MessageAlert",null),"shared duplicate alert ID opens same native controls");key(restored,SonyApp.DOWN);key(restored,SonyApp.LSK);
         check(!new MessageSettings(file.instance()).alerts(),"alert Off is persisted by controller");
-        check(restored.open("Msg_Sett_VoiceMail",null),"original voicemail number setting opens");key(restored,SonyApp.DOWN);key(restored,SonyApp.LSK);type(restored,"*86");key(restored,SonyApp.LSK);
+        check(restored.open("Msg_Sett_VoiceMail",null),"original voicemail number setting opens");type(restored,"*86");key(restored,SonyApp.LSK);
         eq("*86",new MessageSettings(file.instance()).voicemail(),"voicemail editor saves app access code");eq("",restoredUi.opened,"saving voicemail never opens dial or calls");
         check(restored.open("Msg_VoiceMail",null),"Check voicemail opens native page");key(restored,SonyApp.LSK);key(restored,SonyApp.RSK);MessageRepository.drain();
         eq("",restoredUi.opened,"Back immediately cancels pending voicemail navigation before host pause");

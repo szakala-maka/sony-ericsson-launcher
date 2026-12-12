@@ -12,7 +12,6 @@ import java.util.concurrent.*;
 public final class VideoDjPreviewActivity extends Activity {
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
-    private final HeldBackKey back=new HeldBackKey(this::finish,this::finish);
     private VideoDjTimeline timeline;
     private VideoDjRenderer renderer;
     private SonyUi ui;
@@ -44,15 +43,15 @@ public final class VideoDjPreviewActivity extends Activity {
             catch(IOException|RuntimeException failure){main.post(()->{decoding=false;if(closed||version!=generation)return;playing=false;main.removeCallbacks(tick);error="Preview failed: "+failure.getMessage();view.invalidate();});}});
     }
     @Override public boolean dispatchKeyEvent(KeyEvent event){
-        if(back.dispatch(event))return true;int key=event.getKeyCode();
+        int key=event.getKeyCode();
         if(key==KeyEvent.KEYCODE_ESCAPE||key==KeyEvent.KEYCODE_SOFT_RIGHT){if(event.getAction()==KeyEvent.ACTION_UP)finish();return true;}
         if(key==KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_MENU||key==KeyEvent.KEYCODE_SOFT_LEFT||key==KeyEvent.KEYCODE_SPACE){if(event.getAction()==KeyEvent.ACTION_UP)toggle();return true;}
         if(key==KeyEvent.KEYCODE_DPAD_LEFT||key==KeyEvent.KEYCODE_DPAD_RIGHT){if(event.getAction()==KeyEvent.ACTION_UP&&ui!=null&&!decoding){playing=false;position=Math.max(0,Math.min(timeline.frames()-1,position+(key==KeyEvent.KEYCODE_DPAD_RIGHT?15:-15)));requestFrame();}return true;}
         return super.dispatchKeyEvent(event);
     }
-    @Override protected void onPause(){back.cancel();playing=false;main.removeCallbacks(tick);super.onPause();}
+    @Override protected void onPause(){playing=false;main.removeCallbacks(tick);super.onPause();}
     @Override protected void onResume(){super.onResume();immersive();}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(!focused){back.cancel();playing=false;main.removeCallbacks(tick);}}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(!focused){playing=false;main.removeCallbacks(tick);}}
     @Override protected void onSaveInstanceState(Bundle state){state.putInt("frame",position);super.onSaveInstanceState(state);}
-    @Override protected void onDestroy(){closed=true;generation++;back.cancel();main.removeCallbacks(tick);if(frame!=null)frame.recycle();frame=null;worker.execute(()->{if(renderer!=null)renderer.close();});worker.shutdown();super.onDestroy();}
+    @Override protected void onDestroy(){closed=true;generation++;main.removeCallbacks(tick);if(frame!=null)frame.recycle();frame=null;worker.execute(()->{if(renderer!=null)renderer.close();});worker.shutdown();super.onDestroy();}
 }

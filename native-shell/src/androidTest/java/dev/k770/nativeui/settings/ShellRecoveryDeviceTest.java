@@ -10,7 +10,6 @@ import android.os.Binder;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.KeyEvent;
-import dev.k770.nativeui.HeldBackKey;
 import dev.k770.nativeui.NativeLauncherActivity;
 import dev.k770.nativeui.SonyApp;
 import java.lang.reflect.Field;
@@ -35,18 +34,26 @@ public final class ShellRecoveryDeviceTest extends Instrumentation {
     @Override public void onCreate(Bundle args){super.onCreate(args);start();}
     @Override public void onStart(){Bundle result=new Bundle();boolean success=false;try{keys();connections();displayRace();realConnection();success=true;}catch(Throwable failure){log.append("FAIL ").append(android.util.Log.getStackTraceString(failure));}finally{try{ui(()->{for(ShizukuSettings client:clients)client.destroy();if(stage!=null){stage.home();stage.finish();}});}catch(Throwable failure){success=false;log.append("FAIL cleanup ").append(failure);}}result.putInt("checks",checks);result.putString("stream",log.toString());finish(success?Activity.RESULT_OK:Activity.RESULT_CANCELED,result);}
     private void keys()throws Exception{
-        int[] counts={0,0};HeldBackKey[] key={null};long[] down={0};
-        ui(()->{key[0]=new HeldBackKey(()->counts[0]++,()->counts[1]++);down[0]=SystemClock.uptimeMillis();key[0].dispatch(new KeyEvent(down[0],down[0],0,4,0));key[0].dispatch(new KeyEvent(down[0],down[0]+100,1,4,0));check(counts[0]==1&&counts[1]==0,"short Back invokes RSK once on release");});
-        ui(()->{down[0]=SystemClock.uptimeMillis();key[0].dispatch(new KeyEvent(down[0],down[0],0,4,0));});
-        SystemClock.sleep(800);
-        ui(()->{check(counts[1]==1&&counts[0]==1,"held Back navigates before release without firing RSK");key[0].dispatch(new KeyEvent(down[0],down[0]+900,0,4,2));key[0].dispatch(new KeyEvent(down[0],down[0]+1000,1,4,0));check(counts[1]==1&&counts[0]==1,"held repeats and release never navigate twice");});
-        ui(()->{down[0]=SystemClock.uptimeMillis();key[0].dispatch(new KeyEvent(down[0],down[0],0,4,0));key[0].cancel();});SystemClock.sleep(800);
-        ui(()->check(counts[0]==1&&counts[1]==1,"focus/pause cancellation suppresses pending navigation"));
         stage=(NativeLauncherActivity)startActivitySync(new Intent(getTargetContext(),NativeLauncherActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         await("native host ready",()->stage.originalView!=null);
-        ui(()->{stage.home();Bundle args=new Bundle();args.putString("number","123");stage.openSonyApp("Dial",args);check("phone".equals(stage.activeApp().appId()),"native number editor opened without calling");down[0]=SystemClock.uptimeMillis();stage.dispatchKeyEvent(new KeyEvent(down[0],down[0],0,4,0));stage.dispatchKeyEvent(new KeyEvent(down[0],down[0]+100,1,4,0));check("12".equals(stage.activeApp().save().getBundle("dial").getString("text")),"short Back retains native Clear behavior");down[0]=SystemClock.uptimeMillis();stage.dispatchKeyEvent(new KeyEvent(down[0],down[0],0,4,0));});
-        await("holding Back exits the native menu before release",()->stage.activeApp()==null);
-        ui(()->{stage.dispatchKeyEvent(new KeyEvent(down[0],SystemClock.uptimeMillis(),1,4,0));check(stage.activeApp()==null,"release after long Back does not reopen a menu");});
+        ui(()->{
+            stage.home();Bundle args=new Bundle();args.putString("number","123");stage.openSonyApp("Dial",args);
+            check("phone".equals(stage.activeApp().appId()),"native number editor opened without calling");
+            long down=SystemClock.uptimeMillis();
+            stage.dispatchKeyEvent(new KeyEvent(down,down,0,KeyEvent.KEYCODE_BACK,0));
+            stage.dispatchKeyEvent(new KeyEvent(down,down+100,1,KeyEvent.KEYCODE_BACK,0));
+        });
+        await("one Back exits the dial editor without calling",()->stage.activeApp()==null);
+        ui(()->{
+            stage.home();stage.openApps();
+            long down=SystemClock.uptimeMillis();
+            stage.dispatchKeyEvent(new KeyEvent(down,down,0,KeyEvent.KEYCODE_BACK,0));
+            stage.dispatchKeyEvent(new KeyEvent(down,down+900,0,KeyEvent.KEYCODE_BACK,2));
+            stage.dispatchKeyEvent(new KeyEvent(down,down+950,1,KeyEvent.KEYCODE_BACK,0,0,0,0,KeyEvent.FLAG_CANCELED));
+            check(stage.navigation().screen()==dev.k770.nativeui.NativeNavigation.Screen.APPS,"cancelled Back and repeats do not navigate");
+            stage.onBackPressed();
+            check(stage.navigation().screen()==dev.k770.nativeui.NativeNavigation.Screen.HOME,"system Back closes apps");
+        });
     }
     private static final class Fake implements ShizukuSettings.Driver{
         volatile boolean running=true,permitted=true;volatile int binds,requests,unbinds;volatile ServiceConnection connection;

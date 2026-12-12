@@ -29,6 +29,7 @@ public final class SonyUi {
         this.menuBackdrop=menuBackdrop;
         font.setTypeface(artwork.regular);font.setAntiAlias(true);font.setSubpixelText(false);font.setDither(false);font.setFontFeatureSettings("kern=0,liga=0");pixels.setFilterBitmap(false);
     }
+    public String selectedSignature(){return dev.k770.nativeui.signature.SignatureStore.selectedText(activity);}
     public void invalidate(){main.post(redraw);}
     public void exit(){main.post(exit);}
     public void open(String id,Bundle arguments){main.post(()->router.open(id,arguments));}
@@ -86,7 +87,7 @@ public final class SonyUi {
     /** Original full SMS body panel: no title; separate small-input profiles keep their own origins. */
     public void messageEditor(Canvas c,SonyEditor editor,String left,String right)throws IOException{
         int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
-        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),138,32,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.caseIcon()),138,32,pixels);
         drawEditorText(c,editor,11,92,218,7,17,25,32,-7,290,1);c.restoreToCount(save);softkeys(c,left,right);
     }
     /** Full original account-field profile observed in pim-followup-01/step-041. */
@@ -107,6 +108,10 @@ public final class SonyUi {
     /** Captured two-line settings rows; source scroll/disabled variants remain separate. */
     public void areaRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
                          String left,String right)throws IOException{
+        choiceRows(c,heading,labels,icons,selected,disabledFrom,left,right,"Local only - no radio changes");
+    }
+    public void choiceRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
+                           String left,String right,String footer)throws IOException{
         title(c,heading);
         for(int i=0;i<labels.length;i++){
             int y=64+i*31;
@@ -118,7 +123,7 @@ public final class SonyUi {
         }
         int end=80+labels.length*31;
         if(end<268){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
-        centered(c,"Local only - no radio changes",285,15,artwork.color("Text"));
+        if(!footer.isEmpty())centered(c,footer,285,15,artwork.color("Text"));
         softkeys(c,left,right);
     }
     public void areaMore(Canvas c,int selected)throws IOException{

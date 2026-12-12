@@ -84,7 +84,7 @@ def build(a):
     order = re.findall(registration, host)
     if len(order) != host.count("sonyApps.add("):
         raise ValueError("Unreviewed registration form")
-    expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "messages.SonyMessagesApp",
+    expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
                       "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"]
@@ -113,6 +113,8 @@ def build(a):
         "musicdj": ("musicdj/SonyMusicDjApp.java", ["musicdj/MusicComposition.java", "musicdj/MusicMidi.java", "musicdj/OriginalMusicPatterns.java", "musicdj/MusicStore.java"]),
         "videodj": ("videodj/SonyVideoDjApp.java", ["videodj/VideoDjTimeline.java", "videodj/VideoDjRenderer.java", "videodj/VideoDjEncoder.java", "videodj/VideoDjStore.java", "videodj/VideoDjPreviewActivity.java"]),
         "jme": ("jme/SonyJmeApp.java", ["jme/JmeActivity.java", "jme/JmeRuntime.java"]),
+        "signature": ("signature/SonySignatureApp.java", ["signature/SignatureStore.java", "signature/SignatureDisplay.java"]),
+        "push": ("push/SonyPushApp.java", ["push/PushPolicy.java", "push/PushStore.java", "push/PushReceiver.java", "push/ServiceIndication.java"]),
         "area": ("area/SonyAreaApp.java", ["area/AreaStore.java"]),
         "messages": ("messages/SonyMessagesApp.java", ["messages/MessageRepository.java", "messages/SmsAccess.java"]),
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
@@ -148,6 +150,13 @@ def build(a):
                 "original_function_parity": parity, "gap_kind": reason,
                 "evidence": [HOST, E(JAVA + front, '"' + id_ + '"')] + [E(JAVA + b) for b in backs]}
 
+    rule("Msg_Sett_WapPush Msg_Sett_WapPush_AllowPush Msg_Sett_WapPush_AcceptFrom", NATIVE, "push",
+         "Private sender list, acceptance policy and opt-in passive service indication inbox.",
+         "Requires default SMS role and Android delivery. Bounded SI subset only. No link execution or live carrier qualification.")
+    rule("Msg_Sett_Unified_Signature", NATIVE, "signature", "Create, select, edit, preview and remove one local text signature. Explicit insertion in SMS Templates.",
+         "Static preview. No implicit modification of outgoing data.")
+    rule("Msg_Sett_Unified_Layout Msg_Sett_Unified_ResizeMode Msg_Sett_Unified_CreationMode", NATIVE, "mms",
+         "Local MMS text position, import picture scaling and compatibility limits.", "Native image policy, carrier and firmware limits unverified.")
     rule("Msg_Sett_CB Msg_Sett_CB_Subscriptions", NATIVE, "area", "Local channel directory with add, lookup, edit, mark, information and confirmed removal.",
          "No broadcast receiver, modem configuration, live messages or emergency alert changes.")
     rule("Msg_Sett_CB_Reception Msg_Sett_CB_CellInfo Msg_Sett_CB_Language", UNAVAILABLE, "area",
@@ -332,6 +341,8 @@ def build(a):
     internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
     internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")
     internal_rule("observed.sms-exit", ["Save message", "Dont save", "Continue writing"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.EXIT_CHOOSER', "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.")
+    internal_rule("observed.text-more", ["Copy & paste"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.BODY_COPY', "Private Copy all, Mark and copy, Paste and cancel. No Android clipboard.")
+    internal_rule("observed.text-more", ["Info"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Writing tips', "Local keypad tips for supported input modes.")
     internal_rule("observed.text-more", ["Add symbol"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.SYMBOLS', "Source-backed first49cell symbol page,37 literal UTF16 entries insert at caret;12 private pictograms have original art but remain guarded pending transport conversion evidence. Later pages and control-glyph display are unqualified.")
     internal_rule("observed.profile-list", ["Normal", "Meeting", "In car", "Outdoors", "Handsfree", "Home", "Office"], NATIVE, "profiles", "profiles/SonyProfilesApp.java", 'review(profile.id)', "Native original seven-name profile selection/review; explicit Apply changes supported Android fields only. Saved defaults are the captured Android baseline, not proven firmware defaults.")
     internal_rule("observed.profile-more", ["View and edit", "Rename", "Reset profiles"], NATIVE, "profiles", "profiles/SonyProfilesApp.java", 'private void more()', "Local profile edit/non-Normal rename/confirmed reset. Reset restores captured Android baseline only and never applies it automatically; original complete settings/defaults are unproved.")

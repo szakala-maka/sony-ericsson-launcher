@@ -16,7 +16,7 @@ Only package `artifacts/android-launcher/jme-study/prepared-assets` as an assets
 
 Register SonyJmeApp(SonyUi) in the native application list. Games opens FotoQuestFishing or Solitaire 4 Pack. Applications opens FaceWarp or Photo Mate. Declare dev.k770.nativeui.jme.JmeActivity non-exported in a dedicated :jme process with portrait orientation and keyboard configuration changes handled. The host accepts four fixed asset identifiers and loads a private read-only copy with DexClassLoader. Finishing the activity terminates the dedicated process after cleanup to stop original timers and game threads. This is a trusted bundled-code adapter, not a sandbox for downloaded software.
 
-The LCD uses 240 × 320 pixels. Use the D-pad, center or Enter, configured launcher softkeys or F1/F2, digits, star, pound and Clear. Short Qin Menu and Back presses act as left and right softkeys. Hold Back or press Escape to exit. RMS snapshots and virtual file roots live in internal storage per suite. Record IDs survive deletion and reopening. HTTP, SMS, MMS, camera capture and platform requests are blocked. No external storage, camera or messaging permission is needed by the adapter.
+The LCD uses 240 × 320 pixels. Use the D-pad, center or Enter, configured launcher softkeys or F1/F2, digits, star, pound and Clear. Menu operates the left softkey. F2 or the configured right softkey operates the right softkey. Press Back or Escape to exit. RMS snapshots and virtual file roots live in internal storage per suite. Record IDs survive deletion and reopening. HTTP, SMS, MMS, camera capture and platform requests are blocked. No external storage, camera or messaging permission is needed by the adapter.
 
 ## Evidence and limits
 

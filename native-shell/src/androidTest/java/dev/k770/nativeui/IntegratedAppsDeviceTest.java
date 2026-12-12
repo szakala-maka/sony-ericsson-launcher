@@ -97,6 +97,17 @@ public final class IntegratedAppsDeviceTest extends Instrumentation {
             ui(()->dev.k770.nativeui.area.AreaChecks.run(new SonyUi(stage,stage.originalView.artwork,
                     stage.originalView.chrome,()->{},()->{},(entry,args)->{})));
             log.append("PASS isolated Area info subscription and preference workflow\n");
+            for(String id:new String[]{"Msg_Sett_WapPush","Msg_Sett_WapPush_AllowPush","Msg_Sett_WapPush_AcceptFrom"}){
+                route(id,"push");render(id);
+            }
+            ui(()->dev.k770.nativeui.push.PushChecks.run(new SonyUi(stage,stage.originalView.artwork,
+                    stage.originalView.chrome,()->{},()->{},(entry,args)->{})));
+            log.append("PASS isolated Push policies, gateway, queue and confirmation\n");
+            route("Msg_Sett_Unified_Signature","signature");ready("page","LIST");render("Signature");
+            for(String[] pair:new String[][]{{"ResizeMode","RESIZE"},{"Layout","LAYOUT"},{"CreationMode","CREATION"}}){
+                route("Msg_Sett_Unified_"+pair[0],"mms");ready("page",pair[1]);render(pair[0]);
+            }
+            route("Msg_Sett_VoiceMail","messages");ready("page","SETTING_NUMBER");render("Voicemail editor");
             route("RSS_Reader","rss");ready("page","FEEDS");
             ui(()->{
                 dev.k770.nativeui.rss.RssData data=(dev.k770.nativeui.rss.RssData)field("data");

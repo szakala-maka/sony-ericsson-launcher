@@ -522,7 +522,7 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
 
     private void messages() throws Exception {
         String[] ids={"Msg_Sett_SMS","Msg_Sett_SMS_ServiceCentre","Msg_Sett_Unified_DeliveryReport","Msg_Sett_VoiceMail","Msg_Sett_MessageAlert"};
-        String[] pages={"SMS_SETTINGS","SERVICE_SETTINGS","REPORT_SETTINGS","VOICE_SETTINGS","ALERT_SETTINGS"};
+        String[] pages={"SMS_SETTINGS","SERVICE_SETTINGS","REPORT_SETTINGS","SETTING_NUMBER","ALERT_SETTINGS"};
         for(int i=0;i<ids.length;i++) {
             SonyApp app=open(ids[i],"messages");Bundle state=app.save();check(pages[i].equals(state.getString("page")),"exact settings page "+ids[i]);
             app.pause();app.restore(state);app.resume();check(pages[i].equals(app.save().getString("page")),"settings page Bundle restore "+ids[i]);render("restored "+ids[i]);
@@ -535,12 +535,17 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
             key(app,SonyApp.RSK);key(app,SonyApp.UP);key(app,SonyApp.SELECT);check(prefs.getBoolean(pref,false),"On commits isolated local preference "+pref);
         }
         for(String id:new String[]{"Msg_Sett_SMS_ServiceCentre","Msg_Sett_VoiceMail"}) {
-            SonyApp app=open(id,"messages");key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);type(app,"+5550100");
+            boolean voice=id.equals("Msg_Sett_VoiceMail");
+            SonyApp app=open(id,"messages");
+            if(!voice){key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);}
+            type(app,"+5550100");
             Bundle saved=app.save();check("SETTING_NUMBER".equals(saved.getString("page")),"local number editor "+id);
             app.pause();app.restore(saved);app.resume();check("+5550100".equals(app.save().getBundle("setting_number").getString("text")),"number editor survives restore "+id);render("restored number "+id);
             key(app,SonyApp.LSK);String pref=id.contains("ServiceCentre")?"settings.service_centre":"settings.voicemail";
             check("+5550100".equals(prefs.getString(pref,"")),"local override saved without telephony action "+pref);
-            open(id,"messages");key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);type(app,"9");key(app,SonyApp.RSK);
+            app=open(id,"messages");
+            if(!voice){key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);}
+            type(app,"9");key(app,voice?SonyApp.BACK:SonyApp.RSK);
             check("+5550100".equals(prefs.getString(pref,"")),"Cancel preserves stored override "+pref);
         }
         stage.home();

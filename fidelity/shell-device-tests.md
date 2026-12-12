@@ -57,8 +57,8 @@ fixtures and granted-role end-to-end flows belong to separate root-owned tests.
   media denied-access/result status and the unenrolled SAF-folder surface.
 - Physical MENU 82 and BACK 4 use paired events with a common nonzero downTime.
   Short Menu opens native Calls on standby and sends one LSK inside an app;
-  short Back performs context RSK (one-digit clear/in-app return). Back at
-  650 ms or Escape navigates back; Menu at 650 ms opens launcher options. Held
+  the dedicated right softkey performs contextual actions. Back and Escape
+  navigate without a hold threshold; Menu at 650 ms opens launcher options. Held
   Menu down/repeat/release must never execute the selected messages Send action.
 - Exercise editor multi-tap cycles/commit/timeout, direct alpha/accents, cursor
   insertion/deletion, complete supplementary Unicode movement/deletion, numeric

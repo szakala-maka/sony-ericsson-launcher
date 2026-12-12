@@ -108,9 +108,19 @@ Copy & paste, Info; six Down presses wrap to Add symbol in the original capture.
 Spell word appeared only in the earlier T9-On reference and is omitted for the
 supported T9-Off state. No Save-as-draft/template rows are invented here. To picture msg copies the text into a new MMS first slide and passes the number
 for MMS validation. The SMS journal remains available. This is a native adaptation.
-Except for Add symbol and this conversion, the remaining actions show explicit native unavailable explanations (Writing
-options describes the supported English multi-tap mode); their original
-submenus are not claimed implemented. The numeric and send-review More controls
+Copy & paste follows pim-followup-01 frames 583-647. Copy all, Mark & copy
+and Paste use a private buffer for this Messages controller only. Mark sets
+the anchor, arrows move the other end, Copy takes the exact range and Back
+cancels. Paste inserts at the cursor and journals the body. Android clipboard
+access is never requested. Recreation discards the buffer and selection.
+The shared renderer uses display-only brackets for the range, a blank Select
+softkey for disabled actions, a single More panel and an acknowledged Copied
+notice. These differ from the original highlight, nested panel and toast.
+Add item follows frame 682. Templates inserts My signature or a saved text
+template at the caret only on explicit selection. Unsupported EMS items
+show a notice. Info explains the supported keys. Short * cycles Aa, A and a
+using the indicators in frames 557, 559 and 561. Writing options describes the
+supported English multi-tap mode. The numeric and send-review More controls
 also give explicit unavailable notices, without reusing the body menu.
 
 Add symbol opens the recovered first 7×7 page through `symbolPalette`, using the
@@ -201,8 +211,12 @@ This never reads or updates the carrier/SIM SMSC. Android, the modem or carrier
 may reject or ignore the override. No hidden SMSC API, Shizuku SMSC write, or
 claim of a recovered carrier number is made.
 
-Voicemail number saves an app-only number or clears it with **SIM/default
-voicemail**. Check voicemail actually uses this choice to prefill native Dial;
+Voicemail number opens directly in the numeric editor (pim-followup-01
+185-215). Look up when empty uses the permission-gated contact picker to
+fill the field. OK saves the app number. Back cancels even after clearing
+every digit. More offers Copy all and Paste with number validation. Its
+extra Settings softkey retains the native **SIM/default voicemail** reset.
+The confirmation omits the original hold-1 call instruction. Check voicemail actually uses this choice to prefill native Dial;
 saving a number does not open Dial or place a call. It does not update the SIM's
 voicemail configuration. READ_PHONE_STATE remains optional for fallback lookup.
 
@@ -366,7 +380,9 @@ delivery status reduction. Its transport is a host spy, never SmsManager.
 with host-only repository, permission and rendering boundaries. It checks
 native navigation, explicit setting saves, draft isolation, unsaved editor
 restore without side effects, actual saved voicemail → Dial arguments, and
-cancellation of stale voicemail navigation. These stubs are confined to
+cancellation of stale voicemail navigation. MessageCopyTest covers empty
+Back, explicit reset, lookup isolation, private copy/paste, mark cancellation,
+draft preservation and recreation. These stubs are confined to
 `fidelity/messages-native/host-stubs`, outside the Android source sets.
 The runner also validates original IDs, duplicate declarations and labels against
 menu.ml and the linked source text, the pre-goAsync result capture, and the

@@ -5,7 +5,7 @@ $source=Join-Path $projectRoot 'android-launcher/native-shell/src/main/java'
 $package=Join-Path $source 'dev/k770/nativeui/mms'
 $classes=Join-Path $projectRoot 'artifacts/android-launcher/mms-study/classes'
 New-Item -ItemType Directory -Force $classes | Out-Null
-$pure=@('MmsMessage.java','MmsLocation.java','MmsPdu.java','MmsStore.java','MmsBackendLock.java','MmsOperations.java') | ForEach-Object {Join-Path $package $_}
+$pure=@('MmsMessage.java','MmsPicture.java','MmsLocation.java','MmsPdu.java','MmsStore.java','MmsBackendLock.java','MmsOperations.java') | ForEach-Object {Join-Path $package $_}
 & javac -encoding UTF-8 --release 8 -Xlint:all -d $classes @pure (Join-Path $PSScriptRoot 'MmsNativeTest.java')
 if($LASTEXITCODE -ne 0){throw 'MMS host compilation failed'}
 & java -cp $classes dev.k770.nativeui.mms.MmsNativeTest

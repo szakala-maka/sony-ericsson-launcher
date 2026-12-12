@@ -15,6 +15,27 @@ public final class PhoneDomainTest {
         checks++;if(!expected.equals(actual))throw new AssertionError("Expected "+expected+", got "+actual);
     }
     public static void main(String[] args){
+        String[] names={"A","E"};
+        eq(2,PhoneLogic.jump(1,2,'3',i->names[i]));
+        eq(1,PhoneLogic.jump(2,2,'2',i->names[i]));
+        eq(1,PhoneLogic.jump(0,2,'2',i->names[i]));
+        eq(2,PhoneLogic.jump(2,2,'9',i->names[i]));
+        eq(0,PhoneLogic.jump(0,0,'2',i->names[i]));
+        String[] more={"","Amy","bob","Sam","Zoe","1st"};
+        eq(3,PhoneLogic.jump(2,6,'2',i->more[i]));
+        eq(2,PhoneLogic.jump(3,6,'2',i->more[i]));
+        eq(4,PhoneLogic.jump(0,6,'7',i->more[i]));
+        eq(5,PhoneLogic.jump(0,6,'9',i->more[i]));
+        eq(6,PhoneLogic.jump(0,6,'1',i->more[i]));
+        eq(3,PhoneLogic.jump(0,6,'B',i->more[i]));
+        eq(2,PhoneLogic.jump(3,6,'a',i->more[i]));
+        long[] ids={42,17};
+        eq(-1,PhoneLogic.preferredIndex(-1,0,i->ids[i]));
+        eq(0,PhoneLogic.preferredIndex(-1,2,i->ids[i]));
+        eq(1,PhoneLogic.preferredIndex(17,2,i->ids[i]));
+        eq(0,PhoneLogic.preferredIndex(17,2,i->ids[1-i]));
+        eq(0,PhoneLogic.preferredIndex(17,1,i->ids[i]));
+        eq(0,PhoneLogic.preferredIndex(99,2,i->ids[i]));
         eq("",PhoneLogic.dialable(null));
         eq("",PhoneLogic.dialable(""));
         eq("+40123456789",PhoneLogic.dialable("+40 (123) 456-789"));

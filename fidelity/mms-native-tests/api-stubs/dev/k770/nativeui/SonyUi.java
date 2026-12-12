@@ -2,6 +2,7 @@ package dev.k770.nativeui;
 import android.app.Activity;import android.graphics.Canvas;import android.os.Bundle;import java.io.IOException;import java.util.*;
 /** Signature-only compile seam. Parent builds against the real shared UI. */
 public final class SonyUi {
+ public void title(Canvas c,String title){}
  public Activity activity;public NativeArtwork artwork;
  public void invalidate(){}public void exit(){}public void open(String id,Bundle b){}
  public String text(String s)throws IOException{return s;}public void background(Canvas c)throws IOException{}

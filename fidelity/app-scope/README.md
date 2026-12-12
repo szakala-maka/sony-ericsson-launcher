@@ -8,19 +8,19 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 70 | 70 |
-| `original_menu_only` | 128 | 87 |
+| `native_functional_backend_implemented` | 77 | 77 |
+| `original_menu_only` | 121 | 80 |
 | `explicit_unavailable_or_unsupported` | 36 | 36 |
 | `external_android_redirect` | 0 | 0 |
 | `unverified` | 75 | 75 |
 
 **Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.
 
-The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **58 internal options** and **19 operation records** with a matching native functional subset; **159 options / 387 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
+The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **60 internal options** and **19 operation records** with a matching native functional subset; **157 options / 387 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 
-The host registers **16 modules** through direct constructor calls. Registration order is phone, email, mms, area, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
+The host registers **18 modules** through direct constructor calls. Registration order is phone, email, mms, area, push, signature, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
 
 Important scope findings:
 

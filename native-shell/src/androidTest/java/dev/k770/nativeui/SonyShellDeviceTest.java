@@ -37,8 +37,8 @@ public final class SonyShellDeviceTest extends Instrumentation {
     private static final String[] MAIN_IDS = {"PlayNow", "InternetServices", "Entertainment",
             "Camera", "Messaging", "MediaPlayer", "FileManager", "Phonebook",
             "MenuItem_SetTemporaryAlarm", "Calls", "Organizer", "Settings"};
-    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "settings"};
-    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"};
+    private static final String[] MODULE_IDS = {"phone", "email", "mms", "area", "push", "signature", "messages", "rss", "imaging", "musicdj", "videodj", "jme", "media", "codememo", "organizer", "files", "profiles", "settings"};
+    private static final String[] MODULE_CLASSES = {"phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp", "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp", "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp", "files.SonyFilesApp", "profiles.SonyProfilesApp", "settings.SonySettingsApp"};
     private static final String[] DENIED = {Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
             Manifest.permission.READ_SMS, Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS,
             Manifest.permission.READ_CALL_LOG, Manifest.permission.WRITE_CALL_LOG, Manifest.permission.RECORD_AUDIO,
@@ -377,13 +377,13 @@ public final class SonyShellDeviceTest extends Instrumentation {
             render("short MENU Calls");
             stage.home(); character('1'); character('2'); character('3');
             check("123".equals(stage.number()), "standby physical digits accumulate");
+            key(KeyEvent.KEYCODE_SOFT_RIGHT);
+            check("12".equals(stage.number()) && nav().screen() == NativeNavigation.Screen.HOME, "dedicated right softkey clears one digit");
             key(KeyEvent.KEYCODE_BACK);
-            check("12".equals(stage.number()) && nav().screen() == NativeNavigation.Screen.HOME, "short BACK4 is context RSK: clears one digit");
-            key(KeyEvent.KEYCODE_BACK, 650);
-            check(stage.number().isEmpty(), "650ms BACK is navigation: clears entire pending number");
+            check(stage.number().isEmpty(), "single BACK is navigation: clears entire pending number");
             key(KeyEvent.KEYCODE_DPAD_CENTER);
             key(KeyEvent.KEYCODE_BACK, 649);
-            check(nav().screen() == NativeNavigation.Screen.HOME, "649ms BACK follows original grid RSK behavior");
+            check(nav().screen() == NativeNavigation.Screen.HOME, "BACK navigates away from the grid");
             key(KeyEvent.KEYCODE_DPAD_CENTER); enter("Messaging"); enter("Messaging_Email"); choose("Msg_Email_Drafts");
             check(nav().emailMenu() && nav().entries().size()==7, "observed seven-row Email menu");
             stage.right();
@@ -391,16 +391,16 @@ public final class SonyShellDeviceTest extends Instrumentation {
             render("Email Drafts Info");
             stage.back();
             check(stage.helpText().isEmpty() && "Msg_Email_Drafts".equals(nav().selectedEntry().id()), "closing Email Info preserves focus");
-            key(KeyEvent.KEYCODE_BACK, 650);
-            check("Messaging_Email".equals(nav().selectedEntry().id()), "long BACK pops nested original route");
+            key(KeyEvent.KEYCODE_BACK);
+            check("Messaging_Email".equals(nav().selectedEntry().id()), "single BACK pops nested original route");
             key(KeyEvent.KEYCODE_ESCAPE);
             check(nav().screen() == NativeNavigation.Screen.MAIN && nav().selectedIndex() == 4, "Escape performs Back navigation to retained grid focus");
             stage.home(); open("Dial", "phone"); character('4'); character('5');
+            key(KeyEvent.KEYCODE_SOFT_RIGHT);
+            check("4".equals(active("phone").save().getBundle("dial").getString("text")), "dedicated right softkey clears a dial digit");
             key(KeyEvent.KEYCODE_BACK);
-            check("4".equals(active("phone").save().getBundle("dial").getString("text")), "short BACK reaches phone RSK clear");
-            key(KeyEvent.KEYCODE_BACK, 650);
         });
-        awaitUi("long BACK exits native dial without dialing", 3000, () -> stage.activeApp() == null);
+        awaitUi("single BACK exits native dial without dialing", 3000, () -> stage.activeApp() == null);
         // Restore a local-only composer fixture; no recipient provider or send APIs are touched.
         ui(() -> {
             open("Msg_WriteNew", "messages");
@@ -409,7 +409,11 @@ public final class SonyShellDeviceTest extends Instrumentation {
             saved.putBundle("body", new SonyEditor("Local test draft", false).save()); saved.putLong("draft_id", -1);
             active("messages").restore(saved);
             key(KeyEvent.KEYCODE_BACK);
-            check("BODY_MORE".equals(active("messages").save().getString("page")), "short BACK reaches composer More");
+            check("EXIT_CHOOSER".equals(active("messages").save().getString("page")), "single Back opens draft exit choices");
+            key(KeyEvent.KEYCODE_BACK);
+            check("BODY".equals(active("messages").save().getString("page")), "Back cancels exit without losing the draft");
+            key(KeyEvent.KEYCODE_SOFT_RIGHT);
+            check("BODY_MORE".equals(active("messages").save().getString("page")), "right softkey reaches composer More");
             key(KeyEvent.KEYCODE_ESCAPE);
             check("BODY".equals(active("messages").save().getString("page")), "Escape returns to the message");
             key(KeyEvent.KEYCODE_MENU);
@@ -438,7 +442,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
             stage.home(); key(KeyEvent.KEYCODE_MENU, 650);
             check(stage.options() != null && stage.activeApp() == null, "650ms MENU on standby opens options without first opening Calls");
             key(KeyEvent.KEYCODE_BACK);
-            check(stage.options() == null, "short BACK invokes options RSK close");
+            check(stage.options() == null, "single BACK closes options");
         });
     }
     private boolean onlyPermissionIntents(int from) {

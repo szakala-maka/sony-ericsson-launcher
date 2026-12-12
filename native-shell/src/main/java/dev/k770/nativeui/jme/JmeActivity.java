@@ -121,14 +121,7 @@ public final class JmeActivity extends Activity implements JmeRuntime.Host {
     }
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
-        if(code==KeyEvent.KEYCODE_BACK&&queue!=null){
-            if(event.isLongPress()||event.getEventTime()-event.getDownTime()>=ViewConfiguration.getLongPressTimeout()){
-                ended();
-            }else if(event.getAction()==KeyEvent.ACTION_UP&&!event.isCanceled()){
-                queue.post(()->{runtime.key(-7,0);runtime.key(-7,1);});
-            }
-            return true;
-        }
+        if(code==KeyEvent.KEYCODE_BACK)return super.dispatchKeyEvent(event);
         if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_ENDCALL){
             if(event.getAction()==KeyEvent.ACTION_UP)ended();
             return true;

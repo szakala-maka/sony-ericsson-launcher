@@ -8,6 +8,8 @@ import java.util.List;
 /** Controller spy only; this does not verify Android rendering, permissions, or telephony. */
 public final class SonyUi {
     public final FakeActivity activity;
+    public String signature="";
+    public String selectedSignature(){return signature;}
     public String heading="",body="",editor="",opened="",left="",right="",profile="";
     public Bundle arguments;
     public int exits,selected;

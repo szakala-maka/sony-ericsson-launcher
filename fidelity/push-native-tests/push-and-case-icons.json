@@ -1,0 +1,140 @@
+{
+  "step-161.png": {
+    "sha256": "b23d81d2651b826795b777fc52d0cb30427cfb8ccdd9951432d0f8e1e47392a5",
+    "icons": [
+      {
+        "id": 60983,
+        "x": 4,
+        "y": 68,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 128,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 128,
+        "record_sha256": "8b939c9e9af6cb6658996d281c9854569c2ad50cfa744224baeb6c1c667565ce"
+      },
+      {
+        "id": 58914,
+        "x": 4,
+        "y": 99,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 128,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 128,
+        "record_sha256": "3240d1f54afcf899252ae5e7df2faa0f808dcd1e1e1bcc0f60ee77bf1ef50d18"
+      },
+      {
+        "id": 60983,
+        "x": 4,
+        "y": 130,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 128,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 128,
+        "record_sha256": "8b939c9e9af6cb6658996d281c9854569c2ad50cfa744224baeb6c1c667565ce"
+      }
+    ]
+  },
+  "step-169.png": {
+    "sha256": "c2d1c4970414b798c6c51aa2540e681c1482de1160a25b7951e971ca03ab7b0b",
+    "icons": [
+      {
+        "id": 58914,
+        "x": 4,
+        "y": 68,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 128,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 128,
+        "record_sha256": "3240d1f54afcf899252ae5e7df2faa0f808dcd1e1e1bcc0f60ee77bf1ef50d18"
+      },
+      {
+        "id": 60983,
+        "x": 4,
+        "y": 99,
+        "width": 25,
+        "height": 25,
+        "opaque_pixels": 128,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 128,
+        "record_sha256": "8b939c9e9af6cb6658996d281c9854569c2ad50cfa744224baeb6c1c667565ce"
+      }
+    ]
+  },
+  "step-175.png": {
+    "sha256": "17d83f598ab287a06e827b44c9e90c0a9dd44f1ae30647af24e4d99057fd91e4",
+    "icons": [
+      {
+        "id": 60193,
+        "x": 10,
+        "y": 80,
+        "width": 110,
+        "height": 80,
+        "opaque_pixels": 3623,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 3623,
+        "record_sha256": "f5eb1f821c93772f31174f992317c719e287bb1059f55d85126f090d86df26eb"
+      }
+    ]
+  },
+  "step-557.png": {
+    "sha256": "1763105d79de33047326d01688911eb7dee11e6d7108e3f160abba134a4536f8",
+    "icons": [
+      {
+        "id": 60323,
+        "x": 138,
+        "y": 32,
+        "width": 30,
+        "height": 24,
+        "opaque_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600,
+        "record_sha256": "b7c392e3aea25abc632e614a6cb49c2af9b692880d6d417e991a26f127c796a5"
+      }
+    ]
+  },
+  "step-559.png": {
+    "sha256": "67d9da37278beb5b2171256e6f02f1fddc932907ab94232177fea37c41c56c91",
+    "icons": [
+      {
+        "id": 60324,
+        "x": 138,
+        "y": 32,
+        "width": 30,
+        "height": 24,
+        "opaque_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600,
+        "record_sha256": "f32cf433069a3744025d4767739245ace2e32637efd0e7a1c858f6f74c8cf036"
+      }
+    ]
+  },
+  "step-561.png": {
+    "sha256": "d9c2aac2dec7ccb01974d2228ce5393513da17556285d8eae5b777e1db4ebc52",
+    "icons": [
+      {
+        "id": 60318,
+        "x": 138,
+        "y": 32,
+        "width": 30,
+        "height": 24,
+        "opaque_pixels": 600,
+        "mae": 0.0,
+        "max_error": 0,
+        "within8": 600,
+        "record_sha256": "7f5e38bc5ec550def659907f9c7102f7c8a8f460089f89944dfe1aeafca0cd78"
+      }
+    ]
+  }
+}

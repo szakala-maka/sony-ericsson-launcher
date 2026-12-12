@@ -50,9 +50,13 @@ public final class SonyEditor {
         if(!numeric&&(unicode>='0'&&unicode<='9'||separator)&&repeat==0){
             heldKey=0;
             String group=separator?" \n\u2029":GROUPS[ch-'0'];
-            if(sentenceCase&&uppercaseAt(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0?lastPosition:cursor))group=group.toUpperCase(java.util.Locale.ROOT);
+            boolean continuing=lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0;
+            if(sentenceCase&&(caseMode==1||caseMode==3||caseMode==0&&
+                    (continuing?Character.isUpperCase(text.charAt(lastPosition))||uppercaseAt(lastPosition):uppercaseAt(cursor))))
+                group=group.toUpperCase(java.util.Locale.ROOT);
             if(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0){tap=(tap+1)%group.length();text=text.substring(0,lastPosition)+group.charAt(tap)+text.substring(cursor);changed();}
             else{if(text.length()>=maximum)return true;tap=0;lastPosition=cursor;insert(String.valueOf(group.charAt(0)));}
+            if(caseMode==3&&!separator)caseMode=0;
             lastKey=ch;lastTime=now;return true;
         }
         commit();if(numeric&&(unicode>127||"0123456789+*#pPwW,;".indexOf(ch)<0))return false;
@@ -60,7 +64,16 @@ public final class SonyEditor {
     }
     private void insert(String value){text=text.substring(0,cursor)+value+text.substring(cursor);cursor+=value.length();changed();}
     private void changed(){lineStarts=null;lineEnds=null;preferredColumn=-1;affinityLine=-1;}
-    public boolean uppercaseNext(){return sentenceCase&&uppercaseAt(boundary(cursor));}
+    // SMS short-star switches between sentence case, upper and lower.
+    private int caseMode;
+    public void cycleCase(){
+        commit();
+        caseMode=caseMode==1?2:caseMode==2||caseMode==0&&!uppercaseNext()?3:1;
+    }
+    public void resetCase(){caseMode=0;}
+    public int caseIcon(){return caseMode==1?60324:uppercaseNext()?60323:60318;}
+    public boolean uppercaseNext(){return sentenceCase&&(caseMode==1||caseMode==3||caseMode==0&&uppercaseAt(boundary(cursor)));}
+
     private boolean uppercaseAt(int position){for(int i=position;i>0;){int cp=text.codePointBefore(i);i-=Character.charCount(cp);if(cp=='\n'||cp==0x2029)return true;if(Character.isWhitespace(cp))continue;return cp=='.'||cp=='!'||cp=='?';}return true;}
     private int boundary(int position){int p=Math.min(text.length(),Math.max(0,position));return p>0&&p<text.length()&&Character.isLowSurrogate(text.charAt(p))&&Character.isHighSurrogate(text.charAt(p-1))?p-1:p;}
     /** The renderer supplies actual wrapped rows; offsets retain every source character. */
@@ -79,6 +92,6 @@ public final class SonyEditor {
         affinityLine=target;
     }
     int visibleFirstLine(int rows){int row=cursorLine();viewport=Math.max(0,Math.min(viewport,Math.max(0,lineStarts.length-rows)));if(row<viewport)viewport=row;else if(row>=viewport+rows)viewport=row-rows+1;return viewport;}
-    public Bundle save(){Bundle b=new Bundle();b.putString("text",text);b.putInt("cursor",cursor);b.putBoolean("numeric",numeric);b.putBoolean("sentenceCase",sentenceCase);b.putBoolean("hashSeparators",hashSeparators);b.putInt("maximum",maximum);b.putInt("viewport",viewport);return b;}
-    public void restore(Bundle b){if(b==null)return;String value=b.getString("text","");text=value==null?"":value;cursor=boundary(b.getInt("cursor",text.length()));numeric=b.getBoolean("numeric");sentenceCase=b.getBoolean("sentenceCase",sentenceCase);hashSeparators=b.getBoolean("hashSeparators",hashSeparators);maximum=Math.max(0,b.getInt("maximum",4000));viewport=Math.max(0,b.getInt("viewport",0));changed();commit();}
+    public Bundle save(){Bundle b=new Bundle();b.putString("text",text);b.putInt("cursor",cursor);b.putBoolean("numeric",numeric);b.putBoolean("sentenceCase",sentenceCase);b.putInt("caseMode",caseMode);b.putBoolean("hashSeparators",hashSeparators);b.putInt("maximum",maximum);b.putInt("viewport",viewport);return b;}
+    public void restore(Bundle b){if(b==null)return;String value=b.getString("text","");text=value==null?"":value;cursor=boundary(b.getInt("cursor",text.length()));numeric=b.getBoolean("numeric");sentenceCase=b.getBoolean("sentenceCase",sentenceCase);caseMode=Math.min(3,Math.max(0,b.getInt("caseMode")));hashSeparators=b.getBoolean("hashSeparators",hashSeparators);maximum=Math.max(0,b.getInt("maximum",4000));viewport=Math.max(0,b.getInt("viewport",0));changed();commit();}
 }

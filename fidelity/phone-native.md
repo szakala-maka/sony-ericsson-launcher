@@ -61,6 +61,33 @@ Recreation resolves the original contact and phone-data IDs through a versioned
 query, including after READ_CONTACTS is regranted; Save waits for resolution.
 New-contact drafts retain no identity from a previously viewed contact.
 
+### Phonebook keypad and local default
+
+The original captures in `artifacts/native-offline-exhaustive/pim-followup-01`
+(895, 903?915, 931?937) and `research/offline-deep-pim-followup/observations.md`
+show 3 selecting E and 2 returning to A. Step 936 briefly shows A. The native
+list jumps without a query field or transient indicator. Keys 2?9 use standard
+Latin keypad groups plus literal digit initials. Each fresh press advances to
+the next matching initial with wraparound, skipping New contact. This cycling
+rule and the other groups are inferred. Letter keys still match directly.
+Empty lists and unmatched keys keep their selection.
+
+For a highlighted contact with multiple phone rows, the right softkey opens
+More. Default number shows a checked choice, initially the provider's first
+row (super-primary first). Select returns to Contacts with the chosen number
+beside the name. Open highlights that row without changing provider order.
+Back cancels and the Call key does nothing inside these two menus. The picker
+uses text markers and the shared list layout. Long labels can clip. The
+original type icons, expanded preview and unrelated More actions are omitted.
+
+Only explicit selection stores a private Android preference keyed by contact
+ID with the phone-data ID as value. No phone text is copied, no provider
+write or call occurs, and Android's own default is unchanged. The preference
+follows edits to that row. A missing row or changed contact ID falls back to
+provider order. Recreation closes the menu. Check on a disposable device
+contact by switching 000 to 001, reopening, cancelling, restoring 000 and
+removing a preferred row. Also check read denial and an empty phonebook.
+
 Call history displays the latest 500 records, including cached name/number,
 presentation restrictions, call type, timestamp and recorded duration.
 Left/right switches all/missed/dialled/answered; private numbers cannot be
@@ -71,7 +98,7 @@ Call again afterwards. Number-entry centre/Select opens More, and the centre
 softkey is labelled accordingly. Physical number keys edit the number;
 holding 0 converts its initial 0 to `+`.
 
-The independent `NativeCallActivity` maps Qin Menu to LSK, Back to RSK, and
+The independent `NativeCallActivity` maps Qin Menu to LSK, Back to navigation, and
 End to reject/disconnect an actual call. Menu/LSK or Call answers a ringing
 call; the right softkey rejects it. During a connected call, LSK opens native
 controls, the right softkey/End disconnects, and digits send short DTMF tones.
@@ -176,7 +203,7 @@ changing a real contact, or placing any telephone call:
 python android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/tests/test_phone_domain.py
 ```
 
-**PASS — 46 checks.** Covers number normalization and malformed-input rejection,
+**PASS — 64 checks.** Covers keypad jumps, default row lookup, number normalization and malformed-input rejection,
 post-dial characters, length limits, number/service-code classification,
 duration boundaries, history-type classification, and random one-shot
 notification capabilities across distinct/equal-valued call identities,
