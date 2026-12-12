@@ -23,6 +23,7 @@ public class Color {
 package android.graphics;
 public class Paint {
  public enum Align { LEFT }
+ public float measureText(String value){return value.length()*10f;}
  public void setAntiAlias(boolean b){} public void setFilterBitmap(boolean b){}
  public void setDither(boolean b){} public void setTypeface(Object o){}
  public void setSubpixelText(boolean b){} public void setFontFeatureSettings(String s){}
@@ -62,6 +63,8 @@ package dev.k770.nativeui;
 import android.graphics.*;
 class NativeArtwork {
  public Object regular=new Object();
+ public NativeArtwork language=this;
+ public String label(OriginalMenu.Label label){return "HOST TEST DOUBLE";}
  public OriginalMenu.OriginalResources resources=new OriginalMenu.OriginalResources(){
   public OriginalMenu.ResourceData findText(String s){return new OriginalMenu.ResourceData(new byte[]{1},"HOST TEST DOUBLE",s);}
   public OriginalMenu.ResourceData findIcon(String s,String i,String p){throw new UnsupportedOperationException();}

@@ -20,6 +20,27 @@ public final class SonyEditor {
     private int affinityLine=-1;
     private int viewport;
     private static final String[] GROUPS={" 0",".,?!'\"-1","abc2","def3","ghi4","jkl5","mno6","pqrs7","tuv8","wxyz9"};
+    /** Optional firmware table for text fields. Service numbers and passwords opt out. */
+    public interface Alphabet {String group(int digit,boolean upper);}
+    private Alphabet alphabet;
+    private int writingMode=-1;
+    public void alphabet(int mode,Alphabet value){
+        if(writingMode!=mode){commit();caseMode=0;}
+        writingMode=mode;alphabet=value;
+    }
+    public void replaceRange(int start,int end,String replacement){
+        if(start<0||end<start||end>text.length()||boundary(start)!=start||boundary(end)!=end
+                ||replacement.length()+text.length()-(end-start)>maximum)throw new IllegalArgumentException("Invalid range");
+        commit();text=text.substring(0,start)+replacement+text.substring(end);cursor=start+replacement.length();changed();
+    }
+    public String capitalize(String word,java.util.Locale locale){
+        return capitalizeAt(word,locale,cursor);
+    }
+    public String capitalizeAt(String word,java.util.Locale locale,int position){
+        if(word.isEmpty())return word;
+        if(caseMode==1)return word.toUpperCase(locale);
+        return sentenceCase&&(caseMode==3||caseMode==0&&uppercaseAt(boundary(position)))?word.substring(0,1).toUpperCase(locale)+word.substring(1):word;
+    }
     public SonyEditor(){}
     public SonyEditor(String value,boolean numeric){set(value);this.numeric=numeric;}
     public void set(String value){text=value==null?"":value;cursor=text.length();changed();commit();}
@@ -41,6 +62,10 @@ public final class SonyEditor {
         if(separator&&repeat>0)return true;
         if(unicode<32||unicode>Character.MAX_CODE_POINT||unicode>=0xd800&&unicode<=0xdfff)return false;
         char ch=(char)unicode;long now=SystemClock.uptimeMillis();
+        if(!numeric&&writingMode==6&&unicode>='0'&&unicode<='9'){
+            if(repeat==0)insertText(String.valueOf(ch));
+            return true;
+        }
         if(!numeric&&unicode>='0'&&unicode<='9'&&repeat>0){
             if(heldKey==ch)return true;
             if(lastKey==ch&&lastPosition==cursor-1&&tap>=0){text=text.substring(0,lastPosition)+ch+text.substring(cursor);changed();}
@@ -49,11 +74,12 @@ public final class SonyEditor {
         }
         if(!numeric&&(unicode>='0'&&unicode<='9'||separator)&&repeat==0){
             heldKey=0;
-            String group=separator?" \n\u2029":GROUPS[ch-'0'];
+            String group=separator?(writingMode==5?" \n\u2029#*":" \n\u2029"):GROUPS[ch-'0'];
             boolean continuing=lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0;
-            if(sentenceCase&&(caseMode==1||caseMode==3||caseMode==0&&
-                    (continuing?Character.isUpperCase(text.charAt(lastPosition))||uppercaseAt(lastPosition):uppercaseAt(cursor))))
-                group=group.toUpperCase(java.util.Locale.ROOT);
+            boolean upper=sentenceCase&&(caseMode==1||caseMode==3||caseMode==0&&
+                    (continuing?Character.isUpperCase(text.charAt(lastPosition))||uppercaseAt(lastPosition):uppercaseAt(cursor)));
+            if(!separator&&alphabet!=null)group=alphabet.group(ch-'0',upper);
+            else if(upper)group=group.toUpperCase(java.util.Locale.ROOT);
             if(lastKey==ch&&now-lastTime<900&&lastPosition==cursor-1&&tap>=0){tap=(tap+1)%group.length();text=text.substring(0,lastPosition)+group.charAt(tap)+text.substring(cursor);changed();}
             else{if(text.length()>=maximum)return true;tap=0;lastPosition=cursor;insert(String.valueOf(group.charAt(0)));}
             if(caseMode==3&&!separator)caseMode=0;
@@ -71,7 +97,7 @@ public final class SonyEditor {
         caseMode=caseMode==1?2:caseMode==2||caseMode==0&&!uppercaseNext()?3:1;
     }
     public void resetCase(){caseMode=0;}
-    public int caseIcon(){return caseMode==1?60324:uppercaseNext()?60323:60318;}
+    public int caseIcon(){return writingMode==6?60314:caseMode==1?60324:uppercaseNext()?60323:60318;}
     public boolean uppercaseNext(){return sentenceCase&&(caseMode==1||caseMode==3||caseMode==0&&uppercaseAt(boundary(cursor)));}
 
     private boolean uppercaseAt(int position){for(int i=position;i>0;){int cp=text.codePointBefore(i);i-=Character.charCount(cp);if(cp=='\n'||cp==0x2029)return true;if(Character.isWhitespace(cp))continue;return cp=='.'||cp=='!'||cp=='?';}return true;}

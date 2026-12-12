@@ -8,15 +8,15 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 92 | 92 |
+| `native_functional_backend_implemented` | 93 | 93 |
 | `original_menu_only` | 108 | 67 |
-| `explicit_unavailable_or_unsupported` | 33 | 33 |
+| `explicit_unavailable_or_unsupported` | 32 | 32 |
 | `external_android_redirect` | 1 | 1 |
 | `unverified` | 75 | 75 |
 
 **Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.
 
-The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **82 internal options** and **29 operation records** with a matching native functional subset; **157 options / 377 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
+The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **96 internal options** and **36 operation records** with a matching native functional subset; **150 options / 370 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 

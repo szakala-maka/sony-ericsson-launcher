@@ -14,6 +14,7 @@ public interface SonyApp {
     void draw(Canvas canvas)throws IOException;
     default boolean drawsOverStatus(){return false;}
     boolean key(int key,int unicode,int repeat);
+    default boolean writingKeys(){return false;}
     default void resume(){}
     default void pause(){}
     default void destroy(){}

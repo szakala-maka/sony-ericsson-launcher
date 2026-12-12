@@ -86,8 +86,9 @@ via U+21B2 and U+00B6 avoids control handling and leaves the body untouched.
 These are font mappings, without proof of firmware draw calls, exact Android
 rasterization or behavior under alternate themes. The preview expires with
 the native 900ms cycle window, another key or pause and is never saved.
-T9 prediction and the original
-long-# writing-language menu are not implemented. One recipient and
+Holding # opens the Writing language picker. Writing options offers local
+prediction, suggestions and My words. See [the keypad report](writing-study/README.md)
+for scope and differences from Tegic. One recipient and
 1–4000 UTF-16 code units are supported; pause/wait, group, URI and alphanumeric
 destinations are rejected. SmsManager handles GSM/UCS-2 division. User templates
 can be created, used and deleted; no unrecovered firmware templates are invented.
@@ -119,8 +120,8 @@ type selection, permission/role callbacks or lifecycle restore.
 Body More uses the measured side-panel renderer over the current body. The
 T9-Off six-choice menu is Add symbol, Add item, To picture msg, Writing options,
 Copy & paste, Info; six Down presses wrap to Add symbol in the original capture.
-Spell word appeared only in the earlier T9-On reference and is omitted for the
-supported T9-Off state. No Save-as-draft/template rows are invented here. To picture msg copies the text into a new MMS first slide and passes the number
+The earlier T9-On reference has a separate Spell word command. This version
+places it inside Writing options > My words in both states. No Save-as-draft/template rows are invented here. To picture msg copies the text into a new MMS first slide and passes the number
 for MMS validation. The SMS journal remains available. This is a native adaptation.
 Copy & paste follows pim-followup-01 frames 583-647. Copy all, Mark & copy
 and Paste use a private buffer for this Messages controller only. Mark sets

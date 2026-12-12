@@ -36,7 +36,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         guard.update(visible&&standbyPage()&&number.isEmpty(),keypad.automatic(),now);
     }
     private void interruptStandby(){
-        guard.interrupt();holding=-1;
+        guard.interrupt();holding=-1;hashOwner=null;
         if(standbyDial!=null)standbyDial.close();
     }
     boolean touchGuard(boolean right){
@@ -312,7 +312,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         else if(nav.screen()==NativeNavigation.Screen.APPS)showOptions(true);
         else if(nav.setupMenu()){
             if(nav.selectedIndex()==0){Bundle more=new Bundle();more.putBoolean("links",true);openSonyApp("ReadyToRun",more);}
-        }else if(nav.emailMenu()||nav.securityMenu()||tabs.isTabPage(nav)){
+        }else if(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||tabs.isTabPage(nav)){
             OriginalMenu.Entry entry=nav.selectedEntry();
             if(entry!=null)for(OriginalMenu.Label label:entry.labels())if("helptext".equals(label.type())){
                 try{helpText=originalView.artwork.language.label(label);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
@@ -490,11 +490,36 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)?1:0;
         if(side!=0){pressedCode=code;originalView.chrome.pressed(side);originalView.invalidate();}
     }
+    private SonyApp hashOwner;
+    private long hashDown;
+    private boolean hashDelivered;
+    private boolean writingHash(KeyEvent event,int code){
+        if(code!=KeyEvent.KEYCODE_POUND){
+            if(hashOwner!=null&&event.getAction()==KeyEvent.ACTION_DOWN){
+                SonyApp app=hashOwner;hashOwner=null;
+                if(!hashDelivered&&app==activeApp&&app.writingKeys())featureKey(KeyEvent.KEYCODE_POUND,'#',0);
+            }
+            return false;
+        }
+        if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){
+            if(activeApp==null||!activeApp.writingKeys()||activityMenu.visible()||options!=null)return false;
+            hashOwner=activeApp;hashDown=event.getEventTime();hashDelivered=false;
+        }
+        if(hashOwner==null)return false;
+        boolean held=event.getEventTime()-hashDown>=650;
+        boolean released=event.getAction()==KeyEvent.ACTION_UP;
+        if(!hashDelivered&&!event.isCanceled()&&(held||released)&&hashOwner==activeApp&&activeApp.writingKeys()){
+            hashDelivered=true;featureKey(code,'#',held?1:0);
+        }
+        if(released)hashOwner=null;
+        return true;
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
         if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
         if(idle!=null&&idle.consumeKey(event)){clearPress();return true;}
         if(standbyKey(event,code)){clearPress();return true;}
+        if(writingHash(event,code))return true;
         pressFeedback(event,code);
         if(sounds!=null&&(handled(code,event)||activeApp!=null&&event.getUnicodeChar()>=32))sounds.onKeyEvent(event);
         if(code==KeyEvent.KEYCODE_BACK){

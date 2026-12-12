@@ -212,7 +212,9 @@ public final class NativeTabs {
                 int label = canvas.save();
                 try {
                     canvas.clipRect(x, y, 231, y + height);
-                    canvas.drawText(name(entry), x, y + 23, text);
+                    String title=name(entry);
+                    int pan=fx!=null&&index==selected?fx.pan(index,title,text.measureText(title)+x-231):0;
+                    canvas.drawText(title, x-pan, y + 23, text);
                     if(pair){text.setTextSize(21);canvas.drawText(detail,x,y+48,text);text.setTextSize(24);}
                 } finally { canvas.restoreToCount(label); }
             }

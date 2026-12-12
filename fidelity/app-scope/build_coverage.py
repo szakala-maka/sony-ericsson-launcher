@@ -120,7 +120,7 @@ def build(a):
         "signature": ("signature/SonySignatureApp.java", ["signature/SignatureStore.java", "signature/SignatureDisplay.java"]),
         "push": ("push/SonyPushApp.java", ["push/PushPolicy.java", "push/PushStore.java", "push/PushReceiver.java", "push/ServiceIndication.java"]),
         "area": ("area/SonyAreaApp.java", ["area/AreaStore.java"]),
-        "messages": ("messages/SonyMessagesApp.java", ["messages/MessageRepository.java", "messages/SmsAccess.java"]),
+        "messages": ("messages/SonyMessagesApp.java", ["writing/WritingSession.java","writing/WritingPanel.java","writing/WordIndex.java","KeypadLetters.java","SonyEditor.java","messages/MessageRepository.java", "messages/SmsAccess.java"]),
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
@@ -135,7 +135,7 @@ def build(a):
         "tips": ("tips/SonyTipsApp.java", ["tips/TipsBook.java"]),
         "demo": ("demo/SonyDemoApp.java", ["demo/DemoActivity.java","demo/DemoSession.java"]),
         "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java","MenuMotion.java","NativeTabs.java"]),
-        "settings": ("settings/SonySettingsApp.java", ["PhoneLanguage.java","SonyLanguagePack.java","settings/BasicSetup.java","setup/SetupArtwork.java","settings/FlightMenu.java","settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
+        "settings": ("settings/SonySettingsApp.java", ["writing/WritingSettings.java","PhoneLanguage.java","SonyLanguagePack.java","settings/BasicSetup.java","setup/SetupArtwork.java","settings/FlightMenu.java","settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
         "profiles": ("profiles/SonyProfilesApp.java", ["profiles/ProfileModel.java", "profiles/ProfileStore.java", "profiles/ProfileApply.java", "profiles/AndroidProfileDevice.java", "settings/NativeSettingAccess.java"]),
@@ -272,11 +272,12 @@ def build(a):
     rule("SetupWizard_Id", NATIVE, "settings", "Five setup stages, language, clock drafts and animated tutorials.", "Contacts import uses Android and clock writes require explicit confirmation and access.")
     rule("ReadyToRun", REDIRECT, "settings", "Guided Android carrier and access point links.", "No original Sony settings server or automatic provisioning.", "not_implemented")
     rule("FlightMode_Id", NATIVE, "settings", "Persistent startup choice, cold launcher mode chooser and radio controls.", "Android confirmation before radio changes. No boot receiver.")
+    rule("Settings_InputLanguage_Id", NATIVE, "settings", "Mark writing modes independently of the phone language, then switch in the SMS and Organizer editors.", "No system keyboard changes. Prediction uses a local replacement index.")
     rule("Settings_SetLanguage_Id", NATIVE, "settings", "Six original LNG packs applied to Sony menus, help, softkeys and Tips.", "Partial app coverage. English-only actions remain and SIM uses an inferred country mapping.")
     rule("UIPhonelock_Id", UNAVAILABLE, "settings",
          "Android secure lock delay.",
          "Android credentials remain managed by Android.", "not_implemented")
-    rule("MenuItem_Clock_SetDST Settings_InputLanguage_Id Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
+    rule("MenuItem_Clock_SetDST Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
          "Read-only Android diagnostics and/or explicit unsupported explanation.",
          "No named DST override, Sony input-language switch, increasing ring, discovery/pairing/connected-device manager, tethering/powersave policy, APN account editor, carrier selection/search, SMS bearer, close-connection, Java/streaming profile operation. An API/carrier restriction may apply; unsupported wording alone is not proof that a native implementation is impossible.", "not_implemented", "unfinished_native_port_or_platform_limit")
 
@@ -399,6 +400,9 @@ def build(a):
     internal_rule("observed.wallpaper", ["Application"], REDIRECT, "display", "display/SonyDisplayApp.java", "ACTION_CHANGE_LIVE_WALLPAPER", "Android confirms the selected live wallpaper.")
     internal_rule("observed.themes", ["Aperture","Clarity","Grid line","VanillaGlow"], NATIVE, "display", "display/ThemeStore.java", "THEMES=Arrays.asList", "Factory theme library. Flash renderers are bounded adaptations.")
     internal_rule("observed.startup-screen", ["Picture","Default","None"], NATIVE, "idle", "idle/SonyIdleApp.java", "IdlePictures.DEFAULT", "Foreground launcher startup choice.")
+    internal_rule("observed.writing-languages", ["English","Turkish","Russian","Arabic","Ukrainian","Standard abc","123..."], NATIVE,"settings","writing/WritingSettings.java","putInt(\"enabled\"", "Seven persistent editor choices. Applies to SMS and Organizer free text.")
+    internal_rule("observed.text-writing", ["Writing language","Dictionary(T9)","My words","Next word pred.","Suggestions"], NATIVE,"messages","writing/WritingSession.java","case OPTIONS:", "SMS and Organizer writing options with an adapted local dictionary and next-word index.")
+    internal_rule("observed.text-dictionary", ["On","Off"], NATIVE,"messages","writing/WritingSession.java","putBoolean(FLAGS[flag]", "Switch local prediction for five language modes.")
     internal_rule("observed.phone-languages", ["According to SIM","English","T\xfcrk\xe7e","\u0420\u0443\u0441\u0441\u043a\u0438\u0439","\u0627\u0644\u0639\u0631\u0628\u064a\u0629","\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"], NATIVE, "settings","PhoneLanguage.java","SonyLanguagePack.load","Original packs for Sony menus and tips, SIM country fallback.")
     internal_rule("observed.setup-wizard", ["Basic setup"], NATIVE,"settings","settings/BasicSetup.java","art.tutorial","Animated original tutorial, time/date choices, language and Android Contacts handoff.")
     internal_rule("observed.setup-wizard", ["Tips and tricks"], NATIVE,"tips","tips/SonyTipsApp.java","book.key","Native tips with original progress indicators.")
@@ -435,6 +439,10 @@ def build(a):
                 "implemented_behavior": behavior, "original_function_parity": "adapted_function",
                 "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
                 "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
+    operation_rule("op.settings.writing-turkish","settings","writing/WritingSettings.java","mask^=","Mark or unmark Turkish and save the allowed set.")
+    operation_rule("op.text.language-use op.text.case-mode","messages","writing/WritingSession.java","editor.alphabet","Held # changes writing mode. Star cycles case.")
+    operation_rule("op.text.nextword op.text.suggestions","messages","writing/WritingSession.java","index.following","Optional local suggestions using shipped LNG words and adjacent pairs.")
+    operation_rule("op.text.mywords op.text.spell","messages","writing/WritingSession.java","saveWords()","Explicit private spelling list, edit and delete in the writing menu.")
     operation_rule("op.settings.flight-preference-local", "settings","settings/FlightMenu.java",'putBoolean("show"', "Local cold-start preference.")
     operation_rule("op.settings.phone-status-read","status","status/SonyStatusApp.java","AndroidStatus.read","Android battery, storage, device and ringer summary.")
     operation_rule("op.settings.phone-language-tr op.settings.phone-language-ru op.settings.phone-language-ar op.settings.phone-language-uk","settings","PhoneLanguage.java","SonyLanguagePack.load","Original LNG menus and translated tips. Partial UI only.")

@@ -24,7 +24,9 @@ public final class KeypadDeviceChecks {
         stage.dispatchKeyEvent(new KeyEvent(start,start+duration,ACTION_UP,code,0));
     }
     private Bitmap frame(String label)throws Exception{
-        Bitmap image=view.copyNativeFrame();
+        return capture(label,view.copyNativeFrame());
+    }
+    private Bitmap capture(String label,Bitmap image)throws Exception{
         require(view.renderError()==null,label+" "+view.renderError());
         File folder=new File(stage.getFilesDir(),"display-checks");
         try(FileOutputStream file=new FileOutputStream(new File(folder,"keys-"+label+".png"))){
@@ -168,6 +170,120 @@ public final class KeypadDeviceChecks {
             if(old==null)prefs.edit().remove("selected").apply();
         }
     }
+    private void digits(String keys){
+        for(int i=0;i<keys.length();i++)press(KEYCODE_0+keys.charAt(i)-'0');
+    }
+    private void sms(){
+        stage.home();Bundle args=new Bundle();args.putString("body","");
+        stage.openSonyApp("Msg_WriteNew",args);
+        body("");
+    }
+    private void body(String expected){
+        Bundle b=stage.activeApp().save();
+        require("BODY".equals(b.getString("page")),"lost SMS body "+b.getString("page"));
+        String got=b.getBundle("body").getString("text");
+        require(expected.equals(got),"synthetic SMS expected ["+expected+"] got ["+got+"]");
+    }
+    private void down(int n){for(int i=0;i<n;i++)press(KEYCODE_DPAD_DOWN);}
+    private void writingOptions(){
+        press(KEYCODE_SOFT_RIGHT);down(3);press(KEYCODE_DPAD_CENTER);
+    }
+    @SuppressWarnings("unchecked")
+    private static void restorePreferences(SharedPreferences prefs,java.util.Map<String,?> saved){
+        SharedPreferences.Editor edit=prefs.edit().clear();
+        for(String key:saved.keySet()){
+            Object value=saved.get(key);
+            if(value instanceof String)edit.putString(key,(String)value);
+            else if(value instanceof Integer)edit.putInt(key,(Integer)value);
+            else if(value instanceof Long)edit.putLong(key,(Long)value);
+            else if(value instanceof Boolean)edit.putBoolean(key,(Boolean)value);
+            else if(value instanceof Float)edit.putFloat(key,(Float)value);
+            else edit.putStringSet(key,(java.util.Set<String>)value);
+        }
+        edit.apply();
+    }
+    private void writing()throws Exception{
+        stage.home();
+        SharedPreferences p=stage.getSharedPreferences("sony-writing",0);
+        SharedPreferences smsPrefs=stage.getSharedPreferences("sony_messages",0);
+        SharedPreferences org=stage.getSharedPreferences("sony-organizer-ui",0);
+        java.util.Map<String,?> saved=p.getAll(),journal=smsPrefs.getAll(),session=org.getAll();
+        try{
+            p.edit().clear().apply();
+            stage.openSonyApp("Settings_InputLanguage_Id",new Bundle());frame("writing");
+            view.motion.reset();
+            for(int i=0;i<=10;i++)capture("reveal"+i,view.copyMotionFrame(i*45));
+            require(view.copyMotionFrame(550).sameAs(view.copyNativeFrame()),"writing reveal settled");
+            press(KEYCODE_DPAD_CENTER);down(1);press(KEYCODE_DPAD_CENTER);down(1);frame("writingmarks");
+            press(KEYCODE_BACK);stage.home();
+            require(!p.contains("enabled"),"cancel writing marks");
+            stage.openSonyApp("Settings_InputLanguage_Id",new Bundle());
+            press(KEYCODE_DPAD_CENTER);down(1);press(KEYCODE_DPAD_CENTER);press(KEYCODE_SOFT_RIGHT);
+            require(p.getInt("enabled",0)==124&&p.getInt("active",-1)==2,"saved marks");
+            sms();press(KEYCODE_POUND,1100);body("");frame("writingfiltered");
+            press(KEYCODE_BACK);digits("2");body(KeypadLetters.group(2,2,true).substring(0,1));
+            p.edit().clear().apply();sms();
+            press(KEYCODE_POUND,1100);frame("writingpicker");body("");
+            view.motion.reset();Bitmap at=view.copyMotionFrame(0);
+            down(1);
+            for(int i=0;i<5;i++)capture("picker"+i,view.copyMotionFrame(5+i*20));
+            Bitmap mid=capture("picker5",view.copyMotionFrame(105));
+            for(int i=6;i<10;i++)capture("picker"+i,view.copyMotionFrame(5+i*20));
+            Bitmap end=capture("picker10",view.copyMotionFrame(205));
+            require(!at.sameAs(mid)&&!mid.sameAs(end),"picker motion");
+            press(KEYCODE_DPAD_CENTER);digits("4");body(KeypadLetters.group(1,4,true).substring(0,1));
+            sms();press(KEYCODE_POUND,720);down(2);press(KEYCODE_DPAD_CENTER);
+            digits("2");body(KeypadLetters.group(3,2,true).substring(0,1));frame("arabic");
+            sms();press(KEYCODE_POUND,1100);down(2);frame("writingstandard");press(KEYCODE_DPAD_CENTER);
+            for(int i=0;i<5;i++)press(KEYCODE_POUND);
+            body("*");frame("separators");
+            sms();press(KEYCODE_POUND,1100);down(1);frame("writingnumbers");press(KEYCODE_DPAD_CENTER);
+            digits("222");body("222");frame("numbers");
+            p.edit().clear().apply();sms();
+            writingOptions();frame("writingoptions");press(KEYCODE_SOFT_RIGHT);frame("writinginfo");press(KEYCODE_BACK);down(1);press(KEYCODE_DPAD_CENTER);frame("dictionary");
+            press(KEYCODE_DPAD_UP);press(KEYCODE_DPAD_CENTER);
+            require(p.getBoolean("dictionary",false),"dictionary enabled");
+            digits("43556");body("Hello");frame("hello");
+            press(KEYCODE_DPAD_CENTER);body("Hello");
+            press(KEYCODE_POUND);body("Hello ");digits("4663");body("Hello good");
+            down(1);body("Hello home");frame("homecandidate");
+            press(KEYCODE_DPAD_CENTER);Bundle draft=stage.activeApp().save();
+            stage.activeApp().restore(draft);body("Hello home");
+            press(KEYCODE_POUND,1100);press(KEYCODE_BACK);body("Hello home");
+            writingOptions();down(2);press(KEYCODE_DPAD_CENTER);press(KEYCODE_DPAD_CENTER);
+            digits("29");frame("spell");press(KEYCODE_SOFT_LEFT);frame("mywords");
+            require("aw".equals(p.getString("words0","")),"add My words");
+            press(KEYCODE_DPAD_CENTER);press(KEYCODE_DPAD_CENTER);digits("3");press(KEYCODE_SOFT_LEFT);
+            require("awd".equals(p.getString("words0","")),"edit My words");
+            press(KEYCODE_DPAD_CENTER);down(1);press(KEYCODE_DPAD_CENTER);press(KEYCODE_DPAD_UP);press(KEYCODE_DPAD_CENTER);
+            require(p.getString("words0","?").isEmpty(),"delete My words");
+            press(KEYCODE_BACK);press(KEYCODE_BACK);body("Hello home");
+            sms();press(KEYCODE_4,1100);body("4");
+            sms();digits("43556");press(KEYCODE_DEL);body("Hell");digits("6");body("Hello");
+            press(KEYCODE_DPAD_CENTER);
+            writingOptions();down(3);press(KEYCODE_DPAD_CENTER);press(KEYCODE_DPAD_UP);press(KEYCODE_DPAD_CENTER);
+            require(p.getBoolean("next",false),"next word on");
+            writingOptions();down(4);press(KEYCODE_DPAD_CENTER);down(1);press(KEYCODE_DPAD_CENTER);
+            require(!p.getBoolean("suggestions",true),"hide suggestions");
+            p.edit().putBoolean("suggestions",true).apply();
+            for(int i=1;i<=4;i++){
+                p.edit().putInt("active",i).apply();sms();
+                digits(new String[]{"","6374222","564236","86233","564246"}[i]);
+                body(new String[]{"","Merhaba","\u041f\u0440\u0438\u0432\u0435\u0442","\u0645\u0631\u062d\u0628\u0627","\u041f\u0440\u0438\u0432\u0456\u0442"}[i]);
+                frame("words"+i);
+            }
+            p.edit().putInt("active",0).apply();
+            stage.home();stage.openSonyApp("Menu_ViewNotes",new Bundle());
+            if(!stage.activeApp().writingKeys())press(KEYCODE_DPAD_CENTER);
+            require(stage.activeApp().writingKeys(),"notes editor");
+            digits("43556");frame("noteprediction");
+            require("Hello".equals(stage.activeApp().save().getBundle("editor").getString("text")),"note prediction");
+            press(KEYCODE_POUND,1100);frame("notepicker");press(KEYCODE_BACK);press(KEYCODE_BACK);
+        }finally{
+            stage.home();view.motion.reset();
+            restorePreferences(p,saved);restorePreferences(smsPrefs,journal);restorePreferences(org,session);
+        }
+    }
     private void run()throws Exception{
         SharedPreferences prefs=stage.getSharedPreferences("sony-keypad",0);
         boolean had=prefs.contains("automatic"),before=prefs.getBoolean("automatic",false);
@@ -251,7 +367,7 @@ public final class KeypadDeviceChecks {
                 if(i==7||i==8){press(KEYCODE_DPAD_DOWN);press(KEYCODE_DPAD_UP);}
                 if(i<8)press(KEYCODE_SOFT_LEFT);
             }
-            stage.home();setup();flight();
+            stage.home();setup();flight();writing();
         }finally{
             if(had)prefs.edit().putBoolean("automatic",before).apply();else prefs.edit().remove("automatic").apply();
             stage.home();stage.guard.restore(locked);

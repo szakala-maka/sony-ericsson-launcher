@@ -4,6 +4,20 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Physical keypad writing and menu animation
+
+![Writing menu and language selection on Android](docs/writing-0.15.0.gif)
+
+Use **Settings > General > Language > Writing language** to mark the modes
+you use. In an SMS body or Organizer text field, hold **#** to switch modes
+without inserting a space. In SMS, open **More > Writing options > Dictionary
+(T9) > On** for local predictions. Try **43556** for Hello. **Up/Down**
+cycles suggestions and **centre** accepts a word. Long focused labels now
+scroll in the original menus, Settings tabs, Android app list and shared lists.
+
+The predictions use original Sony language text, common words and your own
+saved spellings. See [the controls and limits](docs/release-0.15.0.md).
+
 ## Animated setup and languages
 
 ![Keypad tutorials on Android](docs/setup-0.14.0.gif)

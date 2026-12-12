@@ -274,7 +274,7 @@ public final class NativeLauncherView extends View {
         if(count>0){
             int y=effect==null?focus:effect.y;
             pixels.setAlpha(effect==null?255:effect.alpha(selected-firstRow));
-            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect((nav.securityMenu()||nav.setupMenu())?15:0,y,(nav.securityMenu()||nav.setupMenu())?215:231,y+32),pixels);
+            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect((nav.securityMenu()||nav.languageMenu()||nav.setupMenu())?15:0,y,(nav.securityMenu()||nav.languageMenu()||nav.setupMenu())?215:231,y+32),pixels);
             pixels.setAlpha(255);
         }
         for(int row=0;row<7&&row+firstRow<count;row++){
@@ -286,16 +286,20 @@ public final class NativeLauncherView extends View {
             Bitmap icon=entryIcon(entry,"left");int x=4;
             if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
             if(nav.emailMenu())x=30;
-            font(nav.emailMenu()||nav.securityMenu()||nav.setupMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
-            int clip=target.save();target.clipRect(x,y,232,y+32);target.drawText(entryName(entry),x,y+24,text);target.restoreToCount(clip);
+            font(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||nav.setupMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            int clip=target.save();target.clipRect(x,y,232,y+32);
+            String title=entryName(entry);
+            int pan=effect!=null&&index==selected?effect.pan(index,title,text.measureText(title)+x-232):0;
+            target.drawText(title,x-pan,y+24,text);target.restoreToCount(clip);
             if(layer>=0)target.restoreToCount(layer);
         }
-        if(nav.securityMenu()||nav.setupMenu()){
+        if(nav.securityMenu()||nav.languageMenu()||nav.setupMenu()){
             int end=80+31*count;
             pixels.setColor(artwork.color("Text"));target.drawRect(57,end,175,end+1,pixels);
         }
         target.restoreToCount(saved);
-        if(nav.setupMenu()){
+        if(nav.languageMenu())chrome.drawSoftkeys(target,original("Select"),null,selected==1?original("Info"):null);
+        else if(nav.setupMenu()){
             boolean carrier=selected==0;
             chrome.drawSoftkeys(target,carrier?original("Info"):original("Select"),null,carrier?original("More"):null);
         }else chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()||nav.securityMenu()?"Info":"Back"));
@@ -363,7 +367,9 @@ public final class NativeLauncherView extends View {
             int layer=alpha==255?-1:lcd.saveLayerAlpha(0,y,240,y+36,alpha);
             androidIcon(app,4,y+3,30);
             font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
-            int clip=lcd.save();lcd.clipRect(38,y,233,y+36);lcd.drawText(app.label,38,y+25,text);lcd.restoreToCount(clip);
+            int clip=lcd.save();lcd.clipRect(38,y,233,y+36);
+            int pan=fx!=null&&index==selected?fx.pan(index,app.label,text.measureText(app.label)-195):0;
+            lcd.drawText(app.label,38-pan,y+25,text);lcd.restoreToCount(clip);
             if(layer>=0)lcd.restoreToCount(layer);
         }
         lcd.restoreToCount(saved);

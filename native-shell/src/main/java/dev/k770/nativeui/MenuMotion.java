@@ -92,6 +92,26 @@ final class MenuMotion {
             opacity=slide==0?1:unit(.15f+age/180f);
             fast|=(fromY!=targetY&&t<1)||(reveal&&age<(direction==0?visible*50+150:260));
         }
+        private long labelStart,labelFrame=-1;
+        private String label;
+        private int labelIndex;
+        // Hold both readable endpoints. Restart even if a scrolled list keeps the same y.
+        int pan(int index,String value,float overflow){
+            if(overflow<=0||!enabled())return 0;
+            if(labelFrame!=frame-1||labelIndex!=index||!value.equals(label)||changed==now){
+                labelStart=now;label=value;labelIndex=index;
+            }
+            labelFrame=frame;
+            int distance=(int)Math.ceil(overflow);
+            long travel=distance*20L;
+            long phase=(now-labelStart)%(1800+2*travel);
+            if(phase<1000)return 0;
+            phase-=1000;
+            if(phase<travel){fast=true;return (int)(phase/20);}
+            if(phase<travel+800)return distance;
+            fast=true;
+            return distance-(int)((phase-travel-800)/20);
+        }
         int alpha(int row){
             if(!reveal)return 255;
             float fade=direction==0?unit((now-opened-50*row+15)/155f):opacity;

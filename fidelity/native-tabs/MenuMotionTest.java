@@ -62,6 +62,16 @@ public final class MenuMotionTest {
         check(m.panel.dividerY()==214,"divider begins");
         m.begin(2930);m.panel.sample("popup",0,1,86,0);
         check(m.panel.dividerY()==226&&!m.animating(),"divider settled");
+        int[] times={0,999,1200,1400,2100,2300,2600};
+        int[] offsets={0,0,10,20,20,15,0};
+        for(int i=0;i<times.length;i++){
+            m.begin(4000+times[i]);r.sample("Long",0,1,190,7);
+            check(r.pan(6,"label",20)==offsets[i],"pan "+times[i]);
+        }
+        m.begin(7800);r.sample("Long",0,1,190,7);
+        check(r.pan(7,"label",20)==0,"scrolled index resets hold");
+        m.begin(9000);r.sample("Long",0,1,190,7);
+        check(r.pan(7,"short",-1)==0&&!m.animating(),"short text does not animate");
         System.out.println("PASS "+checks+" motion checks");
     }
 }

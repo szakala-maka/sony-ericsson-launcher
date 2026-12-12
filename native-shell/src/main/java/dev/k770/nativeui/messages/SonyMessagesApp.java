@@ -92,12 +92,14 @@ public final class SonyMessagesApp implements SonyApp {
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener;
     private final ContentObserver observer=new ContentObserver(main){@Override public void onChange(boolean self){main.removeCallbacks(reload);main.postDelayed(reload,150);}};
 
-    public SonyMessagesApp(SonyUi ui){this.ui=ui;repo=new MessageRepository(ui.activity);settings=new MessageSettings(repo.preferences);number.maximum=64;settingNumber.maximum=64;body.maximum=4000;body.sentenceCase=true;body.hashSeparators=true;preferenceListener=(preferences,key)->{if("mms.pending".equals(key))main.post(()->{rebuild();ui.invalidate();});};}
+    private final dev.k770.nativeui.writing.WritingSession writing;
+    @Override public boolean writingKeys(){return page==Page.BODY&&!busy&&!sending;}
+    public SonyMessagesApp(SonyUi ui){this.ui=ui;writing=new dev.k770.nativeui.writing.WritingSession(ui,body);repo=new MessageRepository(ui.activity);settings=new MessageSettings(repo.preferences);number.maximum=64;settingNumber.maximum=64;body.maximum=4000;body.sentenceCase=true;body.hashSeparators=true;preferenceListener=(preferences,key)->{if("mms.pending".equals(key))main.post(()->{rebuild();ui.invalidate();});};}
     @Override public String appId(){return "messages";}
     @Override public boolean open(String entry,Bundle args){
         if(!handles(entry))return false;
         clearSeparator();
-        saveEditorLocally();body.resetCase();session++;forgetContacts();contactRequested=contactDenied=false;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
+        saveEditorLocally();labels.clear();writing.reset();body.resetCase();session++;forgetContacts();contactRequested=contactDenied=false;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
         if(MessageSettingsPolicy.handles(entry)){page=settingsPage(entry);
             if(page==Page.VOICE_SETTINGS)editVoicemail();
             ui.invalidate();return true;}
@@ -182,7 +184,8 @@ public final class SonyMessagesApp implements SonyApp {
                 break;
             case BODY:
                 ui.messageEditor(c,body,t("Continue"),t("More"));
-                if(separator!=0)ui.separatorPreview(c,separator);
+                writing.draw(c,false);
+                if(separator!=0)ui.separatorPreview(c,separator,writing.standard());
                 break;
             case BODY_ADD:
                 ui.messageEditor(c,body,t("Continue"),t("More"));
@@ -345,6 +348,7 @@ public final class SonyMessagesApp implements SonyApp {
             ui.invalidate();return true;
         }
         if(page==Page.CONTACTS||page==Page.CONTACT_NUMBERS){contactKey(key,unicode,repeat);ui.invalidate();return true;}
+        if(writingKeys()&&writing.key(key,unicode,repeat)){saveEditorLocally();ui.invalidate();return true;}
         if(page==Page.BODY&&key==17&&unicode=='*'){
             if(repeat==0){body.cycleCase();ui.invalidate();}return true;
         }
@@ -377,7 +381,7 @@ public final class SonyMessagesApp implements SonyApp {
                 }else if(optionIndex==1){
                     body.commit();addRow=0;page=Page.BODY_ADD;
                 }else if(optionIndex==5){
-                    showNotice("Writing tips\nPress * to switch case. Press # for a space. Repeat # for a line or paragraph break. Hold a number key for its digit.",Page.BODY_MORE);
+                    showNotice("Writing tips\nPress * to switch case. Hold # for writing language. Press # for a space. Repeat # for a line or paragraph break. Hold a number key for its digit.",Page.BODY_MORE);
                 }else if(optionIndex==2){
                     body.commit();
                     page=Page.BODY;
@@ -388,9 +392,10 @@ public final class SonyMessagesApp implements SonyApp {
                     ui.open("MmsCompose",args);
                 }else if(optionIndex==4){
                     copyIndex=0;page=Page.BODY_COPY;
+                }else if(optionIndex==3){
+                    body.commit();page=Page.BODY;writing.options();
                 }else{
-                    String item=BODY_MORE_ROWS[optionIndex];
-                    showNotice("Writing options".equals(item)?"This editor uses English multi-tap with sentence case. T9 prediction and additional writing options are not available.":item+" is not available in this native message composer.",Page.BODY_MORE);
+                    showNotice(BODY_MORE_ROWS[optionIndex]+" is not available in this native message composer.",Page.BODY_MORE);
                 }
             }
             ui.invalidate();return true;
@@ -441,7 +446,7 @@ public final class SonyMessagesApp implements SonyApp {
                 // Follow the actual edit, including cycling at capacity. No second tap counter.
                 if(page==Page.BODY&&key==18&&unicode=='#'&&repeat==0&&editor.hashSeparators
                         &&editor.cursor>0&&!previous.equals(editor.text)){
-                    separator=editor.text.charAt(editor.cursor-1);
+                    separator=editor.text.charAt(editor.cursor-1);writing.afterSeparator();
                     main.postDelayed(expireSeparator,900); // SonyEditor's multi-tap window
                 }
                 if(page!=Page.TEMPLATE_EDIT)saveEditorLocally();ui.invalidate();
@@ -718,7 +723,7 @@ public final class SonyMessagesApp implements SonyApp {
         contactId=state.getLong("contact_id",-1);contactDataId=state.getLong("contact_data",-1);
         contactRequested=state.getBoolean("contact_requested");contactDenied=state.getBoolean("contact_denied");
         voicemailGeneration++;voicemailLoading=false;reviewPresented=false;folder=state.getString("folder","Msg_Inbox");
-        number.restore(state.getBundle("number"));body.restore(state.getBundle("body"));draftId=state.getLong("draft_id",-1);messageId=state.getLong("message_id",-1);threadId=state.getLong("thread_id",-1);
+        writing.reset();number.restore(state.getBundle("number"));body.restore(state.getBundle("body"));draftId=state.getLong("draft_id",-1);messageId=state.getLong("message_id",-1);threadId=state.getLong("thread_id",-1);
         selected=state.getInt("selected");scroll=state.getInt("scroll");optionIndex=state.getInt("option_index");
         settingTarget=state.getString("setting_target","");settingNumber.restore(state.getBundle("setting_number"));settingParent="voicemail".equals(settingTarget)?Page.VOICE_SETTINGS:Page.SERVICE_SETTINGS;
         typeSelection=Math.min(3,Math.max(0,state.getInt("type_selection")));chooserExits=state.getBoolean("chooser_exits");

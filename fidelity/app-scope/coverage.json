@@ -31,34 +31,34 @@
     "internal_leaves": 268,
     "inline_containers": 41,
     "menu_classifications": {
-      "native_functional_backend_implemented": 92,
+      "native_functional_backend_implemented": 93,
       "original_menu_only": 108,
-      "explicit_unavailable_or_unsupported": 33,
+      "explicit_unavailable_or_unsupported": 32,
       "external_android_redirect": 1,
       "unverified": 75
     },
     "leaf_classifications": {
-      "native_functional_backend_implemented": 92,
+      "native_functional_backend_implemented": 93,
       "original_menu_only": 67,
-      "explicit_unavailable_or_unsupported": 33,
+      "explicit_unavailable_or_unsupported": 32,
       "external_android_redirect": 1,
       "unverified": 75
     },
     "observed_internal_option_rows": 293,
     "observed_internal_classifications": {
-      "native_functional_backend_implemented": 82,
-      "original_menu_only": 49,
+      "native_functional_backend_implemented": 96,
+      "original_menu_only": 42,
       "explicit_unavailable_or_unsupported": 1,
       "external_android_redirect": 4,
-      "unverified": 157
+      "unverified": 150
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
-      "native_functional_backend_implemented": 29,
+      "native_functional_backend_implemented": 36,
       "original_menu_only": 0,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 0,
-      "unverified": 377
+      "unverified": 370
     },
     "current_native_device_function_passes_established_by_this_audit": 0
   },
@@ -267,6 +267,21 @@
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java"
       },
       "backends": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
         },
@@ -825,6 +840,9 @@
       },
       "backends": [
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -1311,7 +1329,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -1571,7 +1589,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -3394,7 +3412,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -3457,8 +3475,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 104,
+          "line": 106,
           "anchor": "\"Msg_WriteNew\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -3468,7 +3501,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 332,
+          "line": 335,
           "anchor": "ui.open(\"MmsCompose\""
         },
         {
@@ -3488,7 +3521,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 331,
+          "line": 334,
           "anchor": "ui.open(\"Msg_Email_WriteNew\""
         }
       ],
@@ -3562,6 +3595,21 @@
           "anchor": "\"Msg_Inbox\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
         },
         {
@@ -3569,7 +3617,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 637,
+          "line": 642,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -3686,7 +3734,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -4563,8 +4611,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 116,
+          "line": 118,
           "anchor": "\"Msg_Drafts\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -4574,7 +4637,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 637,
+          "line": 642,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4652,8 +4715,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 116,
+          "line": 118,
           "anchor": "\"Msg_Outbox\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -4728,8 +4806,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 116,
+          "line": 118,
           "anchor": "\"Msg_SentItems\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -4804,8 +4897,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 116,
+          "line": 118,
           "anchor": "\"Msg_SavedItems\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -4930,8 +5038,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 111,
+          "line": 113,
           "anchor": "\"Msg_VoiceMail\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -5013,8 +5136,23 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 110,
+          "line": 112,
           "anchor": "\"Msg_Templates\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -5321,7 +5459,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -5374,7 +5512,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -5454,7 +5592,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -5603,7 +5741,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6211,7 +6349,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6267,7 +6405,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -6613,7 +6751,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -6826,7 +6964,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -6905,7 +7043,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6980,7 +7118,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7301,7 +7439,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7671,7 +7809,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 44,
+          "line": 51,
           "anchor": "\"MenuItem_SetTemporaryAlarm\""
         },
         {
@@ -7852,7 +7990,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -8061,7 +8199,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 45,
+          "line": 52,
           "anchor": "\"Menu_CalendarMain\""
         },
         {
@@ -8130,7 +8268,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 46,
+          "line": 53,
           "anchor": "\"Menu_ViewAllToDos\""
         },
         {
@@ -8206,7 +8344,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 40,
+          "line": 47,
           "anchor": "\"Menu_ViewNotes\""
         },
         {
@@ -8339,7 +8477,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 43,
+          "line": 50,
           "anchor": "\"Menu_Timer\""
         },
         {
@@ -8408,7 +8546,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 42,
+          "line": 49,
           "anchor": "\"Menu_StopWatch\""
         },
         {
@@ -8541,7 +8679,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 41,
+          "line": 48,
           "anchor": "\"Application_Calculator_Id\""
         },
         {
@@ -8928,7 +9066,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -8980,7 +9118,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -9119,7 +9257,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -9186,6 +9324,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 38,
           "anchor": "\"MenuItem_Clock_SetTime\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -9283,6 +9424,9 @@
           "anchor": "\"MenuItem_Clock_SetDate\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -9378,6 +9522,9 @@
           "anchor": "\"MenuItem_Clock_SetTimeZone\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -9471,6 +9618,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 38,
           "anchor": "\"MenuItem_Clock_SetDST\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -9575,6 +9725,9 @@
           "anchor": "\"MenuItem_Clock_Nitz\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -9661,7 +9814,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -9728,6 +9881,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 39,
           "anchor": "\"Settings_SetLanguage_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -9814,12 +9970,12 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "explicit_unavailable_or_unsupported",
+      "classification": "native_functional_backend_implemented",
       "module": "settings",
-      "implemented_behavior": "Read-only Android diagnostics and/or explicit unsupported explanation.",
-      "remaining_or_runtime_limits": "No named DST override, Sony input-language switch, increasing ring, discovery/pairing/connected-device manager, tethering/powersave policy, APN account editor, carrier selection/search, SMS bearer, close-connection, Java/streaming profile operation. An API/carrier restriction may apply; unsupported wording alone is not proof that a native implementation is impossible.",
-      "original_function_parity": "not_implemented",
-      "gap_kind": "unfinished_native_port_or_platform_limit",
+      "implemented_behavior": "Mark writing modes independently of the phone language, then switch in the SMS and Organizer editors.",
+      "remaining_or_runtime_limits": "No system keyboard changes. Prediction uses a local replacement index.",
+      "original_function_parity": "partial",
+      "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -9830,6 +9986,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 39,
           "anchor": "\"Settings_InputLanguage_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -9862,8 +10021,8 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -9983,7 +10142,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -10537,6 +10696,9 @@
           "anchor": "\"FlightMode_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -10623,7 +10785,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -10762,7 +10924,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -10971,6 +11133,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 37,
           "anchor": "\"UIPhonelock_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -11442,7 +11607,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -11516,6 +11681,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 34,
           "anchor": "\"ReadyToRun\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -11611,6 +11779,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 34,
           "anchor": "\"SetupWizard_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -11834,7 +12005,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -12085,6 +12256,9 @@
           "anchor": "\"Settings_Battery_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -12163,7 +12337,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -12229,6 +12403,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 35,
           "anchor": "\"Settings_Sounds_RingVolume_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -12398,6 +12575,9 @@
           "anchor": "\"Sound_SetSilentMode_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -12499,6 +12679,9 @@
           "anchor": "\"Settings_Sounds_IncreasingRingSignal_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -12591,6 +12774,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 36,
           "anchor": "\"Settings_Vibrator_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -13079,7 +13265,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -13548,6 +13734,9 @@
           "anchor": "\"Settings_Brightness_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -13958,7 +14147,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -14091,7 +14280,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -14145,7 +14334,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -14559,7 +14748,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -15139,7 +15328,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -15384,7 +15573,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -15865,7 +16054,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16038,7 +16227,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16392,7 +16581,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16532,6 +16721,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 40,
           "anchor": "\"MenuItem_Bt_Handsfree\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -16867,7 +17059,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16927,7 +17119,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16994,6 +17186,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 40,
           "anchor": "\"MenuItem_Bt_Activation\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -17098,6 +17293,9 @@
           "anchor": "\"MenuItem_Bt_Visibility\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -17198,6 +17396,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 40,
           "anchor": "\"MenuItem_Bt_MyDevices\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -17302,6 +17503,9 @@
           "anchor": "\"MenuItem_Bt_Connected\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -17402,6 +17606,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 40,
           "anchor": "\"MenuItem_Bt_Handsfree\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -17506,6 +17713,9 @@
           "anchor": "\"MenuItem_Bt_Internet\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -17608,6 +17818,9 @@
           "anchor": "\"MenuItem_Bt_Multilink\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -17708,6 +17921,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 40,
           "anchor": "\"MenuItem_Bt_PhoneName\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -18056,7 +18272,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18117,7 +18333,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18493,7 +18709,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18560,6 +18776,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 41,
           "anchor": "\"TechMode\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -18657,6 +18876,9 @@
           "anchor": "\"UINW_NET_NEW_SEARCH\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -18752,6 +18974,9 @@
           "anchor": "\"UINW_NET_SELECT_NET\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -18845,6 +19070,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 41,
           "anchor": "\"UINW_NET_SEARCH_MODE\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -18949,6 +19177,9 @@
           "anchor": "\"UINW_NET_PREFERRED_LIST\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19051,6 +19282,9 @@
           "anchor": "\"UINW_NET_SYSTEM_MODE_SWITCH\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19130,7 +19364,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -19197,6 +19431,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 42,
           "anchor": "\"InternetAccount\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -19294,6 +19531,9 @@
           "anchor": "\"UINW_PS_PREF_SERVICE\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19387,6 +19627,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 42,
           "anchor": "\"UINW_PS_SMS_PREF_BEARER\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -19484,6 +19727,9 @@
           "anchor": "\"UINW_PS_CLOSE_CONNECTION\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19570,7 +19816,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -19644,6 +19890,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 42,
           "anchor": "\"WAP_ProfileSettings\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -19748,6 +19997,9 @@
           "anchor": "\"JavaSettings\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19842,6 +20094,9 @@
           "anchor": "\"Streaming_MediaPlayer\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -19921,7 +20176,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -20001,7 +20256,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 215,
+          "line": 218,
           "anchor": "drawSettings(c)"
         },
         {
@@ -20416,7 +20671,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -21253,7 +21508,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -21317,6 +21572,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 35,
           "anchor": "\"Settings_Sounds_RingVolume_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -21409,6 +21667,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 35,
           "anchor": "\"Sound_SetSilentMode_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -21510,6 +21771,9 @@
           "anchor": "\"Settings_Sounds_IncreasingRingSignal_Id\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -21600,6 +21864,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
           "line": 36,
           "anchor": "\"Settings_Vibrator_Id\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -22098,7 +22365,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 254,
+          "line": 255,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -22215,7 +22482,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 249,
+          "line": 271,
           "anchor": "if(feature.equals(\"notes\")){option(labels,\"editNote\",\"Edit\")"
         },
         {
@@ -22271,7 +22538,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 249,
+          "line": 271,
           "anchor": "if(feature.equals(\"notes\")){option(labels,\"editNote\",\"Edit\")"
         },
         {
@@ -22307,7 +22574,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 189,
+          "line": 211,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -22343,7 +22610,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 189,
+          "line": 211,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -22419,7 +22686,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 189,
+          "line": 211,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -22475,7 +22742,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 199,
+          "line": 221,
           "anchor": "case \"taskText\":case \"eventText\""
         },
         {
@@ -22531,7 +22798,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -22567,7 +22834,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -22643,7 +22910,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -22679,7 +22946,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 202,
+          "line": 224,
           "anchor": "case \"eventTime\":draftMinute=OrganizerData.parseTime(value)"
         },
         {
@@ -22715,7 +22982,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 202,
+          "line": 224,
           "anchor": "case \"eventTime\":draftMinute=OrganizerData.parseTime(value)"
         },
         {
@@ -24344,8 +24611,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 411,
+          "line": 416,
           "anchor": "Page.EXIT_CHOOSER"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -24380,8 +24662,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 411,
+          "line": 416,
           "anchor": "Page.EXIT_CHOOSER"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -24416,8 +24713,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 411,
+          "line": 416,
           "anchor": "Page.EXIT_CHOOSER"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -25596,8 +25908,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 376,
+          "line": 380,
           "anchor": "Page.SYMBOLS"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -25672,8 +25999,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 322,
+          "line": 325,
           "anchor": "Page.BODY_COPY"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -25708,8 +26050,23 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 380,
+          "line": 384,
           "anchor": "Writing tips"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
@@ -25729,8 +26086,8 @@
       "observed_label": "Writing language",
       "observed_disabled": true,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/67-writing-options.png",
@@ -25738,7 +26095,38 @@
           "capture_name": "67-writing-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "SMS and Organizer writing options with an adapted local dictionary and next-word index.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 158,
+          "anchor": "case OPTIONS:"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/27/options/1",
@@ -25749,8 +26137,8 @@
       "observed_label": "Dictionary(T9)",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/67-writing-options.png",
@@ -25758,7 +26146,38 @@
           "capture_name": "67-writing-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "SMS and Organizer writing options with an adapted local dictionary and next-word index.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 158,
+          "anchor": "case OPTIONS:"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/27/options/2",
@@ -25769,8 +26188,8 @@
       "observed_label": "My words",
       "observed_disabled": true,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/67-writing-options.png",
@@ -25778,7 +26197,38 @@
           "capture_name": "67-writing-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "SMS and Organizer writing options with an adapted local dictionary and next-word index.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 158,
+          "anchor": "case OPTIONS:"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/27/options/3",
@@ -25789,8 +26239,8 @@
       "observed_label": "Next word pred.",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/67-writing-options.png",
@@ -25798,7 +26248,38 @@
           "capture_name": "67-writing-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "SMS and Organizer writing options with an adapted local dictionary and next-word index.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 158,
+          "anchor": "case OPTIONS:"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/27/options/4",
@@ -25809,8 +26290,8 @@
       "observed_label": "Suggestions",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/67-writing-options.png",
@@ -25818,7 +26299,38 @@
           "capture_name": "67-writing-options"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "SMS and Organizer writing options with an adapted local dictionary and next-word index.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 158,
+          "anchor": "case OPTIONS:"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/28/options/0",
@@ -25829,8 +26341,8 @@
       "observed_label": "On",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/69-dictionary-choices.png",
@@ -25838,7 +26350,38 @@
           "capture_name": "69-dictionary-choices"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "Switch local prediction for five language modes.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 198,
+          "anchor": "putBoolean(FLAGS[flag]"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/28/options/1",
@@ -25849,8 +26392,8 @@
       "observed_label": "Off",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/69-dictionary-choices.png",
@@ -25858,7 +26401,38 @@
           "capture_name": "69-dictionary-choices"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "messages",
+      "implemented_behavior": "Switch local prediction for five language modes.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 198,
+          "anchor": "putBoolean(FLAGS[flag]"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/29/options/0",
@@ -25884,7 +26458,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 175,
+          "line": 197,
           "anchor": "case 2:screen=\"weekdays\""
         },
         {
@@ -25920,7 +26494,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 175,
+          "line": 197,
           "anchor": "case 2:screen=\"weekdays\""
         },
         {
@@ -25976,7 +26550,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 197,
+          "line": 219,
           "anchor": "case \"alarmLabel\":draftAlarm.label=value"
         },
         {
@@ -27408,6 +27982,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -27466,6 +28043,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java",
           "line": 48,
           "anchor": "SonyLanguagePack.load"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -27528,6 +28108,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -27586,6 +28169,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java",
           "line": 48,
           "anchor": "SonyLanguagePack.load"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -27648,6 +28234,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -27708,6 +28297,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -27751,8 +28343,8 @@
       "observed_label": "English",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27763,11 +28355,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/1",
@@ -27778,8 +28406,8 @@
       "observed_label": "Turkish",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27790,11 +28418,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/2",
@@ -27805,8 +28469,8 @@
       "observed_label": "Russian",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27817,11 +28481,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/3",
@@ -27832,8 +28532,8 @@
       "observed_label": "Arabic",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27844,11 +28544,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/4",
@@ -27859,8 +28595,8 @@
       "observed_label": "Ukrainian",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27871,11 +28607,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/5",
@@ -27886,8 +28658,8 @@
       "observed_label": "Standard abc",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27898,11 +28670,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/44/options/6",
@@ -27913,8 +28721,8 @@
       "observed_label": "123...",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "original_menu_only",
-      "reason": "Observed original firmware command; no corresponding native app/command implementation identified in reviewed current source. Android app catalog/diagnostics do not implement it.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-settings/third/076-writing-language-list.png",
@@ -27925,11 +28733,47 @@
       "device_function_verified": false,
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 435,
-          "anchor": "This firmware application has not been implemented"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 55,
+          "anchor": "putInt(\"enabled\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
-      ]
+      ],
+      "module": "settings",
+      "implemented_behavior": "Seven persistent editor choices. Applies to SMS and Organizer free text.",
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/45/options/0",
@@ -28909,6 +29753,9 @@
           "anchor": "putBoolean(\"show\""
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -28967,6 +29814,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java",
           "line": 84,
           "anchor": "putBoolean(\"show\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -29245,6 +30095,9 @@
           "anchor": "ACTION_APN_SETTINGS"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -29303,6 +30156,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java",
           "line": 138,
           "anchor": "art.tutorial"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -30657,7 +31513,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 118,
+          "line": 132,
           "anchor": "case \"note\":"
         },
         {
@@ -30708,7 +31564,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 189,
+          "line": 211,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -30794,7 +31650,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -31455,7 +32311,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 240,
+          "line": 262,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -31526,7 +32382,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 225,
+          "line": 247,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -31695,6 +32551,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java",
           "line": 84,
           "anchor": "putBoolean(\"show\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -32105,9 +32964,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Uncheck Turkish/Save/reopen, restore all seven checks; accidental English uncheck/restoration retained.",
       "historical_evidence": [
         {
@@ -32123,6 +32982,49 @@
           "path": "artifacts/native-offline-settings/third/079-writing-all-restored.png",
           "kind": "native_capture",
           "capture_name": "079-writing-all-restored"
+        }
+      ],
+      "module": "settings",
+      "implemented_behavior": "Mark or unmark Turkish and save the allowed set.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+          "line": 50,
+          "anchor": "mask^="
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/BasicSetup.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/FlightMenu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsUserService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/ShizukuSettings.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SettingsPolicy.java"
         }
       ]
     },
@@ -32754,7 +33656,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 118,
+          "line": 132,
           "anchor": "case \"note\":"
         },
         {
@@ -32800,7 +33702,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 118,
+          "line": 132,
           "anchor": "case \"note\":"
         },
         {
@@ -32851,7 +33753,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 189,
+          "line": 211,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -33082,7 +33984,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -33298,7 +34200,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -33394,7 +34296,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 190,
+          "line": 212,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -35372,9 +36274,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "With Dictionary On add synthetic word if enabled, choose candidate, save/reopen; dictionary change already sampled is separate.",
       "historical_evidence": [
         {
@@ -35396,6 +36298,37 @@
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
         }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Explicit private spelling list, edit and delete in the writing menu.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 146,
+          "anchor": "saveWords()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
       ]
     },
     {
@@ -35407,9 +36340,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Change setting, enter a two-word fixture, observe offered completion, restore.",
       "historical_evidence": [
         {
@@ -35431,6 +36364,37 @@
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
         }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Optional local suggestions using shipped LNG words and adjacent pairs.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 101,
+          "anchor": "index.following"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
       ]
     },
     {
@@ -35442,9 +36406,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Change setting, observe actual candidate display during fixture entry, reopen/restore.",
       "historical_evidence": [
         {
@@ -35466,6 +36430,37 @@
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
         }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Optional local suggestions using shipped LNG words and adjacent pairs.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 101,
+          "anchor": "index.following"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
       ]
     },
     {
@@ -35477,9 +36472,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Inspect enabled/disabled state; add/edit/remove only synthetic personal dictionary word if stock UI allows.",
       "historical_evidence": [
         {
@@ -35501,6 +36496,37 @@
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
         }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Explicit private spelling list, edit and delete in the writing menu.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 146,
+          "anchor": "saveWords()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
       ]
     },
     {
@@ -35512,9 +36538,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Choose available language, enter its text/candidates and save/reopen; a checkbox selection does not prove dictionary function.",
       "historical_evidence": [
         {
@@ -35536,6 +36562,37 @@
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
         }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Held # changes writing mode. Star cycles case.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 48,
+          "anchor": "editor.alphabet"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        }
       ]
     },
     {
@@ -35547,9 +36604,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Exercise original #/*/long-key modes only after observing mode indicator; enter upper/lower/digits and verify saved fixture.",
       "historical_evidence": [
         {
@@ -35570,6 +36627,37 @@
           "path": "artifacts/native-offline-editors/first/69-dictionary-choices.png",
           "kind": "native_capture",
           "capture_name": "69-dictionary-choices"
+        }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Held # changes writing mode. Star cycles case.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+          "line": 48,
+          "anchor": "editor.alphabet"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
         }
       ]
     },
@@ -35913,7 +37001,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 240,
+          "line": 262,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -35949,7 +37037,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 240,
+          "line": 262,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -35985,7 +37073,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 240,
+          "line": 262,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -36041,7 +37129,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 240,
+          "line": 262,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -36107,7 +37195,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 225,
+          "line": 247,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -36153,7 +37241,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 225,
+          "line": 247,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -36199,7 +37287,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 225,
+          "line": 247,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -37374,6 +38462,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -37437,6 +38528,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java",
           "line": 48,
           "anchor": "SonyLanguagePack.load"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -37504,6 +38598,9 @@
           "anchor": "SonyLanguagePack.load"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
         },
         {
@@ -37567,6 +38664,9 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java",
           "line": 48,
           "anchor": "SonyLanguagePack.load"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/PhoneLanguage.java"
@@ -43837,8 +44937,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 78497,
-      "sha256": "c602db1696945e3420af9130096af13ac7177c67a714f17542500583126d1e9a"
+      "bytes": 80291,
+      "sha256": "0988e3e08a00fdd70bda7d0732184328072fda31a45cab751f083c981e2b4f1d"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -43877,8 +44977,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 30218,
-      "sha256": "3b35875581b500f59937eb2eec8cdccae4a0105bf670e1109f81dd764e170870"
+      "bytes": 30369,
+      "sha256": "eef68729b95c387c089aad6be4c2e1997add4e861762800cc257b3653d57bab1"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -43918,7 +45018,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "b258896284faed41074f99b14658b1afa8c347ff031c6e989bc70186c833441a"
+      "sha256": "d750b40ed80af66117c10290ebb8473f88be7d0df7adc8fa4cf55e620ef18e3c"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -43936,9 +45036,14 @@
       "sha256": "9f2e48dba3ae8f08dcf7337bdf2b00444c9a32975c079a32bbe79f3cc8e2f35c"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java",
+      "bytes": 3110,
+      "sha256": "5e6a5aa21f480cad87c4ee0cad4df113999584ef6048bff330d283c1056b2cc2"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/MenuMotion.java",
-      "bytes": 4773,
-      "sha256": "57702db538c7b2130cde61d2473099e1541732cfea3195b1b5df98d3b9ef6651"
+      "bytes": 5706,
+      "sha256": "37534c8385eee3fb168cb699eb6b9bb004e1683390218c7bf40c8a08cd163a7a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeAndroidBridge.java",
@@ -43957,23 +45062,23 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "bytes": 43402,
-      "sha256": "d96419f6ea7f2b62dab745c19967d30e110c58057b0c465d6610d24f6140203f"
+      "bytes": 44686,
+      "sha256": "4b4d5c1c9006c88061e7ab40035ba77f49d0d58c999b047d22c6c03aba210685"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 28310,
-      "sha256": "41a2fa73f0e9734c299933abc04e2c9914a03ec083ccacfbf66c2a68e37806ea"
+      "bytes": 28796,
+      "sha256": "cba1ed2cd542c88307233f34716efdd0977864eb9e2d10f10ceafca9019b8654"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-      "bytes": 21598,
-      "sha256": "a0f161ba6e3b1342fc41f084c86c8257cf45caf66057bcbd71d5b1b247909436"
+      "bytes": 21707,
+      "sha256": "908b04a56357080ed887e90d6ff72c64c97d536d8375787e1c84294743fb2e0b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
-      "bytes": 13438,
-      "sha256": "0357d3c5cebc66b96ab2e8d712ab0b615fa38b77ad8872383c5e93a7abfc3ad6"
+      "bytes": 13589,
+      "sha256": "e56b367f6149e9ec75e0e49bb9891caeba57c1512d8fc54861ca0b29e47c73d4"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -44057,13 +45162,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyApp.java",
-      "bytes": 950,
-      "sha256": "05e7202817f471e3b2acea5da12de3471f557b5da5a49a066e4bb7a7d1397621"
+      "bytes": 999,
+      "sha256": "7ef071328f809ee5f22c9a310d4f60f164dc8c2d0f1165838a605fec74fe8fce"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
-      "bytes": 7794,
-      "sha256": "9323b68119b2e65400861e2e478b0c75b656386aa5ce2f31845809b0646db7bb"
+      "bytes": 9352,
+      "sha256": "a80398344c80a8298abf9c7e0188af8f732fb47ccfdb782ab54912cc057d02f0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyLanguagePack.java",
@@ -44072,8 +45177,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 32263,
-      "sha256": "7232fc1a88abbb1dc7f191614a49967e4e5c9bdbcc9a6c720d63828f9b4261f6"
+      "bytes": 33907,
+      "sha256": "b7aaae8ce28a6acf6ffe38d490f9ffd5735a9a7616a189e0255bc2059246fc37"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -44717,8 +45822,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "bytes": 65981,
-      "sha256": "be4ed86f32085b59138c9766d355b0da79e730f3a067849473c7d6e23566d194"
+      "bytes": 66389,
+      "sha256": "8b0a57a04660192c368b81a8448bd155db169bfe11832250d57c1787b9301a09"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
@@ -44832,8 +45937,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "bytes": 34976,
-      "sha256": "a9bf5d2bdecdd66c6c46c1bebb82de6748cb50178119cf1cdf7cb8db212799ba"
+      "bytes": 36337,
+      "sha256": "f3b16ef2fae18e138d47463097644556f2ee7f039c652f767153e90f99a977bc"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
@@ -45022,8 +46127,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/SonySettingsApp.java",
-      "bytes": 34413,
-      "sha256": "60ef2bc4e3f4aacff07549cf23c7f381dff7412061f8090adff5faf7e9d6a12e"
+      "bytes": 34521,
+      "sha256": "3c19cc3ca0426f07f2a6f3017add97508dffac8daee756b1bb12f2e6c1cad054"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/setup/SetupArtwork.java",
@@ -45189,6 +46294,26 @@
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/videodj/VideoDjYuv.java",
       "bytes": 1115,
       "sha256": "6daf3a3b369c97d6f14766308751ef3f3a088cb77524a9a319f15849dec82d17"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java",
+      "bytes": 10574,
+      "sha256": "a51ce20ac300370171f384db8607e75be596bc80600f496bdd5cd26ef3b3ac55"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java",
+      "bytes": 3703,
+      "sha256": "cdbc2803f686099ce95508b7aefe3bd0fd52be142b4b93f8f1f5c133f9f0e89e"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java",
+      "bytes": 12653,
+      "sha256": "4781d02ac69c135cf91279023e492fe82bf6f5f093f540a7e896ff63b1a8cd2c"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSettings.java",
+      "bytes": 2924,
+      "sha256": "d46322f1e7abbc64b7544c54ce0f787db25a55f240eb3e5883df7c49b345e7c3"
     },
     {
       "path": "docs/k770-offline-feature-inventory.md",

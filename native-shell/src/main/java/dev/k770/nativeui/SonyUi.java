@@ -84,7 +84,10 @@ public final class SonyUi {
         MenuMotion.Rows fx=highlight(c,title,selected,first,rows.size(),0);
         for(int row=0;row<7&&row+first<rows.size();row++){
             int index=first+row,y=64+row*31;
-            int clip=beginRow(c,fx,row,y);c.clipRect(3,y,231,y+32);text(c,rows.get(index),3,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
+            int clip=beginRow(c,fx,row,y);c.clipRect(3,y,231,y+32);
+            String label=rows.get(index);font.setTextSize(22);
+            int pan=fx!=null&&index==selected&&label!=null?fx.pan(index,label,font.measureText(label)-228):0;
+            text(c,label,3-pan,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
         }
         c.restoreToCount(saved);softkeys(c,left,right);
     }
@@ -138,7 +141,7 @@ public final class SonyUi {
         c.drawBitmap(artwork.themeImage("Input_small_image"),0,64,pixels);title(c,title);
         if(originalContextIcon!=0)c.drawBitmap(artwork.icon(originalContextIcon),10,80,pixels);
         if(editor.numeric)c.drawBitmap(artwork.icon(60314),128,76,pixels);
-        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),128,76,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.caseIcon()),128,76,pixels);
         boolean labeled=field!=null&&!field.isEmpty();if(labeled)text(c,field,21,182,25,artwork.color("Input_text"));
         drawEditorText(c,editor,21,labeled?207:175,198,labeled?4:5,17);softkeys(c,left,right);
     }
@@ -154,6 +157,23 @@ public final class SonyUi {
     }
     /** Short-# preview, sms-case-one and sms-case-three. The captured strip
      * inverts Background/Text inside the frame, unlike a grey Input_popup. */
+    public void separatorPreview(Canvas c,char selected,boolean extended)throws IOException{
+        if(!extended){separatorPreview(c,selected);return;}
+        standardSeparators(c,selected,138,32);
+    }
+    public void standardSeparators(Canvas c,char selected,int left,int top)throws IOException{
+        int save=c.save();c.translate(left,top-32);
+        int bg=artwork.color("Background"),fg=artwork.color("Text");
+        pixels.setColor(artwork.color("Input_popup_frame"));c.drawRect(0,32,92,56,pixels);
+        pixels.setColor(bg);c.drawRect(1,33,91,55,pixels);
+        for(int i=0;i<5;i++){
+            boolean active=selected==" \n\u2029#*".charAt(i);
+            int x=23+i*14;
+            if(active){pixels.setColor(fg);c.drawRect(x,33,x+13,55,pixels);}
+            text(c," \u21b2\u00b6#*".substring(i,i+1),x,50,21,active?bg:fg);
+        }
+        c.restoreToCount(save);
+    }
     public void separatorPreview(Canvas c,char selected)throws IOException{
         int bg=artwork.color("Background"),fg=artwork.color("Text");
         pixels.setColor(artwork.color("Input_popup_frame"));c.drawRect(184,32,230,56,pixels);
@@ -169,7 +189,7 @@ public final class SonyUi {
     /** Full original account-field profile observed in pim-followup-01/step-041. */
     public void emailFieldEditor(Canvas c,String label,SonyEditor editor,String left,String right,boolean secret)throws IOException{
         int save=c.save();c.clipRect(0,28,240,290);c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
-        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.uppercaseNext()?60323:60318),138,32,pixels);
+        if(editor.sentenceCase)c.drawBitmap(artwork.icon(editor.caseIcon()),138,32,pixels);
         text(c,label,11,92,25,artwork.color("Input_text"));
         if(secret){
             // Mask at the source-codepoint boundary without replacing credential text.
@@ -443,20 +463,28 @@ public final class SonyUi {
         for(int i=first;i<first+rows&&i<firsts.length;i++){
             float baseline=firstBaseline+(i-first)*pitch,top=baseline+caretOffset-caretHeight;
             String line=value.substring(firsts[i],lasts[i]);
-            text(c,line,originX+textInset,baseline,size,ink);
+            boolean rtl=!line.isEmpty()&&new java.text.Bidi(line,java.text.Bidi.DIRECTION_DEFAULT_LEFT_TO_RIGHT).isRightToLeft();
+            float edge=originX+width;
+            float left=rtl?edge-font.measureText(line):originX+textInset;
+            text(c,line,left,baseline,size,ink);
             int from=Math.max(firsts[i],selectionStart),to=Math.min(lasts[i],selectionEnd);
             if(from<to){
                 // Frame 589: full row pitch in normal ink, marked ink over it.
                 // Clip a second pass of the same shaped line to preserve glyph advances.
                 float x1=originX+font.measureText(value,firsts[i],from);
                 float x2=originX+font.measureText(value,firsts[i],to);
+                if(rtl){
+                    x1=edge-font.getRunAdvance(line,0,line.length(),0,line.length(),true,to-firsts[i]);
+                    x2=edge-font.getRunAdvance(line,0,line.length(),0,line.length(),true,from-firsts[i]);
+                }
                 int span=c.save();c.clipRect(x1,top,x2,top+pitch);
                 c.drawColor(ink);
-                text(c,line,originX+textInset,baseline,size,artwork.color("Input_marked_text"));
+                text(c,line,left,baseline,size,artwork.color("Input_marked_text"));
                 c.restoreToCount(span);
             }
             if(i==caret&&selectionStart==selectionEnd){
                 float x=originX+font.measureText(value,firsts[i],Math.min(editor.cursor,lasts[i]));
+                if(rtl)x=edge-font.getRunAdvance(line,0,line.length(),0,line.length(),true,Math.min(editor.cursor,lasts[i])-firsts[i]);
                 pixels.setColor(ink);c.drawRect(x,top,x+1,baseline+caretOffset,pixels);
             }
         }
