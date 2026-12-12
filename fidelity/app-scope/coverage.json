@@ -42281,8 +42281,8 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 19776,
-      "sha256": "ddb728b0f335064c14f2ad2a05813e8ad2f1a39a560ab2f6f9de94410e47921b"
+      "bytes": 20212,
+      "sha256": "1cca1ad8d7e7de764615ca4ad494b62bf720c8b645e5184c70ce277e5241322c"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
