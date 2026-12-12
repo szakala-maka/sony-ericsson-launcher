@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.NotificationManager;
 import android.app.role.RoleManager;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
@@ -39,6 +40,10 @@ public final class SonyPhoneApp implements SonyApp {
     private static final int DIAL=0,CONTACTS=1,CONTACT=2,RECENTS=3,RECENT=4,OPTIONS=5,
             EDIT_NAME=6,EDIT_NUMBER=7,DELETE=8,NOTICE=9,ACCOUNTS=10,CALL_OPTIONS=11,EMERGENCY=12,EDIT_PICK=13,CONTACT_MORE=14,DEFAULT_NUMBER=15;
     private final SonyUi ui;
+    private static final int SPEED=16;
+    private final SpeedDial speed;
+    /** Standby prefill only. Never resolves providers, requests permissions or starts a call. */
+    public static String speedNumber(Context context,int digit){return SpeedDial.number(context,digit);}
     private final PhoneData data;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final SonyEditor dial=new SonyEditor("",true),editor=new SonyEditor();
@@ -69,17 +74,24 @@ public final class SonyPhoneApp implements SonyApp {
         hadCalls=now;ui.invalidate();
     }
     private final Runnable tick=new Runnable(){@Override public void run(){if(!active)return;if(SonyInCallService.hasCalls())ui.invalidate();main.postDelayed(this,1000);}};
-    private final Runnable refresh=()->{if(active){if(isContactPage())loadContacts();else if(page==RECENTS||page==RECENT)loadRecents();}};
+    private final Runnable refresh=this::refreshVisible;
+    private void refreshVisible(){
+        if(!active)return;
+        if(page==SPEED)speed.refresh();
+        else if(isContactPage())loadContacts();
+        else if(page==RECENTS||page==RECENT)loadRecents();
+    }
 
     public SonyPhoneApp(SonyUi ui){this.ui=ui;dial.maximum=128;data=new PhoneData(ui.activity.getContentResolver(),()->{
         main.removeCallbacks(refresh);main.postDelayed(refresh,250);
-    });}
+    });speed=new SpeedDial(ui,data,this::preferred,()->request(Manifest.permission.READ_CONTACTS),this::t);}
     @Override public String appId(){return "phone";}
     @Override public boolean open(String id,Bundle args){
         if("Calls".equals(id)||"CallList".equals(id)){page=RECENTS;filter=args!=null&&args.getBoolean("missed")?1:0;selected=recentSelected=0;loadRecents();request(Manifest.permission.READ_CALL_LOG);}
         else if("Phonebook".equals(id)||"Contacts".equals(id)){page=CONTACTS;selected=contactSelected=0;loadContacts();request(Manifest.permission.READ_CONTACTS);}
         else if("NewContact".equals(id)||"Phonebook_NewContact".equals(id)){startEdit(null,null);request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS);}
         else if("Dial".equals(id)){page=DIAL;dial.set(PhoneLogic.dialable(args==null?"":args.getString("number","")));}
+        else if("SpeedDial".equals(id)){page=SPEED;speed.open(1);}
         else return false;
         ui.invalidate();return true;
     }
@@ -91,6 +103,7 @@ public final class SonyPhoneApp implements SonyApp {
     @Override public void draw(Canvas c)throws IOException{
         if(SonyInCallService.hasCalls()&&page!=CALL_OPTIONS&&page!=NOTICE&&page!=ACCOUNTS){drawCall(c);return;}
         switch(page){
+            case SPEED:speed.draw(c);break;
             case DIAL:drawDial(c);break;
             case CONTACTS:drawContacts(c);break;
             case CONTACT_MORE:ui.list(c,t("More"),contactActions(),selected,t("Select"),t("Back"));break;
@@ -204,6 +217,7 @@ public final class SonyPhoneApp implements SonyApp {
             else if(repeat==0&&"0123456789*#".indexOf((char)unicode)>=0&&unicode!=0)callResult(SonyInCallService.dtmf((char)unicode));
             ui.invalidate();return true;
         }
+        if(page==SPEED){speed.key(key,unicode,repeat);ui.invalidate();return true;}
         if(page==CONTACTS&&key==RSK&&canOpenMore()){
             contact=contacts.get(contactSelected-1);selected=0;page=CONTACT_MORE;ui.invalidate();return true;
         }
@@ -502,6 +516,7 @@ public final class SonyPhoneApp implements SonyApp {
     }
     @Override public void permissionResult(int requestCode,String[] permissions,int[] grants){
         if(requestCode!=REQUEST_PERMISSIONS)return;
+        if(page==SPEED){speed.refresh();if(active)observe();ui.invalidate();return;}
         boolean denied=false;for(int grant:grants)if(grant!=PackageManager.PERMISSION_GRANTED)denied=true;
         if(denied){show("Phone","Permission was not granted. You can enable it in Android app permissions. No call or contact change was made.",page);return;}
         if(isContactPage()||restoreContact>=0)loadContacts();if(page==RECENTS||page==RECENT)loadRecents();
@@ -515,10 +530,11 @@ public final class SonyPhoneApp implements SonyApp {
     }
     private void observe(){data.observe(has(Manifest.permission.READ_CONTACTS),has(Manifest.permission.READ_CALL_LOG));}
     @Override public void resume(){if(destroyed||active)return;active=true;hadCalls=SonyInCallService.hasCalls();SonyInCallService.listen(callListener);observe();
-        if(isContactPage()||restoreContact>=0)loadContacts();else if(page==RECENTS)loadRecents();main.post(tick);ui.invalidate();}
-    @Override public void pause(){clearSearch();if(!active)return;active=false;SonyInCallService.unlisten(callListener);data.stopObserving();main.removeCallbacks(tick);main.removeCallbacks(refresh);}
+        if(page==SPEED)speed.refresh();else if(isContactPage()||restoreContact>=0)loadContacts();else if(page==RECENTS)loadRecents();main.post(tick);ui.invalidate();}
+    @Override public void pause(){clearSearch();speed.pause();if(!active)return;active=false;SonyInCallService.unlisten(callListener);data.stopObserving();main.removeCallbacks(tick);main.removeCallbacks(refresh);}
     @Override public void destroy(){pause();destroyed=true;data.close();}
     @Override public Bundle save(){Bundle state=new Bundle();state.putInt("page",page==CONTACT_MORE||page==DEFAULT_NUMBER?CONTACTS:page);state.putBundle("dial",dial.save());state.putBundle("editor",editor.save());
+        if(page==SPEED){state.putInt("speedDigit",speed.digit());return state;}
         state.putString("editName",editName);state.putString("editNumber",editNumber);
         boolean editing=page==EDIT_NAME||page==EDIT_NUMBER;
         // A new-contact draft must not inherit the previously viewed contact ID.
@@ -528,7 +544,9 @@ public final class SonyPhoneApp implements SonyApp {
     @Override public void restore(Bundle state){if(state==null)return;dial.restore(state.getBundle("dial"));editor.restore(state.getBundle("editor"));
         editName=state.getString("editName","");editNumber=state.getString("editNumber","");restoreContact=state.getLong("contact",-1);
         contactSelected=Math.max(0,state.getInt("contactSelected"));recentSelected=Math.max(0,state.getInt("recentSelected"));filter=Math.max(0,Math.min(3,state.getInt("filter")));
-        int saved=state.getInt("page",DIAL);page=saved==CONTACTS||saved==CONTACT||saved==RECENTS||saved==EDIT_NAME||saved==EDIT_NUMBER?saved:DIAL;
+        int saved=state.getInt("page",DIAL);
+        if(saved==SPEED){page=SPEED;speed.open(state.getInt("speedDigit",1));ui.invalidate();return;}
+        page=saved==CONTACTS||saved==CONTACT||saved==RECENTS||saved==EDIT_NAME||saved==EDIT_NUMBER?saved:DIAL;
         if(page==EDIT_NAME)editor.sentenceCase=true;
         // Restore IDs through the same versioned query used for normal refresh;
         // regranting READ_CONTACTS must resolve the original data row before Save.

@@ -11,7 +11,7 @@ final class PictureCanvas {
     private final SonyUi ui;
     PictureCanvas(SonyUi ui){this.ui=ui;}
 
-    void grid(Canvas canvas,FilesSession session,int selected,String left,String right) throws IOException {
+    void grid(Canvas canvas,FilesSession session,int selected,String heading,String left,String right) throws IOException {
         int first=PictureBrowser.page(selected);
         Bitmap[] page=session.thumbnails(first);
         Info current=session.entries.get(selected);
@@ -21,7 +21,7 @@ final class PictureCanvas {
         if(!current.directory)canvas.drawBitmap(ui.artwork.icon(59952),3,62,null);
         int save=canvas.save();
         canvas.clipRect(0,28,233,96);
-        ui.text(canvas,session.title,33,58,22,Color.BLACK);
+        ui.text(canvas,heading,33,58,22,Color.BLACK);
         ui.text(canvas,PictureBrowser.isPicture(current)?PictureBrowser.caption(current.name):current.name,
                 current.directory?3:31,83,18,Color.BLACK);
         canvas.restoreToCount(save);

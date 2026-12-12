@@ -39,6 +39,39 @@ establish working cellular calls or SIM/contact synchronization (the existing
 adapter from working synchronization). No screenshot was used as an asset and
 no live call screenshot comparison was performed in this implementation task.
 
+## Settings > Calls > Speed dial
+
+The original menu entry is `Settings_CallInfo_Id` > `SpeedDial`
+(`HPB_SPEED_DIAL_TXT`). Retained firmware LCDs in
+`artifacts/native-offline-exhaustive/settings-deep-b` show Calls (503),
+Add (504), Contacts (505–506), the assigned grid (507–508), More
+(509–510), the deletion question (511) and the empty grid (512–513).
+The empty digits use bank IDs 60293, 60301, 60299, 60289, 60287, 60297,
+60295, 60285 and 60291 at (5,110) with a 75×57 pitch. Slot 1 uses
+60284 under 60294 when occupied. The remaining small digit pairs are
+inferred from the bank. The warning is 60939 at (22,66).
+
+Use the arrows or 1–9 to highlight a slot. Add opens Contacts. Select
+copies one number and returns to that slot. For multiple numbers the
+picker offers one row per usable number, preferred first. View shows the
+full assignment. More offers View, Replace and Delete from list. Back
+from the picker keeps the old value. Delete from list or Clear asks for
+Yes or No. Recreation returns to the grid without replaying an action.
+The inactive Call label and Send message row in the captures become View
+here. The Call key is ignored in these settings. Navigation wrapping,
+multi-number layout, header color and borders are adaptations.
+
+The private `phone_speed_dial` preferences store a snapshot of the name,
+normalized telephone number and Android number type. Later provider edits,
+contact deletion and permission changes leave that copy intact. Replace
+or remove it explicitly. Only picking needs READ_CONTACTS. The public
+`SonyPhoneApp.speedNumber(Context,int)` returns a prefill string or an
+empty string for unassigned, invalid or out-of-range slots. The original Tips page 2 shows a digit followed by Call. In standby,
+enter one assigned digit and press Call to open Dial with that number.
+This port requires another deliberate Call to place the call. Holding
+the first Call does not repeat it. No assignment changes Contacts. A
+held digit is a separate phonebook shortcut on the original phone.
+
 ## Contacts, call history and keys
 
 Contacts and call logs are queried on `PhoneData`'s single background executor;
@@ -212,19 +245,25 @@ changing a real contact, or placing any telephone call:
 python android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/tests/test_phone_domain.py
 ```
 
-**PASS — 82 checks.** Covers keypad jumps, default row lookup, number normalization and malformed-input rejection,
+**PASS — 121 checks.** Covers speed dial bounds, grid navigation and number filtering,
+keypad jumps, default row lookup, number normalization and malformed-input rejection,
 post-dial characters, length limits, number/service-code classification,
 duration boundaries, history-type classification, and random one-shot
 notification capabilities across distinct/equal-valued call identities,
 forged tokens, consumed tokens, removed calls, and service teardown.
 
 Run the adjacent `tests/test_phone_icons.py` with Pillow and NumPy and
-the retained captures present. All 12 placements passed opaque-pixel
-comparison after bank channel conversion and LCD quantization. This checks
+the retained captures present. All 26 placements passed visible opaque-pixel
+comparison after bank channel conversion and LCD quantization, excluding
+silhouette pixels covered by the small assigned digit. This checks
 asset attribution. Rendered alpha, typography and device behavior remain
 unverified. Device checks should include 2/3 transient title, Back during
 feedback, Send contact with and without a preferred number, and an empty
-recipient. Leave the draft without sending.
+recipient. Leave the draft without sending. MotionDeviceChecks on API 36 exercised the standby digit and Call
+with a temporary slot, verified the number in Dial and restored the old
+value without calling. Speed dial still needs checks for permission denial
+and retry, assignment and restart, replacement and cancellation, and
+deletion confirmation.
 
 Direct Java compilation of all phone sources and their shared-source
 dependencies with `javac -encoding UTF-8 --release 8`, installed Android API 35

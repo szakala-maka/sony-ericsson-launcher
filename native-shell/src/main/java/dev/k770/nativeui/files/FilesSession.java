@@ -36,7 +36,9 @@ final class FilesSession {
     PictureBrowser pictures=new PictureBrowser(Collections.emptyList(),"");
     int imageWidth,imageHeight;
     final List<String> path=new ArrayList<>();
-    final List<FilesTransfer.Info> entries=new ArrayList<>();
+    final FolderView view=new FolderView();
+    final List<FilesTransfer.Info> entries=view.entries;
+    private String listedFolder;
     final List<StorageLocations.Place> places=new ArrayList<>();
     String savedTree,tree,title="File manager",message="Choose a folder to grant access.",result="";
     String originTree;boolean clipboardCut;
@@ -112,6 +114,9 @@ final class FilesSession {
             // Align consumed event counters so a missing old preview cannot mask a new event.
             resultVersion=state.getInt("seen_result");previewVersion=state.getInt("seen_preview");
             boundaryVersion=state.getInt("seen_boundary");
+            view.sort=state.getInt("file_sort");
+            view.query=state.getString("file_query","");
+            listedFolder=current();
         }
         worker.execute(()->{
             String saved=prefs.getString("tree",null),pending=prefs.getString("pending",null),last=prefs.getString("result","");
@@ -130,6 +135,7 @@ final class FilesSession {
     Bundle save() {
         Bundle state=new Bundle();state.putString("session",token);state.putString("tree",tree);
         state.putStringArrayList("path",new ArrayList<>(path));
+        state.putInt("file_sort",view.sort);state.putString("file_query",view.query);
         return state;
     }
     String current(){return path.isEmpty()?null:path.get(path.size()-1);}
@@ -206,7 +212,10 @@ final class FilesSession {
         if(closed||busy||!ready||enrolling)return;
         clearPage();clearPreview();
         int version=++generation;if(queryCancellation!=null)queryCancellation.cancel();
-        loading=true;folder=null;entries.clear();writable=false;
+        loading=true;folder=null;writable=false;
+        view.reset(clipboardItem==null&&current()!=null&&current().equals(listedFolder));
+        listedFolder=current();
+        final int sort=view.sort;
         if(tree==null||current()==null){loadLocations(version);return;}
         CancellationSignal signal=new CancellationSignal();queryCancellation=signal;
         final String chosen=tree,here=current();notifyUi();
@@ -217,18 +226,25 @@ final class FilesSession {
                 AndroidFiles store=new AndroidFiles(context,signal);metadata=store.info(here);
                 canWrite=AndroidFiles.direct(chosen)?AndroidFiles.permitted(context,true)&&metadata.writable:grant(Uri.parse(chosen),true);
                 if(!metadata.directory)throw new IOException("Folder is no longer available. Go up or choose a folder again.");
-                found=store.children(here);Collections.sort(found,Comparator.comparing((FilesTransfer.Info i)->!i.directory).thenComparing(i->i.name,String.CASE_INSENSITIVE_ORDER));
+                found=store.children(here);found.sort(FolderView.order(sort));
             }catch(Exception e){error=explain(e);}
             final List<FilesTransfer.Info> rows=found;final FilesTransfer.Info item=metadata;final String failure=error;final boolean write=canWrite;
             main.post(()->{
                 if(closed||version!=generation)return;loading=false;writable=write;entries.clear();
                 if(failure==null){folder=item;title=item.name;
-                    for(FilesTransfer.Info entry:rows)if(clipboardItem==null||entry.directory)entries.add(entry);message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
+                    view.loaded(rows,clipboardItem!=null);
+                    message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
                 else{folder=null;title="File manager";message=failure;}
                 pictures=new PictureBrowser(entries,title);
                 notifyUi();
             });
         });
+    }
+    int arrange(int sort,String query,FilesTransfer.Info selected){
+        clearPage();
+        int position=view.apply(sort,query,selected);
+        pictures=new PictureBrowser(entries,title);
+        return position;
     }
     void enter(FilesTransfer.Info entry){if(busy||loading||!entry.directory)return;path.add(entry.uri);load();}
     boolean up(){

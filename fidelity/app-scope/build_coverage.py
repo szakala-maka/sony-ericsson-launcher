@@ -111,7 +111,7 @@ def build(a):
     DISPATCH = E(JAVA + "NativeLauncherActivity.java", "openSonyApp(action.entryId,new Bundle())")
     FALLBACK = E(JAVA + "NativeLauncherActivity.java", 'This firmware application has not been implemented')
     MODULES = {
-        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java"]),
+        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
         "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java"]),
         "musicdj": ("musicdj/SonyMusicDjApp.java", ["musicdj/MusicComposition.java", "musicdj/MusicMidi.java", "musicdj/OriginalMusicPatterns.java", "musicdj/MusicStore.java"]),
@@ -127,10 +127,10 @@ def build(a):
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
-        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/FolderView.java"]),
         "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
         "demo": ("demo/SonyDemoApp.java", ["demo/DemoActivity.java","demo/DemoSession.java"]),
-        "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java"]),
+        "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java","MenuMotion.java","NativeTabs.java"]),
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
@@ -191,6 +191,8 @@ def build(a):
          "Manual downloads only. Carrier provisioning, supported parts and role restrictions apply.")
     rule("Msg_Sett_MMS_Profile", UNAVAILABLE, "mms", "SIM status and optional Android APN settings handoff.",
          "No native MMS profile editor. Carrier provisioning is external.", "not_implemented")
+    rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
+         "Contacts permission for the picker. Saved numbers do not track provider edits. An additional explicit Call is required.")
     rule("Phonebook", NATIVE, "phone", "Provider contacts list, detail, name and number editing, number selection/addition and confirmed deletion.",
          "Read/write grants and writable contact rows required. Aggregation, account restrictions and provider mutations unverified. No SIM contact parity.")
     rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/SonyPhoneApp.java", "case EDIT_PICK:startEdit"),
@@ -236,7 +238,7 @@ def build(a):
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
-    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, themes and Use as wallpaper; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, themes and Use as wallpaper; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
          "Requires Android storage approval or a selected SAF tree. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.")
 
     rule("Settings_Status_Id Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
@@ -449,7 +451,7 @@ def build(a):
          "Verify draft recovery, Keystore persistence and test account outcomes. Distinguish SMTP acceptance from recipient delivery."),
         ("P1", "rss", "RSS_Reader", "Qualify native feed profiles/parser/cache/reader/refresh on device; extend unsupported enclosure/authentication/background workflows.",
          "Local feed fixtures and controlled endpoint; malformed/redirect/TLS/charset handling; no generic browser navigation counted as RSS."),
-        ("P1", "contacts-and-call-settings", "Phonebook SpeedDial UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id", "Add speed dial, contact search/groups/fields and exact native call settings where Android APIs allow; document per-operation carrier/OEM restrictions.",
+        ("P1", "contacts-and-call-settings", "Phonebook SpeedDial UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id", "Qualify speed dial and expand contact search/groups/fields and exact native call settings where Android APIs allow; document per-operation carrier/OEM restrictions.",
          "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification."),
         ("P1", "codememo", "Menu_CodeWallet", "Qualify native keystore/filesystem/lifecycle implementation and original workflow fidelity; module is registered before Organizer.",
          "Original route, own-record create/edit/delete, persistence/recreation and credential/checkword semantics need evidence; no original security equivalence claim."),

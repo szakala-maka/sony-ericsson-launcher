@@ -42,6 +42,16 @@ Open a regular `.thm` file, case insensitive, to call `ui.open("DisplayImportThe
 - **New file** creates UTF-8 text. Preview **Edit** saves under a new name to preserve the original. Native text preview accepts up to 32 KiB of UTF-8. Image preview samples still frames to roughly 640 pixels per dimension. Oversized, unsupported or invalid formats can require an external viewer. Text input is limited to 32,768 Java characters and names to 180.
 - **Send** and external preview show a Sony confirmation before launching Android with a read-only content URI and ClipData. SAF shares the provider URI. Mounted files get unique, exact grants via FilesShareProvider. Each open rechecks storage access, the original version and file type. The provider accepts only read mode, never resolves a caller-supplied path, and retains up to 64 grants in process memory. After process loss or eviction, send again.
 
+## Sort and search
+
+Open a mounted or SAF folder. **More → Sort by** offers File name, Date, File type and File size. The Pictures flyout follows the retained files-deep-a steps 115–116, 121, 125–126 and 131, including the highlight on the current choice. The English slots are 1423, 1094, 1093, 1097 and 1095. Sort by and Search follow the existing Android actions to preserve their forward key sequences.
+
+The Android implementation places folders first alphabetically. Files sort by name, newest modification, extension (MIME fallback) or largest byte count. Unknown sizes and dates follow known values. Ties use name and identity. The selection follows the exact path or document URI. Sort order applies across folders in the current session.
+
+Press a letter or digit to start a fresh query, or **More → Search** to edit the current one. Use the physical multi-tap editor and press Centre to match any part of a name, including extensions, without regard to case. Results stay within this folder. Back cancels editing, leaves a viewer or dismisses a filter one level at a time. **No matches** offers Search again. Back returns to the complete folder. The original slots for Search (1390) and No matches (2558) supply labels. These query controls and sort directions are Android choices.
+
+Sorting and filtering rebuild picture indices and invalidate the thumbnail page. The viewer cycles only through visible images. Refresh reapplies the query to a fresh listing. Leaving the folder clears the query. Destination selection remains folder-only and transfer checks always read the complete storage listing.
+
 ## Pictures and physical keys
 
 Directories containing pictures and optional subfolders open as a three-column grid. Pictures, Camera and DCIM also default to the grid when they contain other file types alongside images. Other mixed directories default to the list. **More → View mode → Thumbnails / List** changes the current folder's view without changing the selection. Destination picking always retains the directory list. Every cell represents a real entry. The stock online shortcut is omitted.
@@ -85,6 +95,12 @@ The host run passed picture ordering, MIME and extension detection, grid wrappin
 
 For integration, open an enrolled folder containing only four valid images named A.jpg through D.jpg. Wait for each folder or preview load to finish. Right selects B, Down selects D, Centre shows 4/4, Right shows A at 1/4 and Left returns to D. Soft Left enters Landscape, Back restores portrait, and Soft Right → Up → Centre opens Information. Back returns to D. Soft Right → Down → Centre opens Use as, where Centre requests Wallpaper, Down → Centre requests Screen saver and Down twice → Centre requests Start-up screen. To leave without applying anything, press Back in Use as, Back in More and Back in the viewer. The grid should still select D. Soft Right → Down three times → Centre **in the viewer** starts Slide show. Repeat with mounted storage and a SAF tree.
 
+FolderViewTest exercises a real temporary read-only mount model and synthetic SAF metadata, duplicate names, unknown values, sort ties, case folding, replacement queries, stale results, viewer order and destination isolation.
+
+In the four-image PictureDeviceChecks fixture, finish the previous checks first with the PNG selected. Press Soft Right, Up twice, Centre, Down twice, Centre to sort by File type. The PNG remains selected at index 3. Press Soft Right, Up twice, Centre, Up twice, Centre to return to File name. The PNG moves to index 2. Soft Right, Up, Centre, 2, Centre finds Call.jpg alone. Back restores four images with Call selected. Press 9, Centre for no matches and Back for the full folder.
+
 The isolated test does not run Gradle, launch a device, grant Android permissions or apply a theme. Device integration checks should cover denial, grant, revocation on resume, SAF-only access, removable media removal, rotation, external grants, Display previews and the physical single-press Back path.
 
 The viewer plays bounded GIFs with their original frame delays and loop counts. Zero delays use 50 ms. The grid uses a middle frame to avoid blank introductory frames. A GIF over 2 MiB, 640 pixels per side or three million decoded frame pixels falls back to the sampled static Android decoder. The API 36 picture fixture uses original bundled images in an isolated session. It verifies GIF progress, grid selection, landscape, Use as, Information and cancellation of a delete prompt.
+
+The API 36 fixture also verified File type and File name sorting with selection retention, a keypad search matching Call.jpg alone, an empty result and Back to the complete folder. It used synthetic folder metadata with the original picture assets.

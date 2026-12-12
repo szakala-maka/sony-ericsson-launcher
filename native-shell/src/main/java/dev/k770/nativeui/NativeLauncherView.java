@@ -39,6 +39,9 @@ public final class NativeLauncherView extends View {
     private final long started=SystemClock.uptimeMillis();
     private long menuStart=-1,standbyStart=-1;
     private boolean flashDesktop;
+    final MenuMotion motion=new MenuMotion();
+    private final Paint moving=new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final RectF targetBox=new RectF();
     private long frozenAnimation=-1, frozenTime=-1;
     private boolean running;
     private String renderError;
@@ -57,11 +60,13 @@ public final class NativeLauncherView extends View {
         setFocusable(true);setFocusableInTouchMode(true);setContentDescription("Sony Ericsson native launcher");
     }
     public void start(){running=true;removeCallbacks(tick);post(tick);}
-    public void stop(){running=false;removeCallbacks(tick);}
+    public void stop(){motion.reset();running=false;removeCallbacks(tick);}
     /** Development comparison hook; normal operation uses actual Android time and original GIF. */
     public void freezeComparison(long nowMillis,long animationMillis){frozenTime=nowMillis;frozenAnimation=animationMillis;invalidate();}
     public String renderError(){return renderError;}
-    public Bitmap copyNativeFrame(){compose();return frame.copy(Bitmap.Config.ARGB_8888,false);}
+    /** Settled comparison, independent of in-flight decorative motion. */
+    public Bitmap copyNativeFrame(){compose(-1);return frame.copy(Bitmap.Config.ARGB_8888,false);}
+    Bitmap copyMotionFrame(long millis){compose(millis);return frame.copy(Bitmap.Config.ARGB_8888,false);}
     public String original(String exact)throws IOException{return chrome.text(exact);}
     public String entryName(OriginalMenu.Entry entry)throws IOException{
         for(OriginalMenu.Label label:entry.labels())if("name".equals(label.type()))return label.requireText(artwork.resources);
@@ -76,7 +81,8 @@ public final class NativeLauncherView extends View {
     }
     private void font(int size,int color,Paint.Align align){text.setTextSize(size);text.setColor(color);text.setTextAlign(align);text.setStyle(Paint.Style.FILL);text.clearShadowLayer();}
     private void centered(String value,float y,int size,int color){font(size,color,Paint.Align.CENTER);lcd.drawText(value,120,y,text);}
-    private void compose(){
+    private void compose(long motionTime){
+        motion.begin(motionTime);
         long now=frozenTime>=0?frozenTime:System.currentTimeMillis();
         long elapsed=frozenAnimation>=0?frozenAnimation:SystemClock.uptimeMillis()-started;
         NativeNavigation nav=host.navigation();
@@ -158,7 +164,7 @@ public final class NativeLauncherView extends View {
         return null;
     }
     private void drawMain()throws IOException{
-        drawDesktop(lcd,host.navigation(),flashDesktop);
+        drawDesktop(lcd,host.navigation(),flashDesktop,motion.enabled());
         chrome.drawSoftkeys(lcd,original("Select"),null,null);
     }
     public void drawShortcutDesktop(Canvas canvas,NativeNavigation nav)throws IOException{
@@ -170,15 +176,52 @@ public final class NativeLauncherView extends View {
         chrome.drawSoftkeys(canvas,"Select",null,"Shortcut");
     }
     void drawDesktop(Canvas canvas,NativeNavigation nav,boolean flash)throws IOException{
+        drawDesktop(canvas,nav,flash,false);
+    }
+    private void drawDesktop(Canvas canvas,NativeNavigation nav,boolean flash,boolean animate)throws IOException{
         if(!flash||nav.selectedIndex()!=3){
             font(22,artwork.color("Desktop_title_text"),Paint.Align.CENTER);
             canvas.drawText(entryName(nav.selectedEntry()),120,52,text);
         }
         if(flash)return;
+        if(animate){
+            motion.grid.sample(nav.selectedIndex());
+            if(motion.animating()){drawMovingGrid(canvas,nav);return;}
+        }
         for(int i=0;i<nav.entries().size();i++)if(i!=nav.selectedIndex())drawDesktopIcon(canvas,nav,i,false);
         OriginalDesktopGeometry.Box selection=OriginalDesktopGeometry.selectedBox(nav.selectedIndex());
         canvas.drawBitmap(artwork.themeImage("Desktop_higlight_image"),selection.left,selection.top,pixels);
         drawDesktopIcon(canvas,nav,nav.selectedIndex(),true);
+    }
+    private void drawMovingGrid(Canvas c,NativeNavigation nav)throws IOException{
+        MenuMotion.Grid m=motion.grid;
+        int selected=nav.selectedIndex();
+        for(int i=0;i<nav.entries().size();i++){
+            if(i==selected||i==m.previous&&m.blend<1)continue;
+            OriginalDesktopGeometry.Box r=OriginalDesktopGeometry.normal(i);
+            float x=r.left+36.5f,y=r.top+26.5f;
+            float dx=(120-x)*(1-m.spread),dy=(173-y)*(1-m.spread);
+            Bitmap icon=entryIcon(nav.entries().get(i),"unselected");
+            moving.setAlpha(Math.round(255*m.alpha));
+            OriginalDesktopGeometry.Box position=OriginalDesktopGeometry.artwork(i,false,icon.getWidth(),icon.getHeight());
+            c.drawBitmap(icon,Math.round(position.left+dx),Math.round(position.top+dy),moving);
+        }
+        if(m.previous>=0&&m.blend<1)changeIcon(c,nav,m.previous,1-m.blend,1);
+        scaled(c,artwork.themeImage("Desktop_higlight_image"),m.x+45.5f,m.y+34.5f,m.focusScale,1);
+        changeIcon(c,nav,selected,m.blend,m.iconScale);
+    }
+    private void changeIcon(Canvas c,NativeNavigation nav,int index,float amount,float scale)throws IOException{
+        OriginalDesktopGeometry.Box r=OriginalDesktopGeometry.normal(index);
+        float x=r.left+36.5f,y=r.top+26.5f;
+        if(amount<1)scaled(c,entryIcon(nav.entries().get(index),"unselected"),x,y,1-.28f*amount,1-amount);
+        if(amount>0)scaled(c,entryIcon(nav.entries().get(index),"selected"),x,y,
+                (.68f+.32f*amount)*scale,amount*motion.grid.alpha);
+    }
+    private void scaled(Canvas c,Bitmap image,float cx,float cy,float scale,float alpha){
+        float w=image.getWidth()*scale/2,h=image.getHeight()*scale/2;
+        targetBox.set(cx-w,cy-h,cx+w,cy+h);
+        moving.setAlpha(Math.round(alpha*255));
+        c.drawBitmap(image,null,targetBox,moving);
     }
     private void drawDesktopIcon(Canvas canvas,NativeNavigation nav,int index,boolean selected)throws IOException{
         Bitmap icon=entryIcon(nav.entries().get(index),selected?"selected":"unselected");
@@ -187,26 +230,40 @@ public final class NativeLauncherView extends View {
         canvas.drawBitmap(icon,rect.left,rect.top,pixels);
     }
     private void drawOriginalList()throws IOException{
-        drawOriginalMenu(lcd);
+        drawOriginalMenu(lcd,motion.enabled()?motion:null);
     }
     /** Original navigation remains visible behind firmware-style application popups. */
-    public void drawOriginalMenu(Canvas target)throws IOException{
+    public void drawOriginalMenu(Canvas target)throws IOException{drawOriginalMenu(target,null);}
+    private void drawOriginalMenu(Canvas target,MenuMotion animator)throws IOException{
         NativeNavigation nav=host.navigation();
         if(host instanceof NativeLauncherActivity){
             NativeTabs tabs=((NativeLauncherActivity)host).tabs;
-            if(tabs!=null&&tabs.isTabPage(nav)){tabs.draw(target,nav);return;}
+            if(tabs!=null&&tabs.isTabPage(nav)){tabs.drawMotion(target,nav,animator);return;}
         }
         chrome.drawMenuTitle(target,title());
         int selected=nav.selectedIndex(),count=nav.entries().size();firstRow=Math.max(0,selected-6);
         int saved=target.save();target.clipRect(0,62,240,290);
+        MenuMotion.Rows effect=animator==null?null:animator.list;
+        int focus=64+31*(selected-firstRow);
+        if(effect!=null)effect.sample(nav.currentMenu(),0,1,focus,Math.min(count,7));
+        if(count>0){
+            int y=effect==null?focus:effect.y;
+            pixels.setAlpha(effect==null?255:effect.alpha(selected-firstRow));
+            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
+            pixels.setAlpha(255);
+        }
         for(int row=0;row<7&&row+firstRow<count;row++){
             int index=firstRow+row;OriginalMenu.Entry entry=nav.entries().get(index);int y=64+row*31;
-            if(index==selected)target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
+            int alpha=effect==null?255:effect.alpha(row);
+            if(alpha==0)continue;
+            if(effect!=null)y-=effect.rise(row);
+            int layer=alpha==255?-1:target.saveLayerAlpha(0,y,231,y+33,alpha);
             Bitmap icon=entryIcon(entry,"left");int x=4;
             if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
             if(nav.emailMenu())x=30;
             font(nav.emailMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
             int clip=target.save();target.clipRect(x,y,232,y+32);target.drawText(entryName(entry),x,y+24,text);target.restoreToCount(clip);
+            if(layer>=0)target.restoreToCount(layer);
         }
         target.restoreToCount(saved);
         chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()?"Info":"Back"));
@@ -294,7 +351,12 @@ public final class NativeLauncherView extends View {
         chrome.drawSoftkeys(lcd,null,null,original("Back"));
     }
     @Override protected void onDraw(Canvas canvas){
-        super.onDraw(canvas);compose();canvas.drawColor(Color.BLACK);
+        super.onDraw(canvas);
+        boolean enabled=running&&frozenAnimation<0&&android.animation.ValueAnimator.areAnimatorsEnabled();
+        if(!enabled)motion.reset();
+        compose(enabled?SystemClock.uptimeMillis():-1);
+        if(motion.animating())postInvalidateOnAnimation();
+        canvas.drawColor(Color.BLACK);
         scale=Math.min(getWidth()/240f,getHeight()/320f);left=(getWidth()-240*scale)/2;top=(getHeight()-320*scale)/2;
         if(scale>0)canvas.drawBitmap(frame,null,new RectF(left,top,left+240*scale,top+320*scale),pixels);
     }

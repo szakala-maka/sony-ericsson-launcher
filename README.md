@@ -4,6 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Menu animation and keypad shortcuts
+
+![K770 launcher menu motion](docs/motion-0.12.0.gif)
+
+Open **Menu** and pause on an icon to see its corners pulse. Use the D-pad to move the frame. In **Settings**, press Left or Right to switch tabs. **Messaging > Write new** shows the moving divider and highlight. [Animation measurements and limits](fidelity/menu-motion.md)
+
+- In **Settings > Calls > Speed dial**, assign a contact to a digit. In standby, press the digit and then **Call** to review the saved number. Press **Call** again to dial.
+- In a File manager folder, type on the keypad to search by name. Press Back to clear the filter. **More > Sort by** keeps the selected file in view.
+
 ## Try a theme before applying it
 
 ![Theme preview, Clarity, brightness and SMS selection](docs/display-0.11.0.png)

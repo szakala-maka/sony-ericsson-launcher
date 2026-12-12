@@ -36,6 +36,16 @@ public final class PhoneLogic {
         return 64+32*(index-Math.max(0,selected-5))+(index>selected?26:0);
     }
 
+    static boolean speedDigit(int digit){return digit>=1&&digit<=9;}
+    static int speedMove(int digit,int dx,int dy){
+        int index=digit-1;
+        return 1+(index%3+dx+3)%3+3*((index/3+dy+3)%3);
+    }
+    static String speedValue(String value){
+        String number=dialable(value);
+        return hasNumber(number)&&!serviceCode(number)?number:"";
+    }
+
     // Keep provider order, with Android's super-primary first as the fallback.
     static int preferredIndex(long saved,int size,java.util.function.IntToLongFunction idAt){
         if(saved>=0)for(int i=0;i<size;i++)if(idAt.applyAsLong(i)==saved)return i;

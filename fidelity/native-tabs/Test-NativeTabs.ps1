@@ -26,7 +26,7 @@ public class Paint {
  public void setAntiAlias(boolean b){} public void setFilterBitmap(boolean b){}
  public void setDither(boolean b){} public void setTypeface(Object o){}
  public void setSubpixelText(boolean b){} public void setFontFeatureSettings(String s){}
- public void setTextAlign(Align a){} public void setTextSize(float s){} public void setColor(int c){}
+ public void setAlpha(int a){} public void setTextAlign(Align a){} public void setTextSize(float s){} public void setColor(int c){}
 }
 '@
     'Bitmap.java' = @'
@@ -85,12 +85,14 @@ $fixturePath=Join-Path $stubs 'dev\k770\nativeui\NativeTabFixtures.java'
 [IO.File]::WriteAllText($fixturePath,$fixtures)
 $production=Join-Path $projectRoot 'android-launcher\native-shell\src\main\java\dev\k770\nativeui'
 $files=@((Join-Path $production 'OriginalMenu.java'),(Join-Path $production 'NativeNavigation.java'),
-    (Join-Path $production 'NativeTabs.java'),(Join-Path $PSScriptRoot 'NativeTabsTest.java'),$fixturePath)
+    (Join-Path $production 'MenuMotion.java'),(Join-Path $production 'NativeTabs.java'),(Join-Path $PSScriptRoot 'NativeTabsTest.java'),(Join-Path $PSScriptRoot 'MenuMotionTest.java'),$fixturePath)
 $files+=@(Get-ChildItem -LiteralPath $graphics -Filter '*.java' | ForEach-Object {$_.FullName})
 & $javac -encoding UTF-8 --release 8 -d $testBuild @files
 if ($LASTEXITCODE -ne 0) {throw 'NativeTabs host compilation failed'}
 & $java -cp $testBuild dev.k770.nativeui.NativeTabsTest (Join-Path $projectRoot 'android-launcher\native-shell\src\main\assets\sony\fs\tpa\preset\system\menu\menu.ml')
 if ($LASTEXITCODE -ne 0) {throw 'NativeTabs host tests failed'}
+& $java -cp $testBuild dev.k770.nativeui.MenuMotionTest
+if ($LASTEXITCODE -ne 0) {throw 'Menu motion host tests failed'}
 $androidJar=Join-Path $env:ANDROID_HOME 'platforms\android-35\android.jar'
 & $javac -encoding UTF-8 --release 8 -Xlint:all -cp $androidJar -sourcepath (Join-Path $production '..\..\..') -d (Join-Path $testBuild 'api35') (Join-Path $production 'NativeTabs.java')
 if ($LASTEXITCODE -ne 0) {throw 'NativeTabs API35 compilation failed'}

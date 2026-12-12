@@ -19,6 +19,7 @@ public final class SonyUi {
     private final Router router;
     private final Backdrop menuBackdrop;
     private final Handler main=new Handler(Looper.getMainLooper());
+    MenuMotion motion;
     private final Paint font=new Paint(),pixels=new Paint();
     private int sizedRevision;
     private final Map<String,Bitmap> firmwareSized=new HashMap<>();
@@ -47,12 +48,38 @@ public final class SonyUi {
     }
     public void text(Canvas c,String text,float x,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.LEFT);c.drawText(text==null?"":text,x,baseline,font);}
     public void centered(Canvas c,String text,float baseline,int size,int color){font.setTextSize(size);font.setColor(color);font.setTextAlign(Paint.Align.CENTER);c.drawText(text==null?"":text,120,baseline,font);}
+    private MenuMotion.Rows highlight(Canvas c,String title,int selected,int first,int count)throws IOException{
+        if(selected<first||selected>=count)return null;
+        int y=64+31*(selected-first);
+        MenuMotion.Rows fx=motion!=null&&motion.enabled()?motion.list:null;
+        if(fx!=null){
+            fx.sample(title==null?"":title,0,1,y,Math.min(7,count-first));
+            y=fx.y;
+        }
+        Bitmap bar=artwork.themeImage("Highlight_small_image");
+        pixels.setAlpha(fx==null?255:fx.alpha(selected-first));
+        c.drawBitmap(bar,null,new Rect(0,y,231,y+32),pixels);
+        pixels.setAlpha(255);
+        return fx;
+    }
+    private static int beginRow(Canvas c,MenuMotion.Rows fx,int row,int y){
+        int alpha=fx==null?255:fx.alpha(row);
+        if(alpha==255)return c.save();
+        int saved=c.saveLayerAlpha(0,y-10,240,y+33,alpha);
+        c.translate(0,-fx.rise(row));
+        return saved;
+    }
+    private int panelY(String owner,int y){
+        if(motion==null||!motion.enabled())return y;
+        motion.panel.sample(owner,0,1,y,0);
+        return motion.panel.y;
+    }
     public void list(Canvas c,String title,List<String> rows,int selected,String left,String right)throws IOException{
         title(c,title);int first=Math.max(0,selected-6),saved=c.save();c.clipRect(0,62,240,290);
+        MenuMotion.Rows fx=highlight(c,title,selected,first,rows.size());
         for(int row=0;row<7&&row+first<rows.size();row++){
             int index=first+row,y=64+row*31;
-            if(index==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
-            int clip=c.save();c.clipRect(3,y,231,y+32);text(c,rows.get(index),3,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
+            int clip=beginRow(c,fx,row,y);c.clipRect(3,y,231,y+32);text(c,rows.get(index),3,y+24,22,artwork.color(index==selected?"Highlight_text":"Text"));c.restoreToCount(clip);
         }
         c.restoreToCount(saved);softkeys(c,left,right);
     }
@@ -157,13 +184,13 @@ public final class SonyUi {
     public void choiceRows(Canvas c,String heading,String[] labels,int[] icons,int selected,int disabledFrom,
                            String left,String right,String footer)throws IOException{
         title(c,heading);
+        MenuMotion.Rows fx=highlight(c,heading,selected,0,labels.length);
         for(int i=0;i<labels.length;i++){
-            int y=64+i*31;
-            if(i==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
+            int y=64+i*31,layer=beginRow(c,fx,i,y);
             if(icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
             int clip=c.save();c.clipRect(3,y,232,y+32);
             int color=disabledFrom>0&&i>=disabledFrom?0xffaaaaaa:artwork.color(i==selected?"Highlight_text":"Text");
-            text(c,labels[i],icons[i]==0?4:31,y+24,25,color);c.restoreToCount(clip);
+            text(c,labels[i],icons[i]==0?4:31,y+24,25,color);c.restoreToCount(layer);
         }
         int end=80+labels.length*31;
         if(end<268){pixels.setColor(artwork.color("Text"));c.drawRect(57,end,175,end+1,pixels);}
@@ -310,9 +337,10 @@ public final class SonyUi {
         if(artwork.optional("Morelist_image")!=null)
             c.drawBitmap(firmwareSized("Morelist_image",212,288-top),28,top,pixels);
         int first=Math.max(0,selected-5),save=c.save();c.clipRect(29,top+1,231,288);
+        if(selected>=0&&selected<rows.size())c.drawBitmap(firmwareSized("Morelist_highlight_image",176,33),
+                41,panelY("more"+top,top+6+(selected-first)*31),pixels);
         for(int i=first;i<rows.size()&&i<first+6;i++){
             int y=top+6+(i-first)*31;
-            if(i==selected)c.drawBitmap(firmwareSized("Morelist_highlight_image",176,33),41,y,pixels);
             text(c,rows.get(i),33,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
         }c.restoreToCount(save);
         if(rows.size()>6){pixels.setColor(artwork.color("Morelist_scrollbar_background"));c.drawRect(231,97,239,288,pixels);int height=Math.max(10,191*6/rows.size()),slider=97+(191-height)*first/(rows.size()-6);pixels.setColor(artwork.color("Morelist_scrollbar_slider"));c.drawRect(232,slider,238,slider+height,pixels);}
@@ -326,9 +354,19 @@ public final class SonyUi {
         c.drawBitmap(firmwareSized("Popup_title_image",195,36),23,44,pixels);
         centered(c,title,69,22,artwork.color("Popup_title_text"));
         int first=Math.max(0,selected-5),save=c.save();c.clipRect(16,85,223,258);
+        if(selected>=0&&selected<rows.size())c.drawBitmap(firmwareSized("Popup_highlight_image",176,33),
+                27,panelY("popup"+title,86+31*(selected-first)),pixels);
+        if(rows.size()==4&&originalIconIds!=null){
+            int divider=motion!=null&&motion.enabled()?motion.panel.dividerY():226;
+            pixels.setColor(artwork.color("Popup_text"));
+            if(divider>=0){
+                pixels.setAlpha(50+(divider-213)*205/13);
+                c.drawRect(64,divider,168,divider+1,pixels);
+                pixels.setAlpha(255);
+            }
+        }
         for(int i=first;i<rows.size()&&i<first+6;i++){
             int row=i-first,y=86+31*row;
-            if(i==selected)c.drawBitmap(firmwareSized("Popup_highlight_image",176,33),27,y,pixels);
             if(originalIconIds!=null&&i<originalIconIds.length&&originalIconIds[i]!=0)c.drawBitmap(artwork.icon(originalIconIds[i]),18,90+31*row,pixels);
             int x=originalIconIds==null?18:45,clip=c.save();c.clipRect(x,y,222,y+33);
             text(c,rows.get(i),x,y+24,25,artwork.color(i==selected?"Popup_highlight_text":"Popup_text"));c.restoreToCount(clip);

@@ -94,5 +94,19 @@ public final class PictureDeviceChecks {
         key(SonyApp.CLEAR);expect("confirm");app.key(SonyApp.SELECT,0,1);expect("confirm");
         key(SonyApp.BACK);expect("preview");key(SonyApp.BACK);expect("browse");
         require(!session.busy&&session.entries.size()==4,"no destructive work");
+        for(int pass=0;pass<2;pass++){
+            key(SonyApp.RSK);key(SonyApp.UP);key(SonyApp.UP);key(SonyApp.SELECT);
+            require("Sort by".equals(app.save().getString("submenu"))&&app.save().getInt("menu_selected")==pass*2,"sort selection");
+            int direction=pass==0?SonyApp.DOWN:SonyApp.UP;
+            key(direction);key(direction);key(SonyApp.SELECT);
+            require(app.save().getInt("selected")==3-pass&&session.entries.get(3-pass).name.endsWith(".png"),"sorted selection");
+        }
+        key(SonyApp.RSK);key(SonyApp.UP);key(SonyApp.SELECT);
+        app.key(9,'2',0);key(SonyApp.SELECT);
+        require(session.entries.size()==1&&session.entries.get(0).name.equals("Call.jpg"),"filter Call");
+        key(SonyApp.BACK);require(session.entries.size()==4&&app.save().getInt("selected")==0,"clear search");
+        app.key(16,'9',0);key(SonyApp.SELECT);
+        require(session.entries.isEmpty(),"direct search no matches");
+        key(SonyApp.BACK);require(session.entries.size()==4,"restore folder");
     }
 }

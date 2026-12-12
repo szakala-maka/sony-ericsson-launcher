@@ -114,11 +114,18 @@ public final class NativeTabs {
 
     /** Caller draws Background_image and status first; no navigation side effects. */
     public void draw(Canvas canvas, NativeNavigation navigation) throws IOException {
+        drawMotion(canvas,navigation,null);
+    }
+
+    void drawMotion(Canvas canvas,NativeNavigation navigation,MenuMotion animator)throws IOException{
         String detail=summary==null||navigation.selectedEntry()==null?"":summary.apply(navigation.selectedEntry().id());
-        draw(canvas,navigation,detail);
+        draw(canvas,navigation,detail,animator);
     }
 
     void draw(Canvas canvas, NativeNavigation navigation, String detail) throws IOException {
+        draw(canvas,navigation,detail,null);
+    }
+    private void draw(Canvas canvas, NativeNavigation navigation,String detail,MenuMotion animator)throws IOException{
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
         Page page = page(navigation);
         if (page == null) throw new IllegalArgumentException("Immediate original TabMenu page required");
@@ -127,7 +134,17 @@ public final class NativeTabs {
             canvas.clipRect(0, TAB_TOP, 240, NativeChrome.SOFTKEY_TOP);
             canvas.drawBitmap(artwork.themeImage("Tab_image"), 0, TAB_TOP, pixels);
             List<OriginalMenu.Entry> tabs = page.root.entries();
-            for (int i = 0; i < tabs.size(); i++) if (i != page.index) drawTab(canvas, tabs, i, false);
+            MenuMotion.Rows fx=animator==null?null:animator.list;
+            if(fx!=null){
+                int visible=detail.isEmpty()?VISIBLE_ROWS:VISIBLE_ROWS-1;
+                int focus=BODY_TOP+Math.min(navigation.selectedIndex(),visible-1)*ROW_HEIGHT;
+                fx.sample(page.root,page.index,tabs.size(),focus,visible);
+            }
+            for (int i = 0; i < tabs.size(); i++) if (i != page.index){
+                pixels.setAlpha(fx==null?255:fx.tabAlpha(Math.abs(i-page.index)));
+                drawTab(canvas,tabs,i,false);
+            }
+            pixels.setAlpha(255);
             drawTab(canvas, tabs, page.index, true);
             // NativeChrome's shared title baseline is 51; the tab title is 32px lower.
             int title = canvas.save();
@@ -135,7 +152,7 @@ public final class NativeTabs {
                 canvas.translate(0, 32);
                 chrome.drawTabTitle(canvas, name(page.tab));
             } finally { canvas.restoreToCount(title); }
-            drawBody(canvas, navigation, detail);
+            drawBody(canvas, navigation, detail,fx);
         } finally { canvas.restoreToCount(saved); }
         // The physical Back key owns navigation. The observed right softkey is Info.
         chrome.drawSoftkeys(canvas, chrome.text("Select"), null,
@@ -156,7 +173,7 @@ public final class NativeTabs {
         canvas.drawBitmap(icon, x + (background.getWidth() - icon.getWidth()) / 2, y + 2, pixels);
     }
 
-    private void drawBody(Canvas canvas, NativeNavigation navigation, String detail) throws IOException {
+    private void drawBody(Canvas canvas, NativeNavigation navigation, String detail,MenuMotion.Rows fx) throws IOException {
         List<OriginalMenu.Entry> entries = navigation.entries();
         int selected = navigation.selectedIndex();
         int rows=detail.isEmpty()?VISIBLE_ROWS:VISIBLE_ROWS-1;
@@ -164,17 +181,26 @@ public final class NativeTabs {
         int saved = canvas.save();
         try {
             canvas.clipRect(0, BODY_TOP, 231, NativeChrome.SOFTKEY_TOP);
+            if(fx!=null)canvas.translate(fx.slide,0);
+            if(!entries.isEmpty()){
+                boolean expanded=!detail.isEmpty();
+                int y=fx==null?BODY_TOP+(selected-first)*ROW_HEIGHT:fx.y;
+                int inset=expanded&&artwork.optional("Highlight_image")==null?18:0;
+                Bitmap highlight=artwork.themeImage(expanded?"Highlight_image":"Highlight_small_image");
+                pixels.setAlpha(fx==null?255:fx.alpha(selected-first));
+                canvas.drawBitmap(highlight,null,new Rect(inset,y,231-inset,y+(expanded?58:ROW_HEIGHT)),pixels);
+                pixels.setAlpha(255);
+            }
             for (int row = 0; row < rows && first + row < entries.size(); row++) {
                 int index = first + row;
                 int y = BODY_TOP + row * ROW_HEIGHT + (index>selected&&!detail.isEmpty()?ROW_HEIGHT:0);
                 boolean pair=index==selected&&!detail.isEmpty();
                 int height=pair?58:ROW_HEIGHT;
                 OriginalMenu.Entry entry = entries.get(index);
-                if (index == selected) {
-                    Bitmap highlight = artwork.themeImage(pair?"Highlight_image":"Highlight_small_image");
-                    int inset=pair&&artwork.optional("Highlight_image")==null?18:0;
-                    canvas.drawBitmap(highlight, null, new Rect(inset, y, 231-inset, y + height), pixels);
-                }
+                int alpha=fx==null?255:fx.alpha(row);
+                if(alpha==0)continue;
+                if(fx!=null)y-=fx.rise(row);
+                pixels.setAlpha(alpha);
                 Bitmap icon = icon(entry, "left");
                 int x = 3;
                 if (icon != null) {
@@ -182,6 +208,7 @@ public final class NativeTabs {
                     x = icon.getWidth() + 7;
                 }
                 text.setColor(artwork.color(index == selected ? "Highlight_text" : "Text"));
+                text.setAlpha(alpha);
                 int label = canvas.save();
                 try {
                     canvas.clipRect(x, y, 231, y + height);
@@ -189,7 +216,7 @@ public final class NativeTabs {
                     if(pair){text.setTextSize(21);canvas.drawText(detail,x,y+48,text);text.setTextSize(24);}
                 } finally { canvas.restoreToCount(label); }
             }
-        } finally { canvas.restoreToCount(saved); }
+        } finally { pixels.setAlpha(255);text.setAlpha(255);canvas.restoreToCount(saved); }
         if (entries.size() > rows) drawScrollbar(canvas, first, entries.size(), rows);
     }
 

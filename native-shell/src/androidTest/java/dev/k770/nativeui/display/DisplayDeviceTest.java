@@ -241,9 +241,11 @@ public final class DisplayDeviceTest extends Instrumentation {
         ready("HOME");
         ThemeSkin original=stage.originalView.artwork.skin();
         try{
+            ui(()->MotionDeviceChecks.verify(stage));
+            log.append("PASS LCD motion, repeated pulse, keypad refocus, popup divider and speed dial review\n");
             ui(this::shortcuts);
             ui(()->dev.k770.nativeui.files.PictureDeviceChecks.verify(stage,new File(stage.getFilesDir(),"display-checks")));
-            log.append("PASS isolated picture grid, portrait, landscape, Use as, information and delete cancellation\n");
+            log.append("PASS isolated picture grid, portrait, landscape, Use as, information, delete cancellation, sorting and keypad search\n");
             ui(()->{
                 open("Settings_Background_Id","display");
                 check("WALLPAPER".equals(stage.activeApp().save().getString("page")),"Wallpaper");

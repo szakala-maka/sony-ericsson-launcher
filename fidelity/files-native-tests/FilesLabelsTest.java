@@ -8,6 +8,10 @@ import dev.k770.nativeui.OriginalLanguage;
 public final class FilesLabelsTest {
     public static void main(String[] args) throws Exception {
         OriginalLanguage language=OriginalLanguage.parse(Files.readAllBytes(Paths.get(args[0])));
+        int[] slots={1423,1094,1093,1097,1095,1390,2558};
+        String[] expected={"Sort by","File name","Date","File type","File size","Search","No matches"};
+        for(int i=0;i<slots.length;i++)if(!expected[i].equals(language.slot(slots[i]).text))
+            throw new AssertionError("Unexpected original English slot "+slots[i]);
         Map<String,Integer> ids=new HashMap<>();
         for(int i=0;i<language.resourceCount();i++){String text=language.slot(i).text;if(!ids.containsKey(text))ids.put(text,i);}
         String[] actions={"File manager","Open","New file","New folder","Rename","Delete","Copy","Cut","Paste","Send","Details","Refresh","Choose folder",

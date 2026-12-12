@@ -42,6 +42,23 @@ public final class PhoneDomainTest {
         eq(154,PhoneLogic.contactTop(2,1));
         eq(224,PhoneLogic.contactTop(10,10));
         eq(64,PhoneLogic.contactTop(5,10));
+        eq(false,PhoneLogic.speedDigit(0));
+        eq(false,PhoneLogic.speedDigit(10));
+        for(int slot=1;slot<=9;slot++){
+            eq(true,PhoneLogic.speedDigit(slot));
+            eq(slot,PhoneLogic.speedMove(PhoneLogic.speedMove(slot,1,0),-1,0));
+            eq(slot,PhoneLogic.speedMove(PhoneLogic.speedMove(slot,0,-1),0,1));
+        }
+        eq(7,PhoneLogic.speedMove(1,0,-1));
+        eq(1,PhoneLogic.speedMove(3,1,0));
+        eq(9,PhoneLogic.speedMove(7,-1,0));
+        eq(3,PhoneLogic.speedMove(9,0,1));
+        eq("0",PhoneLogic.speedValue("0"));
+        eq("+4001,23",PhoneLogic.speedValue("+40 (01)p23"));
+        eq("",PhoneLogic.speedValue(null));
+        eq("",PhoneLogic.speedValue("+"));
+        eq("",PhoneLogic.speedValue("*123#"));
+        eq("",PhoneLogic.speedValue("tel:123"));
         eq("A\n001",PhoneLogic.contactText("A","001"));
         eq("E",PhoneLogic.contactText("E",null));
         eq("+40 01",PhoneLogic.contactText("","+40 01"));

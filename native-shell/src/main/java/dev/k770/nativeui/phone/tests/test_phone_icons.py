@@ -21,7 +21,22 @@ def test_phone_icons():
         mask = rgba[...,3] == 255
         assert mask.any()
         assert np.array_equal(frame[y:y+25,x:x+25][mask], quant(rgba[...,2::-1][mask])), (step, icon)
-    print(f"PASS: {len(cases)} phone icon placements")
+    speed = ROOT / "artifacts/native-offline-exhaustive/settings-deep-b"
+    digits = (60293,60301,60299,60289,60287,60297,60295,60285,60291)
+    grid = [(504,icon,5+75*(i%3),110+57*(i//3)) for i,icon in enumerate(digits)]
+    grid += [(505,60268,4,95),(507,60268,102,63),(507,60284,5,110),
+             (507,60294,5,110),(511,60939,22,66)]
+    for step, icon, x, y in grid:
+        with Image.open(speed / f"step-{step}.png") as lcd:
+            frame = np.asarray(lcd.convert("RGB"))
+        rgba = decode((ASSETS / f"bank/{icon}.icn").read_bytes())
+        h, w = rgba.shape[:2]
+        mask = rgba[...,3] == 255
+        if icon == 60284:  # small 1 overlaps the contact silhouette
+            mask &= decode((ASSETS / "bank/60294.icn").read_bytes())[...,3] == 0
+        assert mask.any()
+        assert np.array_equal(frame[y:y+h,x:x+w][mask], quant(rgba[...,2::-1][mask])), (step, icon)
+    print(f"PASS: {len(cases)+len(grid)} phone icon placements")
 
 
 if __name__ == "__main__":

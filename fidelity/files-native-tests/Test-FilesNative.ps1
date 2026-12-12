@@ -11,6 +11,10 @@ $files = Join-Path $sources 'dev\k770\nativeui\files'
 if ($LASTEXITCODE -ne 0) { throw 'Java 8 file helper compilation failed' }
 & $javac -encoding UTF-8 --release 8 -Xlint:all -cp $testBuild -d $testBuild (Join-Path $files 'PictureBrowser.java') (Join-Path $files 'StorageLocations.java') (Join-Path $PSScriptRoot 'StorageLocationsTest.java') (Join-Path $PSScriptRoot 'PictureBrowserTest.java')
 if ($LASTEXITCODE -ne 0) { throw 'Picture browser compilation failed' }
+& $javac -encoding UTF-8 --release 8 -Xlint:all -cp $testBuild -d $testBuild (Join-Path $files 'FolderView.java') (Join-Path $PSScriptRoot 'FolderViewTest.java')
+if ($LASTEXITCODE -ne 0) { throw 'Folder view compilation failed' }
+& $java -cp $testBuild dev.k770.nativeui.files.FolderViewTest
+if ($LASTEXITCODE -ne 0) { throw 'Folder view checks failed' }
 & $java -cp $testBuild dev.k770.nativeui.files.StorageLocationsTest
 if ($LASTEXITCODE -ne 0) { throw 'Storage location checks failed' }
 & $java -cp $testBuild dev.k770.nativeui.files.PictureBrowserTest

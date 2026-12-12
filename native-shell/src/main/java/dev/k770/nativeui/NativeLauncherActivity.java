@@ -89,6 +89,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             }
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
             sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp,view::drawOriginalMenu);
+            sonyUi.motion=view.motion;
             activityMenu=new dev.k770.nativeui.activity.ActivityMenu(sonyUi);
             if(resumed)activityMenu.start();
             // Compile-time registration keeps a missing application from silently disappearing.
@@ -124,7 +125,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
             if(state!=null&&state.containsKey("activity-menu"))activityMenu.restore(state.getBundle("activity-menu"));
             if(homeWhileLoading)home();
-            pendingState=null;if(hasWindowFocus())view.start();
+            // The resources can finish between onResume and the first window focus.
+            pendingState=null;if(resumed)view.start();
             // A recreated activity has already restored its editor. Replaying the
             // launch intent would replace edits and create a second MMS draft.
             Intent applicationIntent=pendingApplicationIntent;
@@ -199,7 +201,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(options!=null){activateOption();return;}
         if(activeApp!=null){featureKey(SonyApp.LSK,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
-        if(!number.isEmpty()){dialInSony(number,true);return;}
+        if(!number.isEmpty()){callFromStandby();return;}
         if(nav.screen()==NativeNavigation.Screen.HOME){openSonyApp("Calls",new Bundle());return;}
         activate();
     }
@@ -225,7 +227,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(activeApp!=null){featureKey(SonyApp.SELECT,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
         if(captureSoftkey!=0)return;
-        if(!number.isEmpty()){dialInSony(number,true);return;}
+        if(!number.isEmpty()){callFromStandby();return;}
         if(nav.screen()==NativeNavigation.Screen.APPS){
             if(!shownApps.isEmpty()){shownApps.get(appIndex).launch();}
             return;
@@ -332,6 +334,14 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private void closeSonyApp(){if(activeApp!=null){SonyApp previous=activeApp;activeApp=null;previous.pause();}getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);redraw();}
     private boolean featureKey(int key,int unicode,int repeat){if(activeApp==null)return false;boolean handled=activeApp.key(key,unicode,repeat);redraw();return handled;}
+    private void callFromStandby(){
+        // K770 Tips: digit then Call. Show the stored destination before a second, fresh Call.
+        if(number.length()==1&&number.charAt(0)>='1'&&number.charAt(0)<='9'){
+            String target=dev.k770.nativeui.phone.SonyPhoneApp.speedNumber(this,number.charAt(0)-'0');
+            if(!target.isEmpty()){dialInSony(target,false);return;}
+        }
+        dialInSony(number,!number.isEmpty());
+    }
     private void dialInSony(String value,boolean callKey){Bundle args=new Bundle();args.putString("number",value);openSonyApp("Dial",args);if(callKey&&activeApp!=null&&!value.isEmpty())featureKey(SonyApp.CALL,0,0);}
     private boolean handleApplicationIntent(Intent intent){
         if(intent==null)return false;
@@ -425,7 +435,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(code==KeyEvent.KEYCODE_ESCAPE){back();return true;}
         if(code==KeyEvent.KEYCODE_ENDCALL){if(!featureKey(SonyApp.END,0,event.getRepeatCount()))home();return true;}
         if(options!=null&&(code==KeyEvent.KEYCODE_CALL||code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR))return true;
-        if(code==KeyEvent.KEYCODE_CALL){if(!featureKey(SonyApp.CALL,0,event.getRepeatCount()))dialInSony(number,!number.isEmpty());return true;}
+        if(code==KeyEvent.KEYCODE_CALL){if(event.getRepeatCount()==0&&!featureKey(SonyApp.CALL,0,0))callFromStandby();return true;}
         if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)){if(event.getRepeatCount()==0)left();return true;}
         if(code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){if(event.getRepeatCount()==0)right();return true;}
         if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){clear();return true;}
