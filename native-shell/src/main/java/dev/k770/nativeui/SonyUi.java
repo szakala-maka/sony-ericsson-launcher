@@ -31,6 +31,8 @@ public final class SonyUi {
         this.menuBackdrop=menuBackdrop;
         font.setTypeface(artwork.regular);font.setAntiAlias(true);font.setSubpixelText(false);font.setDither(false);font.setFontFeatureSettings("kern=0,liga=0");pixels.setFilterBitmap(false);
     }
+    /** Negative for a settled frame, including disabled Android animation. */
+    public long motionTime(){return motion==null?-1:motion.time();}
     public long animationTime(){
         return motion==null?android.os.SystemClock.uptimeMillis():Math.max(0,motion.time());
     }
@@ -374,9 +376,61 @@ public final class SonyUi {
         }
         c.restoreToCount(save);softkeys(c,left,right);
     }
+    /** Three File manager tabs, with a six-row body below the fixed title. */
+    public void storageRows(Canvas c,String heading,int tab,List<String> labels,int[] icons,
+                            int selected,String left,String right)throws IOException{
+        MenuMotion.Rows fx=motion!=null&&motion.enabled()?motion.list:null;
+        int first=Math.max(0,selected-5),focus=96+31*(selected-first);
+        if(fx!=null)fx.sample("FileManager",tab,3,focus,Math.min(6,labels.size()));
+        c.drawBitmap(artwork.themeImage("Tab_image"),0,28,null);
+        for(int j=0;j<=3;j++){
+            int i=j==3?tab:j;
+            if(j<3&&i==tab)continue;
+            boolean current=j==3;
+            int x=current?Math.max(0,48*i-11):48*i;
+            Bitmap bg=artwork.themeImage(current?"Tab_selected_image":"Tab_unselected_image");
+            Bitmap icon=artwork.icon(59963+2*i+(current?0:1));
+            pixels.setAlpha(current||fx==null?255:fx.tabAlpha(Math.abs(i-tab)));
+            c.drawBitmap(bg,x,28,pixels);c.drawBitmap(icon,x+(bg.getWidth()-icon.getWidth())/2,30,pixels);
+        }
+        pixels.setAlpha(255);
+        int save=c.save();c.translate(0,32);chrome.drawTabTitle(c,heading);c.restoreToCount(save);
+        save=c.save();c.clipRect(0,96,240,290);
+        if(fx!=null)c.translate(fx.slide,0);
+        if(!labels.isEmpty()){
+            pixels.setAlpha(fx==null?255:fx.alpha(selected-first));
+            c.drawBitmap(firmwareSized("Highlight_small_image",197,33),18,fx==null?focus:fx.y,pixels);
+            pixels.setAlpha(255);
+        }
+        for(int i=first;i<Math.min(first+6,labels.size());i++){
+            int row=i-first,y=97+31*row,layer=beginRow(c,fx,row,y);
+            int icon=icons[i],x=icon==0?6:31;
+            if(icon!=0)c.drawBitmap(artwork.icon(icon),4,y+3,null);
+            c.clipRect(x,y,231,y+31);
+            String label=labels.get(i);font.setTextSize(25);
+            int pan=fx!=null&&i==selected?fx.pan(i,label,font.measureText(label)+x-231):0;
+            text(c,label,x-pan,y+23,25,artwork.color(i==selected?"Highlight_text":"Text"));
+            c.restoreToCount(layer);
+        }
+        if(labels.size()>6){
+            pixels.setColor(artwork.color("Scrollbar_background"));c.drawRect(231,97,240,290,pixels);
+            int h=Math.max(10,193*6/labels.size()),y=97+(193-h)*first/(labels.size()-6);
+            pixels.setColor(artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,pixels);
+        }
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+
     /** Original editor More side panel; caller first draws the editor it overlays. */
     public void messageMore(Canvas c,List<String> rows,int selected,String left,String right)throws IOException{
+        messageMore(c,rows,selected,left,right,0);
+    }
+    public void messageMore(Canvas c,List<String> rows,int selected,String left,String right,int arrowMask)throws IOException{
         // Original three-row panel starts at 188, six-row at 95. Keep the final row fixed.
+        int box=c.save();
+        if(motion!=null&&motion.enabled()){
+            float scale=motion.more.scale();
+            c.scale(scale,scale,240,289);
+        }
         int top=95+31*Math.max(0,6-rows.size());
         pixels.setColor(artwork.color("Morelist_frame"));c.drawRect(28,top,240,289,pixels);
         pixels.setColor(artwork.color("Morelist"));c.drawRect(29,top+1,238,288,pixels);
@@ -388,8 +442,13 @@ public final class SonyUi {
         for(int i=first;i<rows.size()&&i<first+6;i++){
             int y=top+6+(i-first)*31;
             text(c,rows.get(i),33,y+24,25,artwork.color(i==selected?"Morelist_highlight_text":"Morelist_text"));
+            if(i<32&&(arrowMask&(1<<i))!=0){
+                pixels.setColor(0xff777777);
+                for(int dx=0;dx<8;dx++)c.drawRect(217+dx,y+11+dx/2,218+dx,y+21-dx/2,pixels);
+            }
         }c.restoreToCount(save);
         if(rows.size()>6){pixels.setColor(artwork.color("Morelist_scrollbar_background"));c.drawRect(231,97,239,288,pixels);int height=Math.max(10,191*6/rows.size()),slider=97+(191-height)*first/(rows.size()-6);pixels.setColor(artwork.color("Morelist_scrollbar_slider"));c.drawRect(232,slider,238,slider+height,pixels);}
+        c.restoreToCount(box);
         softkeys(c,left,right);
     }
     /** Recovered Write-new popup profile. Rows may omit icons (numeric ID 0). */

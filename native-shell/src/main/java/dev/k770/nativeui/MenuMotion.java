@@ -20,6 +20,21 @@ final class MenuMotion {
     private static float ease(float x){float u=1-unit(x);return 1-u*u;}
     private static float mix(float from,float to,float p){return from+(to-from)*p;}
 
+    /** The File manager More panel grows from the bottom right. Back removes
+     * it in one frame. Key input always uses the final panel coordinates. */
+    final Corner more=new Corner();
+    final class Corner {
+        private long seen=-1,opened;
+        float scale(){
+            if(!enabled())return 1;
+            if(seen!=frame-1)opened=now;
+            seen=frame;
+            long age=now-opened;
+            fast|=age<172;
+            return .55f+.45f*ease(age/172f);
+        }
+    }
+
     final class Grid {
         private long seen=-1,opened,changed;
         private int index=-1;

@@ -72,6 +72,12 @@ public final class MenuMotionTest {
         check(r.pan(7,"label",20)==0,"scrolled index resets hold");
         m.begin(9000);r.sample("Long",0,1,190,7);
         check(r.pan(7,"short",-1)==0&&!m.animating(),"short text does not animate");
+        m.reset();m.begin(0);
+        check(m.more.scale()==.55f,"More anchor");
+        m.begin(47);check(Math.abs(m.more.scale()-.77f)<.03,"More grow");
+        m.begin(172);check(m.more.scale()==1f&&!m.animating(),"More settled");
+        m.begin(200);m.begin(250);check(m.more.scale()==.55f,"More opens again after Back");
+        m.begin(-1);check(m.more.scale()==1f,"More disabled");
         System.out.println("PASS "+checks+" motion checks");
     }
 }

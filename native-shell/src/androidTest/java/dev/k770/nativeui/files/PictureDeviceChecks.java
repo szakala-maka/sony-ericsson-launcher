@@ -10,15 +10,19 @@ public final class PictureDeviceChecks {
     private final SonyFilesApp app;
     private final FilesSession session;
     private final File dir;
+    private final FileMotionClock clock;
     private PictureDeviceChecks(NativeLauncherActivity host,File dir){
         this.dir=dir;
         SonyUi ui=new SonyUi(host,host.originalView.artwork,host.originalView.chrome,()->{},()->{},(route,args)->{});
-        app=new SonyFilesApp(ui);
+        clock=new FileMotionClock(ui);app=new SonyFilesApp(ui);
         session=FilesSession.obtain(host,null);
     }
     private void key(int code){app.key(code,0,0);}
     private static void require(boolean value,String what){if(!value)throw new AssertionError(what);}
     private void expect(String mode){require(mode.equals(app.save().getString("mode")),"expected "+mode+" got "+app.save().getString("mode"));}
+    private Bitmap timed(String label,long time)throws Exception{
+        clock.begin(time);return export(label);
+    }
     private Bitmap export(String label)throws Exception{
         Bitmap image=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
         app.draw(new Canvas(image));
@@ -38,17 +42,50 @@ public final class PictureDeviceChecks {
         require(volume.mkdir(),"test volume");
         try{
             for(String name:folders)require(new File(volume,name).mkdir(),"fixture folder");
+            File sample=new File(volume,"Pictures/fixture.jpg");
+            try{
+                require(sample.createNewFile(),"new fixture");
+                try(FileOutputStream stream=new FileOutputStream(sample)){stream.write(new byte[3072]);}
+                MemoryStatusScan scan=new MemoryStatusScan();
+                scan.add(volume.toPath().toRealPath());
+                require(!scan.partial&&scan.count[1]==1&&scan.bytes[1]==3072L,"Android directory scan");
+            }finally{sample.delete();}
             LocalFiles.Root phone=new LocalFiles.Root(volume,"Phone memory",true,true);
             session.places.addAll(StorageLocations.scan(java.util.Collections.singletonList(phone)));
             require(session.places.size()==7,"six categories and volume");
-            app.restore(session.save());key(SonyApp.DOWN);
+            app.restore(session.save());
+            Bitmap begin=timed("files-reveal0",0);
+            for(int i=1;i<11;i++)timed("files-reveal"+i,45*i);
+            Bitmap full=timed("files-reveal11",540);
+            require(!begin.sameAs(full),"folder entrance");
+            require(full.sameAs(timed("files-root",-1)),"folder settled");
+            key(SonyApp.DOWN);
+            timed("files-focus0",560);timed("files-focus1",650);timed("files-focus2",765);
             require(app.save().getInt("selected")==1,"Pictures row");
-            export("files-folders");
-            key(SonyApp.RSK);expect("locations-more");export("files-folder-options");
-            key(SonyApp.SELECT);expect("result");
+            timed("files-folders",-1);
+            key(SonyApp.RSK);expect("locations-more");
+            Bitmap small=timed("files-pop0",800);
+            for(int i=1;i<6;i++)timed("files-pop"+i,800+i*30);
+            Bitmap popup=timed("files-pop6",990);
+            require(!small.sameAs(popup),"corner growth");
+            require(popup.sameAs(timed("files-folder-options",-1)),"popup settled");
+            key(SonyApp.DOWN);key(SonyApp.RIGHT);expect("locations-sort");export("files-sort");
+            key(SonyApp.DOWN);key(SonyApp.SELECT);expect("browse");
+            require(session.view.sort==1,"root sort affects next listing");
+            key(SonyApp.RSK);key(SonyApp.DOWN);key(SonyApp.SELECT);
+            require(app.save().getInt("menu_selected")==1,"sort retained");
+            key(SonyApp.UP);key(SonyApp.SELECT);
+            key(SonyApp.RSK);key(SonyApp.DOWN);key(SonyApp.DOWN);key(SonyApp.SELECT);expect("memory");
+            export("files-memory");key(SonyApp.DOWN);export("files-memoryphone");
+            key(SonyApp.BACK);expect("browse");
+            key(SonyApp.RSK);key(SonyApp.UP);key(SonyApp.SELECT);expect("result");
             require(app.save().getString("result_body").contains("Pictures"),"folder details");
             key(SonyApp.BACK);expect("browse");
-            key(SonyApp.RIGHT);key(SonyApp.RIGHT);
+            key(SonyApp.RIGHT);timed("files-cardmissing",1100);
+            key(SonyApp.SELECT);expect("browse");require(session.tree==null,"no card action");
+            key(SonyApp.RIGHT);
+            for(int i=0;i<8;i++)timed("files-tab"+i,1300+40*i);
+            timed("files-phonefixture",-1);
             require(app.save().getInt("storageTab")==2,"phone tab");
             key(SonyApp.RIGHT);require(app.save().getInt("selected")==1,"tab selection restored");
         }finally{
@@ -63,6 +100,12 @@ public final class PictureDeviceChecks {
         session.pictures=new PictureBrowser(session.entries,"Pictures");
         Bundle state=session.save();app.restore(state);
         Bitmap[] page=session.thumbnails(0);
+        android.content.Intent photo=app.photoIntent(session.entries.get(0));
+        require(photo.getComponent().getClassName().endsWith(".imaging.NativePhotoActivity")
+                &&session.entries.get(0).uri.equals(photo.getStringExtra("uri")),"PhotoDJ SAF intent");
+        FilesTransfer.Info local=new FilesTransfer.Info("/fixture/Call.jpg","fixture","Call.jpg","image/jpeg",100,0,false,true,true,true,false);
+        String link=app.photoIntent(local).getStringExtra("uri");
+        require(link.startsWith("content://"+session.context.getPackageName()+".files.share/")&&!link.contains("/fixture/"),"PhotoDJ private link");
         OriginalGif gif=null;
         for(int i=0;i<4;i++)try(InputStream input=session.context.getAssets().open("sony/idle/"+session.entries.get(i).name)){
             if(i==2){
@@ -72,7 +115,15 @@ public final class PictureDeviceChecks {
             }else page[i]=BitmapFactory.decodeStream(input);
             require(page[i]!=null,"original image decode");
         }
-        key(SonyApp.RIGHT);key(SonyApp.DOWN);
+        clock.reset();key(SonyApp.RIGHT);
+        for(int i=0;i<10;i++)timed("files-load"+i,i*45);
+        key(SonyApp.RIGHT);
+        timed("files-gif0",500);session.focusMovie(gif);
+        Bitmap from=timed("files-gif1",530);
+        Bitmap to=timed("files-gif2",530+gif.frame(0).delayMs+gif.frame(1).delayMs+50);
+        require(!from.sameAs(to),"selected GIF grid playback");
+        for(int i=0;i<15;i++)timed("files-animate"+i,1000+i*100);
+        key(SonyApp.LEFT);key(SonyApp.DOWN);clock.reset();
         require(app.save().getInt("selected")==3,"last picture");
         Bitmap grid=export("files-grid");require(grid.getPixel(41,137)!=Color.BLACK,"first thumbnail");
         session.previewBitmap=FilesSession.still(gif,false);
@@ -87,10 +138,26 @@ public final class PictureDeviceChecks {
         key(SonyApp.LSK);require(app.save().getBoolean("landscape"),"landscape");
         require(!portrait.sameAs(export("files-landscape")),"rotation");
         key(SonyApp.BACK);require(!app.save().getBoolean("landscape"),"Back returns to portrait");
-        key(SonyApp.RSK);key(SonyApp.DOWN);key(SonyApp.SELECT);expect("more");
+        key(SonyApp.RSK);key(SonyApp.DOWN);export("files-photo");key(SonyApp.DOWN);key(SonyApp.SELECT);expect("more");
         require("Use as".equals(app.save().getString("submenu")),"use as");export("files-use");
         key(SonyApp.BACK);key(SonyApp.BACK);expect("preview");
         key(SonyApp.RSK);key(SonyApp.UP);key(SonyApp.SELECT);expect("result");key(SonyApp.BACK);expect("preview");
+        for(int orientation=0;orientation<2;orientation++){
+            key(SonyApp.RSK);key(SonyApp.DOWN);key(SonyApp.DOWN);key(SonyApp.DOWN);key(SonyApp.DOWN);
+            key(SonyApp.SELECT);expect("more");export("files-orientation");
+            if(orientation==1)key(SonyApp.DOWN);
+            key(SonyApp.SELECT);expect("preview");
+            require(app.save().getBoolean("slides")&&app.save().getBoolean("landscape")==(orientation==1),"start orientation");
+            Bitmap playing=export("files-slide"+orientation);
+            key(SonyApp.LSK);require(app.save().getBoolean("slide_paused"),"pause");
+            Bitmap paused=export("files-paused"+orientation);
+            require(!playing.sameAs(paused),"Resume action displayed");
+            key(SonyApp.RSK);Bitmap hidden=export("files-hidden"+orientation);
+            require(!hidden.sameAs(paused)&&app.save().getBoolean("icons_hidden"),"hide controls");
+            key(SonyApp.RSK);key(SonyApp.LSK);require(!app.save().getBoolean("slide_paused"),"resume");
+            key(SonyApp.BACK);expect("preview");
+            require(!app.save().getBoolean("slides")&&!app.save().getBoolean("landscape"),"Back to portrait");
+        }
         key(SonyApp.CLEAR);expect("confirm");app.key(SonyApp.SELECT,0,1);expect("confirm");
         key(SonyApp.BACK);expect("preview");key(SonyApp.BACK);expect("browse");
         require(!session.busy&&session.entries.size()==4,"no destructive work");

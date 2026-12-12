@@ -127,7 +127,7 @@ def build(a):
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
-        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/FolderView.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/PictureMotion.java","files/FilesSession.java","files/StorageLocations.java","files/MemoryStatus.java","files/MemoryStatusScan.java","files/FolderView.java"]),
         "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
         "keypad": ("keypad/SonyKeypadApp.java", ["keypad/KeyGuard.java","StandbyDial.java"]),
         "security": ("security/SonyCertificatesApp.java", []),
@@ -242,7 +242,7 @@ def build(a):
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
-    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, themes and Use as wallpaper; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, animated grid, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
          "Requires Android storage approval or a selected SAF tree. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.")
 
     rule("Settings_Status_Id", NATIVE, "status", "Sony status summary, current device readings, detail and refresh.", "Uses ringer state for profile. OEM status and battery fields vary.")
@@ -373,7 +373,10 @@ def build(a):
     internal_rule("observed.file-own-more", ["New folder", "Delete"], NATIVE, "files", files, 'if(action.equals("New file")||action.equals("New folder")', "Native folder creation and confirmed regular-file/empty-folder delete; SAF write grant required.")
     for menu_id in ["observed.file-root-more", "observed.file-own-more"]:
         internal_rule(menu_id, ["Send"], REDIRECT, "files", files, '"Send opens Android\'s share chooser.', "Explicit native explanation then Android share chooser with URI grant; external recipient handles transfer.")
-    internal_rule("observed.file-root-more", ["Information"], UNKNOWN, "files", files, 'if(action.equals("Details")||action.equals(INFO))', "Native document metadata Details exists; exact original root Information semantics/route have not been compared.")
+    internal_rule("observed.file-root-more", ["Sort by"], NATIVE, "files", files, "session.view.sort=menuSelected", "Sort future folder contents by file name, date, type or size.")
+    internal_rule("observed.file-root-more", ["Memory status"], NATIVE, "files", files, "memory.open(session.places", "Available capacity and bounded category counts on mounted volumes.")
+    internal_rule("observed.file-root-more", ["Information"], NATIVE, "files", files, "show(place.title", "Selected category name, volume and local path. File counts belong to Memory status.")
+    internal_rule("observed.file-own-more", ["Edit in PhotoDJ"], NATIVE, "files", files, "startActivity(photoIntent(item))", "After revalidation, open the selected image through a content URI in the native save-as-copy editor.")
     internal_rule("observed.photo-menu", ["Save picture", "Open picture"], NATIVE, "imaging", photo, 'case 9:saveCopy();break;case 10:', "Native save-as-copy to MediaStore, and Open via explicit image-picker enrollment plus native editor; save/reopen needs device qualification.")
     internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
     internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")
@@ -439,6 +442,10 @@ def build(a):
                 "implemented_behavior": behavior, "original_function_parity": "adapted_function",
                 "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
                 "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
+    operation_rule("op.files.memory-status","files","files/MemoryStatus.java","getAvailableBytes()","Mounted capacity and bounded read-only category scan, with absent card and partial states.")
+    operation_rule("op.files.type-tabs","files","files/SonyFilesApp.java","storageRows[storageTab]=selected","Three tabs over mounted primary and secondary roots, with per-tab selection.")
+    operation_rule("op.files.sort","files","files/FolderView.java","Comparator<Info> order","Sort file listings on mounted storage and SAF.")
+    operation_rule("op.files.view-navigation","files","files/SonyFilesApp.java","private void slideKey","Portrait and landscape slide show with Pause, Resume, Hide icons and Back to portrait.")
     operation_rule("op.settings.writing-turkish","settings","writing/WritingSettings.java","mask^=","Mark or unmark Turkish and save the allowed set.")
     operation_rule("op.text.language-use op.text.case-mode","messages","writing/WritingSession.java","editor.alphabet","Held # changes writing mode. Star cycles case.")
     operation_rule("op.text.nextword op.text.suggestions","messages","writing/WritingSession.java","index.following","Optional local suggestions using shipped LNG words and adjacent pairs.")

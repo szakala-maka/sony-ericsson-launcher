@@ -21,11 +21,18 @@ public final class SonyFilesApp implements SonyApp {
     private static final String BROWSE="browse",MORE="more",EDITOR="editor",CONFIRM="confirm",RESULT="result",PREVIEW="preview",BOUNDARY="boundary";
     private final SonyUi ui;
     private final PictureCanvas pictureCanvas;
-    private boolean landscape,slideShow,returnToPicture;
+    private static final String MEMORY="memory",LOCATION_SORT="locations-sort";
+    private final MemoryStatus memory;
+    private boolean chooseSend;
+    private boolean missingCard(){
+        return storageTab==1&&!session.places.isEmpty()&&places().isEmpty();
+    }
+    private boolean landscape,slideShow,returnToPicture,slidePaused,hidden;
+    private long pausedAt;
     private String viewFolder;
     private boolean gridOverride;
     private static final String VIEW_MODE="View mode",SLIDES="Slide show",INFO="Information";
-    private static final String SORT="Sort by",SEARCH="Search";
+    private static final String SORT="Sort by",SEARCH="Search",PHOTO="Edit in PhotoDJ\u2122";
     private final SonyEditor editor=new SonyEditor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private final Map<String,String> labels=new HashMap<>();
@@ -40,7 +47,7 @@ public final class SonyFilesApp implements SonyApp {
     private String submenu="";
     private int parentIndex,storageTab;
     private final int[] storageRows=new int[3];
-    public SonyFilesApp(SonyUi ui){this.ui=ui;pictureCanvas=new PictureCanvas(ui);editor.maximum=32768;}
+    public SonyFilesApp(SonyUi ui){this.ui=ui;pictureCanvas=new PictureCanvas(ui);memory=new MemoryStatus(ui);editor.maximum=32768;}
     @Override public String appId(){return "files";}
     private void ensure(Bundle state) {
         if(session!=null)return;
@@ -49,7 +56,7 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public boolean open(String originalEntryId,Bundle arguments) {
         if(!"FileManager".equals(originalEntryId))return false;
-        ensure(null);foreground=true;changed();ui.invalidate();return true;
+        ensure(null);labels.clear();foreground=true;changed();ui.invalidate();return true;
     }
     private String label(String english) {
         String cached=labels.get(english);if(cached!=null)return cached;
@@ -63,6 +70,7 @@ public final class SonyFilesApp implements SonyApp {
     }
     private void changed() {
         if(destroyed||session==null)return;
+        if(session.tree==null)chooseSend=false;
         if(!session.loading&&session.ready){
             int count=session.tree==null?locations().size():rowCount();
             selected=Math.min(Math.max(0,selected),Math.max(0,count-1));
@@ -79,11 +87,12 @@ public final class SonyFilesApp implements SonyApp {
             else if(seenPreview!=session.previewVersion){seenPreview=session.previewVersion;mode=PREVIEW;scroll=0;previewLines=null;
                 int index=session.entries.indexOf(session.previewEntry);
                 if(index>=0)selected=index;
-                if(slideShow&&session.previewBitmap!=null)main.postDelayed(nextSlide,3000);}
+                if(slideShow&&!slidePaused&&session.previewBitmap!=null)scheduleSlide();}
             else if(seenBoundary!=session.boundaryVersion){
                 stopSlides();
                 seenBoundary=session.boundaryVersion;scroll=0;
-                if(Arrays.asList("theme","wallpaper","saver","startup").contains(session.boundaryAction))openDisplay();
+                if("photo".equals(session.boundaryAction))openPhoto();
+                else if(Arrays.asList("theme","wallpaper","saver","startup").contains(session.boundaryAction))openDisplay();
                 else mode=BOUNDARY;
             }
         }
@@ -100,9 +109,27 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public boolean drawsOverStatus(){return viewingPicture()&&(!session.busy||session.openingPreview());}
     private final Runnable nextSlide=()->{
-        if(foreground&&slideShow&&PREVIEW.equals(mode)&&!session.busy)browsePicture(1);
+        if(foreground&&slideShow&&!slidePaused&&PREVIEW.equals(mode)&&!session.busy)browsePicture(1);
     };
-    private void stopSlides(){slideShow=false;main.removeCallbacks(nextSlide);}
+    private void scheduleSlide(){main.removeCallbacks(nextSlide);main.postDelayed(nextSlide,3000);}
+    private void stopSlides(){
+        if(slidePaused&&session!=null)session.resumeAnimation(ui.animationTime()-pausedAt);
+        slidePaused=slideShow=hidden=false;main.removeCallbacks(nextSlide);
+    }
+    private void slideKey(int key){
+        if(key==BACK||key==END){stopSlides();landscape=false;return;}
+        if(key==RSK||key==MENU){hidden=!hidden;return;}
+        if(key==LSK||key==SELECT){
+            slidePaused=!slidePaused;
+            if(slidePaused){pausedAt=ui.animationTime();main.removeCallbacks(nextSlide);}
+            else{session.resumeAnimation(ui.animationTime()-pausedAt);scheduleSlide();}
+            return;
+        }
+        if(key==LEFT||key==RIGHT||key==UP||key==DOWN){
+            main.removeCallbacks(nextSlide);
+            browsePicture(key==LEFT||key==UP?-1:1);
+        }
+    }
     private void browsePicture(int direction){
         int next=session.pictures.adjacent(selected,direction);
         if(next==selected)return;
@@ -121,11 +148,22 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public void draw(Canvas canvas) throws IOException {
         ensure(null);ui.background(canvas);
-        if(viewingPicture()&&session.openingPreview()){drawPreview(canvas);return;}
+        if(session.openingPreview()){
+            if(viewingPicture())drawPreview(canvas);
+            else if(grid())drawGrid(canvas);
+            else ui.title(canvas,title());
+            if(!slideShow)hourglass(canvas);return;
+        }
         if(session.busy){ui.message(canvas,title(),progress(),0,"",session.transfer!=null&&!session.transfer.deletionStarted?label("Cancel"):"");return;}
-        if(LOCATION_MORE.equals(mode)&&session.tree==null&&!session.loading){
-            drawLocations(canvas);canvas.drawColor(0x60808080);
-            ui.messageMore(canvas,Arrays.asList(label("Information"),label("Refresh"),ALL,label("Choose folder")),menuSelected,label("Select"),"");
+        if(MEMORY.equals(mode)){
+            drawLocations(canvas);memory.draw(canvas);return;
+        }
+        if((LOCATION_MORE.equals(mode)||LOCATION_SORT.equals(mode))&&session.tree==null&&!session.loading){
+            drawLocations(canvas);canvas.drawColor(0x60989898);
+            boolean sort=LOCATION_SORT.equals(mode);
+            ui.messageMore(canvas,Arrays.asList(label("Send"),label(SORT),label("Memory status"),label(INFO)),
+                    sort?1:menuSelected,label("Select"),"",2);
+            if(sort)drawSort(canvas);
             return;
         }
         if(ACCESS.equals(mode)){
@@ -147,6 +185,20 @@ public final class SonyFilesApp implements SonyApp {
         }
         if(PREVIEW.equals(mode)){drawPreview(canvas);return;}
         if(MORE.equals(mode)) {
+            if(SLIDES.equals(submenu)&&viewingPicture()){
+                drawPreview(canvas);canvas.drawColor(0x60989898);
+                List<String> rows=new ArrayList<>();
+                for(String action:topActions())rows.add(label(action));
+                ui.messageMore(canvas,rows,parentIndex,label("Select"),"");
+                Paint paint=new Paint();
+                paint.setColor(0x60989898);canvas.drawRect(28,126,240,289,paint);
+                paint.setColor(ui.artwork.color("Morelist_frame"));canvas.drawRect(116,202,240,274,paint);
+                paint.setColor(ui.artwork.color("Morelist"));canvas.drawRect(117,203,238,272,paint);
+                canvas.drawBitmap(ui.firmwareSized("Morelist_highlight_image",120,33),118,ui.movingPanelY("slides",207+31*menuSelected),null);
+                for(int i=0;i<2;i++)ui.text(canvas,label(i==0?"Portrait":"Landscape"),121,231+31*i,24,
+                        ui.artwork.color(i==menuSelected?"Morelist_highlight_text":"Morelist_text"));
+                return;
+            }
             if(SORT.equals(submenu)&&grid()){
                 drawGrid(canvas);
                 canvas.drawColor(0x60808080);
@@ -165,11 +217,11 @@ public final class SonyFilesApp implements SonyApp {
             ui.list(canvas,label(submenu.isEmpty()?"More":submenu),rows,menuSelected,label("Select"),label("Back"));return;
         }
         if(session.tree==null){
-            if(!session.ready||session.loading)ui.message(canvas,title(),"Checking storage...",0,"",label("Back"));
+            if(!session.ready||session.loading)hourglass(canvas);
             else drawLocations(canvas);
             return;
         }
-        if(session.loading){ui.message(canvas,title(),"Loading folder...",0,"",label("Back"));return;}
+        if(session.loading){hourglass(canvas);return;}
         boolean picking=session.clipboardItem!=null;
         if(filtered()&&rowCount()==0){ui.message(canvas,label(SEARCH),session.view.query+"\n"+label("No matches"),0,label(SEARCH),label("Back"));return;}
         if(session.folder==null||rowCount()==0){ui.message(canvas,session.title,session.message,scroll,label("More"),label("Back"));return;}
@@ -179,13 +231,16 @@ public final class SonyFilesApp implements SonyApp {
         for(FilesTransfer.Info entry:session.entries)rows.add((entry.directory?"> ":"")+entry.name);
         FilesTransfer.Info item=selectedEntry();
         String left=item==null?"Add":item.regular&&isPicture(item)?"View":"Open";
-        ui.list(canvas,heading(),rows,selected,label(left),label(picking?"Paste":"More"));
+        ui.list(canvas,heading(),rows,selected,label(chooseSend&&item!=null&&item.regular?"Send":left),label(picking?"Paste":"More"));
+    }
+    private void hourglass(Canvas canvas)throws IOException{
+        canvas.drawBitmap(ui.artwork.icon(60246),87,127,null);
     }
     private boolean browsingFolder(){return !session.loading&&session.folder!=null&&session.clipboardItem==null;}
     private boolean filtered(){return browsingFolder()&&!session.view.query.isEmpty();}
     private String heading(){return filtered()?label(SEARCH)+" "+session.view.query:session.title;}
     private void drawGrid(Canvas canvas)throws IOException{
-        pictureCanvas.grid(canvas,session,selected,heading(),label(isPicture(selectedEntry())?"View":"Open"),label("More"));
+        pictureCanvas.grid(canvas,session,selected,heading(),label(chooseSend&&selectedEntry().regular?"Send":isPicture(selectedEntry())?"View":"Open"),label("More"));
     }
     /** The four-row flyout in files-deep-a steps 116, 125 and 131. */
     private void drawSort(Canvas canvas)throws IOException{
@@ -205,38 +260,23 @@ public final class SonyFilesApp implements SonyApp {
     private int rowCount(){return session.entries.size()+(session.clipboardItem==null?0:1);}
     private List<StorageLocations.Place> places(){return StorageLocations.filter(session.places,storageTab);}
     private void drawLocations(Canvas c)throws IOException{
-        c.drawBitmap(ui.artwork.themeImage("Tab_image"),0,28,null);
-        for(int j=0;j<=3;j++){
-            int i=j==3?storageTab:j;
-            if(j<3&&i==storageTab)continue;
-            boolean focus=j==3;
-            int x=focus?Math.max(0,48*i-11):48*i;
-            Bitmap bg=ui.artwork.themeImage(focus?"Tab_selected_image":"Tab_unselected_image");
-            Bitmap icon=ui.artwork.icon(59963+2*i+(focus?0:1));
-            c.drawBitmap(bg,x,28,null);c.drawBitmap(icon,x+(bg.getWidth()-icon.getWidth())/2,30,null);
-        }
         String heading=label(StorageLocations.TITLES[storageTab]);
         if(session.clipboardItem!=null)heading=label(session.clipboardCut?"Move to:":"Copy to:")+" "+heading;
-        ui.centered(c,heading,84,heading.length()>15?18:22,ui.artwork.color("Tab_text"));
+        if(missingCard()){
+            ui.storageRows(c,heading,storageTab,Collections.emptyList(),new int[0],0,"","");
+            c.drawBitmap(ui.artwork.icon(60939),22,116,null);
+            String warning=label("Memory Stick not inserted");
+            List<String> lines=ui.wrap(warning,25,220);
+            for(int i=0;i<Math.min(3,lines.size());i++)
+                ui.centered(c,lines.get(i),Math.min(248,277-29*(lines.size()-1))+29*i,25,ui.artwork.color("Text"));
+            return;
+        }
         List<StorageLocations.Place> places=places();
-        List<String> labels=locations();
-        int first=Math.max(0,selected-5);
-        for(int i=first;i<Math.min(first+6,labels.size());i++){
-            int y=97+31*(i-first);
-            if(i==selected)c.drawBitmap(ui.firmwareSized("Highlight_small_image",197,33),18,y-1,null);
-            int icon=i<places.size()?places.get(i).icon:0;
-            if(icon!=0)c.drawBitmap(ui.artwork.icon(icon),4,y+3,null);
-            int save=c.save();c.clipRect(0,y,231,y+31);
-            ui.text(c,labels.get(i),icon==0?6:31,y+23,25,ui.artwork.color(i==selected?"Highlight_text":"Text"));
-            c.restoreToCount(save);
-        }
-        if(labels.size()>6){
-            Paint p=new Paint();p.setColor(ui.artwork.color("Scrollbar_background"));c.drawRect(231,97,240,290,p);
-            int h=Math.max(10,193*6/labels.size()),y=97+(193-h)*first/(labels.size()-6);
-            p.setColor(ui.artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,p);
-        }
+        List<String> names=locations();
+        int[] icons=new int[names.size()];
+        for(int i=0;i<places.size();i++)icons[i]=places.get(i).icon;
         boolean folder=selected<places.size();
-        ui.softkeys(c,label(folder?"Open":"Select"),label(folder?"More":"Back"));
+        ui.storageRows(c,heading,storageTab,names,icons,selected,label(folder?"Open":"Select"),label(folder?"More":"Back"));
     }
     private List<String> locations(){
         List<String> rows=new ArrayList<>();
@@ -246,7 +286,7 @@ public final class SonyFilesApp implements SonyApp {
             for(StorageLocations.Place other:places)if(other!=place&&other.title.equals(name)){
                 name=(place.root.primary?"Phone":place.root.label)+" / "+name;break;
             }
-            rows.add(name);
+            rows.add(name.equals(place.title)&&place.icon!=0?label(name):name);
         }
         rows.add(ALL);
         rows.add(label("Choose folder"));
@@ -264,7 +304,7 @@ public final class SonyFilesApp implements SonyApp {
         else session.load();
     }
     private void more(String from){
-        menuReturn=from;mode=MORE;menuSelected=0;submenu="";
+        chooseSend=false;menuReturn=from;mode=MORE;menuSelected=0;submenu="";
     }
     private static String usePicture(String label){
         if("Wallpaper".equals(label))return "wallpaper";
@@ -276,15 +316,19 @@ public final class SonyFilesApp implements SonyApp {
         return action.equals(USE)||action.equals(MANAGE)||action.equals(VIEW_MODE)||action.equals(SORT);
     }
     private List<String> actions(){
+        if(SLIDES.equals(submenu))return Arrays.asList("Portrait","Landscape");
         if(SORT.equals(submenu))return FolderView.SORTS;
         if(USE.equals(submenu))return Arrays.asList("Wallpaper","Screen saver","Start-up screen");
         if(MANAGE.equals(submenu))return Arrays.asList("Copy","Move","Rename");
         if(VIEW_MODE.equals(submenu))return Arrays.asList("Thumbnails","List");
+        return topActions();
+    }
+    private List<String> topActions(){
         List<String> items=new ArrayList<>();
         if(PREVIEW.equals(menuReturn)){
             items.add("Send");
             if(session.previewBitmap!=null){
-                items.add(USE);items.add("Delete");
+                items.add(PHOTO);items.add(USE);items.add("Delete");
                 if(session.pictures.count()>1)items.add(SLIDES);
                 items.add(INFO);return items;
             }
@@ -298,7 +342,7 @@ public final class SonyFilesApp implements SonyApp {
         FilesTransfer.Info item=selectedEntry();
         if(item!=null&&item.regular){
             items.add("Send");
-            if(isPicture(item))items.add(USE);
+            if(isPicture(item)){items.add(PHOTO);items.add(USE);}
             items.add(MANAGE);
         }else if(item!=null&&item.directory)items.add("Rename");
         items.add("New folder");
@@ -310,7 +354,9 @@ public final class SonyFilesApp implements SonyApp {
     }
     private void drawPreview(Canvas canvas) throws IOException {
         if(session.previewBitmap!=null) {
-            pictureCanvas.viewer(canvas,session,selected,landscape,label(slideShow?"Stop":landscape?"Send":"Landscape"),slideShow?"":label("More"));
+            pictureCanvas.viewer(canvas,session,selected,landscape,
+                    label(slideShow?(slidePaused?"Resume":"Pause"):landscape?"Send":"Landscape"),
+                    label(slideShow?"Hide icons":"More"),hidden,slidePaused?pausedAt:ui.animationTime());
             return;
         }
         ui.title(canvas,session.previewEntry==null?title():session.previewEntry.name);
@@ -324,6 +370,9 @@ public final class SonyFilesApp implements SonyApp {
         ensure(null);
         if(repeat>0&&!EDITOR.equals(mode)&&key!=UP&&key!=DOWN&&key!=LEFT&&key!=RIGHT)return true;
         if(session.busy){
+            if(session.openingPreview()&&slideShow&&(key==RSK||key==MENU)){
+                slideKey(key);ui.invalidate();return true;
+            }
             if(session.openingPreview()&&(key==BACK||slideShow)){
                 session.cancelPreview();
                 if(viewingPicture())pictureKey(key);
@@ -332,19 +381,35 @@ public final class SonyFilesApp implements SonyApp {
             else if((key==RSK||key==BACK||key==CLEAR)&&session.transfer!=null){session.transfer.cancel();ui.invalidate();}
             return true;
         }
+        if(MEMORY.equals(mode)){
+            if(!memory.key(key,repeat)){memory.close();mode=BROWSE;}
+            ui.invalidate();return true;
+        }
+        if(LOCATION_SORT.equals(mode)){
+            if(key==BACK||key==RSK||key==LEFT){mode=LOCATION_MORE;menuSelected=1;}
+            else if(key==UP||key==DOWN)menuSelected=Math.floorMod(menuSelected+(key==UP?-1:1),4);
+            else if((key==SELECT||key==LSK)&&repeat==0){
+                session.view.sort=menuSelected;mode=BROWSE;
+            }
+            ui.invalidate();return true;
+        }
         if(LOCATION_MORE.equals(mode)){
             if(key==BACK||key==RSK||key==LEFT)mode=BROWSE;
             else if(key==UP||key==DOWN)menuSelected=Math.floorMod(menuSelected+(key==UP?-1:1),4);
-            else if((key==SELECT||key==LSK)&&repeat==0){
+            else if((key==SELECT||key==LSK||key==RIGHT)&&repeat==0){
                 mode=BROWSE;
-                if(session.loading)return true;
                 List<StorageLocations.Place> places=places();
-                if(menuSelected==0&&selected<places.size()){
-                    StorageLocations.Place place=places.get(selected);
-                    show(place.title+"\n"+place.root.label+"\n"+place.path);
-                }else if(menuSelected==1)session.load();
-                else if(menuSelected==2){mode=ACCESS;scroll=0;}
-                else if(menuSelected==3)chooseFolder();
+                if(session.loading||selected>=places.size())return true;
+                StorageLocations.Place place=places.get(selected);
+                if(menuSelected==0){
+                    // Select a single file inside this folder. Sharing still requires
+                    // the existing explicit boundary review and Android chooser.
+                    chooseSend=true;selectLocation();
+                }else if(menuSelected==1){
+                    mode=LOCATION_SORT;menuSelected=session.view.sort;
+                }else if(menuSelected==2){
+                    memory.open(session.places,storageTab);mode=MEMORY;
+                }else show(place.title+"\n"+place.root.label+"\n"+place.path);
             }
             ui.invalidate();return true;
         }
@@ -405,12 +470,13 @@ public final class SonyFilesApp implements SonyApp {
             selected=Math.min(storageRows[storageTab],locations().size()-1);
             ui.invalidate();return true;
         }
+        if(session.tree==null&&session.ready&&!session.loading&&missingCard()&&key!=BACK)return true;
         if(key==BACK||key==LEFT||(key==RSK&&(session.tree==null||session.folder==null||rowCount()==0))){
             if(session.tree==null){
                 if(session.clipboardItem!=null){restoreSelection=session.clipboardItem.uri;selected=0;session.cancelDestination();}
                 else if(key!=LEFT)ui.exit();
             }
-            else{restoreSelection=session.current();selected=0;session.up();}
+            else{if(session.path.size()<=1)chooseSend=false;restoreSelection=session.current();selected=0;session.up();}
         }
         else if(session.loading||!session.ready)return true;
         else if(session.tree==null){
@@ -437,7 +503,7 @@ public final class SonyFilesApp implements SonyApp {
         returnToPicture=false;scroll=0;
     }
     private void pictureKey(int key){
-        if(slideShow){stopSlides();return;}
+        if(slideShow){slideKey(key);return;}
         if(key==BACK){
             if(landscape)landscape=false;
             else{session.clearPreview();mode=BROWSE;}
@@ -453,6 +519,19 @@ public final class SonyFilesApp implements SonyApp {
         List<String> items=actions();
         if(menuSelected<0||menuSelected>=items.size()){mode=BROWSE;return;}
         String action=items.get(menuSelected);
+        if(SLIDES.equals(submenu)){
+            landscape=menuSelected==1;mode=PREVIEW;submenu="";
+            slideShow=true;hidden=slidePaused=false;scheduleSlide();return;
+        }
+        if(PHOTO.equals(action)){
+            mode=menuReturn;submenu="";
+            FilesTransfer.Info item=PREVIEW.equals(mode)?session.previewEntry:selectedEntry();
+            if(item!=null&&isPicture(item))session.prepareBoundary(item,"photo");
+            return;
+        }
+        if(SLIDES.equals(action)){
+            parentIndex=menuSelected;menuSelected=landscape?1:0;submenu=SLIDES;return;
+        }
         if(hasSubmenu(action)){parentIndex=menuSelected;menuSelected=SORT.equals(action)?session.view.sort:0;submenu=action;return;}
         if(SORT.equals(submenu)){
             selected=session.arrange(menuSelected,session.view.query,selectedEntry());
@@ -465,7 +544,6 @@ public final class SonyFilesApp implements SonyApp {
         submenu="";
         if(PREVIEW.equals(menuReturn)) {
             target=session.previewEntry;mode=PREVIEW;
-            if(action.equals(SLIDES)){slideShow=true;main.postDelayed(nextSlide,3000);return;}
             returnToPicture=session.previewBitmap!=null&&usePicture(action)==null;
             if(action.equals("Delete")){performAction(action);return;}
             if(usePicture(action)!=null&&target!=null)session.prepareBoundary(target,usePicture(action));
@@ -537,8 +615,23 @@ public final class SonyFilesApp implements SonyApp {
         FilesTransfer.Info item=selectedEntry();if(item==null)return;
         if(item.directory){selected=0;session.enter(item);}
         else if(!item.regular)show("This file is unavailable, linked or incomplete.");
+        else if(chooseSend){chooseSend=false;session.prepareBoundary(item,"share");}
         else if(item.name.toLowerCase(Locale.ROOT).endsWith(".thm"))session.prepareBoundary(item,"theme");
         else{landscape=false;session.preview(item);}
+    }
+    Intent photoIntent(FilesTransfer.Info item){
+        if(!isPicture(item))throw new IllegalArgumentException("Expected a picture");
+        Uri uri=AndroidFiles.direct(item.uri)?FilesShareProvider.grant(ui.activity,item):Uri.parse(item.uri);
+        if(!"content".equals(uri.getScheme()))throw new IllegalArgumentException("Expected content URI");
+        return new Intent(ui.activity,dev.k770.nativeui.imaging.NativePhotoActivity.class)
+                .putExtra("entry","PhotoDJ").putExtra("uri",uri.toString());
+    }
+    private void openPhoto(){
+        FilesTransfer.Info item=session.boundaryEntry;
+        session.boundaryEntry=null;
+        if(item==null)return;
+        try{ui.activity.startActivity(photoIntent(item));}
+        catch(RuntimeException denied){show("Unable to open picture in PhotoDJ.");}
     }
     private void openDisplay(){
         FilesTransfer.Info item=session.boundaryEntry;session.boundaryEntry=null;mode=BROWSE;
@@ -632,9 +725,9 @@ public final class SonyFilesApp implements SonyApp {
         }
         changed();
     }
-    @Override public void pause(){foreground=false;stopSlides();main.removeCallbacks(tick);ticking=false;if(session!=null)session.clearPage();}
+    @Override public void pause(){memory.close();chooseSend=false;if(MEMORY.equals(mode))mode=BROWSE;foreground=false;stopSlides();main.removeCallbacks(tick);ticking=false;if(session!=null)session.clearPage();}
     @Override public Bundle save() {
-        ensure(null);Bundle state=session.save();state.putBoolean("waiting_access",waitingForAccess);state.putString("mode",mode);state.putInt("selected",selected);state.putInt("menu_selected",menuSelected);
+        ensure(null);Bundle state=session.save();state.putBoolean("slides",slideShow);state.putBoolean("slide_paused",slidePaused);state.putBoolean("icons_hidden",hidden);state.putBoolean("waiting_access",waitingForAccess);state.putString("mode",mode);state.putInt("selected",selected);state.putInt("menu_selected",menuSelected);
         state.putInt("storageTab",storageTab);state.putIntArray("storageRows",storageRows.clone());
         state.putString("submenu",submenu);state.putInt("parent_index",parentIndex);
         state.putString("view_folder",viewFolder);state.putBoolean("grid_override",gridOverride);
@@ -646,6 +739,7 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public void restore(Bundle state) {
         if(state==null)return;
+        stopSlides();memory.close();chooseSend=false;
         storageTab=Math.max(0,Math.min(2,state.getInt("storageTab")));
         int[] rows=state.getIntArray("storageRows");
         if(rows!=null&&rows.length==3)System.arraycopy(rows,0,storageRows,0,3);
@@ -661,9 +755,9 @@ public final class SonyFilesApp implements SonyApp {
         if(EDITOR.equals(mode)&&"paste".equals(editorAction)&&session.clipboardItem==null)mode=BROWSE;
         if(PREVIEW.equals(mode)&&session.previewEntry==null)mode=BROWSE;
         if(BOUNDARY.equals(mode)&&session.boundaryEntry==null)mode=BROWSE;
-        if(LOCATION_MORE.equals(mode))mode=BROWSE;
+        if(LOCATION_MORE.equals(mode)||LOCATION_SORT.equals(mode)||MEMORY.equals(mode))mode=BROWSE;
         if(MORE.equals(mode)&&!PREVIEW.equals(menuReturn)&&session.entries.isEmpty())mode=BROWSE;
         if(MORE.equals(mode)&&PREVIEW.equals(menuReturn)&&session.previewEntry==null){mode=BROWSE;menuReturn=BROWSE;}
     }
-    @Override public void destroy(){destroyed=true;foreground=false;stopSlides();main.removeCallbacks(tick);if(session!=null)session.release(ui.activity.isChangingConfigurations());}
+    @Override public void destroy(){memory.close();destroyed=true;foreground=false;stopSlides();main.removeCallbacks(tick);if(session!=null)session.release(ui.activity.isChangingConfigurations());}
 }

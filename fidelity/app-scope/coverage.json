@@ -46,19 +46,19 @@
     },
     "observed_internal_option_rows": 293,
     "observed_internal_classifications": {
-      "native_functional_backend_implemented": 96,
+      "native_functional_backend_implemented": 100,
       "original_menu_only": 42,
       "explicit_unavailable_or_unsupported": 1,
       "external_android_redirect": 4,
-      "unverified": 150
+      "unverified": 146
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
-      "native_functional_backend_implemented": 36,
+      "native_functional_backend_implemented": 40,
       "original_menu_only": 0,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 0,
-      "unverified": 370
+      "unverified": 366
     },
     "current_native_device_function_passes_established_by_this_audit": 0
   },
@@ -542,6 +542,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -7623,7 +7638,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "files",
-      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, themes and Use as wallpaper; text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, animated grid, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
       "remaining_or_runtime_limits": "Requires Android storage approval or a selected SAF tree. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -7635,7 +7650,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 51,
+          "line": 58,
           "anchor": "\"FileManager\""
         },
         {
@@ -7658,6 +7673,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23116,7 +23146,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 145,
+          "line": 183,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -23141,6 +23171,21 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
         }
       ],
@@ -23155,47 +23200,7 @@
       "observed_label": "Sort by",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
-      "historical_evidence": [
-        {
-          "path": "artifacts/native-offline-apps/cell24-apps/46-filemanager-more-final.png",
-          "kind": "native_capture",
-          "capture_name": "46-filemanager-more-final"
-        }
-      ],
-      "device_function_verified": false
-    },
-    {
-      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/6/options/2",
-      "observed_menu_id": "observed.file-root-more",
-      "observed_branch": "File manager > root > More",
-      "original_id": null,
-      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
-      "observed_label": "Memory status",
-      "observed_disabled": false,
-      "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
-      "historical_evidence": [
-        {
-          "path": "artifacts/native-offline-apps/cell24-apps/46-filemanager-more-final.png",
-          "kind": "native_capture",
-          "capture_name": "46-filemanager-more-final"
-        }
-      ],
-      "device_function_verified": false
-    },
-    {
-      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/6/options/3",
-      "observed_menu_id": "observed.file-root-more",
-      "observed_branch": "File manager > root > More",
-      "original_id": null,
-      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
-      "observed_label": "Information",
-      "observed_disabled": false,
-      "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
@@ -23206,12 +23211,12 @@
       ],
       "device_function_verified": false,
       "module": "files",
-      "implemented_behavior": "Native document metadata Details exists; exact original root Information semantics/route have not been compared.",
+      "implemented_behavior": "Sort future folder contents by file name, date, type or size.",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 497,
-          "anchor": "if(action.equals(\"Details\")||action.equals(INFO))"
+          "line": 392,
+          "anchor": "session.view.sort=menuSelected"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
@@ -23233,6 +23238,159 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
+    },
+    {
+      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/6/options/2",
+      "observed_menu_id": "observed.file-root-more",
+      "observed_branch": "File manager > root > More",
+      "original_id": null,
+      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
+      "observed_label": "Memory status",
+      "observed_disabled": false,
+      "historical_firmware_status": "navigation_only",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
+      "historical_evidence": [
+        {
+          "path": "artifacts/native-offline-apps/cell24-apps/46-filemanager-more-final.png",
+          "kind": "native_capture",
+          "capture_name": "46-filemanager-more-final"
+        }
+      ],
+      "device_function_verified": false,
+      "module": "files",
+      "implemented_behavior": "Available capacity and bounded category counts on mounted volumes.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+          "line": 411,
+          "anchor": "memory.open(session.places"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
+    },
+    {
+      "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/6/options/3",
+      "observed_menu_id": "observed.file-root-more",
+      "observed_branch": "File manager > root > More",
+      "original_id": null,
+      "original_id_qualification": "No firmware menu.ml ID published for this dynamic option; exact observed label retained.",
+      "observed_label": "Information",
+      "observed_disabled": false,
+      "historical_firmware_status": "navigation_only",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
+      "historical_evidence": [
+        {
+          "path": "artifacts/native-offline-apps/cell24-apps/46-filemanager-more-final.png",
+          "kind": "native_capture",
+          "capture_name": "46-filemanager-more-final"
+        }
+      ],
+      "device_function_verified": false,
+      "module": "files",
+      "implemented_behavior": "Selected category name, volume and local path. File counts belong to Memory status.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+          "line": 412,
+          "anchor": "show(place.title"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23264,7 +23422,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 145,
+          "line": 183,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -23289,6 +23447,21 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
         }
       ],
@@ -23303,8 +23476,8 @@
       "observed_label": "Edit in PhotoDJ",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-files/second/23-own-more.png",
@@ -23312,7 +23485,56 @@
           "capture_name": "23-own-more"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "files",
+      "implemented_behavior": "After revalidation, open the selected image through a content URI in the native save-as-copy editor.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+          "line": 633,
+          "anchor": "startActivity(photoIntent(item))"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/7/options/2",
@@ -23378,7 +23600,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 488,
+          "line": 566,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -23401,6 +23623,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23432,7 +23669,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 488,
+          "line": 566,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -23455,6 +23692,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23486,7 +23738,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 499,
+          "line": 577,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23509,6 +23761,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23540,7 +23807,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 499,
+          "line": 577,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23563,6 +23830,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23594,7 +23876,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 499,
+          "line": 577,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -23617,6 +23899,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -23648,7 +23945,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 505,
+          "line": 583,
           "anchor": "if(action.equals(\"Rename\"))"
         },
         {
@@ -23671,6 +23968,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
@@ -34316,9 +34628,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate actual sorting choices, apply each to own multi-file fixture, verify order and reopen choice.",
       "historical_evidence": [
         {
@@ -34345,6 +34657,55 @@
           "kind": "native_capture",
           "capture_name": "63-pictures-after-move"
         }
+      ],
+      "module": "files",
+      "implemented_behavior": "Sort file listings on mounted storage and SAF.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java",
+          "line": 21,
+          "anchor": "Comparator<Info> order"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        }
       ]
     },
     {
@@ -34356,9 +34717,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Open original per-storage memory totals, compare Phone versus absent-card state without formatting.",
       "historical_evidence": [
         {
@@ -34384,6 +34745,55 @@
           "path": "artifacts/native-offline-files/second/63-pictures-after-move.png",
           "kind": "native_capture",
           "capture_name": "63-pictures-after-move"
+        }
+      ],
+      "module": "files",
+      "implemented_behavior": "Mounted capacity and bounded read-only category scan, with absent card and partial states.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java",
+          "line": 67,
+          "anchor": "getAvailableBytes()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
         }
       ]
     },
@@ -34636,9 +35046,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Next/previous picture, any zoom/rotate/full-screen/info options actually present; no send/capture.",
       "historical_evidence": [
         {
@@ -34664,6 +35074,55 @@
           "path": "artifacts/native-offline-files/second/63-pictures-after-move.png",
           "kind": "native_capture",
           "capture_name": "63-pictures-after-move"
+        }
+      ],
+      "module": "files",
+      "implemented_behavior": "Portrait and landscape slide show with Pause, Resume, Hide icons and Back to portrait.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+          "line": 119,
+          "anchor": "private void slideKey"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
         }
       ]
     },
@@ -34756,9 +35215,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate exact categories and storage tabs; cover local listing/view options for each supported type without playback.",
       "historical_evidence": [
         {
@@ -34784,6 +35243,55 @@
           "path": "artifacts/native-offline-files/second/63-pictures-after-move.png",
           "kind": "native_capture",
           "capture_name": "63-pictures-after-move"
+        }
+      ],
+      "module": "files",
+      "implemented_behavior": "Three tabs over mounted primary and secondary roots, with per-tab selection.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
+          "line": 468,
+          "anchor": "storageRows[storageTab]=selected"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
         }
       ]
     },
@@ -44937,8 +45445,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 80291,
-      "sha256": "0988e3e08a00fdd70bda7d0732184328072fda31a45cab751f083c981e2b4f1d"
+      "bytes": 81758,
+      "sha256": "8755da5c491de96df8b443d1ccde10a10aaac042700bd686b9d27d1eb91fac1b"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -44957,8 +45465,8 @@
     },
     {
       "path": "android-launcher/fidelity/files-native.md",
-      "bytes": 17304,
-      "sha256": "297415e96843bae91718fccab942571ee99f28e6514ad5650173204c4699a885"
+      "bytes": 18073,
+      "sha256": "90bea834578bb6472cbd61232e6145fcf510a76c2cdcb7c0bf82d1b0c82e7585"
     },
     {
       "path": "android-launcher/fidelity/imaging-native.md",
@@ -45018,7 +45526,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "d750b40ed80af66117c10290ebb8473f88be7d0df7adc8fa4cf55e620ef18e3c"
+      "sha256": "98184090e8efa2cbe75a01b85d2772cdf8836adc8ad1980e11d5f9bad2a13cf6"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -45042,8 +45550,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/MenuMotion.java",
-      "bytes": 5706,
-      "sha256": "37534c8385eee3fb168cb699eb6b9bb004e1683390218c7bf40c8a08cd163a7a"
+      "bytes": 6221,
+      "sha256": "8f7d94d379275db664acf1428f4f06720f51fb36a33fca0d4d7f41987d57873d"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeAndroidBridge.java",
@@ -45177,8 +45685,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 33907,
-      "sha256": "b7aaae8ce28a6acf6ffe38d490f9ffd5735a9a7616a189e0255bc2059246fc37"
+      "bytes": 37159,
+      "sha256": "bde4749c781f45e00d928ad3e162655f7e56609b0ab88820812236b17a498ef3"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -45327,8 +45835,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "bytes": 27742,
-      "sha256": "3f6e4f3c11a4793069507b2e185565dc1eb6538f2a8a91c7de542b465c14334a"
+      "bytes": 30412,
+      "sha256": "88619bac6005ea971b7e09c9371613e0d1108ffc13b67b8646261a1af613d0ae"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java",
@@ -45351,14 +45859,29 @@
       "sha256": "b2642b34fe491aa61b7521f7a004b66d1e943b7f6ae66719c52e60992fccbc88"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java",
+      "bytes": 9634,
+      "sha256": "862b61062beb3cdc135fa2dd6f6bf833f8ac4790115d93d2b6efa0508a9fe600"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatusScan.java",
+      "bytes": 6218,
+      "sha256": "22ca3d1a68efeaaaa327637d6162e230754862614518fd38efe71fb7c38c2640"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java",
       "bytes": 2124,
       "sha256": "703c8aeff781b2890ac514e1f6f56da9590b5f8a2edc589b37cc7ac65cb5d11b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java",
-      "bytes": 4228,
-      "sha256": "67eb6df9ccb6199089f29d998eb18c0262b47398038427a410c8adb890e905ef"
+      "bytes": 5750,
+      "sha256": "3f54ac6078ccf865ef273ee0373d8520f317347daaabebcd7111211f61c55daa"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java",
+      "bytes": 1639,
+      "sha256": "2d44845281851e52580889af9942d9d9608c3fd7f42ba524c9141949105057bc"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
@@ -45367,13 +45890,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "bytes": 41621,
-      "sha256": "208f435de1e707998caab78c8c683112212e87a68badeda5a50d70bea68cc022"
+      "bytes": 46899,
+      "sha256": "ccf251764ebc299eba73028e8bdb382ba0f660e195d91d037607690b929b8752"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java",
-      "bytes": 2090,
-      "sha256": "0e37a428c8367d1db7185b68baceb61c2c5a1b2674493215c85e9a8ad6cec9c0"
+      "bytes": 2089,
+      "sha256": "d1af6e36ec551e041628e547c46ddd1d66b344c120f784634392fc2a12b2bec9"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdlePictures.java",

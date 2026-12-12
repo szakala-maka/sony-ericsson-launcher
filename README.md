@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## File manager and picture playback
+
+![Android File manager motion](docs/files-0.16.0.gif)
+
+Use **Left/Right** to switch storage tabs and **More** on a folder for
+sorting, Memory status and information. The selected GIF animates inside
+the picture grid. Open **More > Edit in PhotoDJ** to edit a copy. In the
+viewer, **Slide show** supports portrait, landscape, pause and hidden
+controls. See [the controls and limits](docs/release-0.16.0.md).
+
 ## Physical keypad writing and menu animation
 
 ![Writing menu and language selection on Android](docs/writing-0.15.0.gif)

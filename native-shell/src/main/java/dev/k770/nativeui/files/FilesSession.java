@@ -89,6 +89,9 @@ final class FilesSession {
         animation=gif;animationStart=now;animationIndex=0;
         animationPixels=gif==null?null:new int[gif.width*gif.height];
     }
+    void resumeAnimation(long pausedMs){
+        if(animation!=null)animationStart+=Math.max(0,pausedMs);
+    }
     void advanceAnimation(long now){
         if(animation==null||previewBitmap==null)return;
         int index=animation.frameIndex(now-animationStart,50);
@@ -345,7 +348,60 @@ final class FilesSession {
         if(options.inSampleSize==0)return null;
         try(InputStream input=store.read(item.uri)){return BitmapFactory.decodeStream(input,null,options);}
     }
+    // Keep at most one decoded animation for the focused cell. Do not retain nine
+    // potentially multi-megabyte GIFs while the user moves around the grid.
+    private CancellationSignal focusSignal;
+    private FilesTransfer.Info focusEntry;
+    private OriginalGif focusMovie;
+    private Bitmap focusBitmap;
+    private int[] focusPixels;
+    private int focusFrame;
+    private long focusStart;
+    private void clearFocus(){
+        if(focusSignal!=null)focusSignal.cancel();
+        focusSignal=null;focusEntry=null;focusMovie=null;focusBitmap=null;focusPixels=null;
+    }
+    void focusMovie(OriginalGif movie){
+        focusMovie=movie;
+        focusBitmap=still(movie,false);
+        focusPixels=new int[movie.width*movie.height];
+        focusStart=-1;focusFrame=0;
+    }
+    Bitmap animatedThumbnail(int selected,long now){
+        if(now<0||closed||selected<pageStart||pageStart<0||selected>=entries.size()
+                ||selected>=pageStart+page.length){clearFocus();return null;}
+        FilesTransfer.Info item=entries.get(selected);
+        if(item!=focusEntry){
+            clearFocus();focusEntry=item;
+            if(!item.regular||!("image/gif".equals(item.mime)||item.name.toLowerCase(Locale.ROOT).endsWith(".gif")))return null;
+            final String chosen=tree;
+            final CancellationSignal signal=focusSignal=new CancellationSignal();
+            thumbnails.execute(()->{
+                if(signal.isCanceled())return;
+                try(AndroidFiles store=new AndroidFiles(context,signal)){
+                    requireAccess(chosen,false);
+                    if(!item.sameVersion(store.info(item.uri)))return;
+                    OriginalGif movie=animation(store,item,signal);
+                    if(movie==null||movie.frameCount()<2)return;
+                    main.post(()->{
+                        if(closed||signal!=focusSignal||item!=focusEntry)return;
+                        focusMovie(movie);notifyUi();
+                    });
+                }catch(Exception unavailable){/* The still thumbnail remains usable. */}
+            });
+        }
+        if(focusMovie==null)return null;
+        if(focusStart<0||now<focusStart)focusStart=now;
+        int next=focusMovie.frameIndex(now-focusStart,50);
+        if(focusFrame!=next){
+            focusMovie.copyArgb(next,focusPixels);
+            focusBitmap.setPixels(focusPixels,0,focusMovie.width,0,0,focusMovie.width,focusMovie.height);
+            focusFrame=next;
+        }
+        return focusBitmap;
+    }
     void clearPage(){
+        clearFocus();
         if(pageSignal!=null)pageSignal.cancel();
         pageSignal=null;pageStart=-1;
         Arrays.fill(page,null);
@@ -387,6 +443,7 @@ final class FilesSession {
     }
     void preview(FilesTransfer.Info entry) {
         if(busy||loading)return;
+        clearFocus();
         final CancellationSignal signal=previewSignal=new CancellationSignal();
         final String chosen=tree;
         busy=true;message="Opening "+entry.name;notifyUi();

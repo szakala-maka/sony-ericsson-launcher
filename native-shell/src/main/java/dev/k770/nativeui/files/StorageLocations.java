@@ -6,7 +6,7 @@ import java.util.*;
 
 /** One row identifies exactly one real directory, including on the combined tab. */
 final class StorageLocations {
-    static final String[] TITLES={"All files","Memory Stick","Phone memory"};
+    static final String[] TITLES={"All files","On Memory Stick","In phone"};
     private static final String[] DIRS={"DCIM","Pictures","Music","Games","Movies","Videos","Applications","Download","Documents"};
     private static final String[] LABELS={"Camera album","Pictures","Music","Games","Videos","Videos","Applications","Downloads","Documents"};
     private static final int[] ICONS={58928,58940,59954,58935,60018,60018,59906,0,0};
