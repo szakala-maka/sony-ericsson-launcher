@@ -120,16 +120,25 @@ public final class ThemeStore {
             pic=picture().equals(FROM)?"theme:"+theme():picture();
             skin=ThemeSkin.prepare(context,t,picture(pic));
         }
+        restoreFrame(pic,skin.wallpaper);
         Choice result=new Choice(id,pic,skin,sync);
         result.key=key;result.name=name;result.bytes=bytes;
         return result;
     }
     public ThemeSkin restore()throws IOException{
         if(DEFAULT.equals(theme())&&FROM.equals(picture()))return null;
-        return ThemeSkin.prepare(context,loadTheme(theme()),FROM.equals(picture())?null:picture(picture()));
+        ThemeSkin skin=ThemeSkin.prepare(context,loadTheme(theme()),FROM.equals(picture())?null:picture(picture()));
+        restoreFrame(picture(),skin.wallpaper);
+        return skin;
+    }
+    private void restoreFrame(String key,WallpaperArt art){
+        if(art!=null&&key.equals(picture())&&!FROM.equals(key))
+            art.framing(prefs.getInt("framing",11010));
     }
     WallpaperArt currentWallpaper()throws IOException{
-        return picture().equals(FROM)?picture("theme:"+theme()):picture(picture());
+        WallpaperArt art=picture().equals(FROM)?picture("theme:"+theme()):picture(picture());
+        restoreFrame(picture(),art);
+        return art;
     }
     boolean canDelete(String key){
         return key.matches("[tp]-[0-9a-f]{64}")&&!key.equals(theme())&&!key.equals(picture())&&!picture().equals("theme:"+key);
@@ -156,6 +165,7 @@ public final class ThemeStore {
             }
             edit.putString("name."+choice.key,choice.name);
         }
+        edit.putInt("framing",choice.skin.wallpaper.framing());
         if(!edit.putString("theme",choice.theme).putString("picture",choice.picture)
                 .putLong("revision",prefs.getLong("revision",0)+1).commit())throw new IOException("Could not save display settings");
     }

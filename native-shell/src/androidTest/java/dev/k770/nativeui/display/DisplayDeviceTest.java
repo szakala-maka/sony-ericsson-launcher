@@ -4,6 +4,8 @@ import android.app.*;
 import android.content.*;
 import android.graphics.*;
 import android.os.*;
+import android.view.KeyEvent;
+import dev.k770.nativeui.shortcuts.SonyShortcutsApp;
 import dev.k770.nativeui.*;
 import java.io.*;
 import java.util.*;
@@ -48,6 +50,99 @@ public final class DisplayDeviceTest extends Instrumentation {
         check(stage.activeApp()!=null&&expected.equals(stage.activeApp().appId()),id);
         frame(id);
     }
+    private void press(int code){
+        stage.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,code));
+        stage.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,code));
+    }
+    private void shortcuts()throws Exception{
+        SharedPreferences keys=stage.getSharedPreferences("standby-shortcuts-v1",0);
+        SharedPreferences launcher=stage.getSharedPreferences("native-launcher",0);
+        String previous=keys.getString("key1",null);
+        boolean grid=launcher.getBoolean("apps-grid",false),hadGrid=launcher.contains("apps-grid");
+        List<Intent> outgoing=new ArrayList<>();
+        ActivityMonitor blocker=new ActivityMonitor(){
+            @Override public ActivityResult onStartActivity(Intent intent){
+                outgoing.add(new Intent(intent));return new ActivityResult(Activity.RESULT_CANCELED,null);
+            }
+        };
+        addMonitor(blocker);
+        try{
+            keys.edit().remove("key1").apply();
+            open("SetShortcuts_Id","shortcuts");
+            press(KeyEvent.KEYCODE_DPAD_DOWN);
+            stage.activate();frame("shortcut-picker");
+            SonyApp app=stage.activeApp();
+            check("MENU".equals(app.save().getString("page")),"edit opens desktop");
+            stage.activate();frame("shortcut-messaging");
+            Bundle saved=app.save();
+            stage.back();stage.back();
+            check("apps".equals(SonyShortcutsApp.target(stage,1)),"cancel leaves direction alone");
+            app.restore(saved);
+            check(saved.getString("path").equals(app.save().getString("path")),"picker restore");
+            stage.back();stage.right();
+            check(SonyShortcutsApp.target(stage,1).startsWith("menu:"),"assignment");
+            check(outgoing.isEmpty()&&stage.activeApp()==app,"assignment cannot open target");
+            frame("shortcut-assigned");
+            stage.home();press(KeyEvent.KEYCODE_DPAD_RIGHT);
+            check(stage.navigation().currentOwner()!=null&&"Messaging".equals(stage.navigation().currentOwner().id()),"assigned Sony folder");
+            stage.home();open("SetShortcuts_Id","shortcuts");
+            press(KeyEvent.KEYCODE_DPAD_DOWN);stage.activate();stage.activate();
+            String leafPath=stage.activeApp().save().getString("path");
+            check(leafPath.contains("LIST"),"nested chooser");
+            stage.right();
+            String path=SonyShortcutsApp.target(stage,1).substring(5);
+            NativeNavigation nav=stage.newShortcutPicker();
+            check(nav.focusEntry(path)&&nav.selectedEntry().xml.path.equals(path),"exact nested route");
+            String state=nav.saveState();
+            check(!nav.focusEntry(path+"-stale")&&state.equals(nav.saveState()),"stale shortcut cannot move focus");
+            int reached=0;
+            for(NativeNavigation.ProfileDecision d:nav.profileDecisions()){
+                if(d.included&&nav.focusEntry(d.entryPath)){
+                    check(nav.selectedEntry().xml.path.equals(d.entryPath),"path "+d.entryId);reached++;
+                }
+            }
+            check(reached>200,"menu tree reachable");
+            stage.right();press(KeyEvent.KEYCODE_DPAD_DOWN);stage.activate();
+            frame("shortcut-apps");
+            List<NativeAndroidBridge.App> installed=stage.shortcutApps();
+            check(!installed.isEmpty(),"installed apps");
+            stage.activate();
+            check(outgoing.isEmpty(),"Android assignment cannot launch");
+            String selected=SonyShortcutsApp.target(stage,1);
+            check(selected.equals("app:"+installed.get(0).componentId),"component assignment");
+            stage.home();press(KeyEvent.KEYCODE_DPAD_RIGHT);
+            check(outgoing.size()==1&&Intent.ACTION_MAIN.equals(outgoing.get(0).getAction())
+                    &&outgoing.get(0).hasCategory(Intent.CATEGORY_LAUNCHER)
+                    &&selected.equals("app:"+outgoing.get(0).getComponent().flattenToString()),"intercepted exact launch");
+            open("SetShortcuts_Id","shortcuts");press(KeyEvent.KEYCODE_DPAD_DOWN);stage.right();
+            press(KeyEvent.KEYCODE_DPAD_UP);press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
+            check(!keys.contains("key1"),"reset to default");
+            stage.home();press(KeyEvent.KEYCODE_DPAD_RIGHT);
+            check(stage.navigation().screen()==NativeNavigation.Screen.APPS,"right opens Android apps again");
+            if(!stage.appGrid()){stage.right();press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();}
+            check(stage.appGrid(),"app grid option");frame("android-grid");
+            int n=stage.apps().size();
+            press(KeyEvent.KEYCODE_DPAD_DOWN);
+            check(stage.appSelection()==(n>3?3:0),"grid vertical stride");
+            press(KeyEvent.KEYCODE_DPAD_UP);
+            check(stage.appSelection()==0,"grid row return");
+            press(KeyEvent.KEYCODE_POUND);
+            check(stage.appSelection()==(n>12?12:0),"next app page");
+            press(KeyEvent.KEYCODE_STAR);
+            check(stage.appSelection()==0,"previous app page");
+            press(KeyEvent.KEYCODE_2);check("2".equals(stage.appFilter()),"numeric filtering");
+            frame("android-filter");stage.back();check(stage.appFilter().isEmpty(),"Back clears filter");
+            stage.right();press(KeyEvent.KEYCODE_DPAD_UP);stage.activate();
+            check(!stage.appGrid(),"return to list");frame("android-list");
+            check(outgoing.size()==1,"only the monitored key staged a launch");
+            log.append("PASS Sony shortcut tree, cancellation, restore, reset, intercepted app launch and grid navigation\n");
+        }finally{
+            removeMonitor(blocker);
+            if(previous==null)keys.edit().remove("key1").commit();else keys.edit().putString("key1",previous).commit();
+            if(hadGrid)launcher.edit().putBoolean("apps-grid",grid).commit();else launcher.edit().remove("apps-grid").commit();
+            stage.home();
+        }
+    }
     private void run()throws Exception{
         Context base=getTargetContext();
         String id="display-test-"+UUID.randomUUID();
@@ -60,6 +155,9 @@ public final class DisplayDeviceTest extends Instrumentation {
         ready("HOME");
         ThemeSkin original=stage.originalView.artwork.skin();
         try{
+            ui(this::shortcuts);
+            ui(()->dev.k770.nativeui.files.PictureDeviceChecks.verify(stage,new File(stage.getFilesDir(),"display-checks")));
+            log.append("PASS isolated picture grid, portrait, landscape, Use as, information and delete cancellation\n");
             ui(()->{
                 open("Settings_Background_Id","display");
                 check("WALLPAPER".equals(stage.activeApp().save().getString("page")),"Wallpaper");
@@ -67,7 +165,21 @@ public final class DisplayDeviceTest extends Instrumentation {
                 check("PICTURES".equals(stage.activeApp().save().getString("page")),"picture chooser");
             });
             SystemClock.sleep(1300);
-            ui(()->{frame("pictures");stage.back();stage.back();});
+            ui(()->{frame("pictures");stage.activate();});
+            ready("PREVIEW");
+            ui(()->{
+                Bitmap before=frame("picture-preview");
+                SonyApp app=stage.activeApp();
+                app.key(0,'5',0);check(app.save().getBoolean("adjusting"),"framing controls");
+                app.key(0,'#',0);app.key(SonyApp.LEFT,0,0);
+                frame("picture-framing");stage.back();
+                check(!app.save().getBoolean("adjusting"),"Back restores framing");
+                check(frame("picture-cancel").sameAs(before),"cancel restores pixels");
+                app.key(0,'5',0);app.key(0,'*',0);stage.activate();
+                check(!frame("picture-fit").sameAs(before),"Done keeps Fit in preview");
+                stage.back();stage.home();
+                check(stage.originalView.artwork.skin()==original,"unapplied framing stays private");
+            });
             waitForIdleSync();
             ui(()->{
                 open("Display_SetTheme_Id","display");
@@ -124,6 +236,19 @@ public final class DisplayDeviceTest extends Instrumentation {
                 ThemeStore.Choice pic=store.prepare(key,false,null,key);
                 check(pic.skin.wallpaper.systemFrame().getWidth()>0,"picture "+key);
             }
+            ThemeStore.Choice photo=store.prepare("Call.jpg",false,null,"Call");
+            WallpaperArt picture=photo.skin.wallpaper;
+            Bitmap normal=picture.systemFrame();
+            picture.adjust(0,0,1);picture.adjust(5,-3,0);
+            Bitmap moved=picture.systemFrame();check(!normal.sameAs(moved),"framing affects system target");
+            store.apply(photo,art->check(moved.sameAs(art.systemFrame()),"Android receives adjusted pixels"));
+            ThemeStore reopened=new ThemeStore(fixture);
+            check(moved.sameAs(reopened.restore().wallpaper.systemFrame()),"framing survives launcher restart");
+            check(moved.sameAs(reopened.currentWallpaper().systemFrame()),"live wallpaper uses same framing");
+            picture.adjust(0,0,-9);
+            check(picture.systemFrame().getPixel(0,0)==Color.BLACK,"Fit letterbox");
+            picture.framing(11010);check(normal.sameAs(picture.systemFrame()),"Reset framing");
+            log.append("PASS picture fit, zoom, pan, reset, persistence and system target\n");
             byte[] data;
             try(InputStream in=base.getAssets().open("sony/fs/tpa/user/theme/Clarity.thm")){data=ThemeStore.read(in,ThemeStore.THEME_LIMIT);}
             ThemeStore.Choice imported=store.prepare(null,true,data,"Custom.thm");

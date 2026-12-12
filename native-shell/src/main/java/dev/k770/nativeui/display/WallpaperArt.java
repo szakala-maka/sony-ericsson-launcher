@@ -15,6 +15,28 @@ public final class WallpaperArt {
     private final RectF target;
     private final int[] pixels;
     private int index = -1;
+    // Zoom 0 fits the entire picture. 1 fills the LCD. 2..7 add 50% per step.
+    private int zoom=1,panX=10,panY=10;
+    boolean adjustable(){return image!=null&&(image.getWidth()>1||image.getHeight()>1);}
+    int framing(){return zoom*10000+panX*100+panY;}
+    void framing(int packed){
+        if(!adjustable())return;
+        int level=packed/10000,x=packed/100%100,y=packed%100;
+        if(packed<0||level>7||x>20||y>20)return;
+        zoom=level;panX=x;panY=y;
+        int w=image.getWidth(),h=image.getHeight();
+        float s=zoom==0?Math.min(240f/w,320f/h):Math.max(240f/w,320f/h)*(1f+(zoom-1)*.5f);
+        float left=(240-w*s)*(zoom==0?.5f:panX/20f);
+        float top=(320-h*s)*(zoom==0?.5f:panY/20f);
+        target.set(left,top,left+w*s,top+h*s);
+    }
+    void adjust(int dx,int dy,int dz){
+        int next=Math.max(0,Math.min(7,zoom+dz));
+        int x=target.width()>240?Math.max(0,Math.min(20,panX+dx)):10;
+        int y=target.height()>320?Math.max(0,Math.min(20,panY+dy)):10;
+        framing(next*10000+x*100+y);
+    }
+    String scaleLabel(){return zoom==0?"Fit":zoom==1?"Fill":(100+(zoom-1)*50)+"%";}
 
     private WallpaperArt(Bitmap image, OriginalGif gif, StandbyMovie movie) {
         this.image=image;
@@ -88,10 +110,12 @@ public final class WallpaperArt {
         c.drawBitmap(image,null,target,paint);
     }
     Bitmap systemFrame(){
-        if(image!=null&&gif==null&&image.getWidth()>1){
-            if(!image.hasAlpha())return image;
-            Bitmap opaque=Bitmap.createBitmap(image.getWidth(),image.getHeight(),Bitmap.Config.ARGB_8888);
-            Canvas target=new Canvas(opaque);target.drawColor(Color.BLACK);target.drawBitmap(image,0,0,null);
+        if(adjustable()&&gif==null){
+            // Preserve the preview framing at up to 1440 x 1920 for the system wallpaper.
+            float scale=Math.max(1f,Math.min(6f,image.getWidth()/target.width()));
+            int width=3*Math.round(80*scale);
+            Bitmap opaque=Bitmap.createBitmap(width,width*4/3,Bitmap.Config.ARGB_8888);
+            Canvas c=new Canvas(opaque);c.scale(width/240f,width/240f);draw(c,0);
             return opaque;
         }
         Bitmap out=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);

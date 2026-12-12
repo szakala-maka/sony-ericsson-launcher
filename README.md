@@ -4,12 +4,19 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Physical shortcuts and Android apps
+
+![Standby shortcuts, Android app grid, File manager and wallpaper adjustment](docs/shortcuts-0.8.0.png)
+
+- **Settings > General > Shortcuts** edits the four standby directions. Browse the original Sony desktop with **Edit**. Use **Select** to enter a folder or the right softkey **Shortcut** to assign the highlighted target. **More** also offers installed Android apps, the full catalog, launcher options, None and Reset key.
+- Standby **Right** opens the Android app list by default. **More > Grid / list view** switches to a 12-icon layout. Use the keypad to filter names, **\*** and **#** to switch pages, and Back to clear a search. Hold Menu to reach launcher options even if all four keys are reassigned.
+
 ## Display, storage and sounds
 
 ![Themes, Aperture desktop, Clarity standby and Grid line settings on the API 36 emulator](docs/display-0.7.0.png)
 
 - **Settings > Display > Themes** previews and applies the four bundled themes or a local Sony .thm. Use Left and Right to inspect each preview. Use Up and Down to choose Android home plus lock or home only. See [theme support](fidelity/display-native.md).
-- **Wallpaper > Picture** opens the Sony picture grid. **Application > K770 live wallpaper** enables animation outside the launcher after Android confirmation. Set the [start-up screen, screen saver, clock and line names](fidelity/idle.md) on the same Display tab.
+- **Wallpaper > Picture** opens the Sony picture grid. In a picture preview, press **5** to adjust framing, **\*** or **#** to zoom, the D-pad to pan and **0** to reset. Done returns to the preview. Only Set applies the change. **Application > K770 live wallpaper** enables animation outside the launcher after Android confirmation. Set the [start-up screen, screen saver, clock and line names](fidelity/idle.md) on the same Display tab.
 - **File manager > All files access** requests permission for shared volumes. **Choose folder** is the narrower alternative. Open a theme or use **More > Use as** on a picture. See [File manager](fidelity/files-native.md).
 - [Original sounds](fidelity/sounds-native.md) include key feedback choices, ringtone and message alert previews. Key feedback starts off.
 

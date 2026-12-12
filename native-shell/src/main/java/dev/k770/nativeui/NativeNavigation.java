@@ -152,6 +152,39 @@ public final class NativeNavigation {
         return current.selected < 0 ? null : current.entries.get(current.selected);
     }
 
+    /** Resolve only visible XML occurrences. A stale shortcut must never select a neighbour. */
+    public OriginalMenu.Entry entryAtPath(String path) {
+        for(List<OriginalMenu.Entry> entries:visible.values())
+            for(OriginalMenu.Entry e:entries)if(e.xml.path.equals(path))return e;
+        return null;
+    }
+
+    /** Follow the same connected menu tree used by ordinary keys, without invoking any action. */
+    public boolean focusEntry(String path) {
+        if(entryAtPath(path)==null)return false;
+        String old=saveState();
+        openMain();
+        for(int depth=0;depth<OriginalMenu.MAX_DEPTH;depth++){
+            int index=0;
+            for(OriginalMenu.Entry e:entries()){
+                if(path.equals(e.xml.path)){selectIndex(index);return true;}
+                if(path.startsWith(e.xml.path+"/"))break;
+                index++;
+            }
+            if(index==entries().size())break;
+            selectIndex(index);
+            int branch=0;
+            for(OriginalMenu.Menu menu:availableMenus()){
+                if(path.startsWith(menu.xml.path+"/"))break;
+                branch++;
+            }
+            if(branch==availableMenus().size())break;
+            openChildMenu(branch);
+        }
+        restoreState(old);
+        return false;
+    }
+
     /** Standby drops the route, retaining per-menu focus for a warm return. */
     public void home() {
         remember();

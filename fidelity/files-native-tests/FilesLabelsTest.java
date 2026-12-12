@@ -13,6 +13,10 @@ public final class FilesLabelsTest {
         String[] actions={"File manager","Open","New file","New folder","Rename","Delete","Copy","Cut","Paste","Send","Details","Refresh","Choose folder",
                 "More","Select","Back","Cancel","Save","OK","Yes","No","Continue","Edit","View","Add","Manage file","Move","Use as","Wallpaper","Copy to:","Move to:",
                 "All files","Phone memory","Phone","Memory Stick","Delete file?","Delete folder?","New folder","Pictures","Camera album","All files access","Storage locations","Saved folder"};
+        for(String action:new String[]{"Landscape","Slide show","Stop","View mode","Thumbnails","List","Information","Screen saver","Start-up screen"}){
+            System.out.println((ids.containsKey(action)?"ORIGINAL "+ids.get(action):"ADAPTATION")+"\t"+action);
+            if(!"Thumbnails".equals(action)&&!ids.containsKey(action))throw new AssertionError("Missing picture action: "+action);
+        }
         for(String action:actions)System.out.println((ids.containsKey(action)?"ORIGINAL "+ids.get(action):"ADAPTATION")+"\t"+action);
         for(String required:new String[]{"File manager","Open","More","Select","Back","Copy","Delete","Send","Cancel","View","Add","Manage file","Move","Use as","Wallpaper","Copy to:","Move to:","Delete file?","Delete folder?"})
             if(!ids.containsKey(required))throw new AssertionError("Required original file label unavailable: "+required);

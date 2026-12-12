@@ -1,5 +1,7 @@
 # Native Android validation
 
+For v0.8.0, see [standby shortcuts](../fidelity/shortcuts-native.md), [picture controls](../fidelity/files-native.md), [theme imports](../fidelity/thm-import.md) and [wallpaper framing](../fidelity/display-native.md). Run DisplayDeviceTest on a disposable emulator. The fixture temporarily changes one standby assignment and the Android app layout preference, restores both in a finally block and intercepts the external app launch.
+
 For the v0.7.0 Display and wallpaper checks see [Display validation](../fidelity/display-native.md). The single Back navigation introduced in v0.6.0 supersedes earlier held-Back behavior in the historical reports below.
 
 ## Integrated local build, 2026-12-12

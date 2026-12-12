@@ -28,3 +28,9 @@ The four Themes icons matched the opaque pixels of original capture 019 after th
 Run `python fidelity/display-native-tests/verify_themes.py` from the Android launcher directory for all four bundled descriptors, the pinned Aperture correction, a custom color-only theme and eleven malformed imports.
 
 DisplayDeviceTest runs through the production launcher, checks the four themes and 12 desktop selections, advances animation time, checks imported Clarity restoration, missing standby fallback, corrupt archives and denied system changes. It exercises the storage disclosure without granting access. The ordinary run isolates stored choices and uses a wallpaper callback. An explicit emptyEmulatorWallpaper argument of yes additionally tests Android wallpaper ID change on an emulator without an existing custom wallpaper, then clears the fixture. The instrumentation output folder is files/display-checks. The idle, sounds, file manager and SWF reports describe their separate tests.
+
+## Picture framing in v0.8.0
+
+A picture preview offers 5 to adjust framing. Star zooms out as far as Fit with black borders. Hash zooms in up to 400 percent of Fill. Arrows move through the available crop and 0 resets it. Back cancels the adjustment. Done stages it for Set. This is a keypad adaptation. Theme standby movies retain their authored framing. The saved frame is shared by the launcher and K770 live wallpaper. Android receives a still with the same 3:4 crop and may apply further device-specific scaling. No source picture is rewritten. See [THM imports](thm-import.md) for descriptor and TAR compatibility.
+
+The extended DisplayDeviceTest uses the actual Sony picker, an isolated theme store and picture session, an intercepted Android app launch and the installed app catalog. The picture session supplies original images in memory without granting shared storage access. It checks grid selection, landscape, Use as, Information and cancellation of a delete prompt.

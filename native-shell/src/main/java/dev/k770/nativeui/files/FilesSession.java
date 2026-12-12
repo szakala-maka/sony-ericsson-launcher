@@ -2,6 +2,7 @@ package dev.k770.nativeui.files;
 
 import android.content.*;
 import android.graphics.Bitmap;
+import dev.k770.nativeui.OriginalGif;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.*;
@@ -28,6 +29,12 @@ final class FilesSession {
     final SharedPreferences prefs;
     final Handler main=new Handler(Looper.getMainLooper());
     final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private final ExecutorService thumbnails=Executors.newSingleThreadExecutor();
+    private CancellationSignal pageSignal,previewSignal;
+    private int pageStart=-1;
+    private final Bitmap[] page=new Bitmap[PictureBrowser.PAGE];
+    PictureBrowser pictures=new PictureBrowser(Collections.emptyList(),"");
+    int imageWidth,imageHeight;
     final List<String> path=new ArrayList<>();
     final List<FilesTransfer.Info> entries=new ArrayList<>();
     final List<LocalFiles.Root> roots=new ArrayList<>();
@@ -41,6 +48,53 @@ final class FilesSession {
     FilesTransfer.Info folder,previewEntry,boundaryEntry;
     String previewText,boundaryAction;
     Bitmap previewBitmap;
+    private OriginalGif animation;
+    private int[] animationPixels;
+    private int animationIndex;
+    private long animationStart;
+    static OriginalGif readAnimation(InputStream input,CancellationSignal signal)throws IOException{
+        ByteArrayOutputStream data=new ByteArrayOutputStream();
+        byte[] chunk=new byte[8192];
+        for(int count;(count=input.read(chunk))!=-1;){
+            signal.throwIfCanceled();
+            if(count==0||data.size()+count>2*1024*1024)return null;
+            data.write(chunk,0,count);
+        }
+        byte[] bytes=data.toByteArray();
+        if(bytes.length<10)return null;
+        int w=(bytes[6]&255)|((bytes[7]&255)<<8),h=(bytes[8]&255)|((bytes[9]&255)<<8);
+        if(w>640||h>640)return null;
+        try{return OriginalGif.decode(bytes,3*1024*1024);}
+        catch(IOException unsupported){return null;}
+    }
+    private static OriginalGif animation(AndroidFiles store,FilesTransfer.Info item,CancellationSignal signal)throws Exception{
+        if(item.size>2*1024*1024||!("image/gif".equals(item.mime)||item.name.toLowerCase(Locale.ROOT).endsWith(".gif")))return null;
+        try(InputStream input=store.read(item.uri)){return readAnimation(input,signal);}
+    }
+    static Bitmap still(OriginalGif gif,boolean thumbnail){
+        int frame=thumbnail?gif.frameCount()/2:0;
+        Bitmap image=Bitmap.createBitmap(gif.width,gif.height,Bitmap.Config.ARGB_8888);
+        image.setPixels(gif.copyArgb(frame),0,gif.width,0,0,gif.width,gif.height);
+        if(thumbnail&&Math.max(gif.width,gif.height)>144){
+            float factor=144f/Math.max(gif.width,gif.height);
+            Bitmap small=Bitmap.createScaledBitmap(image,Math.max(1,Math.round(gif.width*factor)),Math.max(1,Math.round(gif.height*factor)),true);
+            if(small!=image)image.recycle();
+            return small;
+        }
+        return image;
+    }
+    void startAnimation(OriginalGif gif,long now){
+        animation=gif;animationStart=now;animationIndex=0;
+        animationPixels=gif==null?null:new int[gif.width*gif.height];
+    }
+    void advanceAnimation(long now){
+        if(animation==null||previewBitmap==null)return;
+        int index=animation.frameIndex(now-animationStart,50);
+        if(index==animationIndex)return;
+        animation.copyArgb(index,animationPixels);
+        previewBitmap.setPixels(animationPixels,0,animation.width,0,0,animation.width,animation.height);
+        animationIndex=index;
+    }
     FilesTransfer.Job transfer;
     Listener listener;
     CancellationSignal queryCancellation;
@@ -91,6 +145,7 @@ final class FilesSession {
     }
     void enroll(Uri chosen,int providerFlags) {
         if(busy||enrolling)return;
+        clearPage();
         if(queryCancellation!=null)queryCancellation.cancel();generation++;enrolling=true;loading=true;notifyUi();
         int actual=providerFlags&(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         worker.execute(()->{
@@ -148,6 +203,7 @@ final class FilesSession {
     }
     void load() {
         if(closed||busy||!ready||enrolling)return;
+        clearPage();clearPreview();
         int version=++generation;if(queryCancellation!=null)queryCancellation.cancel();
         loading=true;folder=null;entries.clear();writable=false;
         if(tree==null||current()==null){loadLocations(version);return;}
@@ -168,6 +224,7 @@ final class FilesSession {
                 if(failure==null){folder=item;title=item.name;
                     for(FilesTransfer.Info entry:rows)if(clipboardItem==null||entry.directory)entries.add(entry);message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
                 else{folder=null;title="File manager";message=failure;}
+                pictures=new PictureBrowser(entries,title);
                 notifyUi();
             });
         });
@@ -261,44 +318,103 @@ final class FilesSession {
         FilesTransfer.Job job=new FilesTransfer.Job();transfer=job;
         mutate(cut?"Moving file":"Copying file",store->FilesTransfer.run(store,source,here,name,cut,job,selected),this::clearClipboard);
     }
+    private static Bitmap decode(AndroidFiles store,FilesTransfer.Info item,int limit,
+                                 CancellationSignal signal,BitmapFactory.Options bounds) throws Exception {
+        bounds.inJustDecodeBounds=true;
+        try(InputStream input=store.read(item.uri)){BitmapFactory.decodeStream(input,null,bounds);}
+        signal.throwIfCanceled();
+        BitmapFactory.Options options=new BitmapFactory.Options();
+        options.inSampleSize=PictureBrowser.sample(bounds.outWidth,bounds.outHeight,limit);
+        if(options.inSampleSize==0)return null;
+        try(InputStream input=store.read(item.uri)){return BitmapFactory.decodeStream(input,null,options);}
+    }
+    void clearPage(){
+        if(pageSignal!=null)pageSignal.cancel();
+        pageSignal=null;pageStart=-1;
+        Arrays.fill(page,null);
+    }
+    // Only the visible nine cells are retained. Slow providers must never queue ahead of a user action.
+    Bitmap[] thumbnails(int first){
+        if(pageStart==first||closed)return page;
+        clearPage();pageStart=first;
+        final CancellationSignal signal=pageSignal=new CancellationSignal();
+        final String chosen=tree;
+        List<FilesTransfer.Info> snapshot=new ArrayList<>(entries.subList(first,Math.min(first+page.length,entries.size())));
+        thumbnails.execute(()->{
+            if(signal.isCanceled())return;
+            try(AndroidFiles store=new AndroidFiles(context,signal)){
+                for(int i=0;i<snapshot.size();i++){
+                    signal.throwIfCanceled();
+                    FilesTransfer.Info entry=snapshot.get(i);
+                    if(!PictureBrowser.isPicture(entry))continue;
+                    requireAccess(chosen,false);
+                    try{
+                        if(!entry.sameVersion(store.info(entry.uri)))continue;
+                        OriginalGif gif=animation(store,entry,signal);
+                        Bitmap image=gif==null?decode(store,entry,144,signal,new BitmapFactory.Options()):still(gif,true);
+                        if(image==null)continue;
+                        final int cell=i;
+                        main.post(()->{
+                            if(closed||pageSignal!=signal){image.recycle();return;}
+                            page[cell]=image;notifyUi();
+                        });
+                    }catch(Exception unreadable){/* Opening the cell reports the error or offers an external viewer. */}
+                }
+            }catch(Exception cancelledOrRevoked){/* Keep placeholders and navigation responsive. */}
+        });
+        return page;
+    }
+    boolean openingPreview(){return previewSignal!=null;}
+    void cancelPreview(){
+        previewSignal.cancel();previewSignal=null;busy=false;
+    }
     void preview(FilesTransfer.Info entry) {
-        if(busy||loading)return;busy=true;message="Opening "+entry.name;notifyUi();
+        if(busy||loading)return;
+        final CancellationSignal signal=previewSignal=new CancellationSignal();
+        final String chosen=tree;
+        busy=true;message="Opening "+entry.name;notifyUi();
         worker.execute(()->{
-            String text=null,error=null;Bitmap bitmap=null;boolean external=false;
-            try {
-                AndroidFiles store=new AndroidFiles(context,null);FilesTransfer.Info info=store.info(entry.uri);
+            String text=null,error=null;Bitmap bitmap=null;OriginalGif gif=null;boolean external=false;
+            BitmapFactory.Options bounds=new BitmapFactory.Options();
+            try(AndroidFiles store=new AndroidFiles(context,signal)) {
+                signal.throwIfCanceled();requireAccess(chosen,false);
+                FilesTransfer.Info info=store.info(entry.uri);
                 if(!sameSelection(entry,info))throw new IOException("File changed. Refresh and select it again.");
                 if(!info.regular)throw new IOException("Virtual/partial documents cannot be previewed. Use a complete regular file.");
-                if(info.mime.startsWith("text/")||info.name.toLowerCase(Locale.ROOT).endsWith(".txt")) {
+                if(PictureBrowser.isPicture(info)){
+                    gif=animation(store,info,signal);
+                    if(gif!=null){
+                        bitmap=still(gif,false);bounds.outWidth=gif.width;bounds.outHeight=gif.height;
+                    }else bitmap=decode(store,info,640,signal,bounds);
+                    external=bitmap==null;
+                }else if(info.mime.startsWith("text/")||info.name.toLowerCase(Locale.ROOT).endsWith(".txt")) {
                     try(InputStream input=store.read(entry.uri);ByteArrayOutputStream output=new ByteArrayOutputStream()) {
                         byte[] bytes=new byte[4096];int count;
                         while((count=input.read(bytes))!=-1){if(output.size()+count>32768)throw new IOException("Native text preview supports UTF-8 files up to 32 KiB. This file is too large to preview here.");output.write(bytes,0,count);}
                         text=StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(output.toByteArray())).toString();
                     }
-                }else if(info.mime.startsWith("image/")||LocalFiles.mime(info.name).startsWith("image/")) {
-                    BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
-                    try(InputStream input=store.read(entry.uri)){BitmapFactory.decodeStream(input,null,options);}
-                    if(options.outWidth<=0||options.outHeight<=0||(long)options.outWidth*options.outHeight>100_000_000L){external=true;}
-                    else {options.inJustDecodeBounds=false;options.inSampleSize=1;while(options.outWidth/options.inSampleSize>640||options.outHeight/options.inSampleSize>640)options.inSampleSize*=2;
-                        try(InputStream input=store.read(entry.uri)){bitmap=BitmapFactory.decodeStream(input,null,options);}
-                        if(bitmap==null)external=true;
-                    }
                 }else external=true;
             }catch(CharacterCodingException e){external=true;}
             catch(Exception e){error=explain(e);}
-            final String value=text,failure=error;final Bitmap image=bitmap;final boolean outside=external;
+            final String value=text,failure=error;final Bitmap image=bitmap;final OriginalGif movie=gif;final boolean outside=external;
             main.post(()->{
-                busy=false;if(closed){if(image!=null)image.recycle();return;}
+                if(closed||previewSignal!=signal){if(image!=null)image.recycle();return;}
+                previewSignal=null;busy=false;clearPreview();
+                imageWidth=bounds.outWidth;imageHeight=bounds.outHeight;
                 if(failure!=null)publish(failure);
                 else if(outside){boundaryEntry=entry;boundaryAction="view";boundaryVersion++;notifyUi();}
-                else{clearPreview();previewEntry=entry;previewText=value;previewBitmap=image;previewVersion++;notifyUi();}
+                else{previewEntry=entry;previewText=value;previewBitmap=image;startAnimation(movie,SystemClock.uptimeMillis());previewVersion++;notifyUi();}
             });
         });
     }
     void prepareBoundary(FilesTransfer.Info entry,String action) {
-        if(busy||loading)return;busy=true;message="Checking "+entry.name;notifyUi();worker.execute(()->{
+        if(busy||loading)return;
+        final String chosen=tree;
+        busy=true;message="Checking "+entry.name;notifyUi();worker.execute(()->{
             String error=null;
-            try{FilesTransfer.Info now=new AndroidFiles(context,null).info(entry.uri);
+            try(AndroidFiles store=new AndroidFiles(context,null)){
+                requireAccess(chosen,false);
+                FilesTransfer.Info now=store.info(entry.uri);
                 if(!entry.sameVersion(now))throw new IOException("File changed. Refresh and select it again.");
                 if(!now.regular)throw new IOException("Only complete regular files can be shared or opened externally.");}
             catch(Exception e){error=explain(e);}
@@ -306,11 +422,13 @@ final class FilesSession {
                 if(failure!=null)publish(failure);else{boundaryEntry=entry;boundaryAction=action;boundaryVersion++;notifyUi();}});
         });
     }
-    void clearPreview(){if(previewBitmap!=null)previewBitmap.recycle();previewBitmap=null;previewText=null;previewEntry=null;}
+    void clearPreview(){animation=null;animationPixels=null;if(previewBitmap!=null)previewBitmap.recycle();previewBitmap=null;previewText=null;previewEntry=null;}
     void release(boolean configurationChange) {
         listener=null;
         if(configurationChange)return;
         closed=true;if(queryCancellation!=null)queryCancellation.cancel();
+        clearPage();thumbnails.shutdown();
+        if(previewSignal!=null)previewSignal.cancel();
         // Submitted writes finish once. No Activity is retained; only application context survives.
         worker.shutdown();clearPreview();synchronized(FilesSession.class){LIVE.remove(token);}
     }

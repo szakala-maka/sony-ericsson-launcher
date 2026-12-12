@@ -19,6 +19,8 @@ public final class NativeLauncherView extends View {
         List<NativeAndroidBridge.App> apps();
         int appSelection();
         String appFilter();
+        default boolean appGrid(){return false;}
+        default boolean favouritesOnly(){return false;}
         List<String> options();
         int optionSelection();
         String number();
@@ -153,21 +155,33 @@ public final class NativeLauncherView extends View {
         return null;
     }
     private void drawMain()throws IOException{
-        NativeNavigation nav=host.navigation();
-        // Original Messaging ink bounds y37..56; Android TTF baseline52 matches them.
-        if(!flashDesktop||nav.selectedIndex()!=3)centered(title(),52,22,artwork.color("Desktop_title_text"));
-        if(flashDesktop){chrome.drawSoftkeys(lcd,original("Select"),null,null);return;}
-        for(int i=0;i<nav.entries().size();i++)if(i!=nav.selectedIndex())drawDesktopIcon(i,false);
-        OriginalDesktopGeometry.Box selection=OriginalDesktopGeometry.selectedBox(nav.selectedIndex());
-        lcd.drawBitmap(artwork.themeImage("Desktop_higlight_image"),selection.left,selection.top,pixels);
-        drawDesktopIcon(nav.selectedIndex(),true);
+        drawDesktop(lcd,host.navigation(),flashDesktop);
         chrome.drawSoftkeys(lcd,original("Select"),null,null);
     }
-    private void drawDesktopIcon(int index,boolean selected)throws IOException{
-        Bitmap icon=entryIcon(host.navigation().entries().get(index),selected?"selected":"unselected");
+    public void drawShortcutDesktop(Canvas canvas,NativeNavigation nav)throws IOException{
+        int save=canvas.save();canvas.clipRect(0,28,240,320);
+        canvas.drawBitmap(artwork.themeImage("Desktop_image"),0,0,pixels);
+        canvas.restoreToCount(save);
+        drawDesktop(canvas,nav,false);
+        artwork.overlay(canvas,"Softkey_image",0,290);
+        chrome.drawSoftkeys(canvas,"Select",null,"Shortcut");
+    }
+    private void drawDesktop(Canvas canvas,NativeNavigation nav,boolean flash)throws IOException{
+        if(!flash||nav.selectedIndex()!=3){
+            font(22,artwork.color("Desktop_title_text"),Paint.Align.CENTER);
+            canvas.drawText(entryName(nav.selectedEntry()),120,52,text);
+        }
+        if(flash)return;
+        for(int i=0;i<nav.entries().size();i++)if(i!=nav.selectedIndex())drawDesktopIcon(canvas,nav,i,false);
+        OriginalDesktopGeometry.Box selection=OriginalDesktopGeometry.selectedBox(nav.selectedIndex());
+        canvas.drawBitmap(artwork.themeImage("Desktop_higlight_image"),selection.left,selection.top,pixels);
+        drawDesktopIcon(canvas,nav,nav.selectedIndex(),true);
+    }
+    private void drawDesktopIcon(Canvas canvas,NativeNavigation nav,int index,boolean selected)throws IOException{
+        Bitmap icon=entryIcon(nav.entries().get(index),selected?"selected":"unselected");
         if(icon==null)throw new IOException("Original desktop icon missing");
         OriginalDesktopGeometry.Box rect=OriginalDesktopGeometry.artwork(index,selected,icon.getWidth(),icon.getHeight());
-        lcd.drawBitmap(icon,rect.left,rect.top,pixels);
+        canvas.drawBitmap(icon,rect.left,rect.top,pixels);
     }
     private void drawOriginalList()throws IOException{
         drawOriginalMenu(lcd);
@@ -199,22 +213,52 @@ public final class NativeLauncherView extends View {
         // Original source art retained; list-type row metrics still require recovery.
         lcd.drawBitmap(highlight,null,new Rect(0,y,highlight.getWidth(),y+height),pixels);
     }
+    // Keep only visible and recently used icons. Refresh invalidates them after a package change.
+    private final android.util.LruCache<String,Drawable> appIcons=new android.util.LruCache<>(24);
+    void resetAppIcons(){appIcons.evictAll();}
+    private void androidIcon(NativeAndroidBridge.App app,int x,int y,int size){
+        Drawable icon=appIcons.get(app.componentId);
+        if(icon==null){
+            icon=app.icon();
+            if(icon==null)return;
+            appIcons.put(app.componentId,icon);
+        }
+        icon.setBounds(x,y,x+size,y+size);icon.draw(lcd);
+    }
     private void drawApps()throws IOException{
-        // Explicit Android extension: original shell list art/font around Android app metadata.
-        chrome.drawTitle(lcd,"Android apps");
-        List<NativeAndroidBridge.App> entries=host.apps();int selected=host.appSelection();firstRow=Math.max(0,selected-5);
-        int saved=lcd.save();lcd.clipRect(0,62,240,289);
-        if(entries.isEmpty())centered("No Android apps found",143,18,artwork.color("Text"));
-        for(int row=0;row<6&&firstRow+row<entries.size();row++){
+        List<NativeAndroidBridge.App> entries=host.apps();
+        int selected=host.appSelection();
+        boolean grid=host.appGrid();
+        firstRow=grid?selected/12*12:Math.max(0,selected-5);
+        String query=host.appFilter();
+        String title=host.favouritesOnly()?"Favourites":"Android apps";
+        if(grid&&!entries.isEmpty())title=entries.get(selected).label;
+        if(!query.isEmpty()&&!grid)title="Find";
+        if(!query.isEmpty())title+="  ["+query+"]";
+        font(22,artwork.color("Title_text"),Paint.Align.LEFT);
+        String heading=android.text.TextUtils.ellipsize(title,new android.text.TextPaint(text),226,
+                query.isEmpty()?android.text.TextUtils.TruncateAt.END:android.text.TextUtils.TruncateAt.START).toString();
+        chrome.drawMenuTitle(lcd,heading);
+        int saved=lcd.save();lcd.clipRect(0,57,240,290);
+        if(entries.isEmpty())centered(!query.isEmpty()?"No matches":host.favouritesOnly()?"No favourites":"No Android apps found",143,18,artwork.color("Text"));
+        else if(grid){
+            OriginalDesktopGeometry.Box border=OriginalDesktopGeometry.selectedBox(selected-firstRow);
+            lcd.drawBitmap(artwork.themeImage("Desktop_higlight_image"),border.left,border.top,pixels);
+            for(int cell=0;cell<12&&cell+firstRow<entries.size();cell++){
+                int index=cell+firstRow,size=index==selected?52:39;
+                OriginalDesktopGeometry.Box pos=OriginalDesktopGeometry.artwork(cell,index==selected,size,size);
+                androidIcon(entries.get(index),pos.left,pos.top,size);
+            }
+        }else for(int row=0;row<6&&firstRow+row<entries.size();row++){
             int index=firstRow+row,y=64+row*36;NativeAndroidBridge.App app=entries.get(index);
             if(index==selected)selection(y,36);
-            Drawable icon=app.icon();if(icon!=null){icon.setBounds(4,y+3,34,y+33);icon.draw(lcd);}
+            androidIcon(app,4,y+3,30);
             font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
-            int clip=lcd.save();lcd.clipRect(38,y,236,y+36);lcd.drawText(app.label,38,y+25,text);lcd.restoreToCount(clip);
+            int clip=lcd.save();lcd.clipRect(38,y,233,y+36);lcd.drawText(app.label,38,y+25,text);lcd.restoreToCount(clip);
         }
         lcd.restoreToCount(saved);
-        if(!host.appFilter().isEmpty()){font(16,artwork.color("Title_text"),Paint.Align.LEFT);lcd.drawText(host.appFilter(),3,61,text);}
-        chrome.drawSoftkeys(lcd,original("Open"),null,original("More"));
+        String count=entries.isEmpty()?null:(selected+1)+"/"+entries.size();
+        chrome.drawSoftkeys(lcd,entries.isEmpty()?null:original("Open"),count,original("More"));
     }
     private void drawOptions()throws IOException{
         chrome.drawTitle(lcd,"Android launcher");
@@ -264,6 +308,10 @@ public final class NativeLauncherView extends View {
             else if(y>=NativeTabs.BODY_TOP){host.touchEntry(activity.tabs.indexAt(host.navigation(),(int)y));}
         }
         else if(host.navigation().screen()==NativeNavigation.Screen.MAIN&&host.options()==null&&y>=64){int c=Math.min(2,(int)x/80),r=Math.min(3,((int)y-64)/55);host.touchEntry(r*3+c);}
+        else if(y>=64&&host.options()==null&&host.navigation().screen()==NativeNavigation.Screen.APPS&&host.appGrid()){
+            int col=Math.min(2,Math.max(0,((int)x-9)/75)),row=Math.min(3,((int)y-64)/55);
+            host.touchEntry(firstRow+row*3+col);
+        }
         else if(y>=64&&(host.options()!=null||host.navigation().screen()==NativeNavigation.Screen.LIST||host.navigation().screen()==NativeNavigation.Screen.APPS)){
             int row=(int)(y-64)/(host.navigation().screen()==NativeNavigation.Screen.LIST&&host.options()==null?31:36);host.touchEntry(firstRow+row);
         }else host.activate();

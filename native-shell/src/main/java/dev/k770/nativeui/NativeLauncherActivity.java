@@ -17,6 +17,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     public volatile NativeLauncherView originalView;
     private NativeNavigation nav;
     private NativeAndroidBridge bridge;
+    public NativeNavigation newShortcutPicker(){return new NativeNavigation(loaded.menu);}
+    public List<NativeAndroidBridge.App> shortcutApps(){return bridge.apps();}
     private SonyUi sonyUi;
     private dev.k770.nativeui.sounds.SonySoundsApp sounds;
     private dev.k770.nativeui.idle.SonyIdleApp idle;
@@ -49,7 +51,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
     }
     private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help"};
-    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options"};
+    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options","Grid / list view"};
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
@@ -109,6 +111,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(idle);
             sounds=new dev.k770.nativeui.sounds.SonySoundsApp(sonyUi);
             sonyApps.add(sounds);
+            sonyApps.add(new dev.k770.nativeui.shortcuts.SonyShortcutsApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.settings.SonySettingsApp(sonyUi));
             if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
@@ -154,6 +157,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public List<NativeAndroidBridge.App> apps(){return shownApps;}
     @Override public int appSelection(){return appIndex;}
     @Override public String appFilter(){return filter;}
+    @Override public boolean appGrid(){return prefs.getBoolean("apps-grid",false);}
+    @Override public boolean favouritesOnly(){return favouritesOnly;}
     @Override public List<String> options(){return options;}
     @Override public int optionSelection(){return optionIndex;}
     @Override public String number(){return number;}
@@ -167,7 +172,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     public void openApps(){closeSonyApp();options=null;optionMode="";number="";helpText="";nav.openApps();filter="";appIndex=0;refreshApps();redraw();}
     public void refreshApps(){
         String component=appIndex>=0&&appIndex<shownApps.size()?shownApps.get(appIndex).componentId:null;
-        allApps=bridge.apps();filterApps();
+        allApps=bridge.apps();originalView.resetAppIcons();filterApps();
         if(component!=null)for(int i=0;i<shownApps.size();i++)if(component.equals(shownApps.get(i).componentId))appIndex=i;
         redraw();
     }
@@ -258,6 +263,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 case 3:favouritesOnly=!favouritesOnly;filterApps();toast(favouritesOnly?"Favourite Android apps":"All Android apps");break;
                 case 4:refreshApps();break;
                 case 5:showOptions(false);break;
+                case 6:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
             }
         }else switch(selected){
             case 0:openApps();break;
@@ -267,6 +273,29 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             case 5:toast("Menu = left softkey. Back or Escape goes back. Use F2 or your mapped right softkey for More. Hold Menu for launcher options. D-pad/centre select; Call/End control calls. Number keys dial or select main icons.");break;
         }
         redraw();
+    }
+    private void standbyDirection(int code){
+        int direction=code==KeyEvent.KEYCODE_DPAD_UP?0:code==KeyEvent.KEYCODE_DPAD_RIGHT?1:
+                code==KeyEvent.KEYCODE_DPAD_DOWN?2:3;
+        String target=dev.k770.nativeui.shortcuts.SonyShortcutsApp.target(this,direction);
+        switch(target){
+            case "none":return;
+            case "options":showOptions(false);return;
+            case "apps":openApps();return;
+            case "contacts":openSonyApp("Phonebook",new Bundle());return;
+            case "inbox":openSonyApp("Msg_Inbox",new Bundle());return;
+        }
+        if(target.startsWith("app:")){
+            for(NativeAndroidBridge.App app:bridge.apps())if(target.equals("app:"+app.componentId)){app.launch();return;}
+        }else if(target.startsWith("menu:")){
+            String path=target.substring(5);
+            OriginalMenu.Entry entry=nav.entryAtPath(path);
+            if(entry!=null){
+                if(entry.menus().isEmpty()){openSonyApp(entry.id(),new Bundle());return;}
+                if(nav.focusEntry(path)){activate();return;}
+            }
+        }
+        toast("Shortcut unavailable. Edit it under Settings > General > Shortcuts.");
     }
     private void startAndroid(Intent intent){try{startActivity(intent);}catch(ActivityNotFoundException|SecurityException ex){toast("This Android settings screen is unavailable");}}
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
@@ -349,12 +378,21 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER){if(event.getRepeatCount()==0)activate();return true;}
         if(code>=KeyEvent.KEYCODE_DPAD_UP&&code<=KeyEvent.KEYCODE_DPAD_RIGHT){
             if(activeApp!=null&&options==null){featureKey(code==KeyEvent.KEYCODE_DPAD_UP?SonyApp.UP:code==KeyEvent.KEYCODE_DPAD_DOWN?SonyApp.DOWN:code==KeyEvent.KEYCODE_DPAD_LEFT?SonyApp.LEFT:SonyApp.RIGHT,0,event.getRepeatCount());return true;}
-            if(nav.screen()==NativeNavigation.Screen.HOME&&options==null&&number.isEmpty()){
-                if(code==KeyEvent.KEYCODE_DPAD_RIGHT)openApps();else if(code==KeyEvent.KEYCODE_DPAD_LEFT)openSonyApp("Msg_Inbox",new Bundle());
-                else if(code==KeyEvent.KEYCODE_DPAD_DOWN)openSonyApp("Phonebook",new Bundle());else showOptions(false);
+            if(nav.screen()==NativeNavigation.Screen.HOME&&options==null&&number.isEmpty()&&helpText.isEmpty()){
+                if(event.getRepeatCount()==0)standbyDirection(code);
             }else{
                 if(options==null&&number.isEmpty()&&helpText.isEmpty()&&(code==KeyEvent.KEYCODE_DPAD_LEFT||code==KeyEvent.KEYCODE_DPAD_RIGHT)
                         &&tabs.switchTab(nav,code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1)){redraw();return true;}
+                if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&appGrid()
+                        &&(code==KeyEvent.KEYCODE_DPAD_UP||code==KeyEvent.KEYCODE_DPAD_DOWN)){
+                    int size=shownApps.size();
+                    if(size>0){
+                        if(code==KeyEvent.KEYCODE_DPAD_UP)appIndex=appIndex>=3?appIndex-3:appIndex+3*((size-1-appIndex)/3);
+                        else appIndex=appIndex+3<size?appIndex+3:appIndex%3;
+                        redraw();
+                    }
+                    return true;
+                }
                 int stride=nav.screen()==NativeNavigation.Screen.MAIN&&options==null?3:1;
                 move(code==KeyEvent.KEYCODE_DPAD_UP?-stride:code==KeyEvent.KEYCODE_DPAD_DOWN?stride:code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1);
             }return true;
@@ -367,6 +405,15 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         if(options==null&&nav.screen()==NativeNavigation.Screen.HOME&&("0123456789*#+".indexOf(ch)>=0&&ch!=0)){
             if(number.length()<128)number+=ch;redraw();return true;
+        }
+        if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&(ch=='*'||ch=='#')){
+            int size=shownApps.size(),step=appGrid()?12:6;
+            if(size>0){
+                int pages=(size+step-1)/step;
+                int page=Math.floorMod(appIndex/step+(ch=='*'?-1:1),pages);
+                appIndex=Math.min(size-1,page*step+appIndex%step);redraw();
+            }
+            return true;
         }
         if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&ch>=32&&Character.isLetterOrDigit(ch)){
             if(filter.length()<80)filter+=ch;appIndex=0;filterApps();redraw();return true;

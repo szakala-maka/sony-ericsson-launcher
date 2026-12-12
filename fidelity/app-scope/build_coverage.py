@@ -91,7 +91,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -127,7 +127,8 @@ def build(a):
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
-        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java"]),
+        "shortcuts": ("shortcuts/SonyShortcutsApp.java", ["NativeNavigation.java","NativeAndroidBridge.java"]),
         "settings": ("settings/SonySettingsApp.java", ["settings/SettingsBackend.java", "settings/SettingsUserService.java", "settings/DirectSettingsService.java", "settings/ShizukuSettings.java", "settings/SettingsPolicy.java"]),
         "codememo": ("codememo/SonyCodeMemoApp.java", ["codememo/CodeMemoVault.java", "codememo/AndroidCodeMemoStore.java", "codememo/AtomicCodeMemoFile.java"]),
         "rss": ("rss/SonyRssApp.java", ["rss/RssParser.java", "rss/RssHttp.java", "rss/RssStore.java", "rss/RssCodec.java"]),
@@ -238,6 +239,7 @@ def build(a):
 
     rule("Settings_Status_Id Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
          "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
+    rule("SetShortcuts_Id", NATIVE, "shortcuts", "Four standby directions, original menu tree and Android launcher component selection.", "Android defaults and More options are adaptations. Physical Qin dispatch remains unverified.")
     rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper, factory and imported THM preview, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
     rule("Settings_Greeting_Id Settings_ScreenSaver_Id Settings_ClockSize_Id Display_SetLineTags_Id", NATIVE, "idle", "Startup and idle artwork, text, clock sizes and local line labels.", "Foreground launcher only. Does not change Android boot, lock or SIM identity.")
     rule("Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_KeySound_Id", NATIVE, "sounds", "Firmware sound choices, preview, launcher key feedback and confirmed Android tone changes.", "Key clip mapping adapted. System permission, audio mode and channel policies apply.")
@@ -346,7 +348,7 @@ def build(a):
     internal_rule("observed.file-own-more", ["New folder", "Delete"], NATIVE, "files", files, 'if(action.equals("New file")||action.equals("New folder")', "Native folder creation and confirmed regular-file/empty-folder delete; SAF write grant required.")
     for menu_id in ["observed.file-root-more", "observed.file-own-more"]:
         internal_rule(menu_id, ["Send"], REDIRECT, "files", files, '"Send opens Android\'s share chooser.', "Explicit native explanation then Android share chooser with URI grant; external recipient handles transfer.")
-    internal_rule("observed.file-root-more", ["Information"], UNKNOWN, "files", files, 'if(action.equals("Details"))', "Native document metadata Details exists; exact original root Information semantics/route have not been compared.")
+    internal_rule("observed.file-root-more", ["Information"], UNKNOWN, "files", files, 'if(action.equals("Details")||action.equals(INFO))', "Native document metadata Details exists; exact original root Information semantics/route have not been compared.")
     internal_rule("observed.photo-menu", ["Save picture", "Open picture"], NATIVE, "imaging", photo, 'case 9:saveCopy();break;case 10:', "Native save-as-copy to MediaStore, and Open via explicit image-picker enrollment plus native editor; save/reopen needs device qualification.")
     internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
     internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")

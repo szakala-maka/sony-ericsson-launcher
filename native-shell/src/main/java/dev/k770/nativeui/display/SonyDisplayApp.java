@@ -24,7 +24,12 @@ public final class SonyDisplayApp implements SonyApp {
     private Page page,base;
     private boolean closed;
     private int row,request,generation,preview;
-    private boolean includeLock,fromFiles;
+    private boolean includeLock,fromFiles,adjusting;
+    private int previousFrame;
+    private boolean canFrame(){
+        return choice!=null&&base!=Page.THEMES&&choice.sync&&!ThemeStore.FROM.equals(choice.picture)
+                &&choice.skin.wallpaper.adjustable();
+    }
     private long started;
     private String notice="",name="";
     private List<String> keys=Collections.emptyList();
@@ -102,7 +107,7 @@ public final class SonyDisplayApp implements SonyApp {
                 main.post(()->{
                     if(closed||token!=generation)return;
                     name=ThemeStore.FROM.equals(key)?"From theme":ThemeStore.NONE.equals(key)?"None":title;
-                    choice=candidate;includeLock=true;started=SystemClock.uptimeMillis();preview=0;page=Page.PREVIEW;ui.invalidate();
+                    choice=candidate;adjusting=false;includeLock=true;started=SystemClock.uptimeMillis();preview=0;page=Page.PREVIEW;ui.invalidate();
                 });
             }catch(IOException|RuntimeException e){
                 main.post(()->{if(!closed&&token==generation)message("Cannot open file. "+e.getMessage());});
@@ -163,6 +168,23 @@ public final class SonyDisplayApp implements SonyApp {
         ui.invalidate();
     }
     @Override public boolean key(int key,int unicode,int repeat){
+        if(page==Page.PREVIEW&&canFrame()){
+            WallpaperArt art=choice.skin.wallpaper;
+            if(adjusting){
+                if(key==LEFT||key==RIGHT)art.adjust(key==LEFT?-1:1,0,0);
+                else if(key==UP||key==DOWN)art.adjust(0,key==UP?-1:1,0);
+                else if(unicode=='#'||unicode=='*')art.adjust(0,0,unicode=='#'?1:-1);
+                else if(repeat==0){
+                    if(unicode=='0')art.framing(11010);
+                    else if(key==SELECT||key==LSK)adjusting=false;
+                    else if(key==BACK||key==RSK||key==CLEAR||key==END){
+                        art.framing(previousFrame);adjusting=false;
+                    }
+                }
+                ui.invalidate();return true;
+            }
+            if(unicode=='5'&&repeat==0){previousFrame=art.framing();adjusting=true;ui.invalidate();return true;}
+        }
         if(key==BACK||key==END){cancel();return true;}
         if(page==Page.LOADING||page==Page.APPLYING)return true;
         if(page==Page.PREVIEW&&choice.sync&&(key==UP||key==DOWN)&&repeat==0){
@@ -240,7 +262,13 @@ public final class SonyDisplayApp implements SonyApp {
             }
         }
         paint.setColor(0xb0000000);c.drawRect(0,0,240,28,paint);c.drawRect(0,264,240,320,paint);
-        ui.centered(c,(base==Page.THEMES?"<  ":"")+name+(base==Page.THEMES?"  >":""),21,18,Color.WHITE);
+        if(adjusting){
+            ui.centered(c,"Move with D-pad   "+skin.wallpaper.scaleLabel(),21,18,Color.WHITE);
+            ui.centered(c,"* / #  Zoom      0  Reset",284,18,Color.WHITE);
+            ui.text(c,"Done",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
+            return;
+        }
+        ui.centered(c,canFrame()?"5  Adjust picture":(base==Page.THEMES?"<  ":"")+name+(base==Page.THEMES?"  >":""),21,18,Color.WHITE);
         ui.centered(c,choice.sync?(includeLock?"Up/down: Home + lock":"Up/down: Home only"):"Keeps current wallpaper",284,16,Color.WHITE);
         ui.text(c,"Set",3,314,24,Color.WHITE);ui.text(c,"Cancel",166,314,22,Color.WHITE);
     }
@@ -282,7 +310,7 @@ public final class SonyDisplayApp implements SonyApp {
     }
     @Override public Bundle save(){
         Bundle out=new Bundle();out.putString("page",page.name());out.putString("base",base.name());
-        out.putBoolean("fromFiles",fromFiles);out.putInt("row",row);out.putInt("request",request);return out;
+        out.putBoolean("adjusting",page==Page.PREVIEW&&adjusting);out.putBoolean("fromFiles",fromFiles);out.putInt("row",row);out.putInt("request",request);return out;
     }
     @Override public void restore(Bundle state){
         if(state==null){show(Page.WALLPAPER);return;}

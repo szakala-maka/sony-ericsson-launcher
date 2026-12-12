@@ -8,7 +8,7 @@ import org.w3c.dom.*;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
-/** Reads the actual Sony THM TAR and Theme.xml, without replacement art or renamed bindings. */
+/** Reads Sony THM archives. Display imports resolve image paths without changing archived bytes. */
 public final class OriginalTheme {
     private static final int LIMIT = 8 * 1024 * 1024;
     public final String version;
@@ -51,7 +51,7 @@ public final class OriginalTheme {
     private static String text(byte[] bytes,int offset,int size)throws IOException {
         int end=offset;while(end<offset+size&&bytes[end]!=0)end++;
         for(int i=offset;i<end;i++)if((bytes[i]&255)<32)throw new IOException("Control byte in original TAR name");
-        return new String(bytes,offset,end-offset,StandardCharsets.UTF_8);
+        return StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes,offset,end-offset)).toString();
     }
     private static long octal(byte[] bytes,int offset,int size)throws IOException {
         long value=0;boolean digits=false;
@@ -69,47 +69,116 @@ public final class OriginalTheme {
     public static OriginalTheme read(InputStream input)throws IOException {
         return parse(input,false);
     }
-    /** The factory Aperture file contains one stray CA byte before Desktop_style.
-     * Permit the correction only for that exact XML. Keep archived bytes intact. */
+    /** Accept repacked themes and the pinned factory Aperture XML correction. */
     public static OriginalTheme forDisplay(InputStream input)throws IOException {
         return parse(input,true);
     }
+    private static String path(String name,boolean display,boolean directory)throws IOException {
+        if(name.isEmpty()||name.startsWith("/")||name.indexOf('\\')>=0||name.indexOf(':')>=0)
+            throw new IOException("Unsupported original THM member name");
+        if(directory&&name.endsWith("/"))name=name.substring(0,name.length()-1);
+        StringBuilder result=new StringBuilder();
+        for(String part:name.split("/",-1)){
+            if(part.isEmpty()||part.equals(".."))throw new IOException("Unsafe original THM member name");
+            if(display&&part.equals("."))continue;
+            if(result.length()>0)result.append('/');
+            result.append(part);
+        }
+        if(display&&!directory&&(name.equals(".")||name.endsWith("/.")))
+            throw new IOException("Directory used as theme file");
+        return result.toString();
+    }
+
+    private static String displayDescriptor(Set<String> names)throws IOException {
+        String found=null;
+        for(String name:names){
+            if(!name.substring(name.lastIndexOf('/')+1).equalsIgnoreCase("Theme.xml"))continue;
+            if(found!=null)throw new IOException("Ambiguous Theme.xml descriptors");
+            found=name;
+        }
+        if(found==null)throw new IOException("Original Theme.xml unavailable");
+        return found;
+    }
+
+    private static String displayImage(String base,String source,Set<String> names)throws IOException {
+        // XML from Windows editors can use backslashes. TAR names remain POSIX paths.
+        String relative=path(source.replace('\\','/'),true,false);
+        String target=base+relative;
+        if(names.contains(target))return target;
+        String match=null;
+        for(String name:names){
+            if(!name.equalsIgnoreCase(target))continue;
+            if(match!=null)throw new IOException("Ambiguous theme image: "+target);
+            match=name;
+        }
+        // Missing files remain missing, even if a different directory contains a namesake.
+        return match==null?target:match;
+    }
+
+    // Modern tar writers emit a local PAX header even for a fractional mtime.
+    // Accept only timestamps and a short UTF-8 path. Never ignore size/link overrides.
+    private static String paxPath(byte[] data)throws IOException {
+        for(byte b:data)if(b==0)throw new IOException("NUL in PAX metadata");
+        String path="";
+        for(int start=0;start<data.length;){
+            int i=start,length=0;
+            while(i<data.length&&data[i]>='0'&&data[i]<='9'){
+                length=length*10+data[i++]-'0';
+                if(length>data.length-start)throw new IOException("Oversized PAX record");
+            }
+            int end=start+length;
+            if(i+2>=end||data[i++]!=' '||data[end-1]!='\n')throw new IOException("Invalid PAX record");
+            int size=end-1-i;
+            String field=text(data,i,size);
+            if(field.startsWith("path=")&&path.isEmpty()&&size>5&&size-5<=256){
+                path=field.substring(5);
+            }else if(!field.matches("[mac]time=-?[0-9]+(\\.[0-9]+)?")){
+                throw new IOException("Unsupported theme PAX metadata");
+            }
+            start=end;
+        }
+        return path;
+    }
+
     private static OriginalTheme parse(InputStream input,boolean display)throws IOException {
-        Map<String,byte[]> members=new LinkedHashMap<>();int total=0;boolean ended=false;
+        Map<String,byte[]> members=new LinkedHashMap<>();int total=0;
+        String pendingPath=null;
         byte[] header=new byte[512];
         while(true){
             fully(input,header);total+=512;if(total>LIMIT)throw new IOException("Original THM exceeds bounded archive size");
-            if(zero(header)){ended=true;break;}
+            if(zero(header))break;
             long expected=octal(header,148,8),actual=0;
             for(int i=0;i<512;i++)actual+=(i>=148&&i<156)?32:(header[i]&255);
             if(expected!=actual)throw new IOException("Original THM TAR checksum mismatch");
             String name=text(header,0,100),prefix=text(header,345,155);
             if(!prefix.isEmpty())name=prefix+"/"+name;
-            if(display&&name.startsWith("./"))name=name.substring(2);
-            if(display&&header[156]=='5'&&octal(header,124,12)==0){
-                if(name.isEmpty()||(!name.startsWith("/")&&!name.contains("..")&&name.indexOf(':')<0&&name.indexOf('\\')<0))continue;
-                throw new IOException("Invalid theme directory");
-            }
-            if(name.isEmpty()||name.startsWith("/")||name.indexOf('\\')>=0||name.indexOf(':')>=0)
-                throw new IOException("Unsupported original THM member name");
-            for(String part:name.split("/",-1))if(part.equals("..")||part.isEmpty()||(display&&part.equals(".")))throw new IOException("Unsafe original THM member name");
             int type=header[156]&255;int size=(int)octal(header,124,12);
-            if(members.size()>=512)throw new IOException("Too many theme members");
-            if(type!=0&&type!='0')throw new IOException("Unsupported nonregular original THM member");
+            boolean directory=display&&type=='5'&&size==0;
+            name=path(name,display,directory);
+            boolean pax=display&&type=='x'&&size>0&&size<=4096;
+            if(pendingPath!=null){
+                if(pax)throw new IOException("Chained PAX headers");
+                if(!pendingPath.isEmpty())name=path(pendingPath,true,directory);
+                pendingPath=null;
+            }
+            if(directory)continue;
+            if(!pax&&members.size()>=512)throw new IOException("Too many theme members");
+            if(!pax&&type!=0&&type!='0')throw new IOException("Unsupported nonregular original THM member");
             if(size>LIMIT-total)throw new IOException("Original THM member exceeds bounded archive");
             byte[] data=new byte[size];fully(input,data);total+=size;
             int padding=(512-size%512)%512;byte[] pad=new byte[padding];fully(input,pad);total+=padding;
+            if(pax){
+                pendingPath=paxPath(data);
+                continue;
+            }
             if(members.put(name,data)!=null)throw new IOException("Duplicate original THM member: "+name);
         }
-        if(!ended)throw new IOException("Missing original THM terminator");
+        if(pendingPath!=null)throw new IOException("Orphan PAX header");
         byte[] tail=new byte[512];int count;
         while((count=input.read(tail))!=-1){total+=count;if(total>LIMIT)throw new IOException("Original THM trailer exceeds bounds");for(int i=0;i<count;i++)if(tail[i]!=0)throw new IOException("Nonzero original THM trailer");}
-        byte[] xml=members.get("Theme.xml");
-        if(display && xml==null) for(String k:members.keySet()){
-            if(k.equalsIgnoreCase("theme.xml") || k.equalsIgnoreCase("./theme.xml")){
-                xml=members.get(k);break;
-            }
-        }
+        String descriptor=display?displayDescriptor(members.keySet()):"Theme.xml";
+        String base=descriptor.substring(0,descriptor.lastIndexOf('/')+1);
+        byte[] xml=members.get(descriptor);
         if(xml==null)throw new IOException("Original Theme.xml unavailable");
         try {
             if(xml.length>256*1024)throw new IOException("Theme descriptor too large");
@@ -119,14 +188,14 @@ public final class OriginalTheme {
                     xml=xml.clone();xml[160]=32;
                 }
             }
-            String xmlText=StandardCharsets.UTF_8.newDecoder()
-                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
-                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+            int bom=xml.length<2?0:((xml[0]&255)<<8)|(xml[1]&255);
+            boolean utf16=display&&(bom==0xfffe||bom==0xfeff);
+            String xmlText=(utf16?StandardCharsets.UTF_16:StandardCharsets.UTF_8).newDecoder()
                     .decode(java.nio.ByteBuffer.wrap(xml)).toString();
             if(xmlText.contains("<!DOCTYPE"))throw new IOException("DTD is not an original supported theme feature");
             DocumentBuilderFactory factory=DocumentBuilderFactory.newInstance();
             // Harmony on older Android does not expose every Xerces feature. The
-            // UTF-8/DOCTYPE gate above and throwing resolver remain mandatory.
+            // decoded-text DOCTYPE gate above and throwing resolver remain mandatory.
             feature(factory,"http://apache.org/xml/features/disallow-doctype-decl",true);
             feature(factory,"http://xml.org/sax/features/external-general-entities",false);
             feature(factory,"http://xml.org/sax/features/external-parameter-entities",false);
@@ -134,12 +203,18 @@ public final class OriginalTheme {
             javax.xml.parsers.DocumentBuilder builder=factory.newDocumentBuilder();
             builder.setEntityResolver((publicId,systemId)->{throw new SAXException("External theme entity refused");});
             Document document=builder.parse(new InputSource(new StringReader(xmlText.startsWith("\ufeff")?xmlText.substring(1):xmlText)));Element root=document.getDocumentElement();
-            if(!root.getTagName().equals("Sony_Ericsson_theme"))throw new IOException("Unknown original theme root");
+            String tag=root.getTagName();
+            if(!(display?tag.equalsIgnoreCase("Sony_Ericsson_theme"):tag.equals("Sony_Ericsson_theme")))
+                throw new IOException("Unknown original theme root");
             Map<String,List<Map<String,String>>> properties=new LinkedHashMap<>();
             NodeList children=root.getChildNodes();
             for(int i=0;i<children.getLength();i++)if(children.item(i) instanceof Element){
                 Element e=(Element)children.item(i);Map<String,String> attributes=new LinkedHashMap<>();
                 NamedNodeMap attrs=e.getAttributes();for(int j=0;j<attrs.getLength();j++)attributes.put(attrs.item(j).getNodeName(),attrs.item(j).getNodeValue());
+                // Desktop_style names are external firmware bindings, never image aliases.
+                String source=attributes.get("Source");
+                if(display&&e.getTagName().endsWith("_image")&&source!=null&&!source.isEmpty())
+                    attributes.put("Source",displayImage(base,source,members.keySet()));
                 properties.computeIfAbsent(e.getTagName(),key->new ArrayList<>()).add(Collections.unmodifiableMap(attributes));
             }
             for(Map.Entry<String,List<Map<String,String>>> entry:properties.entrySet())entry.setValue(Collections.unmodifiableList(entry.getValue()));

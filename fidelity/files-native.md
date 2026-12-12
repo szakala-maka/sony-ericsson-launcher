@@ -34,18 +34,28 @@ Open a regular `.thm` file, case insensitive, to call `ui.open("DisplayImportThe
 - **New file** creates UTF-8 text. Preview **Edit** saves under a new name to preserve the original. Native text preview accepts up to 32 KiB of UTF-8. Image preview samples still frames to roughly 640 pixels per dimension. Oversized, unsupported or invalid formats can require an external viewer. Text input is limited to 32,768 Java characters and names to 180.
 - **Send** and external preview show a Sony confirmation before launching Android with a read-only content URI and ClipData. SAF shares the provider URI. Mounted files get unique, exact grants via FilesShareProvider. Each open rechecks storage access, the original version and file type. The provider accepts only read mode, never resolves a caller-supplied path, and retains up to 64 grants in process memory. After process loss or eviction, send again.
 
+## Pictures and physical keys
+
+Directories containing pictures and optional subfolders open as a three-column grid. Pictures, Camera and DCIM also default to the grid when they contain other file types alongside images. Other mixed directories default to the list. **More → View mode → Thumbnails / List** changes the current folder's view without changing the selection. Destination picking always retains the directory list. Every cell represents a real entry. The stock online shortcut is omitted.
+
+The grid reads a single page of nine thumbnails on a worker separate from file operations. It checks access and file versions through the mounted or SAF backend, samples into a 144-pixel bound, and discards callbacks from cancelled pages. A filename stands in for a missing thumbnail. Opening that entry performs the normal checked preview or external-viewer confirmation. Left and Right move one cell, Up and Down move a row, and directions wrap. Centre and the left softkey open the selection. Clear requests deletion with the existing confirmation. Back ascends one directory.
+
+The viewer centres the sampled picture on black, preserves small images at their own size and counts regular pictures only. Left and Right cycle through those pictures. The left softkey rotates the view clockwise into Landscape. Up and Down also browse there, and the left softkey now offers Send through the usual confirmation. Back exits Landscape, then Back exits the viewer at the last displayed item. **More** includes Send, Use as, Delete, Slide show for multiple pictures, and Information with the original pixel dimensions. Slide show advances three seconds after each successful decode. Any key stops it and leaves the picture open. The timer stops on pause. This timing and the Thumbnails label are Android adaptations.
+
 ## Comparison with retained firmware
 
 The checked-in `menu.ml` at line 467 defines desktop item seven as `FileManager` with `DB_DATABROWSER_TXT`, the two desktop icons, the shortcut icon and an internal link. The retained `artifacts/native-offline-files/second/report.json` identifies an original UI capture in compatibility mode with authentic boot unverified. These frames guided the controls.
 
 | Retained frames | Observed behavior and Android treatment |
 | --- | --- |
-| 03–05 | **All files** showed category rows with Open / More and a Pictures grid with View / More. Files keeps the key roles and uses mounted roots and real directory lists. The firmware tabs and thumbnail grid are absent. |
+| 03–05, 76–80 | **All files** showed category rows with Open / More, a Pictures grid with View / More, and a black picture viewer. Files keeps the grid, viewer and key roles. The storage locations replace firmware category tabs. |
 | 06–10, 23–27 | A picture had Send, Edit in PhotoDJ, Use as, Manage file, New folder and Delete. Manage file showed Copy, Move and Rename. The protected stock picture rejected copying. Files uses the observed management labels and Android access checks. PhotoDJ and firmware-specific protected-file policy are outside this workflow. |
 | 34–41, 50–58 | Copy to and Move to offered Memory Stick and Phone, then New folder and Add or Open / Paste. Files offers actual mounted or enrolled destinations and requires a filename confirmation to avoid overwriting. |
 | 68–75 | Delete file? and Delete folder? used Yes / No. Files additionally refuses recursive deletion. |
 
 The retained sequence shows **Use as**. The original files-deep-a step 159 also shows Wallpaper, Screen saver, Start-up screen and Contact picture. The first three are connected here. `FilesLabelsTest` verifies original English LNG resources including File manager (1126), Manage file (1204), Move (1241), Use as (1475), Wallpaper (56), Copy to (1118), Move to (1240), Delete file? (1137) and Delete folder? (1132). All files access, Storage locations, Choose folder, Saved folder and New file are adaptation labels.
+
+The additional compatibility captures in `artifacts/native-offline-exhaustive/files-deep-a` and their recorded keys show Information and Clear in steps 25–30, image navigation and the More menu in 31–36, Landscape, Send and successive Back presses in 37–41, a folder cell in 100 and View mode in 115. The grid uses the original bank assets 60012, 59952 and 59975. The English language checks include Landscape (705), Slide show (1418), View mode (1494) and Information (1190). PhotoDJ, remote screen and destructive image rotation are outside this viewer.
 
 ## Safety and recovery
 
@@ -63,6 +73,10 @@ Run from the project root.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelity/files-native-tests/Test-FilesNative.ps1 -CompileAndroid
 ```
 
-The host run passed 58 transfer integrity checks and 37 real temporary-filesystem checks, including Windows junction confinement, denied and read-only access, stale selections, name conflicts and verified moves between two test roots. The original-language checks passed. The assigned sources and their UI dependencies compiled against Android API 35 with Java 8 source and target. JDK 17 emitted its source-8 bootstrap-classpath warning.
+The host run passed picture ordering, MIME and extension detection, grid wrapping, short rows, page boundaries, sampling limits, 58 transfer integrity checks and 37 real temporary-filesystem checks, including Windows junction confinement, denied and read-only access, stale selections, name conflicts and verified moves between two test roots. The original-language checks passed. The assigned sources and their UI dependencies compiled against Android API 35 with Java 8 source and target. JDK 17 emitted its source-8 bootstrap-classpath warning.
+
+For integration, open an enrolled folder containing only four valid images named A.jpg through D.jpg. Wait for each folder or preview load to finish. Right selects B, Down selects D, Centre shows 4/4, Right shows A at 1/4 and Left returns to D. Soft Left enters Landscape, Back restores portrait, and Soft Right → Up → Centre opens Information. Back returns to D. Soft Right → Down → Centre opens Use as, where Centre requests Wallpaper, Down → Centre requests Screen saver and Down twice → Centre requests Start-up screen. To leave without applying anything, press Back in Use as, Back in More and Back in the viewer. The grid should still select D. Soft Right → Down three times → Centre **in the viewer** starts Slide show. Repeat with mounted storage and a SAF tree.
 
 The isolated test does not run Gradle, launch a device, grant Android permissions or apply a theme. Device integration checks should cover denial, grant, revocation on resume, SAF-only access, removable media removal, rotation, external grants, Display previews and the physical single-press Back path.
+
+The viewer plays bounded GIFs with their original frame delays and loop counts. Zero delays use 50 ms. The grid uses a middle frame to avoid blank introductory frames. A GIF over 2 MiB, 640 pixels per side or three million decoded frame pixels falls back to the sampled static Android decoder. The API 36 picture fixture uses original bundled images in an isolated session. It verifies GIF progress, grid selection, landscape, Use as, Information and cancellation of a delete prompt.
