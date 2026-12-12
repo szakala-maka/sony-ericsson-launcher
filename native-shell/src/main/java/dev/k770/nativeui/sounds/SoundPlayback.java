@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.function.Consumer;
 
 /** Main-thread owner of one low-latency key sample and one asynchronous preview. */
-final class SoundPlayback {
+public final class SoundPlayback {
     private final Context context;
     private final AudioManager audio;
     private final NotificationManager notifications;
@@ -27,7 +27,7 @@ final class SoundPlayback {
     private AudioFocusRequest focus;
     private int previewStream;
 
-    SoundPlayback(Context context, Consumer<String> result, Runnable keyUnavailable) {
+    public SoundPlayback(Context context, Consumer<String> result, Runnable keyUnavailable) {
         this.context = context;
         this.result = result;
         this.keyUnavailable = keyUnavailable;
@@ -83,7 +83,7 @@ final class SoundPlayback {
         }
     }
 
-    boolean playing() { return preview != null; }
+    public boolean playing() { return preview != null; }
 
     private final Runnable monitor = new Runnable() {
         @Override public void run() {
@@ -93,7 +93,17 @@ final class SoundPlayback {
         }
     };
 
+    /** User-requested alarm preview uses the same focus and silent-mode checks as a ringtone. */
+    public void previewAlarm(String resource) {
+        if (resource != null && resource.startsWith("android.resource://" + context.getPackageName() + "/raw/alarm_"))
+            play(SoundCatalog.RING, null, android.net.Uri.parse(resource));
+    }
+
     void play(SoundCatalog menu, String file) {
+        play(menu,file,null);
+    }
+
+    private void play(SoundCatalog menu, String file, android.net.Uri resource) {
         stop();
         boolean ring = menu == SoundCatalog.RING, key = menu == SoundCatalog.KEYS;
         previewStream = key ? AudioManager.STREAM_SYSTEM :
@@ -102,7 +112,9 @@ final class SoundPlayback {
             result.accept("Sound muted. Check volume, silent mode and Do Not Disturb.");
             return;
         }
-        try (AssetFileDescriptor fd = context.getAssets().openFd(SoundCatalog.DIRECTORY + file)) {
+        try (AssetFileDescriptor fd = resource == null ? context.getAssets().openFd(SoundCatalog.DIRECTORY + file)
+                : context.getContentResolver().openAssetFileDescriptor(resource, "r")) {
+            if (fd == null) throw new IOException("Missing audio resource");
             final MediaPlayer next = new MediaPlayer();
             preview = next;
             AudioAttributes attrs = attributes(key ? AudioAttributes.USAGE_ASSISTANCE_SONIFICATION :
@@ -146,7 +158,7 @@ final class SoundPlayback {
         result.accept(message);
     }
 
-    void stop() {
+    public void stop() {
         main.removeCallbacks(monitor);
         if (stream != 0 && keys != null) keys.stop(stream);
         stream = 0;

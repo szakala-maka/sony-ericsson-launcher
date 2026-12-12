@@ -34,6 +34,99 @@ public final class OrganizerDataTest {
         ascii(d,"1+1");d.writeDouble(2);
         return bytes.toByteArray();
     }
+    // Frozen output of the v0.18.0 OrganizerData.write (v2), independent of today's encoder.
+    private static byte[] versionTwo(){
+        return Base64.getDecoder().decode(
+            "U09OWQAAAAIAAAAXAAAAAQAAAAIAAAAGcGlubmVkAAAAAAAAAFAAAAACAAAAAQAAAAcAAAAEY2FsbAAAAAoyMDI3"+
+            "LTAxLTAzAAAAAAcrNDAgMTIzAAABoxhcUAEAAAABAAAACAAAAAdtZWV0aW5nAAAACjIwMjctMDEtMDUAAAH5AAAA"+
+            "LQAAAANsYWIAAAAFbm90ZXMAAAGjGFxQAgIAAAACAAAAFgAAAAVmaXJzdAAAABcAAAAzAAAAFQEAAAGjGFxQAwAA"+
+            "AaMYXFADAAAAAwAAAAZzZWNvbmQAAAAGAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"+
+            "AAAAAAAAAAD/////AAAAAAAAAaMYXFAEAAAAAAAAAAAAAAAAAAAu4AAAAAMAAAABAAAAAwAAAaMYXE//AAAABnNl"+
+            "Y29uZAAAAAAAAAAAAAAAAA==");
+    }
+    private static void checkVersionTwo(OrganizerData.State s){
+        check(s.nextId==23&&s.alarms.size()==2&&s.alarmAt(0)==s.alarm(22)&&s.alarmAt(1)==s.alarm(3),
+            "legacy list order assigns slots independently of ID order");
+        OrganizerData.Alarm a=s.alarmAt(0),b=s.alarmAt(1);
+        check(a.label.equals("first")&&a.enabled&&a.weekdays==21&&a.hour==23&&a.minute==51
+            &&a.next==1800000000003L&&a.snooze==a.next,"v2 alarm with snooze preserved");
+        check(!b.enabled&&b.label.equals("second")&&b.hour==6&&b.minute==12&&b.weekdays==0&&b.next==0&&b.snooze==0,
+            "v2 disabled alarm preserved");
+        for(OrganizerData.Alarm alarm:s.alarms)check(alarm.picture.isEmpty()&&alarm.signal.isEmpty()&&alarm.soundInSilent,
+            "v2 alarm defaults");
+        check(s.rings.size()==1&&s.rings.get(0).id==3&&s.rings.get(0).at==1799999999999L
+            &&s.timerDeadline==1800000000004L&&s.timerElapsedDeadline==12000&&s.timerBoot==3,"v2 ring and timer retained");
+        check(s.pinnedNoteId==2&&s.notes.get(0).text.equals("pinned")&&s.tasks.get(0).phone.equals("+40 123"),
+            "v2 pin and task phone");
+        OrganizerData.Appointment event=s.appointments.get(0);
+        check(event.recurrence==OrganizerData.Appointment.WEEKLY&&event.occurs("2027-01-12")&&!event.occurs("2027-01-13")
+            &&event.minute==505&&event.duration==45&&event.description.equals("notes")&&event.location.equals("lab"),
+            "v2 weekly appointment and details");
+        Map<Integer,Long> scheduled=new HashMap<>();
+        OrganizerLogic.scheduleReminders(s,scheduled::put);
+        check(scheduled.size()==2&&scheduled.get(7)==1800000000001L&&scheduled.get(8)==1800000000002L,"v2 reminder IDs and tokens");
+    }
+    private static OrganizerData.Alarm addAlarm(OrganizerData.State s,int slot){
+        OrganizerData.Alarm a=new OrganizerData.Alarm();a.id=s.allocateId();a.slot=slot;s.alarms.add(a);return a;
+    }
+    private static void alarmStorage()throws Exception{
+        OrganizerData.State old=decode(versionTwo());
+        checkVersionTwo(old);
+        byte[] migrated=encode(old);
+        check(ByteBuffer.wrap(migrated).getInt(4)==3,"v2 upgrades to v3");
+        checkVersionTwo(decode(migrated));
+        for(byte[] data:new byte[][]{versionTwo(),migrated}){
+            check(data[157]==2,"fixture weekly recurrence byte");
+            data[157]=5;rejects(()->decode(data),"invalid recurrence on disk");
+        }
+        OrganizerData.State s=new OrganizerData.State();
+        OrganizerData.Alarm a=addAlarm(s,49),b=addAlarm(s,0);
+        a.picture="Contour.jpg";a.signal="Sony Ericsson.mid";a.soundInSilent=false;a.enabled=false;
+        OrganizerData.Alarm copy=a.copy();
+        check(copy!=a&&copy.id==a.id&&copy.slot==49&&!copy.enabled&&copy.picture.equals(a.picture)
+            &&copy.signal.equals(a.signal)&&!copy.soundInSilent,"alarm edit copy retains v3 fields");
+        byte[] saved=encode(s);
+        OrganizerData.State cold=decode(saved);
+        check(cold.alarms.size()==2&&cold.alarmAt(1)==null&&cold.alarmAt(-1)==null&&cold.alarmAt(50)==null,
+            "unused slots are absent");
+        OrganizerData.Alarm last=cold.alarmAt(49);
+        check(last.id==a.id&&!last.enabled&&!last.soundInSilent&&last.picture.equals(a.picture)&&last.signal.equals(a.signal)
+            &&cold.alarmAt(0).id==b.id&&cold.alarmAt(0).soundInSilent,"sparse slots and independent settings restored");
+        check(Arrays.equals(saved,encode(cold)),"v3 round trip is byte stable");
+        // Empty labels, two alarms, no other records. Check offsets before corrupting individual fields.
+        check(saved[69]==49&&saved[74]=='C'&&saved[89]=='S'&&saved[106]==0&&saved[144]==0,"v3 field offsets");
+        for(int[] field:new int[][]{{31,51},{52,2},{69,50},{69,255},{70,255},{74,'/'},{89,92},{89,255},{106,2},{144,49}}){
+            byte[] corrupt=saved.clone();corrupt[field[0]]=(byte)field[1];
+            rejects(()->decode(corrupt),"bad v3 alarm byte "+Arrays.toString(field));
+        }
+        for(int slot:new int[]{-2,50,0,Integer.MAX_VALUE}){
+            a.slot=slot;rejects(()->encode(s),"invalid or duplicate slot "+slot);
+        }
+        a.slot=49;
+        for(String bad:new String[]{null,"..","../x.jpg","a\\b.jpg","x:y.jpg","a..b.png",".jpg","a\0.gif","a.mid","a\n.jpg","noext"}){
+            a.picture=bad;rejects(()->encode(s),"unsafe picture "+bad);
+        }
+        a.picture="Picture_Sony Ericsson_6023.1.png";
+        for(String bad:new String[]{null,"../x.mid","/x.mid","a\\b.m4a","file:x.mp3","x%2fy.mid","x.jpg","a.mid "}) {
+            a.signal=bad;rejects(()->encode(s),"unsafe signal "+bad);
+        }
+        for(String name:new String[]{"Wonderful alarm.m4a","STARTUP_SOUND_SEMC.mp3","reminder.3gp","pttspeaknow.amr"}){
+            a.signal=name;OrganizerData.Alarm restored=decode(encode(s)).alarmAt(49);
+            check(restored.signal.equals(name)&&restored.picture.equals(a.picture),"stock assets "+name);
+        }
+        a.picture="";a.signal="";
+        check(decode(encode(s)).alarmAt(49).picture.isEmpty()&&decode(encode(s)).alarmAt(49).signal.isEmpty(),
+            "clearing picture and restoring default sound persist");
+        OrganizerData.State full=new OrganizerData.State();
+        OrganizerData.Alarm first=addAlarm(full,-1);
+        addAlarm(full,0);addAlarm(full,2);
+        for(int i=3;i<50;i++)addAlarm(full,-1);
+        check(full.alarmAt(-1)==null,"pending alarm is not a slot");
+        OrganizerData.State allocated=decode(encode(full));
+        check(first.slot==1&&allocated.alarmAt(1).id==first.id,"explicit slots reserved before allocating pending alarms");
+        for(int slot=0;slot<50;slot++)check(allocated.alarmAt(slot).id==full.alarmAt(slot).id,"stable slot "+slot);
+        addAlarm(full,-1);rejects(()->encode(full),"more than 50 alarms");
+    }
     private static void reminders(TimeZone utc)throws Exception{
         OrganizerData.State s=decode(legacy());
         OrganizerData.Task task=s.tasks.get(0);
@@ -44,19 +137,21 @@ public final class OrganizerDataTest {
         s.pinnedNoteId=1;task.phone="+40 123";task.reminder=due;
         event.duration=1440;event.location="private";event.description="private\ntext";event.reminder=due;
         byte[] upgraded=encode(s);
-        check(ByteBuffer.wrap(upgraded).getInt(4)==2,"upgrade writes v2");
+        check(ByteBuffer.wrap(upgraded).getInt(4)==3,"v1 upgrades to v3");
         s=decode(upgraded);
+        check(s.alarmAt(0)==s.alarm(4)&&s.alarmAt(1)==null&&s.alarm(4).picture.isEmpty()
+            &&s.alarm(4).signal.isEmpty()&&s.alarm(4).soundInSilent,"v1 slot and asset defaults");
         check(s.nextId==5&&s.alarm(4).next==456&&s.rings.get(0).at==234&&s.watchAccumulated==567&&s.laps.get(0)==321
             &&s.timerDeadline==890&&s.timerElapsedDeadline==670&&s.answer==2,"legacy alarm, timer, laps and calculator preserved");
         check(s.pinnedNoteId==1&&s.notes.get(0).text.equals("note")&&s.tasks.get(0).phone.equals(task.phone),"pin and phone restored");
         check(s.appointments.get(0).duration==1440&&s.appointments.get(0).location.equals(event.location)
             &&s.appointments.get(0).description.equals(event.description),"appointment details restored");
-        // Offsets fixed by the independent fixture's string lengths and v2 record layout.
+        // These offsets precede the alarm list and are shared by v2 and v3.
         check(ByteBuffer.wrap(upgraded).getInt(36)==1&&ByteBuffer.wrap(upgraded).getLong(72)==due,"fixture pin and task reminder offsets");
         check(ByteBuffer.wrap(upgraded).getInt(115)==1440&&ByteBuffer.wrap(upgraded).getLong(146)==due,"fixture event duration and reminder offsets");
-        for(int[] field:new int[][]{{4,3},{36,-1},{36,2},{36,99},{72,-1},{115,0},{115,1441},{146,-1}}){
+        for(int[] field:new int[][]{{4,4},{36,-1},{36,2},{36,99},{72,-1},{115,0},{115,1441},{146,-1}}){
             byte[] corrupt=upgraded.clone();ByteBuffer.wrap(corrupt).putInt(field[0],field[1]);
-            rejects(()->decode(corrupt),"malformed v2 field "+Arrays.toString(field));
+            rejects(()->decode(corrupt),"malformed organizer field "+Arrays.toString(field));
         }
         OrganizerData.State series=decode(upgraded);
         OrganizerData.Appointment repeated=series.appointments.get(0);
@@ -111,6 +206,7 @@ public final class OrganizerDataTest {
     }
     public static void main(String[] args)throws Exception{
         TimeZone utc=TimeZone.getTimeZone("UTC");
+        alarmStorage();
         reminders(utc);
         OrganizerData.State s=new OrganizerData.State();
         OrganizerData.Note note=new OrganizerData.Note();note.id=s.allocateId();note.text="Fixture only\nAccents șț and emoji \ud83d\udcc5";note.modified=1234567;s.notes.add(note);

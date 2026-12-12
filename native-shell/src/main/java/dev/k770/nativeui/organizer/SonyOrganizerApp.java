@@ -7,7 +7,6 @@ import android.provider.Settings;
 import dev.k770.nativeui.*;
 import dev.k770.launcher.CalculatorEngine;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.util.*;
 
 /** Local organizer tools on the shared original 240x320 Sony Canvas and physical-key editor. */
@@ -31,7 +30,7 @@ public final class SonyOrganizerApp implements SonyApp {
     private String date=OrganizerData.day(Calendar.getInstance()),draftText="",draftDay="";
     private int draftMinute=540;
     private boolean draftDone;
-    private OrganizerData.Alarm draftAlarm=new OrganizerData.Alarm();
+    private final AlarmPanel alarmPanel;
     private OrganizerData.State state=new OrganizerData.State();
     private String loadFailure="",calcError="";
     private List<Integer> shownIds=new ArrayList<>();
@@ -55,6 +54,7 @@ public final class SonyOrganizerApp implements SonyApp {
         this.ui=ui;this.store=store;this.session=session;this.alarms=alarms;
         writing=new dev.k770.nativeui.writing.WritingSession(ui,editor);
         notes=new NotesView(ui);calendar=new CalendarView(ui);fields=new PlannerFields(ui);
+        alarmPanel=new AlarmPanel(ui,store,alarms,this::refresh,value->beginEdit("alarmLabel",value,"list"));
         loadSession();refresh();
     }
     public void drawStandby(Canvas c)throws IOException{
@@ -77,7 +77,7 @@ public final class SonyOrganizerApp implements SonyApp {
     }
     @Override public boolean open(String id,Bundle arguments){String next=kind(id);if(next==null)return false;
         boolean newEntry=!entry.equals(id);
-        if(newEntry){fields.clear();fields.week=false;feature=next;selected=0;target=0;scroll=0;notice="";screen=homeScreen(next);entry=id;}
+        if(newEntry){if(feature.equals("alarms"))alarmPanel.leave();fields.clear();fields.week=false;feature=next;selected=0;target=0;scroll=0;notice="";screen=homeScreen(next);entry=id;}
         feature=next;labels.clear();startWriting();refresh();if(feature.equals("calculator")&&newEntry){editor.set(state.calculation);editor.numeric=false;editor.maximum=2048;}
         if(feature.equals("codememo"))message(title(),"Code memo is not implemented. The original security and master-key workflow has not been reproduced.","deferred");
         persistSession();ui.invalidate();return true;
@@ -97,6 +97,7 @@ public final class SonyOrganizerApp implements SonyApp {
     @Override public void draw(Canvas c)throws IOException{
         if(!loadFailure.isEmpty()){ui.message(c,title(),loadFailure,scroll,t("Retry"),t("Back"));return;}
         if(screen.equals("message")){ui.message(c,noticeTitle,notice,scroll,t("OK"),t("Back"));return;}
+        if(feature.equals("alarms")&&screen.equals("list")){alarmPanel.draw(c,state);return;}
         if(screen.equals("confirm")){
             ui.message(c,t("Delete"),(edit.equals("deleteEvent")&&appointment(target)!=null&&appointment(target).recurrence!=0?"Delete entire series?":t("Delete?"))+"\n"+preview(draftText),0,t("Yes"),t("No"));return;
         }
@@ -120,7 +121,7 @@ public final class SonyOrganizerApp implements SonyApp {
             else if(edit.equals("taskText")||edit.equals("eventText")){
                 boolean task=edit.equals("taskText");
                 ui.smallEditor(c,t(task?"Task":"Appointment"),t("Subject:"),editor,t(task?"Continue":"OK"),t("More"),task?60212:60211);
-            }else if(edit.equals("alarmLabel"))ui.smallEditor(c,t("Alarm text"),t("Alarm text:"),editor,t("Save"),t("More"),60180);
+            }else if(edit.equals("alarmLabel"))ui.smallEditor(c,t("Alarm text"),t("Alarm text:"),editor,t("OK"),t("More"),60180);
             else ui.editor(c,editTitle(),editor,t("Save"),t(writingKeys()?"More":"Cancel"));
             if(writingKeys()){
                 boolean small=edit.equals("location")||edit.equals("description")||edit.equals("note")||edit.equals("alarmLabel")||edit.equals("eventText")||edit.equals("taskText");
@@ -143,14 +144,12 @@ public final class SonyOrganizerApp implements SonyApp {
             }else list(c,t("More"),optionRows(),"Select");
             return;
         }
-        if(screen.equals("alarmform")){list(c,title(),formRows(),"Edit");return;}
         if(screen.equals("eventform")){drawEventForm(c);return;}
         if(screen.equals("taskform")){
             List<String> rows=formRows();
             selected=Math.max(0,Math.min(rows.size()-1,selected));
             ui.list(c,title(),rows,selected,t(selected==rows.size()-1?"Save":"Edit"),t("Save"));return;
         }
-        if(screen.equals("weekdays")){List<String> days=new ArrayList<>();for(int i=0;i<7;i++)days.add(((draftAlarm.weekdays&(1<<i))!=0?"[x] ":"[ ] ")+weekday(i));list(c,t("Recurrent"),days,"Done");return;}
         if(screen.equals("calendar")){drawMonth(c);return;}
         if(screen.equals("agenda")||feature.equals("tasks")){drawRecords(c,selected);return;}
         if(screen.equals("note")){drawNote(c);return;}
@@ -169,11 +168,9 @@ public final class SonyOrganizerApp implements SonyApp {
         list(c,title(),recordRows(),"Select");
     }
     private String number(double value){return java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();}
-    private String weekday(int monday){Calendar c=Calendar.getInstance();c.set(2024,Calendar.JANUARY,1+monday);return new SimpleDateFormat("EEEE",Locale.getDefault()).format(c.getTime());}
     private List<String> recordRows(){shownIds=new ArrayList<>();List<String> rows=new ArrayList<>();shownIds.add(0);
         if(feature.equals("notes")){rows.add(t("New note"));for(OrganizerData.Note n:state.notes){rows.add(preview(n.text));shownIds.add(n.id);}}
         else if(feature.equals("tasks")){rows.add(t("New task"));for(OrganizerData.Task n:state.tasks){rows.add(preview(n.text));shownIds.add(n.id);}}
-        else if(feature.equals("alarms")){rows.add(t("New alarm"));for(OrganizerData.Alarm a:state.alarms){rows.add(OrganizerData.clock(a.hour*60+a.minute)+" "+t(a.enabled?"On":"Off")+(a.label.isEmpty()?"":" "+a.label));shownIds.add(a.id);}rows.add(t("More"));shownIds.add(Integer.MIN_VALUE);}
         else {rows.add(t("New appointm."));List<OrganizerData.Appointment> events=new ArrayList<>();for(OrganizerData.Appointment a:state.appointments)if(a.occurs(date))events.add(a);
             Collections.sort(events,(a,b)->Integer.compare(a.minute,b.minute));for(OrganizerData.Appointment a:events){rows.add(PlannerFields.range(a.minute,a.duration)+" "+preview(a.text));shownIds.add(a.id);}
             for(OrganizerData.Task task:state.tasks)if(task.day.equals(date)){rows.add((task.done?"[x] ":"[ ] ")+t("Task")+": "+preview(task.text));shownIds.add(-task.id);}}
@@ -182,20 +179,16 @@ public final class SonyOrganizerApp implements SonyApp {
     private OrganizerData.Note note(int id){for(OrganizerData.Note n:state.notes)if(n.id==id)return n;return null;}
     private OrganizerData.Task task(int id){for(OrganizerData.Task n:state.tasks)if(n.id==id)return n;return null;}
     private OrganizerData.Appointment appointment(int id){for(OrganizerData.Appointment n:state.appointments)if(n.id==id)return n;return null;}
-    private String repeatLabel(){if(draftAlarm.weekdays==0)return t("Once");if(draftAlarm.weekdays==127)return t("Every day");StringBuilder b=new StringBuilder();for(int i=0;i<7;i++)if((draftAlarm.weekdays&(1<<i))!=0)b.append(weekday(i).substring(0,2)).append(' ');return b.toString().trim();}
-    private List<String> formRows(){List<String> rows=new ArrayList<>();
-        if(screen.equals("alarmform")){rows.add(t("Name")+": "+draftAlarm.label);rows.add(t("Time")+": "+OrganizerData.clock(draftAlarm.hour*60+draftAlarm.minute));rows.add(t("Recurrent")+": "+repeatLabel());rows.add(t("Alarm")+": "+t(draftAlarm.enabled?"On":"Off"));}
-        else {
+    private List<String> formRows(){
+            List<String> rows=new ArrayList<>();
             rows.add(t("Subject")+": "+preview(draftText));
             rows.add(t("Date")+": "+(draftDay.isEmpty()?t("None"):PlannerFields.label(draftDay)));
             rows.add(t("Completed")+": "+t(draftDone?"Yes":"No"));
             if(!fields.phone.isEmpty())rows.add(t("Number")+": "+fields.phone);
             rows.add(t("Reminder")+": "+(fields.reminder==0?t("None"):PlannerFields.reminderText(fields.reminder)));
             rows.add(t("Save"));return rows;
-        }
-        rows.add(t("Save"));if(target!=0)rows.add(t("Delete"));return rows;
     }
-    private String editTitle(){switch(edit){case "note":return t("Note");case "alarmTime":case "eventTime":return t("Time")+" (HH:MM)";case "taskDay":case "eventDay":case "goDate":return t("Date")+" (YYYY-MM-DD)";case "timer":return t("Timer")+" (HH:MM:SS)";case "alarmLabel":return t("Name");case "location":return t("Location");case "description":return t("Description");case "taskText":return t("Task");default:return t("Subject");}}
+    private String editTitle(){switch(edit){case "note":return t("Note");case "eventTime":return t("Time")+" (HH:MM)";case "taskDay":case "eventDay":case "goDate":return t("Date")+" (YYYY-MM-DD)";case "timer":return t("Timer")+" (HH:MM:SS)";case "alarmLabel":return t("Name");case "location":return t("Location");case "description":return t("Description");case "taskText":return t("Task");default:return t("Subject");}}
     private void beginEdit(String field,String text,String back){edit=field;parent=back;formSelection=selected;screen="edit";editor.set(text);editor.numeric=field.equals("phone");editor.sentenceCase=field.equals("note")||field.equals("alarmLabel");editor.hashSeparators=field.equals("note");editor.maximum=field.equals("note")?12000:field.equals("description")?4000:field.equals("location")?500:field.endsWith("Text")?1000:field.equals("alarmLabel")?120:32;editor.resetCase();startWriting();}
     private boolean isNumericField(){return edit.equals("phone")||edit.endsWith("Time")||edit.endsWith("Day")||edit.equals("timer")||edit.equals("goDate");}
     private boolean numericInput(int key,int unicode,int repeat){
@@ -255,6 +248,7 @@ public final class SonyOrganizerApp implements SonyApp {
             if(repeat>0&&(key==LSK||key==SELECT||key==RSK||key==MENU||key==BACK))return true;
             if(screen.equals("message")){if(key==BACK||key==RSK||key==LSK||key==SELECT){if(noticeReturn.equals("deferred"))ui.exit();else {screen=noticeReturn;notice="";}}else if(key==UP)scroll=Math.max(0,scroll-1);else if(key==DOWN)scroll++;}
             else if(screen.equals("confirm")){if(key==LSK||key==SELECT)deleteRecord();else if(key==RSK||key==BACK){screen=deleteParent;selected=deleteRow;}}
+            else if(feature.equals("alarms")&&screen.equals("list"))alarmPanel.key(key,unicode,state);
             else if(screen.equals("numeric"))numericKey(key,unicode);
             else if(screen.equals("taskType")){
                 if(key==UP||key==DOWN)selected=1-selected;
@@ -305,7 +299,6 @@ public final class SonyOrganizerApp implements SonyApp {
                 else if(key==LSK||key==SELECT)selectOption();
                 else if(key==RSK||key==BACK){screen=parent;selected=returnSelection;}
             }
-            else if(screen.equals("weekdays")){if(key==UP)selected=Math.max(0,selected-1);else if(key==DOWN)selected=Math.min(6,selected+1);else if(key==SELECT)draftAlarm.weekdays^=1<<selected;else if(key==LSK||key==BACK||key==RSK){screen="alarmform";selected=2;}}
             else if(screen.equals("eventform")){
                 int size=fields.details?4:5;
                 if(key==LEFT||key==RIGHT){fields.details=!fields.details;selected=0;}
@@ -318,31 +311,24 @@ public final class SonyOrganizerApp implements SonyApp {
                 if(key==UP)selected=Math.max(0,selected-1);
                 else if(key==DOWN)selected=Math.min(formRows().size()-1,selected+1);
                 else if(key==SELECT||key==LSK)activateForm();
-                else if(key==RSK&&!screen.equals("alarmform"))saveForm(screen);
-                else if(key==RSK||key==BACK){
-                    if(screen.equals("alarmform")){screen="list";selected=returnSelection;}
-                    else returnToRecords();
-                }
+                else if(key==RSK)saveForm(screen);
+                else if(key==BACK)returnToRecords();
             }else{
                 int count=recordRows().size();
                 if(key==UP||key==DOWN)selected=(selected+(key==UP?count-1:1))%count;
                 else if(key==LSK||key==SELECT)openRecord();
                 else if(screen.equals("agenda")&&(key==LEFT||key==RIGHT)){calendarKey(key,0);selected=0;}
-                else if((key==MENU||key==RSK||key==CLEAR)&&selected>0&&selected<shownIds.size()&&shownIds.get(selected)!=Integer.MIN_VALUE&&!feature.equals("alarms")){
+                else if((key==MENU||key==RSK||key==CLEAR)&&selected>0&&selected<shownIds.size()){
                     fields.origin=screen;fields.originRow=selected;target=shownIds.get(selected);
                     if(key==CLEAR)confirmDelete();else showOptions();
-                }else if(key==MENU&&feature.equals("alarms"))showOptions();
-                else if(key==CLEAR&&selected>0&&selected<shownIds.size()&&shownIds.get(selected)!=Integer.MIN_VALUE){target=shownIds.get(selected);confirmDelete();}
-                else if(key==BACK||key==RSK&&feature.equals("alarms")){if(screen.equals("agenda")){screen="calendar";selected=0;}else ui.exit();}
+                }else if(key==BACK){if(screen.equals("agenda")){screen="calendar";selected=0;}else ui.exit();}
             }
             persistSession();ui.invalidate();return true;
         }catch(IOException|IllegalArgumentException|IllegalStateException ex){error(ex);persistSession();ui.invalidate();return true;}
     }
     private void openRecord(){recordRows();selected=Math.max(0,Math.min(selected,shownIds.size()-1));target=shownIds.get(selected);returnSelection=selected;
-        if(target==Integer.MIN_VALUE){showOptions();return;}
         fields.origin=screen;fields.originRow=selected;scroll=0;
         if(feature.equals("notes")){if(target==0)beginEdit("note","","list");else screen="note";}
-        else if(feature.equals("alarms")){OrganizerData.Alarm alarm=state.alarm(target);draftAlarm=alarm==null?new OrganizerData.Alarm():alarm.copy();screen="alarmform";selected=0;}
         else if(target!=0)screen="record";
         else newRecord(feature.equals("tasks"));
     }
@@ -372,7 +358,6 @@ public final class SonyOrganizerApp implements SonyApp {
     }
     private void activateForm()throws IOException{
         String s=screen;
-        if(s.equals("alarmform")){switch(selected){case 0:beginEdit("alarmLabel",draftAlarm.label,s);return;case 1:beginEdit("alarmTime",OrganizerData.clock(draftAlarm.hour*60+draftAlarm.minute),s);return;case 2:screen="weekdays";selected=0;return;case 3:draftAlarm.enabled=!draftAlarm.enabled;return;case 4:saveForm(s);return;default:confirmDelete();return;}}
         if(selected==0){beginEdit(s.equals("taskform")?"taskText":"eventText",draftText,s);return;}
         if(selected==formRows().size()-1){saveForm(s);return;}
         if(selected==1){
@@ -515,12 +500,6 @@ public final class SonyOrganizerApp implements SonyApp {
         if(edit.startsWith("reminder"))selected=formSelection;
     }
     private void saveForm(String form)throws IOException{
-        if(form.equals("alarmform")){
-            if(state.alarms.size()>=50&&target==0)throw new IllegalArgumentException("Maximum 50 alarms");
-            change(s->{OrganizerData.Alarm old=s.alarm(target);OrganizerData.Alarm a=draftAlarm.copy();a.id=old==null?s.allocateId():old.id;a.snooze=0;a.next=OrganizerData.nextAlarm(a,System.currentTimeMillis(),TimeZone.getDefault());if(old!=null)s.alarms.remove(old);s.alarms.add(a);});
-            if(target!=0)alarms.clearRinging(target);alarms.reschedule(false);if(draftAlarm.enabled)alarms.requestNotificationPermission(ui.activity);
-            selected=0;message(title(),t("Saved")+"\n"+alarms.status(),"list");return;
-        }
         String value=draftText.trim();if(value.isEmpty())throw new IllegalArgumentException(t("Enter text"));
         boolean task=form.equals("taskform");
         if(!task||!draftDay.isEmpty())OrganizerData.parseDay(draftDay,TimeZone.getDefault());
@@ -584,8 +563,7 @@ public final class SonyOrganizerApp implements SonyApp {
                 fields.phone=value;
                 if(parent.equals("taskType")){beginEdit("taskText",t("Call")+" "+value,"taskType");return;}
                 break;
-            case "alarmLabel":draftAlarm.label=value;break;
-            case "alarmTime":int minute=OrganizerData.parseTime(value);draftAlarm.hour=minute/60;draftAlarm.minute=minute%60;break;
+            case "alarmLabel":alarmPanel.label(value);break;
             case "taskText":case "eventText":
                 if(value.isEmpty())throw new IllegalArgumentException(t("Enter text"));
                 draftText=editor.text;
@@ -605,7 +583,6 @@ public final class SonyOrganizerApp implements SonyApp {
         else if(feature.equals("calendar")&&target<0){edit="deleteTask";OrganizerData.Task t=task(-target);draftText=t==null?"":t.text;}
         else if(feature.equals("notes")){edit="deleteNote";OrganizerData.Note n=note(target);draftText=n==null?"":preview(n.text);}
         else if(feature.equals("tasks")){edit="deleteTask";OrganizerData.Task t=task(target);draftText=t==null?"":t.text;}
-        else if(feature.equals("alarms")){edit="deleteAlarm";OrganizerData.Alarm a=state.alarm(target);draftText=a==null?"":OrganizerData.clock(a.hour*60+a.minute)+" "+a.label;}
         else {edit="deleteEvent";OrganizerData.Appointment a=appointment(target);draftText=a==null?"":a.text;}screen="confirm";
     }
     private void deleteRecord()throws IOException{
@@ -615,7 +592,6 @@ public final class SonyOrganizerApp implements SonyApp {
                 s.notes.removeIf(n->n.id==id);
                 if(s.pinnedNoteId==id)s.pinnedNoteId=0;
             }else if(edit.equals("deleteTask"))s.tasks.removeIf(n->n.id==id);
-            else if(edit.equals("deleteAlarm"))s.alarms.removeIf(n->n.id==id);
             else s.appointments.removeIf(n->n.id==id);
             s.rings.removeIf(r->r.id==id);
         });
@@ -691,7 +667,7 @@ public final class SonyOrganizerApp implements SonyApp {
             option(labels,"today","Today");option(labels,"calendarHelp","Help");option(labels,"addTask","New task");
         }
         else if(feature.equals("calculator")){option(labels,"calculate","Calculate");option(labels,"clearCalc","Clear");option(labels,"ans","ans");for(String x:new String[]{".","(",")","%","^","sqrt(","sin(","cos(","tan(","log(","ln(","pi"})option(labels,"insert:"+x,x);option(labels,"calcHelp","Help");}
-        if(feature.equals("alarms")||feature.equals("timer")){option(labels,"exact","Exact alarms");option(labels,"notifications","Notifications");option(labels,"fullscreen","Full-screen alarms");if(feature.equals("alarms"))option(labels,"status","Info");}
+        if(feature.equals("timer")){option(labels,"exact","Exact alarms");option(labels,"notifications","Notifications");option(labels,"fullscreen","Full-screen alarms");}
         if(labels.isEmpty())option(labels,"close","Back");return labels;
     }
     private void selectOption()throws IOException{optionRows();String action=optionActions.get(Math.min(selected,optionActions.size()-1));screen=parent;selected=returnSelection;
@@ -750,7 +726,7 @@ public final class SonyOrganizerApp implements SonyApp {
             case "calculate":calculatorKey(SELECT,0,0);return;
             case "clearCalc":editor.set("");calcError="";change(s->s.calculation="");return;
             case "ans":insertCalculator("ans");return;
-            case "calcHelp":message(title(),"Digits enter numbers. D-pad: up +, down −, left ×, right ÷. Centre =. More has decimal, brackets and functions. Clear deletes one character. Angles are degrees.","calculator");return;
+            case "calcHelp":message(title(),"Digits enter numbers. D-pad: up +, down âˆ’, left Ã—, right Ã·. Centre =. More has decimal, brackets and functions. Clear deletes one character. Angles are degrees.","calculator");return;
             case "exact":alarms.openExactConsent(ui.activity);message(title(),alarms.status(),screen);return;
             case "notifications":alarms.requestNotificationPermission(ui.activity);alarms.openNotificationSettings(ui.activity);return;
             case "fullscreen":alarms.openFullScreenConsent(ui.activity);message(title(),alarms.status(),screen);return;
@@ -759,12 +735,17 @@ public final class SonyOrganizerApp implements SonyApp {
         }
     }
     @Override public void resume(){foreground=true;refresh();try{alarms.reschedule(false);}catch(IOException|RuntimeException ex){loadFailure="Could not restore alarm schedules. Existing data has been preserved.";}main.removeCallbacks(ticker);main.post(ticker);ui.invalidate();}
-    @Override public void pause(){foreground=false;main.removeCallbacks(ticker);persistSession();}
-    @Override public void destroy(){pause();}
-    @Override public void permissionResult(int request,String[] permissions,int[] grants){if(request==OrganizerAlarms.NOTIFICATION_PERMISSION){if(screen.equals("message"))notice=alarms.status();try{alarms.restoreNotifications();}catch(IOException ex){error(ex);}ui.invalidate();}}
+    @Override public void activityResult(int request,int result,Intent data){
+        if(feature.equals("alarms"))alarmPanel.result(request,result,data,this::persistSession);
+    }
+    @Override public void pause(){alarmPanel.pause();foreground=false;main.removeCallbacks(ticker);persistSession();}
+    @Override public void destroy(){pause();alarmPanel.destroy();}
+    @Override public void permissionResult(int request,String[] permissions,int[] grants){if(feature.equals("alarms"))alarmPanel.permission(request);if(request==OrganizerAlarms.NOTIFICATION_PERMISSION){if(screen.equals("message"))notice=alarms.status();try{alarms.restoreNotifications();}catch(IOException ex){error(ex);}ui.invalidate();}}
 
-    @Override public Bundle save(){Bundle b=new Bundle();b.putString("feature",feature);b.putString("entry",entry);b.putString("screen",screen);b.putString("edit",edit);b.putString("parent",parent);b.putString("notice",notice);b.putString("noticeReturn",noticeReturn);b.putString("noticeTitle",noticeTitle);b.putString("date",date);b.putString("draftText",draftText);b.putString("draftDay",draftDay);b.putString("calcError",calcError);b.putInt("selected",selected);b.putInt("returnSelection",returnSelection);b.putInt("target",target);b.putInt("scroll",scroll);b.putInt("formSelection",formSelection);b.putInt("draftMinute",draftMinute);b.putBoolean("draftDone",draftDone);b.putString("alarmLabel",draftAlarm.label);b.putInt("alarmHour",draftAlarm.hour);b.putInt("alarmMinute",draftAlarm.minute);b.putInt("alarmWeekdays",draftAlarm.weekdays);b.putBoolean("alarmEnabled",draftAlarm.enabled);fields.save(b);b.putString("deleteParent",deleteParent);b.putInt("deleteRow",deleteRow);b.putBundle("editor",editor.save());return b;}
-    @Override public void restore(Bundle b){if(b==null)return;feature=b.getString("feature","notes");entry=b.getString("entry","");screen=b.getString("screen","list");edit=b.getString("edit","");parent=b.getString("parent","list");notice=b.getString("notice","");noticeReturn=b.getString("noticeReturn","list");noticeTitle=b.getString("noticeTitle","");date=b.getString("date",OrganizerData.day(Calendar.getInstance()));draftText=b.getString("draftText","");draftDay=b.getString("draftDay","");calcError=b.getString("calcError","");selected=Math.max(0,b.getInt("selected"));returnSelection=Math.max(0,b.getInt("returnSelection"));target=b.getInt("target");scroll=Math.max(0,b.getInt("scroll"));formSelection=b.getInt("formSelection");draftMinute=b.getInt("draftMinute",540);draftDone=b.getBoolean("draftDone");draftAlarm=new OrganizerData.Alarm();draftAlarm.label=b.getString("alarmLabel","");draftAlarm.hour=b.getInt("alarmHour",7);draftAlarm.minute=b.getInt("alarmMinute");draftAlarm.weekdays=b.getInt("alarmWeekdays");draftAlarm.enabled=b.getBoolean("alarmEnabled",true);fields.restore(b);deleteParent=b.getString("deleteParent",parent);deleteRow=b.getInt("deleteRow",returnSelection);
+    @Override public Bundle save(){Bundle b=new Bundle();b.putString("feature",feature);b.putString("entry",entry);b.putString("screen",screen);b.putString("edit",edit);b.putString("parent",parent);b.putString("notice",notice);b.putString("noticeReturn",noticeReturn);b.putString("noticeTitle",noticeTitle);b.putString("date",date);b.putString("draftText",draftText);b.putString("draftDay",draftDay);b.putString("calcError",calcError);b.putInt("selected",selected);b.putInt("returnSelection",returnSelection);b.putInt("target",target);b.putInt("scroll",scroll);b.putInt("formSelection",formSelection);b.putInt("draftMinute",draftMinute);b.putBoolean("draftDone",draftDone);alarmPanel.save(b);fields.save(b);b.putString("deleteParent",deleteParent);b.putInt("deleteRow",deleteRow);b.putBundle("editor",editor.save());return b;}
+    @Override public void restore(Bundle b){if(b==null)return;feature=b.getString("feature","notes");entry=b.getString("entry","");screen=b.getString("screen","list");edit=b.getString("edit","");parent=b.getString("parent","list");notice=b.getString("notice","");noticeReturn=b.getString("noticeReturn","list");noticeTitle=b.getString("noticeTitle","");date=b.getString("date",OrganizerData.day(Calendar.getInstance()));draftText=b.getString("draftText","");draftDay=b.getString("draftDay","");calcError=b.getString("calcError","");selected=Math.max(0,b.getInt("selected"));returnSelection=Math.max(0,b.getInt("returnSelection"));target=b.getInt("target");scroll=Math.max(0,b.getInt("scroll"));formSelection=b.getInt("formSelection");draftMinute=b.getInt("draftMinute",540);draftDone=b.getBoolean("draftDone");alarmPanel.restore(b);
+        if(feature.equals("alarms")&&!b.containsKey("alarmPage"))screen="list";
+        fields.restore(b);deleteParent=b.getString("deleteParent",parent);deleteRow=b.getInt("deleteRow",returnSelection);
         editor.restore(b.getBundle("editor"));editor.numeric=edit.equals("phone");startWriting();refresh();}
     private void persistSession(){Bundle b=save();SharedPreferences.Editor p=session.edit().clear();for(String key:b.keySet()){Object value=b.get(key);if(value instanceof String)p.putString(key,(String)value);else if(value instanceof Integer)p.putInt(key,(Integer)value);else if(value instanceof Boolean)p.putBoolean(key,(Boolean)value);}p.putString("editorText",editor.text).putInt("editorCursor",editor.cursor).putInt("editorMaximum",editor.maximum).apply();}
     private void loadSession(){Bundle b=new Bundle();for(Map.Entry<String,?> entry:session.getAll().entrySet()){Object value=entry.getValue();if(value instanceof String)b.putString(entry.getKey(),(String)value);else if(value instanceof Integer)b.putInt(entry.getKey(),(Integer)value);else if(value instanceof Boolean)b.putBoolean(entry.getKey(),(Boolean)value);}Bundle e=new Bundle();e.putString("text",session.getString("editorText",""));e.putInt("cursor",session.getInt("editorCursor",0));e.putInt("maximum",session.getInt("editorMaximum",4000));b.putBundle("editor",e);restore(b);}

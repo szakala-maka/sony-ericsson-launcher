@@ -87,6 +87,10 @@
       "sha256": "7710e45e30089e39b2619e74a07faf48c71d0e443b61962bab9ffbeeea0a0d5d"
     },
     {
+      "path": "docs/alarms-0.19.0.gif",
+      "sha256": "a352fadd86045312e560d4876e371bb889a2b50ab69e26dd6771ba7b1002a1df"
+    },
+    {
       "path": "docs/clock-0.10.0.png",
       "sha256": "34b47be2e1230201e4fff11aacb457df005bbab562d12e0833aaf94d14313a6c"
     },
@@ -171,6 +175,10 @@
       "sha256": "9bed1d9bacc7411f8dc2ef93bfee04cacd35432a7cc53f1652ad765567e7c37b"
     },
     {
+      "path": "docs/release-0.19.0.md",
+      "sha256": "1e5bb077ef3837606d6db7beed647ab3e6800521ed817bd93f14f2c0a75be13a"
+    },
+    {
       "path": "docs/release-0.3.0.md",
       "sha256": "6cab000153a5e4f037348d115eaafc85b72ce8f972fd5e371cb996a6539b9bae"
     },
@@ -247,16 +255,40 @@
       "sha256": "206e70d466ab1337e6b25bb11bedd3f26ebc0e393d615d9ed7162e7220ee8b29"
     },
     {
+      "path": "fidelity/alarm-tone-tests/AlarmToneTest.java",
+      "sha256": "5b6d50de8c53f8efa33b1b1ed19c20a33100a54e8f97c2cf1adf875b731c749f"
+    },
+    {
+      "path": "fidelity/alarm-tone-tests/README.md",
+      "sha256": "6bbe5787fe7a5d182c6c259c9cdf7dc61afa7422c331de0872b0b6ab9c4f0ff7"
+    },
+    {
+      "path": "fidelity/alarm-tone-tests/Test-AlarmTone.ps1",
+      "sha256": "27911d9623036524db7470e58ce57c409250b76ea38a15f634115c32bdb5a2ff"
+    },
+    {
+      "path": "fidelity/alarm-view-tests/compare.py",
+      "sha256": "29d302bc78f5d11565349030db12fa1c579a647e07c4a5c1bfa84e6377dbeebd"
+    },
+    {
+      "path": "fidelity/alarm-view-tests/README.md",
+      "sha256": "35d8f8052864c482bc5a2fb0860053094437674ab985bf6158958d0b25419c3b"
+    },
+    {
+      "path": "fidelity/alarm-view-tests/verify.py",
+      "sha256": "737901099ae950c7a392a2afb2d43c906ebdde837cfee4d70e8aac50cda5f45c"
+    },
+    {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "9f7cf256c48a923a61fe1b6acedf20ea9577c120f43fd7a8824d25239651d5e8"
+      "sha256": "ce1b01062c77a9c30748c37c90a91f9a2ac2eb7489ed8a8dc7b5d0acf112a8d3"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "422b7f3ad56853d331dda9831d9e940e6e2e955f84978a5186c6ca4ae1d8c83d"
+      "sha256": "a9c5bf847ef0e319be60d817edf66141194bfc657e8d4a189d57a09511403458"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "1ff7526f172a95b57e48d8f5708f41f020ccf5bd1f4b5e8fc2640ce48a589dbb"
+      "sha256": "9d158df58ba665a794c045652f8b5f7d3f154851e93d130892e627c8fa5a591a"
     },
     {
       "path": "fidelity/area-native-tests/area-icons.json",
@@ -1080,11 +1112,11 @@
     },
     {
       "path": "fidelity/organizer-native-tests/OrganizerDataTest.java",
-      "sha256": "85cd1cb4991c95513efafaa3f17ca36cde187fd384d3bb3ddb7b8671f2ae5f01"
+      "sha256": "19ff9c46e38f1fbd0e2d4585800562486e11ef11583ea91f18878b4c4c1eee32"
     },
     {
       "path": "fidelity/organizer-native-tests/README.md",
-      "sha256": "5ee71353290bf9a525287ebc0eafbc956404ea4da248b7afa817a576921d1dd1"
+      "sha256": "dc7608db8a15903259327bd451fe3a302ae37c83565f443403556282050e0c29"
     },
     {
       "path": "fidelity/organizer-native-tests/Test-Organizer.ps1",
@@ -1092,7 +1124,7 @@
     },
     {
       "path": "fidelity/organizer-native.md",
-      "sha256": "28d116b32ac8909eabccb66bc1bda620dc6553c31ab341a0a105418da8e439d9"
+      "sha256": "20e07860efa241540347df3e59fb430bc079c70254fcee35b2a3f282ac8b0424"
     },
     {
       "path": "fidelity/phone-native.md",
@@ -1572,7 +1604,7 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "904935f85ecb66d16a3e18362ca364a8c9ba9112f344859c9c6680d903ca9898"
+      "sha256": "d77ea6fe7d3e1241b397352405184868749b004ef9c3e4b99713bc9d2f17e657"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
@@ -1596,7 +1628,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/display/DisplayDeviceTest.java",
-      "sha256": "9c02eae1219a426d6fa2af7c66f9e25d22ebb1b08d26bd27ca178d169265958a"
+      "sha256": "0f22dfcf866b03d6ac8b89e1f22d07f67f2b5b18c6ccf5bc0da8dcdd9e0eb2f9"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/FileMotionClock.java",
@@ -1632,7 +1664,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/organizer/OrganizerDeviceChecks.java",
-      "sha256": "d30a6b200fd2928504e878a24443699dee9a18deb14888b6222961379d6df732"
+      "sha256": "85bdf84bd8cf17dad8c07336deb7f25117d0c38aa89c4b0b334d39208c68c63e"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/OriginalResourceDeviceTest.java",
@@ -11063,6 +11095,10 @@
       "sha256": "d1af6e36ec551e041628e547c46ddd1d66b344c120f784634392fc2a12b2bec9"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java",
+      "sha256": "872a22949e54fb4dcdd4e8790b45b8fe9dc095630d47155e03d62263378ac0e7"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java",
       "sha256": "770c8c8fadcb5849706159b48d0ad393ede8dabd5f05737ca9bd56016a96e514"
     },
@@ -11376,7 +11412,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/MenuMotion.java",
-      "sha256": "8f7d94d379275db664acf1428f4f06720f51fb36a33fca0d4d7f41987d57873d"
+      "sha256": "136e3d5ae819f324ba433cc80a835dbbe6956b848d03aad9104fc0417b9198b8"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageContacts.java",
@@ -11528,7 +11564,23 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
-      "sha256": "65ea149f3c58231f27bf63f3917a2b4857800a911c0bf813b37f849e9b680144"
+      "sha256": "49212e7f0ccff6d8fda629c5394e9f008313bdf041c3f0e6fa4ab3a4c14a4700"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java",
+      "sha256": "33bddb0bb2875d16ff29bb5c4a602bfae0ed3ad2ede8857c922c80531d0f7dd5"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+      "sha256": "0199b580b03e764918c7762e2fa5f45dfa26bb16a97bbc80ad8f1ec2029fbe4e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java",
+      "sha256": "6a4fcf0fd6a5023fa4d2682e98a6b952a8b7674dbff552d9a655c6e6bc4fda99"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java",
+      "sha256": "7ecff0d4aea5ca86507d060fffae7dd1ff1177353b319742dfd2b8fa85b42e9a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java",
@@ -11548,11 +11600,11 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
-      "sha256": "31829f84fb636930d56aa03efbc48a2ebee01e7468eaffd2ec838e3d861f64a5"
+      "sha256": "056eb597002b4f2439828f94eca6c42543d82222bf0ca2d7912c47cd787ea568"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
-      "sha256": "3cf5ad1e6926705cd65443e4ede35330c2afdf812186d9382191a53b36cff29a"
+      "sha256": "d9a205876aeba9bd61c35b164f500237a784b636d50aa6eb7fbcaac965364146"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java",
@@ -11564,11 +11616,11 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java",
-      "sha256": "67d47be8de49d3ec3c21987e997ad8eccae86cd2837c0bb150a781ee55c45807"
+      "sha256": "05e759c78dedb86247e3373ad081d67cd4a7701450e6060ff9a793d3e5e1edc2"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "sha256": "4ed96515d36eeda75008272c19dbb97990010f959b1c4a73e7ecd02142373337"
+      "sha256": "e745814a3ba69f3d559088cf5620c36cd6be4b8628121265283e0312c014fbe1"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -11828,7 +11880,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "sha256": "c669d21941fc6e45a0050b161bbd27051677b44ced89dc510445e6bd2c202976"
+      "sha256": "f9e9bc92155f53adc7ef0e4b221e763d36b6e608a2554c099ad6e89c20c6254c"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/AndroidTones.java",
@@ -11844,7 +11896,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/SoundPlayback.java",
-      "sha256": "3f186b040962bbb84a7c1687f0b58bf7bbed3d3246e7a72d7842009a5c53fc39"
+      "sha256": "bdf1c077bd08c876d76a0e3c3d59b89dccddf49f5422f5649ef3b0d701502c3a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -11967,12 +12019,60 @@
       "sha256": "d46322f1e7abbc64b7544c54ce0f787db25a55f240eb3e5883df7c49b345e7c3"
     },
     {
+      "path": "native-shell/src/main/res/raw/alarm_bless_you.amr",
+      "sha256": "08d8fb7f0a3f6604f28260760b47cb34f9a3b1aa607d8a0170ef9334f854335a"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_climb_message.m4a",
+      "sha256": "5dc4283cd59ea0c276a5305225368ff1be6fc70899c26f617af471cf7c477a56"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_drops_message.m4a",
+      "sha256": "c83f5cea35934bd1b14cad85157fa3920a74935dc34bc5156f26e268ca328e15"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_goal.amr",
+      "sha256": "dfecb2270566f9403718408d077a52d6808954b890456e212c69f36d7bfe6692"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_hey_beautiful.amr",
+      "sha256": "790ea55ed51454ea2d1b00277285c72a6a807b2c9516e9f5b123a71944224d17"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_jackpot.amr",
+      "sha256": "69642dc23c772caaea1b104dc61c18ff47e00f12cb4554e08b54857bd0c17c41"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_musicdj_demo.mid",
+      "sha256": "976b5d5a24ada4f2a255bc438d80afb5fcd403a6d7cbbf784d5f9fe21bb628c7"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_reminder.3gp",
+      "sha256": "93afcf2dc8c1ebfea4652a4df7e94c66e3f1b4598112c567b59cc1e5f29485fa"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_sony_ericsson.mid",
+      "sha256": "015e4fdc9202960282cd3e39529ab649be63185a4597a89bc0443d8a94258bf7"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_stop.amr",
+      "sha256": "66e9bcdf4022d05e94cdcf651c38c6d76aa3e9db2361289c4dd7108d49e8328a"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_timer.3gp",
+      "sha256": "93cd558dbf408a576618411b0cad1d2ea7fec10a560624b0b4178e1d1c6b346a"
+    },
+    {
+      "path": "native-shell/src/main/res/raw/alarm_wonderful.m4a",
+      "sha256": "d8cc4e581b1a3fd5968542ce73423c490cfe2b90fb88f4ee15cf8f0da1053569"
+    },
+    {
       "path": "native-shell/src/main/res/xml/sony_wallpaper.xml",
       "sha256": "f72d8460903532c8a051c361174355d44c3a312de575427545230a470dbd9b36"
     },
     {
       "path": "README.md",
-      "sha256": "338d3fe8d0b903d0547ebea42eeaa2707fa7f537442dd66f71849bdc680709ec"
+      "sha256": "b837ef9c03f8e50de011830ba2dffc1ea403ef7b4e94ce4afedac1811c81495d"
     },
     {
       "path": "settings.gradle",

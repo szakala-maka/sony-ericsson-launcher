@@ -131,10 +131,13 @@ public final class SonyUi {
 
     /** Three-column Pictures grid from the Sony wallpaper and idle image picker. */
     public void pictureGrid(Canvas c,String name,int selected,int count,int first,Bitmap[] page,String right)throws IOException{
+        pictureGrid(c,name,selected,count,first,page,right,true);
+    }
+    public void pictureGrid(Canvas c,String name,int selected,int count,int first,Bitmap[] page,String right,boolean importCell)throws IOException{
         pixels.setColor(0xffcdcbd6);c.drawRect(0,28,240,96,pixels);
         c.drawBitmap(artwork.icon(60012),3,35,null);
         text(c,artwork.language.slot(3421),33,58,22,Color.BLACK);
-        if(selected>0)c.drawBitmap(artwork.icon(60014),2,62,null);
+        if(!importCell||selected>0)c.drawBitmap(artwork.icon(60014),2,62,null);
         int caption=c.save();c.clipRect(31,60,234,96);
         text(c,name,31,83,18,Color.BLACK);c.restoreToCount(caption);
         pixels.setColor(Color.BLACK);c.drawRect(0,96,240,290,pixels);
@@ -145,7 +148,7 @@ public final class SonyUi {
                 c.drawRect(x-37.5f,y-28.5f,x+37.5f,y+28.5f,pixels);
                 pixels.setStyle(Paint.Style.FILL);
             }
-            if(i+first==0)c.drawBitmap(artwork.icon(58934),x-12,y-12,null);
+            if(importCell&&i+first==0)c.drawBitmap(artwork.icon(58934),x-12,y-12,null);
             else if(page[i]==null){
                 pixels.setStyle(Paint.Style.STROKE);pixels.setColor(0xff525552);
                 c.drawRect(x-35.5f,y-26.5f,x+35.5f,y+26.5f,pixels);
@@ -411,6 +414,12 @@ public final class SonyUi {
             int clip=c.save();c.clipRect(57,y,175,y+1);c.drawColor(artwork.color("Text"));c.restoreToCount(clip);
         }
         c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public MenuMotion.Rows alarmMotion(int tab,int focusY,int count){
+        if(motion==null||!motion.enabled())return null;
+        MenuMotion.Rows rows=motion.list;
+        rows.sample(tab<0?"Alarms":"AlarmEditor",Math.max(0,tab),tab<0?1:2,focusY,count);
+        return rows;
     }
     /** Calendar appointment tabs from the General and Details LCD captures. */
     public void appointmentRows(Canvas c,String heading,int tab,String[] labels,String[] values,

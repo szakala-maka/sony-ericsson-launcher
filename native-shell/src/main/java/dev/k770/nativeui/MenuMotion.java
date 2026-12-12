@@ -1,7 +1,7 @@
 package dev.k770.nativeui;
 
 /** LCD motion state, sampled once per composed frame. All time values are monotonic milliseconds. */
-final class MenuMotion {
+public final class MenuMotion {
     private long now=-1, frame;
     private boolean fast;
     final Grid grid=new Grid(),apps=new Grid();
@@ -71,12 +71,12 @@ final class MenuMotion {
         }
     }
 
-    final class Rows {
+    public final class Rows {
         private long seen=-1,opened,changed;
         private Object group;
         private int tab,fromY,targetY,direction;
         private boolean reveal;
-        int y,slide;
+        public int y,slide;
         float opacity;
         // The group is the menu occurrence, or the tab container shared by siblings.
         void sample(Object owner,int tabIndex,int tabCount,int selectedY,int visible){
@@ -111,7 +111,7 @@ final class MenuMotion {
         private String label;
         private int labelIndex;
         // Hold both readable endpoints. Restart even if a scrolled list keeps the same y.
-        int pan(int index,String value,float overflow){
+        public int pan(int index,String value,float overflow){
             if(overflow<=0||!enabled())return 0;
             if(labelFrame!=frame-1||labelIndex!=index||!value.equals(label)||changed==now){
                 labelStart=now;label=value;labelIndex=index;
@@ -127,18 +127,18 @@ final class MenuMotion {
             fast=true;
             return distance-(int)((phase-travel-800)/20);
         }
-        int alpha(int row){
+        public int alpha(int row){
             if(!reveal)return 255;
             float fade=direction==0?unit((now-opened-50*row+15)/155f):opacity;
             return Math.round(255*fade);
         }
-        int rise(int row){return direction==0?Math.round((255-alpha(row))*10f/255):0;}
+        public int rise(int row){return direction==0?Math.round((255-alpha(row))*10f/255):0;}
         int dividerY(){
             long age=now-opened;
             fast|=age<425;
             return age<295?-1:213+Math.round(13*unit((age-295)/130f));
         }
-        int tabAlpha(int distance){
+        public int tabAlpha(int distance){
             if(!reveal||direction!=0||distance==0)return 255;
             // In General the first neighboring icon appears after the first several labels.
             float progress=unit((now-opened-130-50*distance)/110f);

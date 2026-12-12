@@ -68,10 +68,13 @@ final class PlannerFields {
         }
     }
     void draw(Canvas c,String title,String action)throws IOException{
+        draw(c,title,action,0);
+    }
+    void draw(Canvas c,String title,String action,int icon)throws IOException{
         boolean date=digits.length()==8;
         c.drawBitmap(ui.artwork.themeImage("Input_small_image"),0,64,null);
         ui.title(c,title);
-        c.drawBitmap(ui.artwork.icon(date?60203:60204),10,80,null);
+        c.drawBitmap(ui.artwork.icon(icon!=0?icon:date?60203:60204),10,80,null);
         int color=ui.artwork.color("Input_text");
         String shown=digits.substring(0,2)+(date?"-":":")+digits.substring(2,4)+(date?"-"+digits.substring(4):"");
         int pitch=date?18:24,left=120-pitch*shown.length()/2;

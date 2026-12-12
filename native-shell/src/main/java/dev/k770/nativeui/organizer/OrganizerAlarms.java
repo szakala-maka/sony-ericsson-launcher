@@ -5,6 +5,7 @@ import android.app.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
@@ -18,22 +19,39 @@ public final class OrganizerAlarms {
     public static final String FIRE="dev.k770.nativeui.organizer.FIRE";
     public static final String SNOOZE="dev.k770.nativeui.organizer.SNOOZE";
     public static final String DISMISS="dev.k770.nativeui.organizer.DISMISS";
-    public static final String CHANNEL="sony-organizer-alarms-v1";
+    public static final String CHANNEL=AlarmTone.BASE_CHANNEL;
     private static final String NOTIFICATION_TAG="sony-organizer";
     public static final int NOTIFICATION_PERMISSION=7740;
     private final Context context;
     private final OrganizerStore store;
     public OrganizerAlarms(Context context) {this.context=context.getApplicationContext();store=new OrganizerStore(this.context);}
     public boolean exactAvailable() {AlarmManager am=context.getSystemService(AlarmManager.class);return Build.VERSION.SDK_INT<31||am.canScheduleExactAlarms();}
-    public boolean notificationsAvailable() {
+    private AlarmTone deliveryTone(OrganizerData.Alarm alarm,AlarmTone signal) {
+        if(alarm==null)return signal;
+        AudioManager audio=context.getSystemService(AudioManager.class);
+        return signal.inMode(alarm.soundInSilent,audio==null?AudioManager.RINGER_MODE_SILENT:audio.getRingerMode());
+    }
+    private static boolean allowed(NotificationManager nm,AlarmTone tone) {
+        NotificationChannel channel=nm.getNotificationChannel(tone.channelId());
+        return channel==null||channel.getImportance()!=NotificationManager.IMPORTANCE_NONE;
+    }
+    public boolean notificationsAvailable() {return notificationsAvailable(null);}
+    public boolean notificationsAvailable(OrganizerData.Alarm alarm) {
+        AlarmTone signal=AlarmTone.forSignal(alarm==null?null:alarm.signal);
+        return notificationsAvailable(signal,deliveryTone(alarm,signal));
+    }
+    private boolean notificationsAvailable(AlarmTone signal,AlarmTone delivery) {
         NotificationManager nm=context.getSystemService(NotificationManager.class);
         if(Build.VERSION.SDK_INT>=33&&context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)return false;
         if(!nm.areNotificationsEnabled())return false;
-        NotificationChannel c=nm.getNotificationChannel(CHANNEL);return c==null||c.getImportance()!=NotificationManager.IMPORTANCE_NONE;
+        // A new sound or a temporary quiet mode must never work around a blocked channel.
+        return allowed(nm,AlarmTone.DEFAULT)&&(signal==AlarmTone.DEFAULT||allowed(nm,signal))
+            &&(delivery==signal||allowed(nm,delivery));
     }
     public boolean fullScreenAvailable() {return Build.VERSION.SDK_INT<34||context.getSystemService(NotificationManager.class).canUseFullScreenIntent();}
-    public String status() {
-        if(!notificationsAvailable())return "Alarm notifications are blocked. Allow notifications before relying on alerts.";
+    public String status() {return status(null);}
+    public String status(OrganizerData.Alarm alarm) {
+        if(!notificationsAvailable(alarm))return "Alarm notifications are blocked. Allow notifications before relying on alerts.";
         if(!exactAvailable())return "Approximate timing: Android may delay this alarm. Use More > Exact alarms to allow precise timing.";
         if(!fullScreenAvailable())return "Precise timing enabled. Android allows a notification; lock-screen display requires full-screen alarm access.";
         return "Precise timing enabled. Sound and lock-screen alerts follow Android notification settings.";
@@ -81,7 +99,16 @@ public final class OrganizerAlarms {
         long now=System.currentTimeMillis();if(at<=0||at>now)return;
         final OrganizerData.Ring[] delivered={null};
         store.change(s->delivered[0]=OrganizerLogic.fire(s,id,at,now,TimeZone.getDefault()));
-        if(delivered[0]!=null){reschedule(false);notifyRing(delivered[0]);}
+        if(delivered[0]!=null){
+            // A failure registering a later occurrence must not suppress the current alert.
+            try{reschedule(false);}catch(IOException|RuntimeException failure){
+                android.util.Log.w("SonyOrganizer","Could not restore future alarms",failure);
+            }
+            OrganizerData.State state=store.read();
+            for(OrganizerData.Ring ring:state.rings)if(ring.id==id&&ring.at==at){
+                notifyRing(ring,state.alarm(id));break;
+            }
+        }
     }
     public boolean active(int id,long at)throws IOException {for(OrganizerData.Ring r:store.read().rings)if(r.id==id&&r.at==at)return true;return false;}
     public void finish(int id,long at,boolean snooze)throws IOException {
@@ -95,27 +122,44 @@ public final class OrganizerAlarms {
     }
     public static int notificationId(int id) {return id==OrganizerData.TIMER_ID?Integer.MAX_VALUE:id;}
     private int boot(){return Settings.Global.getInt(context.getContentResolver(),Settings.Global.BOOT_COUNT,-1);}
-    private void ensureChannel() {
+    private NotificationChannel ensureChannel(AlarmTone tone) {
         NotificationManager nm=context.getSystemService(NotificationManager.class);
-        NotificationChannel channel=new NotificationChannel(CHANNEL,"Organizer alarms",NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription("Local Sony organizer alarms, timer and reminders");channel.enableVibration(true);
-        channel.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+        NotificationChannel existing=nm.getNotificationChannel(tone.channelId());
+        if(existing!=null)return existing;
+        NotificationChannel channel=new NotificationChannel(tone.channelId(),tone.channelName,NotificationManager.IMPORTANCE_HIGH);
+        channel.setDescription(tone==AlarmTone.DEFAULT?"Local Sony organizer alarms, timer and reminders":"Local Sony organizer alarms");
+        channel.enableVibration(tone!=AlarmTone.SILENT);
+        Uri sound=null;
+        if(tone==AlarmTone.DEFAULT)sound=RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+        else if(!tone.muted())sound=Uri.parse(tone.resourceUri(context.getPackageName()));
+        channel.setSound(sound,new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);nm.createNotificationChannel(channel);
+        return nm.getNotificationChannel(tone.channelId());
     }
-    private void notifyRing(OrganizerData.Ring ring) {
-        ensureChannel();if(!notificationsAvailable())return;
+    private void notifyRing(OrganizerData.Ring ring,OrganizerData.Alarm alarm) {
+        AlarmTone signal=AlarmTone.forSignal(alarm==null?null:alarm.signal);
+        AlarmTone delivery=deliveryTone(alarm,signal);
+        NotificationChannel channel=ensureChannel(delivery);
+        if(channel==null||!notificationsAvailable(signal,delivery))return;
         Intent show=new Intent(context,AlarmActivity.class).setData(Uri.parse("sony-organizer://ring/"+ring.id+"/"+ring.at)).putExtra("id",ring.id).putExtra("at",ring.at).putExtra("label",ring.label).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
         android.os.Bundle launchOptions=null;
         if(Build.VERSION.SDK_INT>=35)launchOptions=ActivityOptions.makeBasic().setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle();
         PendingIntent screen=PendingIntent.getActivity(context,ring.id,show,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE,launchOptions);
-        Notification.Builder builder=new Notification.Builder(context,CHANNEL).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+        Notification.Builder builder=new Notification.Builder(context,channel.getId()).setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle(ring.label).setContentText("Snooze or turn off").setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(true).setContentIntent(screen).setDeleteIntent(pending(DISMISS,ring.id,ring.at))
             .addAction(new Notification.Action.Builder(null,"Snooze",pending(SNOOZE,ring.id,ring.at)).build())
             .addAction(new Notification.Action.Builder(null,"Turn off",pending(DISMISS,ring.id,ring.at)).build());
+        // Android lets users add sound to a quiet channel. Suppress that alert on the
+        // notification itself without changing their channel or losing the actions.
+        if(delivery.muted()&&(channel.getSound()!=null||(delivery==AlarmTone.SILENT&&channel.shouldVibrate())))
+            builder.setGroup("sony-organizer-quiet-"+ring.id).setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY);
         if(fullScreenAvailable())builder.setFullScreenIntent(screen,true);
         Notification notification=builder.build();notification.flags|=Notification.FLAG_INSISTENT;
         try{context.getSystemService(NotificationManager.class).notify(NOTIFICATION_TAG,notificationId(ring.id),notification);}catch(SecurityException revoked){ /* UI reports blocked permission on next resume. */ }
     }
-    public void restoreNotifications()throws IOException {for(OrganizerData.Ring r:store.read().rings)notifyRing(r);}
+    public void restoreNotifications()throws IOException {
+        OrganizerData.State state=store.read();
+        for(OrganizerData.Ring r:state.rings)notifyRing(r,state.alarm(r.id));
+    }
 }

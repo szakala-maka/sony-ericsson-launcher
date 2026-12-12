@@ -4,6 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Alarms
+
+![Alarm list, tab motion and animated alert on Android](docs/alarms-0.19.0.gif)
+
+Open **Alarms** and select a slot. Left and Right switch between time,
+recurrence and signal settings on one tab and text, picture and silent
+mode on the other. **Save turns the alarm on.** Press star on the alarm
+list for Android access settings. See [alarm controls and limits](docs/release-0.19.0.md).
+
 ## Organizer
 
 ![Notes, Tasks and Calendar on Android](docs/organizer-0.18.0.gif)

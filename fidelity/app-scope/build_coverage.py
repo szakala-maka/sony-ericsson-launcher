@@ -125,7 +125,8 @@ def build(a):
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
-            "organizer/CalendarView.java","organizer/OrganizerData.java","organizer/OrganizerLogic.java"]),
+            "organizer/AlarmPanel.java","organizer/AlarmView.java","organizer/AlarmFace.java","organizer/AlarmActivity.java",
+            "organizer/AlarmTone.java","idle/AlarmPictures.java","organizer/CalendarView.java","organizer/OrganizerData.java","organizer/OrganizerLogic.java"]),
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/ThemeAnimation.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
@@ -241,7 +242,7 @@ def build(a):
          "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
     rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
          "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-         "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
+         "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
     rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, animated grid, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
@@ -380,8 +381,9 @@ def build(a):
     internal_rule("observed.file-root-more", ["Information"], NATIVE, "files", files, "show(place.title", "Selected category name, volume and local path. File counts belong to Memory status.")
     internal_rule("observed.file-own-more", ["Edit in PhotoDJ"], NATIVE, "files", files, "startActivity(photoIntent(item))", "After revalidation, open the selected image through a content URI in the native save-as-copy editor.")
     internal_rule("observed.photo-menu", ["Save picture", "Open picture"], NATIVE, "imaging", photo, 'case 9:saveCopy();break;case 10:', "Native save-as-copy to MediaStore, and Open via explicit image-picker enrollment plus native editor; save/reopen needs device qualification.")
-    internal_rule("observed.alarm-firsttab", ["Time", "Recurrent"], NATIVE, "organizer", org, 'case 2:screen="weekdays"', "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.")
-    internal_rule("observed.alarm-secondtab", ["Alarm text"], NATIVE, "organizer", org, 'case "alarmLabel":draftAlarm.label=value', "Native alarm label persists; picture/silent-mode policy options not implemented.")
+    alarm = "organizer/AlarmPanel.java"
+    internal_rule("observed.alarm-firsttab", ["Time","Recurrent","Alarm signal"], NATIVE, "organizer", alarm, "draft.weekdays=marked", "Time, weekday mask and twelve packaged signals plus Android default. Radio unavailable.")
+    internal_rule("observed.alarm-secondtab", ["Alarm text","Alarm picture","Silent mode"], NATIVE, "organizer", alarm, "draft.soundInSilent=choice==0", "Saved label, stock or imported photo and silent-mode sound preference. Personal alarm pictures are hidden while locked.")
     internal_rule("observed.sms-exit", ["Save message", "Dont save", "Continue writing"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.EXIT_CHOOSER', "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.")
     internal_rule("observed.text-more", ["Copy & paste"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.BODY_COPY', "Private Copy all, Mark and copy, Paste and cancel. No Android clipboard.")
     internal_rule("observed.text-more", ["Info"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Writing tips', "Local keypad tips for supported input modes.")
@@ -459,6 +461,12 @@ def build(a):
     operation_rule("op.settings.tips-nine-pages op.settings.tips-scroll", "tips", "tips/SonyTipsApp.java", 'book.key(key, repeat)', "All nine Sony tip pages and scrolling.")
     operation_rule("op.settings.cert-detail", "security", "security/SonyCertificatesApp.java", 'private static String detail', "Read-only trusted and Java firmware metadata with fingerprints.")
     operation_rule("op.contacts.name-crud", "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native name/number create/edit/confirmed-delete with real provider writes; approved contacts access required.")
+    operation_rule("op.alarms.time-on-off op.alarms.other-slots op.alarms.enable-existing","organizer",alarm,"commit(!saved.enabled,false)", "Five independent original slots. Save enables and Turn off preserves configuration. Extra slots via star.")
+    operation_rule("op.alarms.text-cancel op.alarms.text-save","organizer",org,"alarmPanel.label(value)", "Back cancels the shared editor. Save commits the staged label.")
+    operation_rule("op.alarms.recurrence","organizer",alarm,"draft.weekdays=marked", "Monday-first checked days with Done and separate alarm save.")
+    operation_rule("op.alarms.picture","organizer",alarm,"draft.picture=stock(choice)", "Select or replace a photo, and confirm removing the association. Incoming personal images are private local copies.")
+    operation_rule("op.alarms.signal-selection","organizer",alarm,"draft.signal=files[choice]", "Select stores the signal. Play is a distinct audio preview. Delivery uses Android channels.")
+    operation_rule("op.alarms.silent-option","organizer","organizer/AlarmTone.java","if (soundInSilent", "Honor the per-alarm silent preference and Android ringer policy. System channel settings still apply.")
     operation_rule("op.notes.standby","organizer",org,"notes.standby(c,pinned.text)", "A saved note ID controls the unlocked standby overlay.")
     operation_rule("op.tasks.copy op.tasks.phone-call-task","organizer",org,"a.phone=fields.phone", "Independent local copies and optional phone number. No automatic call.")
     operation_rule("op.tasks.reminders op.tasks.reminder-entry op.tasks.reminder-edit op.calendar.reminders","organizer",org,'case "reminderTime":', "Set, change or remove an absolute one-shot alert. Android scheduling and notification access apply.")

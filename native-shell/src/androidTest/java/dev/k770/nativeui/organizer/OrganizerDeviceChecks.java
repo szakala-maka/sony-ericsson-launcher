@@ -137,6 +137,130 @@ public final class OrganizerDeviceChecks {
         key(UP,UP,UP,UP,SELECT,RSK);
         check(store.read().appointments.get(1).reminder==0,"reminder removed");
     }
+    private void alarmPage(String expected){
+        check(expected.equals(app.save().getString("alarmPage")),"expected "+expected+" got "+app.save().getString("alarmPage"));
+    }
+    private Bitmap alarmFrame(String tag)throws Exception{
+        Bitmap image=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+        Canvas c=new Canvas(image);
+        ui.background(c);ui.chrome.drawStatus(c,false,1700000000000L);
+        app.draw(c);export("alarm-"+tag,image);return image;
+    }
+    private void alarmMotion(FileMotionClock motion,String tag,long start)throws Exception{
+        Bitmap first=null,last=null;
+        for(int i=0;i<10;i++){
+            motion.begin(start+i*40);
+            last=alarmFrame(tag+i);if(i==0)first=last;
+        }
+        check(!first.sameAs(last),tag+" motion");
+    }
+    private void alarms()throws Exception{
+        check(app.open("MenuItem_SetTemporaryAlarm",new Bundle()),"alarm route");
+        FileMotionClock motion=new FileMotionClock(ui);
+        alarmMotion(motion,"list",0);
+        motion.reset();check(store.read().alarms.isEmpty(),"no implicit alarm");
+        key(CLEAR,RSK);alarmFrame("info");key(BACK,SELECT);alarmPage("FORM");
+        alarmMotion(motion,"form",500);
+        motion.reset();key(RSK,LSK);check(store.read().alarms.isEmpty(),"unset save rejected");
+        key(SELECT);alarmPage("TIME");digits("2460");key(LSK);page("message");key(BACK);
+        digits("2351");alarmFrame("time");key(LSK,DOWN,SELECT);alarmPage("DAYS");alarmFrame("week");
+        for(int day=0;day<7;day++){key(LSK);if(day<6)key(DOWN);}
+        alarmFrame("all");key(RSK);alarmPage("FORM");alarmFrame("marked");
+        motion.reset();motion.begin(1000);alarmFrame("start");motion.begin(1400);alarmFrame("before");
+        key(RIGHT);alarmMotion(motion,"tab",1410);
+        motion.reset();key(UP,SELECT);page("edit");seed("1");alarmFrame("text");key(LSK,DOWN,SELECT);
+        alarmPage("PICK");alarmFrame("picture");key(DOWN,DOWN,SELECT);alarmPage("GRID");
+        alarmFrame("call");key(RIGHT);alarmFrame("contour");key(RSK);alarmFrame("viewer");
+        key(BACK,LSK);alarmFrame("attached");key(DOWN,SELECT);alarmPage("SILENT");
+        key(DOWN,RSK);alarmFrame("silentinfo");key(BACK);alarmFrame("silent");key(SELECT);
+        create();alarmPage("FORM");alarmFrame("muted");key(RSK);alarmFrame("enabled");
+        OrganizerData.Alarm a=store.read().alarmAt(0);
+        check(a.hour==23&&a.minute==51&&a.label.equals("1")&&a.weekdays==127&&a.enabled&&a.next>0,"slot one");
+        check(a.picture.equals("Contour.jpg")&&!a.soundInSilent&&a.signal.equals("Wonderful alarm.m4a"),"stored options");
+        key(LSK);alarmFrame("on");key(RSK);alarmFrame("disabled");key(LSK);alarmFrame("off");
+        check(!store.read().alarmAt(0).enabled&&store.read().alarmAt(0).next==0,"turn off");
+        key(CLEAR,SELECT,DOWN,SELECT);alarmPage("DAYS");
+        check(app.save().getInt("marked")==127,"stored weekdays");
+        key(DOWN,LSK,DOWN,DOWN,LSK,DOWN,DOWN,LSK,DOWN,LSK);alarmFrame("subset");
+        key(RSK,RIGHT,SELECT);alarmFrame("replace");key(SELECT,DOWN,DOWN,SELECT,RIGHT,RIGHT,RIGHT,SELECT);
+        check("Sony Ericsson.gif".equals(app.save().getString("alarmPicture")),"replace association");
+        key(SELECT,DOWN,SELECT);alarmFrame("delete");key(RSK,BACK);
+        check("Sony Ericsson.gif".equals(app.save().getString("alarmPicture")),"decline picture removal");
+        key(SELECT,DOWN,SELECT,LSK,DOWN,SELECT,UP,SELECT,LEFT,SELECT);
+        alarmPage("SIGNAL");alarmFrame("source");key(SELECT);alarmFrame("sounds");
+        key(SELECT);alarmPage("TONES");alarmFrame("tones");key(BACK,DOWN,SELECT);alarmPage("VIDEO");
+        alarmFrame("video");key(BACK,DOWN,DOWN);alarmFrame("sony");key(LSK);alarmFrame("signal");
+        key(RSK,LSK,RSK,LSK);
+        a=store.read().alarmAt(0);
+        check(a.weekdays==21&&a.picture.isEmpty()&&a.soundInSilent&&a.signal.equals("Sony Ericsson.mid"),"association and signal");
+        key(RSK,LSK);check(store.read().alarmAt(0).enabled,"re-enable");
+        key(RSK,LSK);
+        for(int slot=1;slot<5;slot++){
+            key(DOWN,SELECT,SELECT);digits("235"+(slot+1));key(LSK,RIGHT,SELECT);
+            seed(Integer.toString(slot+1));key(LSK,RSK,LSK,RSK,LSK);
+        }
+        create();alarmFrame("five");
+        for(int slot=0;slot<5;slot++){
+            a=store.read().alarmAt(slot);
+            check(!a.enabled&&a.minute==51+slot&&a.label.equals(Integer.toString(slot+1)),"independent slot "+slot);
+        }
+        key(DOWN);check(app.save().getInt("slot")==0,"five slots wrap");
+        key(SELECT,SELECT);digits("0001");key(LSK,BACK);
+        check(store.read().alarmAt(0).minute==51,"Back cancels draft");
+        app.key(0,'*',0);alarmPage("ACCESS");key(UP,SELECT);alarmPage("FORM");
+        key(SELECT);digits("0130");key(SELECT,RSK,LSK);
+        check(store.read().alarmAt(5).hour==1,"additional slot");
+        app.key(0,'*',0);key(UP,UP,SELECT);alarmPage("RESET");key(RSK);
+        check(store.read().alarmAt(5)!=null,"reset declined");
+        app.key(0,'*',0);key(UP,UP,SELECT,LSK);
+        check(store.read().alarmAt(5)==null&&store.read().alarms.size()==5,"reset accepted");
+        check(destination==null,"no external intent");
+    }
+
+    private void alarmPhotos(Context fixture)throws Exception{
+        dev.k770.nativeui.idle.AlarmPictures photos=new dev.k770.nativeui.idle.AlarmPictures(fixture);
+        AlarmFace face=new AlarmFace(photos);
+        Bitmap input=Bitmap.createBitmap(640,480,Bitmap.Config.ARGB_8888);input.eraseColor(Color.GREEN);
+        String photo=dev.k770.nativeui.idle.AlarmPictures.importCamera(fixture,input);
+        try{
+            check(photos.image(photo,0).getWidth()==240,"bounded thumbnail");
+            Bitmap out=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
+            Canvas c=new Canvas(out);
+            ui.background(c);face.draw(c,ui,"Alarm","1",photo,true,0,"Snooze","Turn off");
+            check(out.getPixel(120,140)!=Color.GREEN,"lock hides private photo");
+            face.draw(c,ui,"Alarm","1",photo,false,0,"Snooze","Turn off");
+            check(out.getPixel(120,140)==Color.GREEN,"unlocked photo");
+            Bitmap first=null;boolean changed=false;
+            for(int i=0;i<12;i++){
+                ui.background(c);
+                check(face.draw(c,ui,"Alarm","1","Sony Ericsson.gif",true,i*150,"Snooze","Turn off"),"animated bell picture");
+                export("alarm-ring"+i,out);
+                if(i==0)first=out.copy(Bitmap.Config.ARGB_8888,false);
+                else changed|=!out.sameAs(first);
+            }
+            check(changed,"ring frames animate");
+        }finally{
+            dev.k770.nativeui.idle.AlarmPictures.discard(fixture,photo);photos.release();
+        }
+        check(photos.image(photo,0)==null,"photo removed");
+    }
+    /** Decode the actual Android channel URIs off the UI thread, without starting playback. */
+    public static int verifySignals(Context app)throws Exception{
+        int opened=0;
+        for(AlarmTone tone:AlarmTone.values()){
+            if(tone.filename.isEmpty())continue;
+            android.media.MediaPlayer player=new android.media.MediaPlayer();
+            try{
+                android.net.Uri uri=android.net.Uri.parse(tone.resourceUri(app.getPackageName()));
+                player.setDataSource(app,uri);
+                player.prepare();
+                if(player.getDuration()<=0)throw new AssertionError("Invalid signal duration "+tone.filename);
+                opened++;
+            }finally{player.release();}
+        }
+        if(opened!=12)throw new AssertionError("Signal count "+opened);
+        return opened;
+    }
     public static int verify(NativeLauncherActivity stage,File dir)throws Exception{
         String id="planner-"+UUID.randomUUID();
         File folder=new File(stage.getCacheDir(),id);
@@ -148,7 +272,7 @@ public final class OrganizerDeviceChecks {
         try{
             stage.home();
             OrganizerDeviceChecks test=new OrganizerDeviceChecks(stage,fixture,session,dir);
-            test.notes();test.tasks();test.calendar();return test.checks;
+            test.notes();test.tasks();test.calendar();test.alarms();test.alarmPhotos(fixture);return test.checks;
         }finally{
             stage.deleteSharedPreferences(id);
             new android.util.AtomicFile(new File(folder,"sony-organizer-v1.bin")).delete();

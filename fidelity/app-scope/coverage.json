@@ -46,19 +46,19 @@
     },
     "observed_internal_option_rows": 293,
     "observed_internal_classifications": {
-      "native_functional_backend_implemented": 109,
+      "native_functional_backend_implemented": 112,
       "original_menu_only": 42,
       "explicit_unavailable_or_unsupported": 1,
       "external_android_redirect": 4,
-      "unverified": 137
+      "unverified": 134
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
-      "native_functional_backend_implemented": 51,
+      "native_functional_backend_implemented": 60,
       "original_menu_only": 0,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 0,
-      "unverified": 355
+      "unverified": 346
     },
     "current_native_device_function_passes_established_by_this_audit": 0
   },
@@ -513,6 +513,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -7852,7 +7870,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7880,6 +7898,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8260,7 +8296,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8288,6 +8324,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8347,7 +8401,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8375,6 +8429,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8441,7 +8513,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8469,6 +8541,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8592,7 +8682,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8620,6 +8710,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8679,7 +8787,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8707,6 +8815,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -8830,7 +8956,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "organizer",
       "implemented_behavior": "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
-      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.",
+      "remaining_or_runtime_limits": "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8858,6 +8984,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22660,7 +22804,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 669,
+          "line": 645,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22677,6 +22821,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22714,7 +22876,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 669,
+          "line": 645,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22731,6 +22893,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22768,7 +22948,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 669,
+          "line": 645,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22785,6 +22965,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22822,7 +23020,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 669,
+          "line": 645,
           "anchor": "option(labels,\"pin\","
         },
         {
@@ -22839,6 +23037,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22876,7 +23092,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -22893,6 +23109,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22930,7 +23164,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -22947,6 +23181,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -22984,7 +23236,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23001,6 +23253,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23038,7 +23308,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23055,6 +23325,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23092,7 +23380,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23109,6 +23397,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23146,7 +23452,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 678,
+          "line": 654,
           "anchor": "option(labels,\"reminders\",\"Reminders\")"
         },
         {
@@ -23163,6 +23469,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23200,7 +23524,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 105,
+          "line": 106,
           "anchor": "new int[]{58853,58856}"
         },
         {
@@ -23217,6 +23541,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23254,7 +23596,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 105,
+          "line": 106,
           "anchor": "new int[]{58853,58856}"
         },
         {
@@ -23271,6 +23613,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23308,7 +23668,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 682,
+          "line": 658,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23325,6 +23685,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23362,7 +23740,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 682,
+          "line": 658,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23379,6 +23757,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23416,7 +23812,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 682,
+          "line": 658,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23433,6 +23829,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23470,7 +23884,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 682,
+          "line": 658,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23487,6 +23901,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23524,7 +23956,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 682,
+          "line": 658,
           "anchor": "option(labels,\"reschedule\",\"Reschedule\")"
         },
         {
@@ -23541,6 +23973,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23578,7 +24028,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -23595,6 +24045,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23632,7 +24100,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -23649,6 +24117,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -23686,7 +24172,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -23703,6 +24189,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -27438,12 +27942,12 @@
       ],
       "device_function_verified": false,
       "module": "organizer",
-      "implemented_behavior": "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.",
+      "implemented_behavior": "Time, weekday mask and twelve packaged signals plus Android default. Radio unavailable.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 375,
-          "anchor": "case 2:screen=\"weekdays\""
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 204,
+          "anchor": "draft.weekdays=marked"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -27459,6 +27963,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -27492,12 +28014,12 @@
       ],
       "device_function_verified": false,
       "module": "organizer",
-      "implemented_behavior": "Native alarm time and weekday mask persisted/scheduled through OrganizerAlarms; original tab placement differs.",
+      "implemented_behavior": "Time, weekday mask and twelve packaged signals plus Android default. Radio unavailable.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 375,
-          "anchor": "case 2:screen=\"weekdays\""
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 204,
+          "anchor": "draft.weekdays=marked"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -27513,6 +28035,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -27535,8 +28075,8 @@
       "observed_label": "Alarm signal",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/103-disabled-alarm-editor.png",
@@ -27544,7 +28084,59 @@
           "capture_name": "103-disabled-alarm-editor"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "organizer",
+      "implemented_behavior": "Time, weekday mask and twelve packaged signals plus Android default. Radio unavailable.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 204,
+          "anchor": "draft.weekdays=marked"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/30/options/0",
@@ -27566,12 +28158,12 @@
       ],
       "device_function_verified": false,
       "module": "organizer",
-      "implemented_behavior": "Native alarm label persists; picture/silent-mode policy options not implemented.",
+      "implemented_behavior": "Saved label, stock or imported photo and silent-mode sound preference. Personal alarm pictures are hidden while locked.",
       "evidence": [
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 587,
-          "anchor": "case \"alarmLabel\":draftAlarm.label=value"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 209,
+          "anchor": "draft.soundInSilent=choice==0"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
@@ -27587,6 +28179,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -27609,8 +28219,8 @@
       "observed_label": "Alarm picture",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/104-alarm-message-settings.png",
@@ -27618,7 +28228,59 @@
           "capture_name": "104-alarm-message-settings"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "organizer",
+      "implemented_behavior": "Saved label, stock or imported photo and silent-mode sound preference. Personal alarm pictures are hidden while locked.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 209,
+          "anchor": "draft.soundInSilent=choice==0"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/30/options/2",
@@ -27629,8 +28291,8 @@
       "observed_label": "Silent mode",
       "observed_disabled": false,
       "historical_firmware_status": "navigation_only",
-      "classification": "unverified",
-      "reason": "Historical option/capture is not proof of this exact command in the current Android port. Per-action code/route/effect audit required.",
+      "classification": "native_functional_backend_implemented",
+      "reason": "Explicit command/effect source audit; original option placement and complete parity are separate.",
       "historical_evidence": [
         {
           "path": "artifacts/native-offline-editors/first/104-alarm-message-settings.png",
@@ -27638,7 +28300,59 @@
           "capture_name": "104-alarm-message-settings"
         }
       ],
-      "device_function_verified": false
+      "device_function_verified": false,
+      "module": "organizer",
+      "implemented_behavior": "Saved label, stock or imported photo and silent-mode sound preference. Personal alarm pictures are hidden while locked.",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 209,
+          "anchor": "draft.soundInSilent=choice==0"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
+      ],
+      "original_function_parity": "adapted_function"
     },
     {
       "inventory_occurrence_path": "research/offline-feature-inventory/registry.json#/observed_menu_options/31/options/0",
@@ -32584,7 +33298,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 198,
+          "line": 191,
           "anchor": "case \"note\":"
         },
         {
@@ -32601,6 +33315,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -32653,7 +33385,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 539,
+          "line": 518,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -32670,6 +33402,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -32722,7 +33472,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 506,
+          "line": 491,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -32739,6 +33489,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -32791,7 +33559,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -32808,6 +33576,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -33174,9 +33960,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Future12:00 Save enables; Turn off retains12:00; edit13:00/Save/Turn off retains13:00 in same guest.",
       "historical_evidence": [
         {
@@ -33198,6 +33984,58 @@
           "kind": "native_capture",
           "capture_name": "20-alarm-off-state"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Five independent original slots. Save enables and Turn off preserves configuration. Extra slots via star.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 181,
+          "anchor": "commit(!saved.enabled,false)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -33209,9 +34047,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Edit text Tdpt then discard; original Alarm1/No time set restored; no saved label claim.",
       "historical_evidence": [
         {
@@ -33227,6 +34065,58 @@
           "path": "artifacts/native-offline-editors/first/114-alarm-restored-list.png",
           "kind": "native_capture",
           "capture_name": "114-alarm-restored-list"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Back cancels the shared editor. Save commits the staged label.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 566,
+          "anchor": "alarmPanel.label(value)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -33470,7 +34360,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 634,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -33487,6 +34377,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -33559,7 +34467,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 643,
+          "line": 619,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -33576,6 +34484,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -34840,6 +35766,24 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
         },
         {
@@ -34885,7 +35829,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 198,
+          "line": 191,
           "anchor": "case \"note\":"
         },
         {
@@ -34902,6 +35846,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -34949,7 +35911,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 198,
+          "line": 191,
           "anchor": "case \"note\":"
         },
         {
@@ -34966,6 +35928,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35018,7 +35998,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 539,
+          "line": 518,
           "anchor": "a.done=draftDone;"
         },
         {
@@ -35035,6 +36015,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35087,7 +36085,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 539,
+          "line": 518,
           "anchor": "a.phone=fields.phone"
         },
         {
@@ -35104,6 +36102,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35156,7 +36172,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 506,
+          "line": 491,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -35173,6 +36189,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35225,7 +36259,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 506,
+          "line": 491,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -35242,6 +36276,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35294,7 +36346,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 539,
+          "line": 518,
           "anchor": "a.phone=fields.phone"
         },
         {
@@ -35311,6 +36363,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35403,7 +36473,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -35420,6 +36490,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35477,7 +36565,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 548,
+          "line": 527,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -35494,6 +36582,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35551,7 +36657,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 548,
+          "line": 527,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -35568,6 +36674,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35625,7 +36749,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 548,
+          "line": 527,
           "anchor": "a.recurrence=fields.recurrence"
         },
         {
@@ -35642,6 +36766,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35699,7 +36841,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 210,
+          "line": 203,
           "anchor": "calendar.draw(c,date,state,fields.week,fields.sunday)"
         },
         {
@@ -35716,6 +36858,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35773,7 +36933,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -35790,6 +36950,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35847,7 +37025,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 506,
+          "line": 491,
           "anchor": "case \"reminderTime\":"
         },
         {
@@ -35864,6 +37042,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -35921,7 +37117,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 547,
+          "line": 526,
           "anchor": "a.minute=draftMinute;"
         },
         {
@@ -35938,6 +37134,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -38544,9 +39758,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate day choices, select future recurrence, save/reopen actual days, then Turn off before any expiry.",
       "historical_evidence": [
         {
@@ -38563,6 +39777,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Monday-first checked days with Done and separate alarm save.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 204,
+          "anchor": "draft.weekdays=marked"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38574,9 +39840,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "With valid future time save new label, Turn off, reopen label; earlier edit/cancel sample does not cover saved label.",
       "historical_evidence": [
         {
@@ -38593,6 +39859,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Back cancels the shared editor. Save commits the staged label.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
+          "line": 566,
+          "anchor": "alarmPanel.label(value)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38604,9 +39922,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Choose existing local picture without camera, save with valid future time, Turn off, reopen picture and remove.",
       "historical_evidence": [
         {
@@ -38623,6 +39941,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Select or replace a photo, and confirm removing the association. Incoming personal images are private local copies.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 252,
+          "anchor": "draft.picture=stock(choice)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38634,9 +40004,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate alarm-in-silent-mode choices; change/reopen local option with future alarm turned off, restore; no expiry/audio.",
       "historical_evidence": [
         {
@@ -38653,6 +40023,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Honor the per-alarm silent preference and Android ringer policy. System channel settings still apply.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java",
+          "line": 42,
+          "anchor": "if (soundInSilent"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38664,9 +40086,9 @@
       "historical_qualification": "An original page or parent option is visible in cited evidence. The child operation/result is pending; observed disabled options are not claimed enabled.",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Inspect local chooser and choose without Play only if no automatic preview; verify saved selection with alarm off. Stop at any automatic audio dependency.",
       "historical_evidence": [
         {
@@ -38683,6 +40105,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Select stores the signal. Play is a distinct audio preview. Delivery uses Android channels.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 229,
+          "anchor": "draft.signal=files[choice]"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38694,9 +40168,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Independently configure each original slot with future time/label then Turn off; verify no cross-slot mutation. Five records are statically established; visible list initially shows1..4.",
       "historical_evidence": [
         {
@@ -38713,6 +40187,58 @@
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
         }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Five independent original slots. Save enables and Turn off preserves configuration. Extra slots via star.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 181,
+          "anchor": "commit(!saved.enabled,false)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
+        }
       ]
     },
     {
@@ -38724,9 +40250,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Use explicit Turn on on an existing stored future time, confirm original UI then Turn off. Save automatically enabling is a different operation.",
       "historical_evidence": [
         {
@@ -38742,6 +40268,58 @@
           "path": "artifacts/native-offline-editors/first/104-alarm-message-settings.png",
           "kind": "native_capture",
           "capture_name": "104-alarm-message-settings"
+        }
+      ],
+      "module": "organizer",
+      "implemented_behavior": "Five independent original slots. Save enables and Turn off preserves configuration. Extra slots via star.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+          "line": 181,
+          "anchor": "commit(!saved.enabled,false)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java"
         }
       ]
     },
@@ -38840,7 +40418,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 634,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -38857,6 +40435,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -38894,7 +40490,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 634,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -38911,6 +40507,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -38948,7 +40562,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 634,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -38965,6 +40579,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -39022,7 +40654,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 658,
+          "line": 634,
           "anchor": "new CalculatorEngine(editor.text,state.answer).parse()"
         },
         {
@@ -39039,6 +40671,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -39106,7 +40756,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 643,
+          "line": 619,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -39123,6 +40773,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -39170,7 +40838,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 643,
+          "line": 619,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -39187,6 +40855,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -39234,7 +40920,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-          "line": 643,
+          "line": 619,
           "anchor": "OrganizerData.watchMillis"
         },
         {
@@ -39251,6 +40937,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/NotesViewLayout.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java"
@@ -46902,8 +48606,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 83179,
-      "sha256": "9f7cf256c48a923a61fe1b6acedf20ea9577c120f43fd7a8824d25239651d5e8"
+      "bytes": 84658,
+      "sha256": "ce1b01062c77a9c30748c37c90a91f9a2ac2eb7489ed8a8dc7b5d0acf112a8d3"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -46952,8 +48656,8 @@
     },
     {
       "path": "android-launcher/fidelity/organizer-native.md",
-      "bytes": 14502,
-      "sha256": "28d116b32ac8909eabccb66bc1bda620dc6553c31ab341a0a105418da8e439d9"
+      "bytes": 15166,
+      "sha256": "20e07860efa241540347df3e59fb430bc079c70254fcee35b2a3f282ac8b0424"
     },
     {
       "path": "android-launcher/fidelity/phone-native.md",
@@ -46983,7 +48687,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "904935f85ecb66d16a3e18362ca364a8c9ba9112f344859c9c6680d903ca9898"
+      "sha256": "d77ea6fe7d3e1241b397352405184868749b004ef9c3e4b99713bc9d2f17e657"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -47007,8 +48711,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/MenuMotion.java",
-      "bytes": 6221,
-      "sha256": "8f7d94d379275db664acf1428f4f06720f51fb36a33fca0d4d7f41987d57873d"
+      "bytes": 6270,
+      "sha256": "136e3d5ae819f324ba433cc80a835dbbe6956b848d03aad9104fc0417b9198b8"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeAndroidBridge.java",
@@ -47142,8 +48846,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 43923,
-      "sha256": "c669d21941fc6e45a0050b161bbd27051677b44ced89dc510445e6bd2c202976"
+      "bytes": 44453,
+      "sha256": "f9e9bc92155f53adc7ef0e4b221e763d36b6e608a2554c099ad6e89c20c6254c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -47359,6 +49063,11 @@
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java",
       "bytes": 2089,
       "sha256": "d1af6e36ec551e041628e547c46ddd1d66b344c120f784634392fc2a12b2bec9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java",
+      "bytes": 4150,
+      "sha256": "872a22949e54fb4dcdd4e8790b45b8fe9dc095630d47155e03d62263378ac0e7"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/IdleLabel.java",
@@ -47897,8 +49606,28 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmActivity.java",
-      "bytes": 4067,
-      "sha256": "65ea149f3c58231f27bf63f3917a2b4857800a911c0bf813b37f849e9b680144"
+      "bytes": 5260,
+      "sha256": "49212e7f0ccff6d8fda629c5394e9f008313bdf041c3f0e6fa4ab3a4c14a4700"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmFace.java",
+      "bytes": 1515,
+      "sha256": "33bddb0bb2875d16ff29bb5c4a602bfae0ed3ad2ede8857c922c80531d0f7dd5"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmPanel.java",
+      "bytes": 21713,
+      "sha256": "0199b580b03e764918c7762e2fa5f45dfa26bb16a97bbc80ad8f1ec2029fbe4e"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmTone.java",
+      "bytes": 2308,
+      "sha256": "6a4fcf0fd6a5023fa4d2682e98a6b952a8b7674dbff552d9a655c6e6bc4fda99"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/AlarmView.java",
+      "bytes": 12194,
+      "sha256": "7ecff0d4aea5ca86507d060fffae7dd1ff1177353b319742dfd2b8fa85b42e9a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/CalendarView.java",
@@ -47922,13 +49651,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerAlarms.java",
-      "bytes": 9822,
-      "sha256": "31829f84fb636930d56aa03efbc48a2ebee01e7468eaffd2ec838e3d861f64a5"
+      "bytes": 12588,
+      "sha256": "056eb597002b4f2439828f94eca6c42543d82222bf0ca2d7912c47cd787ea568"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerData.java",
-      "bytes": 13702,
-      "sha256": "3cf5ad1e6926705cd65443e4ede35330c2afdf812186d9382191a53b36cff29a"
+      "bytes": 16572,
+      "sha256": "d9a205876aeba9bd61c35b164f500237a784b636d50aa6eb7fbcaac965364146"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/OrganizerLogic.java",
@@ -47942,13 +49671,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/PlannerFields.java",
-      "bytes": 5239,
-      "sha256": "67d47be8de49d3ec3c21987e997ad8eccae86cd2837c0bb150a781ee55c45807"
+      "bytes": 5372,
+      "sha256": "05e759c78dedb86247e3373ad081d67cd4a7701450e6060ff9a793d3e5e1edc2"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/organizer/SonyOrganizerApp.java",
-      "bytes": 60386,
-      "sha256": "4ed96515d36eeda75008272c19dbb97990010f959b1c4a73e7ecd02142373337"
+      "bytes": 55856,
+      "sha256": "e745814a3ba69f3d559088cf5620c36cd6be4b8628121265283e0312c014fbe1"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
@@ -48182,8 +49911,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/sounds/SoundPlayback.java",
-      "bytes": 6643,
-      "sha256": "3f186b040962bbb84a7c1687f0b58bf7bbed3d3246e7a72d7842009a5c53fc39"
+      "bytes": 7320,
+      "sha256": "bdf1c077bd08c876d76a0e3c3d59b89dccddf49f5422f5649ef3b0d701502c3a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/status/AndroidStatus.java",

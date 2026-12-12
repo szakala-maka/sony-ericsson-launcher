@@ -12,8 +12,8 @@ Neither mode registers alarms or posts notifications.
 
 ## Storage and reminder contract
 
-The existing store reads v1 and v2 from the same file. The next successful
-write upgrades the format to v2. The independent v1 fixture includes a timer,
+The existing store reads v1, v2 and v3 from the same file. The next successful
+write upgrades the format to v3. Existing alarms occupy successive slots and retain their IDs. Version 3 saves slot numbers, picture and signal filenames and the silent-mode preference. The tests include an independent v1 stream and a binary v2 fixture. The independent v1 fixture includes a timer,
 a ringing alarm and all three organizer record types. New fields start empty,
 with no pin, reminder or recurrence and a 30-minute appointment duration. A pin must name
 an existing note or be zero. Clear it when deleting the pinned note.
