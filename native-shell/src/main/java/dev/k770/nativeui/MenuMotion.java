@@ -12,6 +12,7 @@ final class MenuMotion {
         fast=false;
         if(time>=0)frame++;
     }
+    long time(){return now;}
     boolean enabled(){return now>=0;}
     boolean animating(){return fast;}
     void reset(){frame+=2;begin(-1);}

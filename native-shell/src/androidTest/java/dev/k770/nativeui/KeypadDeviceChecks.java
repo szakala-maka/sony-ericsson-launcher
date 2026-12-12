@@ -54,6 +54,120 @@ public final class KeypadDeviceChecks {
             if(grid)require(!finalFrame.sameAs(view.copyMotionFrame(1220)),"app pulse");
         }finally{view.motion.reset();view.freezeComparison(-1,-1);}
     }
+    private void wizard(String screen)throws Exception{
+        Bundle saved=stage.activeApp().save().getBundle("setup");
+        require(saved!=null&&screen.equals(saved.getString("screen")),"Expected setup "+screen+" got "+saved);
+        frame("setup"+screen.replace("_",""));
+    }
+    private void flight()throws Exception{
+        SharedPreferences pref=stage.getSharedPreferences("sony-flight",0);
+        boolean saved=pref.getBoolean("show",false),had=pref.contains("show");
+        try{
+            pref.edit().putBoolean("show",false).apply();
+            stage.openSonyApp("FlightMode_Id",new Bundle());frame("flightoff");
+            press(KEYCODE_DPAD_DOWN);frame("flightpending");
+            require(!pref.getBoolean("show",false),"pending flight preference");
+            press(KEYCODE_DPAD_CENTER);
+            require(dev.k770.nativeui.settings.FlightMenu.enabled(stage),"show at startup");
+            stage.openSonyApp("FlightMode_Id",new Bundle());frame("flighton");
+            require(stage.activeApp().save().getBundle("flight").getInt("choice")==1,"remember flight preference");
+            Bundle cold=new Bundle();cold.putBoolean("startup",true);
+            stage.openSonyApp("FlightMode_Id",cold);
+            int current=stage.activeApp().save().getBundle("flight").getInt("choice");
+            frame("startphone");press(KEYCODE_SOFT_RIGHT);frame("flightinfo");
+            press(KEYCODE_BACK);view.motion.reset();
+            Bitmap first=view.copyMotionFrame(0);
+            press(KEYCODE_DPAD_DOWN);view.copyMotionFrame(1);
+            Bitmap travel=view.copyMotionFrame(90),last=view.copyMotionFrame(250);
+            require(!first.sameAs(travel)&&!last.sameAs(travel),"flight highlight travel");
+            frame("startother");press(KEYCODE_DPAD_CENTER);frame("flightreview");
+            require(!stage.activeApp().drawsOverStatus(),"flight confirmation");
+            stage.activeApp().restore(stage.activeApp().save());
+            require(stage.activeApp().drawsOverStatus(),"discard flight review");
+            require((android.provider.Settings.Global.getInt(stage.getContentResolver(),"airplane_mode_on",0)!=0)==(current!=0),"radio unchanged");
+        }finally{
+            if(had)pref.edit().putBoolean("show",saved).apply();else pref.edit().remove("show").apply();
+            stage.home();
+        }
+    }
+    private void setup()throws Exception{
+        PhoneLanguage language=view.artwork.language;
+        SharedPreferences prefs=stage.getSharedPreferences("sony-language",0);
+        String old=prefs.getString("selected",null);
+        int original=language.selected();
+        try{
+            language.select(1);
+            stage.home();stage.navigation().openMain();stage.navigation().selectIndex(11);stage.activate();stage.touchTab(0);
+            enter("SetupWizardMenu_Id");frame("wizardmenu");enter("SetupWizard_Id");wizard("LANGUAGE");
+            view.motion.reset();
+            require(!view.copyMotionFrame(0).sameAs(view.copyMotionFrame(600)),"language list stagger");
+            press(KEYCODE_DPAD_CENTER);wizard("TIME_QUESTION");
+            press(KEYCODE_SOFT_LEFT);wizard("TIME");press(KEYCODE_SOFT_RIGHT);frame("wizardformat");press(KEYCODE_BACK);
+            press(KEYCODE_DPAD_UP);press(KEYCODE_SOFT_LEFT);frame("wizardreview");
+            Bundle review=stage.activeApp().save();
+            require("TIME".equals(review.getBundle("setup").getString("screen")),"never replay clock write");
+            stage.activeApp().restore(review);wizard("TIME");
+            press(KEYCODE_BACK);wizard("TIME_QUESTION");press(KEYCODE_SOFT_RIGHT);wizard("SIM");
+            press(KEYCODE_SOFT_LEFT);wizard("CONTACTS");press(KEYCODE_BACK);wizard("SIM");
+            press(KEYCODE_SOFT_RIGHT);
+            int i=0;
+            for(String key:new String[]{"BACK_KEY","LONG_BACK","CLEAR_KEY"}){
+                wizard(key);
+                Bitmap start=view.copyMotionFrame(0);
+                Bitmap middle=view.copyMotionFrame(new int[]{2600,2400,2700}[i]);
+                require(view.renderError()==null&&!start.sameAs(middle),"moving "+key);
+                try(FileOutputStream file=new FileOutputStream(new File(stage.getFilesDir(),"display-checks/keys-demo"+i+".png"))){
+                    require(middle.compress(Bitmap.CompressFormat.PNG,100,file),"demo image");
+                }
+                require(start.sameAs(view.copyMotionFrame(new int[]{5500,7500,5500}[i])),"loop "+key);
+                // Export actual 100 ms Canvas samples for a complete independent pixel comparison.
+                int count=i==1?71:51;
+                int[] region=new int[233*110];
+                java.nio.ByteBuffer bytes=java.nio.ByteBuffer.allocate(region.length*4);
+                File samples=new File(stage.getFilesDir(),"display-checks/setup"+i+".argb");
+                try(FileOutputStream file=new FileOutputStream(samples)){
+                    for(int tick=0;tick<count;tick++){
+                        Bitmap image=view.copyMotionFrame((i==1?7500:5500)+100L*tick);
+                        require(view.renderError()==null,key+" frame "+tick);
+                        image.getPixels(region,0,233,3,65,233,110);
+                        image.recycle();
+                        bytes.asIntBuffer().put(region);
+                        file.write(bytes.array());
+                    }
+                }
+                stage.activeApp().restore(stage.activeApp().save());wizard(key);
+                press(KEYCODE_SOFT_LEFT);i++;
+            }
+            wizard("DONE");stage.home();
+            stage.openSonyApp("ReadyToRun",new Bundle());wizard("DOWNLOAD");press(KEYCODE_SOFT_LEFT);wizard("LINKS");
+            press(KEYCODE_BACK);wizard("DOWNLOAD");stage.home();
+            stage.openSonyApp("Settings_Status_Id",new Bundle());require("status".equals(stage.activeApp().appId()),"status owner");
+            frame("status");press(KEYCODE_SOFT_RIGHT);frame("statusmore");press(KEYCODE_DPAD_CENTER);frame("statusdetails");
+            press(KEYCODE_BACK);stage.home();
+            for(int index=2;index<=6;index++){
+                stage.openSonyApp("SetupWizard_Id",new Bundle());
+                press(KEYCODE_DPAD_DOWN);press(KEYCODE_DPAD_CENTER);
+                require(language.selected()==index,"selected language "+index);
+                require(new PhoneLanguage(stage,view.artwork.resources).selected()==index,"persistent language");
+                frame("question"+index);
+                stage.home();stage.navigation().openMain();stage.navigation().selectIndex(11);stage.activate();stage.touchTab(0);
+                frame("general"+index);
+                enter("SetupWizardMenu_Id");
+                require(language.title(stage.navigation().currentTitleSymbol()).equals(language.slot(3757)),"original translated menu");
+                frame("menu"+index);enter("TipsTricks_Id");
+                for(int p=0;p<9;p++){
+                    if(p==8)frame("camera"+index);else view.copyNativeFrame();
+                    require(view.renderError()==null,"translated tip "+p+" language "+index);
+                    press(KEYCODE_DPAD_DOWN);press(KEYCODE_DPAD_UP);
+                    if(p!=8)press(KEYCODE_SOFT_LEFT);
+                }
+                stage.home();
+            }
+        }finally{
+            stage.home();language.select(original);
+            if(old==null)prefs.edit().remove("selected").apply();
+        }
+    }
     private void run()throws Exception{
         SharedPreferences prefs=stage.getSharedPreferences("sony-keypad",0);
         boolean had=prefs.contains("automatic"),before=prefs.getBoolean("automatic",false);
@@ -137,7 +251,7 @@ public final class KeypadDeviceChecks {
                 if(i==7||i==8){press(KEYCODE_DPAD_DOWN);press(KEYCODE_DPAD_UP);}
                 if(i<8)press(KEYCODE_SOFT_LEFT);
             }
-            stage.home();
+            stage.home();setup();flight();
         }finally{
             if(had)prefs.edit().putBoolean("automatic",before).apply();else prefs.edit().remove("automatic").apply();
             stage.home();stage.guard.restore(locked);

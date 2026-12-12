@@ -31,12 +31,15 @@ public final class SonyUi {
         this.menuBackdrop=menuBackdrop;
         font.setTypeface(artwork.regular);font.setAntiAlias(true);font.setSubpixelText(false);font.setDither(false);font.setFontFeatureSettings("kern=0,liga=0");pixels.setFilterBitmap(false);
     }
+    public long animationTime(){
+        return motion==null?android.os.SystemClock.uptimeMillis():Math.max(0,motion.time());
+    }
     public String selectedSignature(){return dev.k770.nativeui.signature.SignatureStore.selectedText(activity);}
     public void invalidate(){main.post(redraw);}
     public void exit(){main.post(exit);}
     public void open(String id,Bundle arguments){main.post(()->router.open(id,arguments));}
     public String text(String originalEnglish)throws IOException{return chrome.text(originalEnglish);}
-    public String label(String originalSymbol)throws IOException{return artwork.resources.text(originalSymbol);}
+    public String label(String originalSymbol)throws IOException{return artwork.language.title(originalSymbol);}
     public void background(Canvas c)throws IOException{c.drawBitmap(artwork.themeImage("Background_image"),0,0,pixels);}
     public void title(Canvas c,String title){chrome.drawMenuTitle(c,title);}
     public void softkeys(Canvas c,String left,String right){
@@ -70,6 +73,7 @@ public final class SonyUi {
         c.translate(0,-fx.rise(row));
         return saved;
     }
+    public int movingPanelY(String owner,int y){return panelY(owner,y);}
     private int panelY(String owner,int y){
         if(motion==null||!motion.enabled())return y;
         motion.panel.sample(owner,0,1,y,0);

@@ -119,6 +119,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private boolean homeWhileLoading;
     private final List<KeyEvent> pendingKeys=new ArrayList<>();
     private static volatile Loaded loaded;
+    private static boolean firstHome=true;
     private static final java.util.concurrent.ExecutorService RESOURCE_LOADER=java.util.concurrent.Executors.newSingleThreadExecutor();
     private static final class Loaded {
         final OriginalMenu menu;final NativeArtwork artwork;final NativeChrome chrome;
@@ -200,6 +201,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(keypad);
             sonyApps.add(new dev.k770.nativeui.security.SonyCertificatesApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.tips.SonyTipsApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.status.SonyStatusApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.settings.SonySettingsApp(sonyUi));
             if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
@@ -211,7 +213,16 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             // launch intent would replace edits and create a second MMS draft.
             Intent applicationIntent=pendingApplicationIntent;
             pendingApplicationIntent=null;
-            if(applicationIntent!=null||state==null)handleApplicationIntent(applicationIntent==null?getIntent():applicationIntent);
+            Intent launch=applicationIntent==null?getIntent():applicationIntent;
+            if(applicationIntent!=null||state==null)handleApplicationIntent(launch);
+            if(firstHome&&launch!=null&&Intent.ACTION_MAIN.equals(launch.getAction())){
+                firstHome=false;
+                if(state==null&&!homeWhileLoading&&pendingKeys.isEmpty()&&standbyPage()
+                        &&dev.k770.nativeui.settings.FlightMenu.enabled(this)){
+                    Bundle start=new Bundle();start.putBoolean("startup",true);
+                    openSonyApp("FlightMode_Id",start);
+                }
+            }
             List<KeyEvent> keys=new ArrayList<>(pendingKeys);pendingKeys.clear();for(KeyEvent key:keys)dispatchKeyEvent(key);
         }catch(IOException|IllegalArgumentException failure){throw new IllegalStateException("Original Sony native launcher resources failed validation",failure);}
     }
@@ -299,10 +310,12 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(!number.isEmpty()){standbyDial.more();return;}
         if(nav.screen()==NativeNavigation.Screen.HOME){nav.openMain();redraw();}
         else if(nav.screen()==NativeNavigation.Screen.APPS)showOptions(true);
-        else if(nav.emailMenu()||nav.securityMenu()||tabs.isTabPage(nav)){
+        else if(nav.setupMenu()){
+            if(nav.selectedIndex()==0){Bundle more=new Bundle();more.putBoolean("links",true);openSonyApp("ReadyToRun",more);}
+        }else if(nav.emailMenu()||nav.securityMenu()||tabs.isTabPage(nav)){
             OriginalMenu.Entry entry=nav.selectedEntry();
             if(entry!=null)for(OriginalMenu.Label label:entry.labels())if("helptext".equals(label.type())){
-                try{helpText=label.requireText(originalView.artwork.resources);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
+                try{helpText=originalView.artwork.language.label(label);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
                 catch(IOException ex){toast("The original information text is unavailable");}return;
             }
         }else back();

@@ -31,7 +31,7 @@ import java.util.concurrent.Executors;
 /** Native Sony LCD settings. No ordinary control redirects to an Android settings application. */
 public final class SonySettingsApp implements SonyApp {
     private static final Set<String> ENTRIES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
-        "ShellSetup", "Settings_Status_Id", "Settings_Battery_Id", "SelectProfile_Id",
+        "SetupWizard_Id", "ReadyToRun", "ShellSetup", "Settings_Status_Id", "Settings_Battery_Id", "SelectProfile_Id",
         "Settings_Sounds_RingVolume_Id", "Settings_Sounds_SetRingSignal_Id", "Sound_SetSilentMode_Id",
         "Settings_Sounds_IncreasingRingSignal_Id", "Settings_Vibrator_Id", "Settings_Sounds_SetMessageAlert_Id", "Settings_KeySound_Id",
         "Settings_Brightness_Id", "Settings_ScreenSaver_Id", "UIPhonelock_Id",
@@ -50,7 +50,7 @@ public final class SonySettingsApp implements SonyApp {
     private static final class Page {
         String route, title = "Settings", body = "", left = "Select";
         List<Item> items = new ArrayList<>();
-        SonyEditor editor; Save save; ClockPanel clock;
+        SonyEditor editor; Save save; ClockPanel clock; BasicSetup setup; FlightMenu flight;
         int selected, scroll, generation, brightness, checked=-1;
         boolean radio,positioned,standbyToggle;
         boolean busy;
@@ -81,7 +81,13 @@ public final class SonySettingsApp implements SonyApp {
         if (!supports(id)) return false;
         active = true; entry = id; history.clear(); page = new Page(id);
         page.standbyToggle="Sound_SetSilentMode_Id".equals(id)&&arguments!=null&&arguments.getBoolean("standbyToggle");
-        if(id.equals("MenuItem_Clock_SetTime")||id.equals("MenuItem_Clock_SetDate")){
+        if(id.equals("FlightMode_Id")){
+            page.flight=new FlightMenu(ui,arguments!=null&&arguments.getBoolean("startup"),()->push("$flightControls"));
+            ui.invalidate();
+        }else if(id.equals("SetupWizard_Id")||id.equals("ReadyToRun")||id.equals("Settings_SetLanguage_Id")){
+            page.setup=new BasicSetup(ui,id,arguments!=null&&arguments.getBoolean("links"),wizardActions);
+            ui.invalidate();
+        }else if(id.equals("MenuItem_Clock_SetTime")||id.equals("MenuItem_Clock_SetDate")){
             page.clock=new ClockPanel(ui,id.endsWith("SetDate"));
             page.title=page.clock.draft.date?"Date":"Time";ui.invalidate();
         }else reload();
@@ -119,7 +125,7 @@ public final class SonySettingsApp implements SonyApp {
         return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
     }
     private void reload() {
-        if (destroyed || page.clock!=null || "$regions".equals(page.route)) return;
+        if (destroyed || page.flight!=null || page.setup!=null || page.clock!=null || "$regions".equals(page.route)) return;
         Page target = page; final int generation = ++target.generation;
         target.busy = true; ui.invalidate();
         worker.execute(() -> {
@@ -209,7 +215,7 @@ public final class SonySettingsApp implements SonyApp {
                 final String snapshot = backend.systemInfo();
                 item(p, "System information", () -> show("Phone status", snapshot));
                 link(p, "Battery", "Settings_Battery_Id"); link(p, "Wi-Fi", "$wifi"); link(p, "Mobile data", "$data");
-                link(p, "Bluetooth", "MenuItem_Bt_Activation"); link(p, "Flight mode", "FlightMode_Id");
+                link(p, "Bluetooth", "MenuItem_Bt_Activation"); link(p, "Flight mode", "$flightControls");
                 link(p, "Auto-rotate", "$rotate"); link(p, "Screen timeout", "$timeout");
                 link(p, "Access", "ShellSetup"); link(p, "Shizuku", "$shizuku"); break;
             }
@@ -304,7 +310,8 @@ public final class SonySettingsApp implements SonyApp {
                     item(p,label,()->show("Daylight saving",zone.getID()+"\nAndroid follows the selected region's daylight saving rules. Change the region under Time zone."));
                 break;
             }
-            case "Settings_SetLanguage_Id":
+            case "$androidLanguages":
+                p.title="Android app language";
                 current(p, backend.appLanguage());
                 String[] tags = {"", "en", "de", "es", "fr", "it", "pt", "ro", "pl", "ru", "uk", "tr", "ar", "zh", "ja"};
                 for (String tag : tags) item(p, tag.isEmpty() ? "System default" : Locale.forLanguageTag(tag).getDisplayName(Locale.ENGLISH),
@@ -312,7 +319,7 @@ public final class SonySettingsApp implements SonyApp {
             case "Settings_InputLanguage_Id":
                 p.body = "Android input method: " + android.provider.Settings.Secure.getString(ui.activity.getContentResolver(), "default_input_method")
                     + "\nThe Sony multi-tap editor uses its bundled character groups. System keyboard language is controlled by the active input method and cannot be changed through this public API."; p.left = "OK"; break;
-            case "FlightMode_Id": radio(p, "airplane"); break;
+            case "$flightControls": p.title="Flight mode";radio(p, "airplane"); break;
             case "$wifi": p.title = "Wi-Fi"; radio(p, "wifi"); break;
             case "$data": p.title = "Mobile data"; radio(p, "data"); break;
             case "MenuItem_Bt_Activation": radio(p, "bluetooth"); break;
@@ -376,7 +383,22 @@ public final class SonySettingsApp implements SonyApp {
         try { backend.enroll(type); }
         catch (RuntimeException e) { show("Access", failure(e)); }
     }
+    private final BasicSetup.Host wizardActions=new BasicSetup.Host(){
+        public void exit(){back();}
+        public void androidLanguages(){push("$androidLanguages");}
+        public void clock(BasicSetup wizard,String value,boolean date){
+            worker.execute(()->{
+                String body;
+                try{body=backend.clock(value,date);}catch(Exception e){body=failure(e);}
+                String result=body;
+                main.post(()->{if(!destroyed&&page.setup==wizard)wizard.result(result);});
+            });
+        }
+    };
+    @Override public boolean drawsOverStatus(){return page.setup!=null&&page.setup.full()||page.flight!=null&&page.flight.coversStatus();}
     @Override public void draw(Canvas canvas) throws IOException {
+        if(page.flight!=null){page.flight.draw(canvas);return;}
+        if(page.setup!=null){page.setup.draw(canvas);return;}
         if (page.busy) { ui.message(canvas, page.title, "Please wait...", 0, "", ui.text("Back")); return; }
         if(page.clock!=null){page.clock.draw(canvas);return;}
         if(page.radio){drawRadio(canvas);return;}
@@ -414,6 +436,8 @@ public final class SonySettingsApp implements SonyApp {
         }
     };
     @Override public boolean key(int key, int unicode, int repeat) {
+        if(page.flight!=null){page.flight.key(key,repeat);return true;}
+        if(page.setup!=null){page.setup.key(key,unicode,repeat);return true;}
         if(page.clock!=null){page.clock.key(key,unicode,repeat,clockActions);return true;}
         if(repeat!=0&&(key==LSK||key==SELECT))return true;
         if(!page.busy&&page.radio&&key==RSK&&!"$regions".equals(page.route)){push("$clockOptions");return true;}
@@ -463,6 +487,8 @@ public final class SonySettingsApp implements SonyApp {
     @Override public Bundle save() {
         Bundle state = new Bundle(); state.putString("entry", entry); state.putString("route", page.route); state.putInt("selected", page.selected);
         state.putBoolean("radioReady",page.radio&&!page.busy);
+        if(page.flight!=null)state.putBundle("flight",page.flight.save());
+        if(page.setup!=null)state.putBundle("setup",page.setup.save());
         ClockPanel clock=page.clock;
         for(Page previous:history)if(previous.clock!=null)clock=previous.clock;
         if(clock!=null)state.putBundle("clock",clock.save());
@@ -474,7 +500,9 @@ public final class SonySettingsApp implements SonyApp {
     }
     @Override public void restore(Bundle state) {
         if (state == null) return;
-        String id = state.getString("entry", "ShellSetup"); if (!open(id, null)) return;
+        String id = state.getString("entry", "ShellSetup"); if (!open(id, state.getBundle("flight"))) return;
+        if(page.flight!=null){if(state.getBundle("flight")!=null)page.flight.restore(state.getBundle("flight"));return;}
+        if(page.setup!=null){page.setup.restore(state.getBundle("setup"));return;}
         if(page.clock!=null){
             page.clock.restore(state.getBundle("clock"));
             return;

@@ -18,6 +18,7 @@ public final class NativeArtwork {
     private static final String FONT_ROOT = "sony/fs/tpa/preset/system/fonts/";
 
     public final OriginalResources resources;
+    public final PhoneLanguage language;
     public final OriginalTheme theme;
     public final Typeface regular, bold;
     private dev.k770.nativeui.display.ThemeSkin skin;
@@ -56,6 +57,7 @@ public final class NativeArtwork {
     public NativeArtwork(Context context) throws IOException {
         AssetManager assets = context.getAssets();
         resources = new OriginalResources(assets);
+        language = new PhoneLanguage(context,resources);
         try (InputStream input = assets.open(THEME_ASSET)) {
             theme = OriginalTheme.read(input);
         }

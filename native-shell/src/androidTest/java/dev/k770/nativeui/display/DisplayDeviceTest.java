@@ -244,7 +244,7 @@ public final class DisplayDeviceTest extends Instrumentation {
             ui(()->MotionDeviceChecks.verify(stage));
             log.append("PASS LCD motion, repeated pulse, keypad refocus, popup divider and speed dial review\n");
             ui(()->KeypadDeviceChecks.verify(stage));
-            log.append("PASS guard, held keys, standby dial menus, contact draft, certificate details and all nine tips\n");
+            log.append("PASS guard, held keys, standby dial menus, contact draft, certificate details, nine tips, five setup stages, animated keys, Phone status and five language packs, and flight chooser\n");
             ui(this::shortcuts);
             ui(()->dev.k770.nativeui.files.PictureDeviceChecks.verify(stage,new File(stage.getFilesDir(),"display-checks")));
             log.append("PASS isolated picture grid, portrait, landscape, Use as, information, delete cancellation, sorting and keypad search\n");

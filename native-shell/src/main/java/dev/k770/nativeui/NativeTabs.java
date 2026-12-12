@@ -261,7 +261,7 @@ public final class NativeTabs {
 
     private String name(OriginalMenu.Entry entry) throws IOException {
         for (OriginalMenu.Label label : entry.labels())
-            if ("name".equals(label.type())) return label.requireText(artwork.resources);
+            if ("name".equals(label.type())) return artwork.language.label(label);
         throw new IOException("Original tab/list label missing: " + entry.xml.path);
     }
 

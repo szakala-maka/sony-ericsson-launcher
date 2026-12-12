@@ -69,13 +69,13 @@ public final class NativeLauncherView extends View {
     Bitmap copyMotionFrame(long millis){compose(millis);return frame.copy(Bitmap.Config.ARGB_8888,false);}
     public String original(String exact)throws IOException{return chrome.text(exact);}
     public String entryName(OriginalMenu.Entry entry)throws IOException{
-        for(OriginalMenu.Label label:entry.labels())if("name".equals(label.type()))return label.requireText(artwork.resources);
+        for(OriginalMenu.Label label:entry.labels())if("name".equals(label.type()))return artwork.language.label(label);
         throw new IOException("Original named entry is unavailable: "+entry.id());
     }
     private String title()throws IOException{
         NativeNavigation nav=host.navigation();
         if(nav.screen()==NativeNavigation.Screen.MAIN)return entryName(nav.selectedEntry());
-        String symbol=nav.currentTitleSymbol();if(symbol!=null&&!symbol.isEmpty())return artwork.resources.text(symbol);
+        String symbol=nav.currentTitleSymbol();if(symbol!=null&&!symbol.isEmpty())return artwork.language.title(symbol);
         if(nav.currentOwner()!=null)return entryName(nav.currentOwner());
         return "";
     }
@@ -274,7 +274,7 @@ public final class NativeLauncherView extends View {
         if(count>0){
             int y=effect==null?focus:effect.y;
             pixels.setAlpha(effect==null?255:effect.alpha(selected-firstRow));
-            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(nav.securityMenu()?15:0,y,nav.securityMenu()?215:231,y+32),pixels);
+            target.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect((nav.securityMenu()||nav.setupMenu())?15:0,y,(nav.securityMenu()||nav.setupMenu())?215:231,y+32),pixels);
             pixels.setAlpha(255);
         }
         for(int row=0;row<7&&row+firstRow<count;row++){
@@ -286,16 +286,19 @@ public final class NativeLauncherView extends View {
             Bitmap icon=entryIcon(entry,"left");int x=4;
             if(icon!=null){target.drawBitmap(icon,4,y+(33-icon.getHeight())/2,pixels);x=Math.max(30,icon.getWidth()+8);}
             if(nav.emailMenu())x=30;
-            font(nav.emailMenu()||nav.securityMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            font(nav.emailMenu()||nav.securityMenu()||nav.setupMenu()?25:22,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
             int clip=target.save();target.clipRect(x,y,232,y+32);target.drawText(entryName(entry),x,y+24,text);target.restoreToCount(clip);
             if(layer>=0)target.restoreToCount(layer);
         }
-        if(nav.securityMenu()){
+        if(nav.securityMenu()||nav.setupMenu()){
             int end=80+31*count;
             pixels.setColor(artwork.color("Text"));target.drawRect(57,end,175,end+1,pixels);
         }
         target.restoreToCount(saved);
-        chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()||nav.securityMenu()?"Info":"Back"));
+        if(nav.setupMenu()){
+            boolean carrier=selected==0;
+            chrome.drawSoftkeys(target,carrier?original("Info"):original("Select"),null,carrier?original("More"):null);
+        }else chrome.drawSoftkeys(target,original("Select"),null,original(nav.emailMenu()||nav.securityMenu()?"Info":"Back"));
     }
     private void selection(int y,int height)throws IOException{
         Bitmap highlight=artwork.themeImage("Highlight_small_image");

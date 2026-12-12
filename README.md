@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Animated setup and languages
+
+![Keypad tutorials on Android](docs/setup-0.14.0.gif)
+
+**Settings > General > Setup wizard > Basic setup** restores the original
+key demonstrations and the five progress strips. **Phone language** offers
+six Sony packs. **Flight mode** can show the original chooser at startup.
+**Phone status** shows live Android readings. See the [preview notes](docs/release-0.14.0.md)
+for the controls and Android-specific differences.
+
 ## Standby keypad and Security
 
 ![Keypad lock, phone panel, original tips and certificate viewer](docs/keypad-0.13.0.png)

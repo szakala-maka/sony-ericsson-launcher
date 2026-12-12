@@ -229,7 +229,7 @@ final class SettingsBackend {
         if (Build.VERSION.SDK_INT < 33) return "Android app language requires Android 13. System: " + Locale.getDefault().toLanguageTag();
         LocaleManager manager = activity.getSystemService(LocaleManager.class);
         String tags = manager.getApplicationLocales().toLanguageTags();
-        return (tags.isEmpty() ? "System default" : tags) + "\nChanges Android app locale only. Original firmware text remains in the bundled language.";
+        return (tags.isEmpty() ? "System default" : tags) + "\nChanges Android app locale only. Change Sony menus separately in Phone language.";
     }
     String appLanguage(String tag) {
         if (Build.VERSION.SDK_INT < 33) throw new IllegalStateException("Per-app language requires Android 13. Global system language needs system/OEM privileges and is not changed here.");

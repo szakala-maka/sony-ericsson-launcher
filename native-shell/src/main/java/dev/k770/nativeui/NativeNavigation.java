@@ -143,6 +143,7 @@ public final class NativeNavigation {
     public List<OriginalMenu.Entry> desktopEntries(){return visible.get(main.xml.path);}
     public Screen screen() { return current.screen; }
     public boolean emailMenu() { return current.menu != null && "Menu_Email_Id".equals(current.menu.id()); }
+    public boolean setupMenu(){return current.menu!=null&&"Menu_SetupWizard_Id".equals(current.menu.id());}
     public boolean securityMenu(){
         return current.menu!=null&&("Menu_Security_Id".equals(current.menu.id())||"Menu_Security_Locks_Id".equals(current.menu.id()));
     }

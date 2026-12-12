@@ -118,7 +118,7 @@ public final class NativeChrome {
             id=artwork.resources.englishSlot(exactEnglish);englishSlots.put(exactEnglish,id);
         }
         if (id == null) throw new FileNotFoundException("Exact original English LNG text absent: " + exactEnglish);
-        return artwork.resources.textSlot(id);
+        return artwork.language.slot(id);
     }
 
     /** Alias for callers which name the original-text boundary explicitly. */

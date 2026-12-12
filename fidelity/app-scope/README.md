@@ -8,19 +8,19 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 90 | 90 |
-| `original_menu_only` | 110 | 69 |
-| `explicit_unavailable_or_unsupported` | 34 | 34 |
-| `external_android_redirect` | 0 | 0 |
+| `native_functional_backend_implemented` | 92 | 92 |
+| `original_menu_only` | 108 | 67 |
+| `explicit_unavailable_or_unsupported` | 33 | 33 |
+| `external_android_redirect` | 1 | 1 |
 | `unverified` | 75 | 75 |
 
 **Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.
 
-The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **72 internal options** and **23 operation records** with a matching native functional subset; **157 options / 383 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
+The report also preserves **406 historical firmware operation records** and **293 observed internal option occurrences (68 menus)**. Explicit command/effect audit identifies **82 internal options** and **29 operation records** with a matching native functional subset; **157 options / 377 operations remain unverified**. Other rows record menu-only commands or external Android handoffs. These sets overlap and are not an additive completion denominator. Original firmware successes are reference evidence, not Android passes; later firmware outcomes may supersede their frozen statuses.
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 
-The host registers **27 modules** through direct constructor calls. Registration order is phone, email, mms, area, push, signature, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, display, idle, sounds, shortcuts, activity, demo, keypad, security, tips, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
+The host registers **28 modules** through direct constructor calls. Registration order is phone, email, mms, area, push, signature, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, display, idle, sounds, shortcuts, activity, demo, keypad, security, tips, status, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
 
 Important scope findings:
 
@@ -33,7 +33,7 @@ Important scope findings:
 - Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.
 - MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.
 - Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both use a fixed Java ME selector and a dedicated loader for prepared DEX assets. The separate Android catalog is outside these routes. The four inventory digests match preparation declarations. Packaging, Android execution and individual functions remain unverified. Photo Mate has three local modules, inferred installer defaults and six missing payloads.
-- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale are real alternate backends but do not reproduce the named Sony screensaver/key protection/bundled language function. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.
+- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale remain separate from Sony screensaver, keypad and LNG menu controls. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.
 - SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.
 - Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.
 

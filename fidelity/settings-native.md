@@ -10,6 +10,50 @@ The existing five-tab menu and its tab geometry remain owned by the launcher.
 These are native Android implementations under the original visual shell, not
 recovered firmware implementations of the individual settings applications.
 
+## Setup wizard, phone language and startup mode
+
+The original menu exposes Settings download, Basic setup and Tips and tricks.
+The first opens an explanation and explicit Android links. No request goes to a
+legacy Sony server. The middle entry opens the measured five-stage wizard
+after language selection. Set a time or date with the existing keypad editor.
+Save brings up a separate Android write confirmation. Back cancels the draft.
+Rotation restores the editor and drops pending confirmations. The SIM step
+offers Android Contacts for a user-directed import. It reads no SIM records.
+
+The original reference run in artifacts/android-launcher/setup14 used the
+offline compatibility image, synthetic SIM and physical input. Both source
+hashes were unchanged. The burst named question caught the final language
+rows appearing and then the first progress strip. The frame called returned
+shows the completion message after the Clear lesson. Capture labels during
+a transition can lead the displayed state. Compare their pixels before
+assigning a screen. Retained native-offline-settings-followup/first frames
+068 through 077 supply the settled wizard and frames 090 through 094 show
+the startup preference. See [the animation study](setup-art-tests/README.md).
+
+The D-pad controls the Phone language selector from Basic setup or Language.
+The separate Language entry also retains the Android app locale via More.
+[Original language packs](language-native.md) cover nested menu names, help,
+resource-backed softkeys, wizard prompts, Tips and status labels. Tips rewrap
+translated paragraphs and recalculate scrolling and icon centres. The layout
+retains the original physical left and right softkeys. Full RTL mirroring,
+input dictionaries and translation of every Android adaptation remain open.
+The extra Azerbaijani pack is present in the filesystem and absent from the
+six captured choices. According to SIM approximates language using Android's
+SIM country code with English fallback. The launcher checks it on selection
+and a cold resource load. The default stays English.
+
+General > Flight mode stores a launcher preference. Its default is off.
+The first fresh MAIN launch in a process may display the Start phone screen.
+Restoration, an incoming intent or queued user input takes priority. The
+original research/home-startup/templates/chooser.ppm places the 60 by 45
+bank icons 60170 and 60169 at (4,71) and (4,135). Android signal, battery
+and mode determine live status. Selecting the opposite state requires an
+explicit settings handoff. No launcher start writes a radio setting.
+More on the preference screen retains the previous explicit radio controls.
+
+[Phone status](status-native.md) now owns Settings_Status_Id before the
+generic settings controller. Its Settings action keeps the former controls.
+
 ## Time and date on a keypad
 
 Open Settings > General > Time & date. Left and Right select a field. Up and Down step its value. Type two digits per field, including the numeric month, and four digits for a full year. In 12-hour mode use Up or Down to switch am and pm, or enter 1 for am and 2 for pm. The right softkey opens Format. Time format follows Android initially. The launcher can use 12 hours or 24 hours independently. The date picker offers 13 patterns. Choosing a format changes the launcher immediately, including standby, clock preview and status time. It does not write Android settings.
@@ -38,8 +82,8 @@ Run `python android-launcher/fidelity/settings-native-tests/verify_settings.py` 
 | `MenuItem_Clock_SetDate` | Field editor in the selected order. A confirmed change preserves local time and validates calendar dates, DST transitions and the 2000 to 2099 backend range. |
 | `MenuItem_Clock_SetTimeZone` | Select a current GMT offset and then a region. The confirmation shows the region ID and proposed local time. Shizuku verifies the change with persist.sys.timezone. |
 | `MenuItem_Clock_Nitz` | Automatic time zone Off or On, with a separate confirmation. More also offers automatic time and access settings. |
-| `Settings_SetLanguage_Id` | Android 13+ per-app locale via `LocaleManager`, read back after writing. Explicitly states that original firmware text remains in the bundled language. Does not pretend to change the global device language. |
-| `FlightMode_Id` | Android airplane-mode status/toggle, adapted from the original flight-mode settings entry. Requires Shizuku and a separate Sony confirmation. |
+| `Settings_SetLanguage_Id` | Original phone language selector. More retains the separate Android 13+ per-app locale via `LocaleManager`. |
+| `FlightMode_Id` | Startup menu preference. More retains Android airplane mode status and the Shizuku toggle with a separate confirmation. |
 | `MenuItem_Bt_Activation` | Real adapter state and Bluetooth on/off. Normal Android API before Android 13 where permitted; Shizuku otherwise. Nearby devices consent is explicit on Android 12+. |
 | `MenuItem_Bt_PhoneName` | Sony multi-tap editor and public Bluetooth adapter rename. Reports request acceptance and the immediately observed name separately because adapter changes can be asynchronous. |
 | `UINW_PS_PREF_SERVICE` | Actual default-subscription mobile-data status/toggle and network information. Shizuku toggle, explicit confirmation. No SIM-specific policy is invented. |
