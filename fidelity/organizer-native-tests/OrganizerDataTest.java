@@ -3,6 +3,7 @@ package dev.k770.nativeui.organizer;
 import dev.k770.launcher.CalculatorEngine;
 import dev.k770.nativeui.OriginalLanguage;
 import java.io.*;
+import java.nio.ByteBuffer;
 import java.nio.file.*;
 import java.util.*;
 
@@ -15,8 +16,102 @@ public final class OrganizerDataTest {
     private static long time(String day,int h,int m,TimeZone zone){Calendar c=OrganizerData.parseDay(day,zone);c.set(Calendar.HOUR_OF_DAY,h);c.set(Calendar.MINUTE,m);return c.getTimeInMillis();}
     private static byte[] encode(OrganizerData.State s)throws Exception{ByteArrayOutputStream out=new ByteArrayOutputStream();OrganizerData.write(s,out);return out.toByteArray();}
     private static OrganizerData.State decode(byte[] b)throws Exception{return OrganizerData.read(new ByteArrayInputStream(b));}
+    // Independent v1 layout, including an active timer and a ringing alarm.
+    private static void ascii(DataOutputStream d,String text)throws IOException{d.writeInt(text.length());d.writeBytes(text);}
+    private static byte[] legacy()throws IOException{
+        ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+        DataOutputStream d=new DataOutputStream(bytes);
+        d.writeInt(0x534f4e59);d.writeInt(1);d.writeInt(5);
+        d.writeInt(1);d.writeInt(1);ascii(d,"note");d.writeLong(123);
+        d.writeInt(1);d.writeInt(2);ascii(d,"task");ascii(d,"");d.writeBoolean(false);
+        d.writeInt(1);d.writeInt(3);ascii(d,"event");ascii(d,"2028-02-29");d.writeInt(420);
+        d.writeInt(1);d.writeInt(4);ascii(d,"alarm");d.writeInt(7);d.writeInt(15);d.writeInt(31);
+        d.writeBoolean(true);d.writeLong(456);d.writeLong(0);
+        d.writeBoolean(false);d.writeLong(567);d.writeLong(0);d.writeLong(0);d.writeInt(1);
+        d.writeInt(1);d.writeLong(321);
+        d.writeLong(890);d.writeLong(0);d.writeLong(670);d.writeInt(1);
+        d.writeInt(1);d.writeInt(4);d.writeLong(234);ascii(d,"alarm");
+        ascii(d,"1+1");d.writeDouble(2);
+        return bytes.toByteArray();
+    }
+    private static void reminders(TimeZone utc)throws Exception{
+        OrganizerData.State s=decode(legacy());
+        OrganizerData.Task task=s.tasks.get(0);
+        OrganizerData.Appointment event=s.appointments.get(0);
+        check(s.pinnedNoteId==0&&task.phone.isEmpty()&&task.reminder==0,"v1 note and task defaults");
+        check(event.duration==30&&event.reminder==0&&event.location.isEmpty()&&event.description.isEmpty(),"v1 event defaults");
+        long due=1800000000123L;
+        s.pinnedNoteId=1;task.phone="+40 123";task.reminder=due;
+        event.duration=1440;event.location="private";event.description="private\ntext";event.reminder=due;
+        byte[] upgraded=encode(s);
+        check(ByteBuffer.wrap(upgraded).getInt(4)==2,"upgrade writes v2");
+        s=decode(upgraded);
+        check(s.nextId==5&&s.alarm(4).next==456&&s.rings.get(0).at==234&&s.watchAccumulated==567&&s.laps.get(0)==321
+            &&s.timerDeadline==890&&s.timerElapsedDeadline==670&&s.answer==2,"legacy alarm, timer, laps and calculator preserved");
+        check(s.pinnedNoteId==1&&s.notes.get(0).text.equals("note")&&s.tasks.get(0).phone.equals(task.phone),"pin and phone restored");
+        check(s.appointments.get(0).duration==1440&&s.appointments.get(0).location.equals(event.location)
+            &&s.appointments.get(0).description.equals(event.description),"appointment details restored");
+        // Offsets fixed by the independent fixture's string lengths and v2 record layout.
+        check(ByteBuffer.wrap(upgraded).getInt(36)==1&&ByteBuffer.wrap(upgraded).getLong(72)==due,"fixture pin and task reminder offsets");
+        check(ByteBuffer.wrap(upgraded).getInt(115)==1440&&ByteBuffer.wrap(upgraded).getLong(146)==due,"fixture event duration and reminder offsets");
+        for(int[] field:new int[][]{{4,3},{36,-1},{36,2},{36,99},{72,-1},{115,0},{115,1441},{146,-1}}){
+            byte[] corrupt=upgraded.clone();ByteBuffer.wrap(corrupt).putInt(field[0],field[1]);
+            rejects(()->decode(corrupt),"malformed v2 field "+Arrays.toString(field));
+        }
+        OrganizerData.State series=decode(upgraded);
+        OrganizerData.Appointment repeated=series.appointments.get(0);
+        repeated.day="2024-02-29";repeated.recurrence=4;
+        check(decode(encode(series)).appointments.get(0).occurs("2028-02-29"),"yearly leap day");
+        check(!repeated.occurs("2025-02-28")&&!repeated.occurs("2020-02-29"),"no clamping or earlier occurrence");
+        repeated.day="2026-01-31";repeated.recurrence=3;
+        check(!repeated.occurs("2026-02-28")&&repeated.occurs("2026-03-31"),"month end");
+        repeated.day="2026-12-31";repeated.recurrence=2;
+        check(repeated.occurs("2027-01-07")&&!repeated.occurs("2027-01-08"),"weekly year boundary");
+        repeated.recurrence=1;
+        check(repeated.occurs("2027-01-01")&&!repeated.occurs("2026-12-30"),"daily");
+        repeated.recurrence=5;rejects(()->encode(series),"invalid recurrence");
+        OrganizerData.State invalid=decode(upgraded);
+        invalid.pinnedNoteId=3;rejects(()->encode(invalid),"cannot pin appointment");
+        invalid.pinnedNoteId=0;invalid.tasks.get(0).reminder=-1;rejects(()->encode(invalid),"negative task reminder");
+        invalid.tasks.get(0).reminder=0;invalid.appointments.get(0).reminder=-1;rejects(()->encode(invalid),"negative event reminder");
+        invalid.appointments.get(0).reminder=0;invalid.appointments.get(0).duration=0;rejects(()->encode(invalid),"zero duration");
+        invalid.appointments.get(0).duration=1441;rejects(()->encode(invalid),"excessive duration");
+        invalid.appointments.get(0).duration=1;check(decode(encode(invalid)).appointments.get(0).duration==1,"one minute event");
+        Map<Integer,Long> scheduled=new HashMap<>();
+        OrganizerLogic.scheduleReminders(s,scheduled::put);
+        check(scheduled.size()==2&&scheduled.get(2)==due&&scheduled.get(3)==due,"simultaneous reminders restored under distinct record IDs");
+        check(OrganizerLogic.fire(s,2,due,due-1,utc)==null,"early reminder rejected");
+        OrganizerData.Ring taskRing=OrganizerLogic.fire(s,2,due,due+100,utc);
+        OrganizerData.Ring eventRing=OrganizerLogic.fire(s,3,due,due,utc);
+        check(taskRing.label.equals("Task reminder")&&eventRing.label.equals("Appointment reminder"),"lock screen labels are generic");
+        check(s.tasks.get(0).reminder==0&&s.appointments.get(0).reminder==0&&s.rings.size()==3,"consumed independently beside alarm");
+        taskRing.label="private";eventRing.label="private";
+        s=decode(encode(s));
+        check(s.rings.get(1).label.equals("Task reminder")&&s.rings.get(2).label.equals("Appointment reminder"),"restore ignores stored reminder labels");
+        scheduled.clear();OrganizerLogic.scheduleReminders(s,scheduled::put);
+        check(scheduled.isEmpty()&&OrganizerLogic.fire(s,2,due,due+200,utc)==null,"no duplicate after restart");
+        check(!OrganizerLogic.finish(s,2,due-1,true,due,0,1)&&s.rings.size()==3,"stale notification action ignored");
+        for(int id:new int[]{2,3})check(OrganizerLogic.finish(s,id,due,true,due+200,0,1),"snooze reminder "+id);
+        long later=due+540200;
+        s=decode(encode(s));OrganizerLogic.scheduleReminders(s,scheduled::put);
+        check(scheduled.size()==2&&scheduled.get(2)==later&&scheduled.get(3)==later,"both snoozes survive restart");
+        check(OrganizerLogic.fire(s,3,due,later,utc)==null,"previous event delivery cannot fire snooze");
+        check(OrganizerLogic.fire(s,3,later,later,utc)!=null&&OrganizerLogic.finish(s,3,later,false,later,0,1)
+            &&s.appointments.get(0).reminder==0,"dismiss leaves event unscheduled");
+        s.tasks.get(0).done=true;scheduled.clear();OrganizerLogic.scheduleReminders(s,scheduled::put);
+        check(scheduled.isEmpty()&&OrganizerLogic.fire(s,2,later,later,utc)==null,"done task ignored");
+        s.tasks.clear();check(OrganizerLogic.fire(s,2,later,later,utc)==null,"removed task ignored");
+        s.appointments.get(0).reminder=later+1;
+        check(OrganizerLogic.fire(s,3,later,later+1,utc)==null,"edited event ignores old due time");
+        check(OrganizerLogic.fire(s,3,later+1,later+1,utc)!=null,"replacement rings");
+        s.appointments.get(0).reminder=later+2;
+        check(decode(encode(s)).rings.size()==1,"replaced event ring cannot return on restart");
+        check(!OrganizerLogic.finish(s,3,later+1,true,later+1,0,1)&&s.appointments.get(0).reminder==later+2,"stale snooze cannot replace new reminder");
+        s.appointments.clear();check(OrganizerLogic.fire(s,3,later+2,later+2,utc)==null,"removed appointment ignored");
+    }
     public static void main(String[] args)throws Exception{
         TimeZone utc=TimeZone.getTimeZone("UTC");
+        reminders(utc);
         OrganizerData.State s=new OrganizerData.State();
         OrganizerData.Note note=new OrganizerData.Note();note.id=s.allocateId();note.text="Fixture only\nAccents șț and emoji \ud83d\udcc5";note.modified=1234567;s.notes.add(note);
         OrganizerData.Task task=new OrganizerData.Task();task.id=s.allocateId();task.text="Fixture task";task.day="2028-02-29";task.done=true;s.tasks.add(task);

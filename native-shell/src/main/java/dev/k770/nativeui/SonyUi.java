@@ -304,9 +304,9 @@ public final class SonyUi {
         MenuMotion.Rows fx=highlight(c,title,selected,first,labels.length,15);
         for(int i=first;i<labels.length&&i<first+7;i++){
             int y=64+31*(i-first),save=beginRow(c,fx,i-first,y);
-            if(icons!=null)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
+            if(icons!=null&&icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
             c.clipRect(3,y,231,y+32);
-            text(c,labels[i],icons==null?4:31,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
+            text(c,labels[i],icons==null||icons[i]==0?4:31,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
             c.restoreToCount(save);
         }
         int end=80+labels.length*31;
@@ -412,6 +412,47 @@ public final class SonyUi {
         }
         c.restoreToCount(save);softkeys(c,left,right);
     }
+    /** Calendar appointment tabs from the General and Details LCD captures. */
+    public void appointmentRows(Canvas c,String heading,int tab,String[] labels,String[] values,
+                                int selected,String left,String right)throws IOException{
+        int first=Math.max(0,selected-1),focus=96+57*(selected-first);
+        MenuMotion.Rows fx=motion!=null&&motion.enabled()?motion.list:null;
+        if(fx!=null)fx.sample("Appointment",tab,2,focus,3);
+        c.drawBitmap(firmwareSized("Tab_image",234,68),0,28,null);
+        for(int pass=0;pass<2;pass++){
+            boolean active=pass==1;
+            int index=active?tab:1-tab,x=index==0?0:active?37:48;
+            pixels.setAlpha(active||fx==null?255:fx.tabAlpha(1));
+            c.drawBitmap(artwork.themeImage(active?"Tab_selected_image":"Tab_unselected_image"),x,28,pixels);
+            c.drawBitmap(artwork.icon((index==0?58829:58827)+(active?0:1)),x+2,30,pixels);
+        }
+        pixels.setAlpha(255);
+        int save=c.save();c.translate(0,32);chrome.drawTabTitle(c,heading);c.restoreToCount(save);
+        save=c.save();c.clipRect(0,96,231,290);
+        if(fx!=null)c.translate(fx.slide,0);
+        pixels.setAlpha(fx==null?255:fx.alpha(selected-first));
+        c.drawBitmap(firmwareSized("Highlight_small_image",194,58),18,fx==null?focus:fx.y,pixels);
+        pixels.setAlpha(255);
+        for(int row=0;row<3&&first+row<labels.length;row++){
+            int i=first+row,y=96+57*row,layer=beginRow(c,fx,row,y);
+            c.clipRect(4,y,230,y+57);
+            int color=artwork.color(i==selected?"Highlight_text":"Text");
+            text(c,labels[i]+":",4,y+24,25,color);
+            font.setTextSize(22);
+            int pan=fx!=null&&i==selected?fx.pan(row,values[i],font.measureText(values[i])-226):0;
+            text(c,values[i],4-pan,y+49,22,color);
+            c.restoreToCount(layer);
+        }
+        c.restoreToCount(save);
+        pixels.setColor(artwork.color("Scrollbar_background"));c.drawRect(231,97,240,290,pixels);
+        int h=191*3/labels.length,y=98+Math.min(first,labels.length-3)*(191-h)/(labels.length-3);
+        pixels.setColor(artwork.color("Scrollbar_slider"));c.drawRect(232,y,239,y+h,pixels);
+        if(first+2==labels.length){
+            pixels.setColor(artwork.color("Text"));c.drawRect(57,239,175,240,pixels);
+        }
+        softkeys(c,left,right);
+    }
+
     public void settingsPairs(Canvas c,String heading,List<String> labels,List<String> values,int selected,String left,String right)throws IOException{
         if(labels.size()!=values.size())throw new IllegalArgumentException("Setting labels/values must pair");
         title(c,heading);int first=Math.max(0,selected-3),save=c.save();c.clipRect(0,64,240,290);

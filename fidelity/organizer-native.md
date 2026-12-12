@@ -6,13 +6,13 @@ This module supplies functional local Sony-style organizer tools through `SonyOr
 
 | Original source entry | Implemented behavior |
 | --- | --- |
-| `Menu_ViewNotes` | Persistent notes; create, open, edit and confirmed delete |
+| `Menu_ViewNotes` | Saved notes, standby pin, edit, SMS draft and confirmed delete |
 | `Application_Calculator_Id` | Native expression editor and result; shared public `dev.k770.launcher.CalculatorEngine`, last expression/answer persisted |
 | `Menu_StopWatch` | Start/stop/resume, numbered laps, reset, running state and laps persisted |
 | `Menu_Timer` | Set duration, start, pause/resume, reset, persistent background alert and snooze |
 | `MenuItem_SetTemporaryAlarm` | Local alarm list, create/edit label, clock time, seven weekday checkboxes, on/off, confirmed delete, snooze/dismiss |
-| `Menu_CalendarMain` | Month grid, selected date, local day agenda, appointment create/edit/confirmed delete, due tasks visible in agenda |
-| `Menu_ViewAllToDos` | Actual source Tasks entry; local task text, optional due date, completed state, CRUD |
+| `Menu_CalendarMain` | Month, week, day agenda, appointments and series, timed reminders and due tasks |
+| `Menu_ViewAllToDos` | Text and phone tasks, due dates, reminders, copies, completion and deletion |
 | `Menu_Tasks` | Requested compatibility alias for `Menu_ViewAllToDos`; not present in the recovered `menu.ml` |
 | `Menu_CodeWallet` | Explicitly deferred: no fake PIN, plaintext code store, credential reset/bypass or claim of original security |
 
@@ -36,15 +36,18 @@ Host decoding of the actual compressed `en.lng` confirms these lowest equal-Engl
 
 Other exact-English actions attempt original LNG lookup. Missing strings remain explicit adaptation text, including Android consent/notification explanations, error/help text, the New alarm addition, recurrence summaries and new form composition; equal English alone is not proof of an original application binding. No replacement artwork or Android widget form is used. Notification shade/system permission settings necessarily use Android's own UI and small notification icon.
 
-The Calendar month uses the source `fs/tpa/system/layout/cale_ui_layout.xml` MonthView row height 25, day font size 22 and weekday size 16. The 240×320 shared Canvas, original fonts, theme highlight and shared title/softkey metrics are reused. Grid origins, form composition, pagination, active-day indicator, date formatting, stopwatch/timer display positions and calculator interaction remain adaptations. There is no original-frame organizer comparison, physical-font-rasterization proof, or all-firmware fidelity claim.
+## Organizer controls and original frames
 
-## Controls
+References are retained offline K770 LCDs in `pim-deep-01`. Step numbers refer to the original capture sequence. The APK draws with packaged resources. The v2 store accepts v1 records. Older builds cannot read the upgraded file.
 
-- List: up/down, centre or LSK selects; RSK/Back leaves. New record is the first row. Alarm list has an explicit More row even when empty. Clear on a record asks for delete confirmation.
-- Notes: LSK/centre opens More with Edit/Delete; Clear also asks to delete; up/down scroll. Editors save with LSK/centre and cancel with RSK/Back.
-- Task/appointment/alarm forms: centre edits/toggles each row; Save commits the whole form, Delete asks for confirmation. Weekdays centre toggles a day; LSK Done returns to the form. Empty weekday selection means one-shot next clock occurrence; all seven means every day.
-- Date/clock/duration editors accept literal digits. `*` inserts `-` for a date and `:` for clock/duration. Clock accepts HH:MM or HHMM; date is YYYY-MM-DD; duration is HH:MM:SS. Task date can be empty.
-- Calendar: arrows move one day/week; `1`/`3` move previous/next month; `5` selects today; LSK/centre opens the day agenda; RSK More provides Today, Go to date, New appointment and New task.
+- **Notes** (119-138). Select New note, write and save. On a saved row, press More to show or hide it on standby, edit, open a text message draft or delete. A pin follows its record ID. Deleting the note also clears its pin. The overlay appears only on unlocked standby. See [Notes measurements](notes-view-tests/README.md).
+- **Tasks** (158-214). Choose Task or Phone call. Use digits for a phone number and star at the start for +. Set a reminder or decline to save without one. Saved entries offer completion, editing, SMS draft, copy, delete and reminders. Call hands the number to the Android dialer. Bank records 58853, 58851 and 58856 distinguish open, completed and phone rows.
+- **Calendar** (217-226). Arrows change day or week. Keys 1/3 move by week, 4/6 by month and 7/9 by year, as shown in the original Help screen in pim-recovery-01 step 338. Key 5 jumps to today. More opens View week, New appointm., Change date and additional controls. Change in week view accepts a date. Back returns to month. See [grid tests](calendar-view-tests/README.md).
+- **Appointments** (229-259). Open a day and select New appointm. Switch tabs with Left or Right. The General and Details headings use bank images 58827-58830. Tab transitions use the shared menu animation with estimated timing. General has subject, start time, duration, reminder and start date. Details has location, description, all day and recurrence. Select edits and the right softkey saves. Use DDMMYYYY and HHMM for planner dates and times. Duration > Other accepts 0001 through 2400 with valid minutes. All day uses midnight and 24 hours.
+- **Series**. Daily, weekly, monthly and yearly entries use one starting date. Only matching local dates are shown. Shorter months skip missing dates. Edit, Reschedule and Delete apply to the entire series. Copy makes an independent entry without a reminder. Per-occurrence exceptions and end dates are unavailable.
+- **Reminders**. The app saves one absolute instant per task or appointment, even for a recurring series. Recheck it when changing the start time or date. Choose None to remove it. DST gaps are rejected during planner input. Alerts show a generic label. Snooze creates a new deadline. See [migration and delivery tests](organizer-native-tests/README.md).
+- **Alarms**. Select edits or toggles a field. Save commits the changes. Weekdays uses centre to toggle and Done to return. An empty selection means the next matching time once. The existing timer accepts HHMMSS.
+
 - Calculator: digits are literal numbers; up/down/left/right insert +/−/×/÷; centre evaluates. More supplies decimal, brackets, ans, powers, remainder, trig, logarithm and square root. Angles are degrees. Clear deletes one character.
 - Stopwatch: LSK/centre starts or stops; RSK More offers New lap/Reset; Back exits while preserving operation. Up/down scroll older/newer laps. Clear resets.
 - Timer: LSK/centre sets, starts or pauses; RSK More offers Set time/Reset and Android alarm access actions. Leaving the tool preserves a running countdown.
@@ -54,13 +57,13 @@ The Calendar month uses the source `fs/tpa/system/layout/cale_ui_layout.xml` Mon
 
 `files/sony-organizer-v1.bin` is a private versioned, bounded binary store with atomic-file rollback and fresh reads under one process lock. Note IDs, text and modification times, task status/due dates, appointments, alarm schedules/snoozes/ringing occurrences, timer state, stopwatch/laps and calculator state persist. The UI session and unsaved editor/form drafts use private `sony-organizer-ui` preferences plus `SonyApp.save/restore` bundles. A load failure is shown; the original file is not silently discarded or reset.
 
-Each record group is capped at 10,000 by the schema; UI alarms are capped at 50, stopwatch laps at 1,000, and total committed storage at 8 MiB. Notes allow 12,000 characters, task/appointment descriptions 1,000 and alarm labels 120. Pending edit text is not committed to records until Save. Record ID validation, date/time checks, truncated-file rejection and finite calculator answer checks run before a store replacement.
+Each record group is capped at 10,000 by the schema; UI alarms are capped at 50, stopwatch laps at 1,000, and total committed storage at 8 MiB. Notes allow 12,000 characters, task and appointment subjects 1,000, location 500, appointment description 4,000 and alarm labels 120. Pending edit text is not committed to records until Save. Record ID validation, date/time checks, truncated-file rejection and finite calculator answer checks run before a store replacement.
 
 Stopwatch and timer use monotonic elapsed time within the same Android boot (including sleep). After reboot they continue against saved wall time; clock accuracy over a reboot is not guaranteed. Time-change broadcasts rebase the active timer's RTC schedule from its monotonic remainder. Stopwatch reboot continuation is an explicit adaptation, not measured firmware behavior. Date parsing rejects nonexistent calendar dates and supports 1900–9999.
 
 ## Root integration contract
 
-Parent owns manifest/build/permissions and module registration. No organizer build-file or manifest edits are made here.
+The launcher registers the organizer and forwards lifecycle events. The following Android components support alarm delivery.
 
 ```xml
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -89,7 +92,7 @@ All components stay in the app's default process. Non-exported receiver accepts 
 
 - Enabled alarms and timer deadlines are stored before registering a `RTC_WAKEUP` AlarmManager pending intent. Matching persisted due tokens reject deleted, disabled, stale, premature and duplicate delivery. One-shot alarms disable on firing; repeated alarms schedule the next strictly future selected local weekday. Notification tags prevent collision with other modules.
 - API 31+ calls `canScheduleExactAlarms()`. Exact permission is requested **only** by the explicit More > Exact alarms action when absent; ordinary save does not open special-access Settings. Without permission, `setAndAllowWhileIdle` is used and the tool explicitly reports approximate timing. A permission race during exact registration also falls back. Permission return/resume and boot/package replacement restore schedules.
-- Notification permission on API 33+ is requested when enabling an alarm/starting the timer, with blocked-notification status shown. Android's notification/channel settings can also be opened from explicit More actions. A persisted due occurrence remains available for notification restoration if delivery was blocked; this does not imply it sounded while blocked.
+- Notification permission on API 33+ is requested when enabling an alarm, setting a reminder or starting the timer, with blocked-notification status shown. Android's notification/channel settings can also be opened from explicit More actions. A persisted due occurrence remains available for notification restoration if delivery was blocked; this does not imply it sounded while blocked.
 - API 26+ alarm notification channel uses alarm audio attributes, high importance, vibration, public visibility, persistent notification and Snooze/Turn off actions. Notification audio repeats until the occurrence is dismissed. Lock-screen full-screen presentation uses a full-screen notification intent, not an illegal background `startActivity` call.
 - API 34+ `canUseFullScreenIntent()` is checked; absent access retains an actionable notification and explains the limitation. Full-screen consent Settings open only through explicit More > Full-screen alarms. API 35 pending-intent creation explicitly opts into background activity starts for the own immutable alarm display intent. API 26 uses legacy window flags; API 27+ uses `setShowWhenLocked`/`setTurnScreenOn`.
 - Receiver wake lock is bounded to 10 seconds for delivery/storage/notification work. The native AlarmActivity keeps the display awake and uses the original Canvas/fonts; it validates the persisted ringing ID/token. Notification owns sound, avoiding competing ringtone playback. Snooze is a fixed nine minutes, an adaptation pending original timing verification.
@@ -105,4 +108,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelit
 
 Host checks exercise Unicode/multiline and edited/deleted records across binary cold reads, every truncated prefix, invalid counts/IDs/schema/trailing bytes, invalid dates/times/durations, all 128 weekday masks across seven start weekdays and two clock positions, DST gap/fold, timezone changes, once/repeat delivery, stale/duplicate/premature/deleted occurrences, snooze/dismiss, timer pause/resume/completion/snooze and clock/reboot behavior, stopwatch monotonic/reboot behavior, calculator valid/error cases and actual source-language labels. They never call Android scheduling APIs, post notifications or fire alarms on a device.
 
-Result: **PASS 3,980 host checks**. All organizer production classes compile against installed Android API 35 with Java 8 source/target, using actual shared Sony classes and public calculator source. Compile emits the existing deprecated-API notes and Java 8 bootstrap-classpath warning. Full APK integration, Android lint, runtime permission flows, AlarmManager delivery, audible alerts, physical keys, Doze, reboot, notification actions and original visual comparison require parent/device qualification; none are claimed tested here.
+Run the calendar and note host checks separately. DisplayDeviceTest also runs OrganizerDeviceChecks with a temporary store, synthetic records and scheduling disabled. Device delivery, reboot, audible alerts, physical keypad timing and notification controls require separate testing. The adapted agenda, Android font rasterization, week interval indicators and long text layout can differ from the K770.

@@ -22,6 +22,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private SonyUi sonyUi;
     private dev.k770.nativeui.activity.ActivityMenu activityMenu;
     public dev.k770.nativeui.activity.ActivityMenu activityMenu(){return activityMenu;}
+    dev.k770.nativeui.organizer.SonyOrganizerApp organizer;
     final dev.k770.nativeui.keypad.KeyGuard guard=new dev.k770.nativeui.keypad.KeyGuard();
     private dev.k770.nativeui.keypad.SonyKeypadApp keypad;
     StandbyDial standbyDial;
@@ -184,7 +185,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(new dev.k770.nativeui.jme.SonyJmeApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.media.SonyMediaApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.codememo.SonyCodeMemoApp(sonyUi));
-            sonyApps.add(new dev.k770.nativeui.organizer.SonyOrganizerApp(sonyUi));
+            organizer=new dev.k770.nativeui.organizer.SonyOrganizerApp(sonyUi);
+            sonyApps.add(organizer);
+            organizer.onShowInStandby(this::home);
             sonyApps.add(new dev.k770.nativeui.files.SonyFilesApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.profiles.SonyProfilesApp(sonyUi));
             display=new dev.k770.nativeui.display.ThemeStore(getApplicationContext());

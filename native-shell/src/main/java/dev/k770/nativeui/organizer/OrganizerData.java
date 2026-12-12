@@ -10,8 +10,35 @@ public final class OrganizerData {
     public static final int TIMER_ID = -1;
     public static final int MAX_RECORDS = 10000;
     public static final class Note { public int id; public String text=""; public long modified; }
-    public static final class Task { public int id; public String text="", day=""; public boolean done; }
-    public static final class Appointment { public int id; public String text="", day=""; public int minute=540; }
+    public abstract static class ReminderRecord {
+        public int id;
+        public String text="", day="";
+        public long reminder;
+        abstract String publicLabel();
+    }
+    public static final class Task extends ReminderRecord {
+        public String phone="";
+        public boolean done;
+        @Override String publicLabel(){return "Task reminder";}
+    }
+    public static final class Appointment extends ReminderRecord {
+        public int minute=540, duration=30, recurrence;
+        public static final int NONE=0, DAILY=1, WEEKLY=2, MONTHLY=3, YEARLY=4;
+        // Days are canonical ISO strings. Missing days (31st, leap day) are skipped.
+        public boolean occurs(String date){
+            if(day.equals(date))return true;
+            if(recurrence==NONE || date.compareTo(day)<0)return false;
+            switch(recurrence){
+                case DAILY:return true;
+                case WEEKLY:return java.time.LocalDate.parse(day).getDayOfWeek()==java.time.LocalDate.parse(date).getDayOfWeek();
+                case MONTHLY:return day.regionMatches(8,date,8,2);
+                case YEARLY:return day.regionMatches(5,date,5,5);
+                default:return false;
+            }
+        }
+        public String location="", description="";
+        @Override String publicLabel(){return "Appointment reminder";}
+    }
     public static final class Alarm {
         public int id, hour=7, minute, weekdays;
         public String label="";
@@ -20,7 +47,7 @@ public final class OrganizerData {
         public Alarm copy() { Alarm a=new Alarm();a.id=id;a.hour=hour;a.minute=minute;a.weekdays=weekdays;a.label=label;a.enabled=enabled;a.next=next;a.snooze=snooze;return a; }
     }
     public static final class State {
-        public int nextId=1;
+        public int nextId=1, pinnedNoteId;
         public final List<Note> notes=new ArrayList<>();
         public final List<Task> tasks=new ArrayList<>();
         public final List<Appointment> appointments=new ArrayList<>();
@@ -36,6 +63,11 @@ public final class OrganizerData {
         public double answer;
         public int allocateId() { if(nextId<1||nextId==Integer.MAX_VALUE)throw new IllegalStateException("Organizer record limit reached");return nextId++; }
         public Alarm alarm(int id) { for(Alarm a:alarms)if(a.id==id)return a;return null; }
+        public ReminderRecord reminderRecord(int id) {
+            for(Task t:tasks)if(t.id==id)return t.done?null:t;
+            for(Appointment a:appointments)if(a.id==id)return a;
+            return null;
+        }
     }
     public static final class Ring { public int id;public long at;public String label=""; }
 
@@ -86,10 +118,18 @@ public final class OrganizerData {
     }
 
     public static void write(State s,OutputStream output)throws IOException {
-        DataOutputStream d=new DataOutputStream(output);d.writeInt(0x534f4e59);d.writeInt(1);d.writeInt(s.nextId);
+        validateDetails(s);
+        DataOutputStream d=new DataOutputStream(output);d.writeInt(0x534f4e59);d.writeInt(2);d.writeInt(s.nextId);
         count(d,s.notes.size());for(Note n:s.notes){d.writeInt(n.id);string(d,n.text);d.writeLong(n.modified);}
-        count(d,s.tasks.size());for(Task t:s.tasks){d.writeInt(t.id);string(d,t.text);string(d,t.day);d.writeBoolean(t.done);}
-        count(d,s.appointments.size());for(Appointment a:s.appointments){d.writeInt(a.id);string(d,a.text);string(d,a.day);d.writeInt(a.minute);}
+        d.writeInt(s.pinnedNoteId);
+        count(d,s.tasks.size());for(Task t:s.tasks){
+            d.writeInt(t.id);string(d,t.text);string(d,t.day);d.writeBoolean(t.done);
+            string(d,t.phone);d.writeLong(t.reminder);
+        }
+        count(d,s.appointments.size());for(Appointment a:s.appointments){
+            d.writeInt(a.id);string(d,a.text);string(d,a.day);d.writeInt(a.minute);
+            d.writeInt(a.duration);string(d,a.location);string(d,a.description);d.writeLong(a.reminder);d.writeByte(a.recurrence);
+        }
         count(d,s.alarms.size());for(Alarm a:s.alarms){d.writeInt(a.id);string(d,a.label);d.writeInt(a.hour);d.writeInt(a.minute);d.writeInt(a.weekdays);d.writeBoolean(a.enabled);d.writeLong(a.next);d.writeLong(a.snooze);}
         d.writeBoolean(s.watchRunning);d.writeLong(s.watchAccumulated);d.writeLong(s.watchElapsedStart);d.writeLong(s.watchWallStart);d.writeInt(s.watchBoot);
         count(d,s.laps.size());for(long l:s.laps)d.writeLong(l);
@@ -98,19 +138,51 @@ public final class OrganizerData {
         string(d,s.calculation);d.writeDouble(s.answer);d.flush();
     }
     public static State read(InputStream input)throws IOException {
-        DataInputStream d=new DataInputStream(input);if(d.readInt()!=0x534f4e59||d.readInt()!=1)throw new IOException("Unsupported organizer data");
+        DataInputStream d=new DataInputStream(input);
+        int magic=d.readInt(),version=d.readInt();
+        if(magic!=0x534f4e59||(version!=1&&version!=2))throw new IOException("Unsupported organizer data");
         State s=new State();s.nextId=d.readInt();if(s.nextId<1)throw new IOException("Invalid organizer IDs");
         Set<Integer> ids=new HashSet<>();
         for(int i=count(d);i>0;i--){Note n=new Note();n.id=id(d,ids,s.nextId);n.text=string(d);n.modified=d.readLong();s.notes.add(n);}
-        for(int i=count(d);i>0;i--){Task t=new Task();t.id=id(d,ids,s.nextId);t.text=string(d);t.day=string(d);t.done=d.readBoolean();validDay(t.day,true);s.tasks.add(t);}
-        for(int i=count(d);i>0;i--){Appointment a=new Appointment();a.id=id(d,ids,s.nextId);a.text=string(d);a.day=string(d);a.minute=d.readInt();validDay(a.day,false);if(a.minute<0||a.minute>1439)throw new IOException("Invalid appointment time");s.appointments.add(a);}
+        if(version==2)s.pinnedNoteId=d.readInt();
+        for(int i=count(d);i>0;i--){
+            Task t=new Task();t.id=id(d,ids,s.nextId);t.text=string(d);t.day=string(d);t.done=d.readBoolean();
+            if(version==2){t.phone=string(d);t.reminder=d.readLong();}
+            validDay(t.day,true);s.tasks.add(t);
+        }
+        for(int i=count(d);i>0;i--){
+            Appointment a=new Appointment();a.id=id(d,ids,s.nextId);a.text=string(d);a.day=string(d);a.minute=d.readInt();
+            if(version==2){a.duration=d.readInt();a.location=string(d);a.description=string(d);a.reminder=d.readLong();a.recurrence=d.readUnsignedByte();}
+            validDay(a.day,false);if(a.minute<0||a.minute>1439)throw new IOException("Invalid appointment time");s.appointments.add(a);
+        }
+        validateDetails(s);
         for(int i=count(d);i>0;i--){Alarm a=new Alarm();a.id=id(d,ids,s.nextId);a.label=string(d);a.hour=d.readInt();a.minute=d.readInt();a.weekdays=d.readInt();a.enabled=d.readBoolean();a.next=d.readLong();a.snooze=d.readLong();if(a.hour<0||a.hour>23||a.minute<0||a.minute>59||(a.weekdays&~127)!=0||a.next<0||a.snooze<0)throw new IOException("Invalid alarm data");s.alarms.add(a);}
         s.watchRunning=d.readBoolean();s.watchAccumulated=d.readLong();s.watchElapsedStart=d.readLong();s.watchWallStart=d.readLong();s.watchBoot=d.readInt();
         for(int i=count(d);i>0;i--){long lap=d.readLong();if(lap<0)throw new IOException("Invalid lap");s.laps.add(lap);}
         s.timerDeadline=d.readLong();s.timerPaused=d.readLong();s.timerElapsedDeadline=d.readLong();s.timerBoot=d.readInt();
-        for(int i=count(d);i>0;i--){Ring r=new Ring();r.id=d.readInt();r.at=d.readLong();r.label=string(d);if(r.at<0||r.id==0)throw new IOException("Invalid ringing alarm");s.rings.add(r);}
+        Set<Integer> ringing=new HashSet<>();
+        for(int i=count(d);i>0;i--){
+            Ring r=new Ring();r.id=d.readInt();r.at=d.readLong();r.label=string(d);
+            if(r.at<=0||(r.id!=TIMER_ID&&r.id<=0)||!ringing.add(r.id))throw new IOException("Invalid ringing alarm");
+            if(r.id!=TIMER_ID&&s.alarm(r.id)==null){
+                // A delete or replacement can commit before clearRinging. Never revive
+                // that occurrence, or trust a stored reminder label on the lock screen.
+                ReminderRecord owner=s.reminderRecord(r.id);
+                if(version==1||owner==null||owner.reminder!=0)continue;
+                r.label=owner.publicLabel();
+            }
+            s.rings.add(r);
+        }
         s.calculation=string(d);s.answer=d.readDouble();
         if(s.watchAccumulated<0||s.watchElapsedStart<0||s.timerDeadline<0||s.timerPaused<0||s.timerElapsedDeadline<0||Double.isNaN(s.answer)||Double.isInfinite(s.answer)||d.read()!=-1)throw new IOException("Invalid organizer state");return s;
+    }
+    private static void validateDetails(State s)throws IOException {
+        boolean validPin=s.pinnedNoteId==0;
+        for(Note n:s.notes)if(n.id>0&&n.id==s.pinnedNoteId)validPin=true;
+        if(!validPin)throw new IOException("Pinned note does not exist");
+        for(Task t:s.tasks)if(t.reminder<0)throw new IOException("Invalid task reminder");
+        for(Appointment a:s.appointments)if(a.reminder<0||a.duration<1||a.duration>1440||a.recurrence<0||a.recurrence>Appointment.YEARLY)
+            throw new IOException("Invalid appointment reminder, duration or recurrence");
     }
     private static void validDay(String day,boolean optional)throws IOException { if(optional&&day.isEmpty())return;try{parseDay(day,TimeZone.getTimeZone("UTC"));}catch(IllegalArgumentException ex){throw new IOException("Invalid organizer date",ex);} }
     private static int id(DataInputStream d,Set<Integer> ids,int next)throws IOException {int id=d.readInt();if(id<1||id>=next||!ids.add(id))throw new IOException("Invalid or duplicate record ID");return id;}

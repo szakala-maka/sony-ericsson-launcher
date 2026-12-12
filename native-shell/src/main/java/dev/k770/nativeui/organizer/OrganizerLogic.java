@@ -16,21 +16,48 @@ public final class OrganizerLogic {
     }
     public static void pauseTimer(OrganizerData.State s,long wall,long elapsed,int boot){s.timerPaused=timerRemaining(s,wall,elapsed,boot);s.timerDeadline=0;s.timerElapsedDeadline=0;}
     public static void resetTimer(OrganizerData.State s){s.timerDeadline=0;s.timerElapsedDeadline=0;s.timerPaused=0;}
+    public interface Schedule { void register(int id,long at); }
+    /** Absolute reminders survive timezone changes. Overdue occurrences are delivered once. */
+    public static void scheduleReminders(OrganizerData.State s,Schedule schedule){
+        for(OrganizerData.Task t:s.tasks)if(!t.done&&t.reminder>0)schedule.register(t.id,t.reminder);
+        for(OrganizerData.Appointment a:s.appointments)if(a.reminder>0)schedule.register(a.id,a.reminder);
+    }
     public static OrganizerData.Ring fire(OrganizerData.State s,int id,long at,long now,TimeZone zone){
         if(at<=0||at>now)return null;
-        if(id==OrganizerData.TIMER_ID){if(s.timerDeadline!=at)return null;resetTimer(s);}
-        else {OrganizerData.Alarm a=s.alarm(id);if(a==null||!a.enabled||a.next!=at)return null;
+        OrganizerData.Alarm a=s.alarm(id);
+        String label;
+        if(id==OrganizerData.TIMER_ID){if(s.timerDeadline!=at)return null;resetTimer(s);label="Timer";}
+        else if(a!=null){
+            if(!a.enabled||a.next!=at)return null;
             a.snooze=0;if(a.weekdays==0){a.enabled=false;a.next=0;}else a.next=OrganizerData.nextAlarm(a,now,zone);
+            label=a.label.isEmpty()?"Alarm":a.label;
+        }else{
+            OrganizerData.ReminderRecord record=s.reminderRecord(id);
+            if(record==null||record.reminder!=at)return null;
+            record.reminder=0;
+            label=record.publicLabel();
         }
-        OrganizerData.Ring ring=new OrganizerData.Ring();ring.id=id;ring.at=at;
-        OrganizerData.Alarm alarm=s.alarm(id);ring.label=id==OrganizerData.TIMER_ID?"Timer":alarm.label.isEmpty()?"Alarm":alarm.label;
+        OrganizerData.Ring ring=new OrganizerData.Ring();ring.id=id;ring.at=at;ring.label=label;
         for(Iterator<OrganizerData.Ring> it=s.rings.iterator();it.hasNext();)if(it.next().id==id)it.remove();
         s.rings.add(ring);return ring;
     }
     public static boolean finish(OrganizerData.State s,int id,long at,boolean snooze,long now,long elapsed,int boot){
-        boolean matched=false;for(Iterator<OrganizerData.Ring> it=s.rings.iterator();it.hasNext();){OrganizerData.Ring r=it.next();if(r.id==id&&r.at==at){it.remove();matched=true;}}
-        if(matched&&snooze){if(id==OrganizerData.TIMER_ID)startTimer(s,9*60000L,now,elapsed,boot);
-            else {OrganizerData.Alarm a=s.alarm(id);if(a!=null){a.enabled=true;a.snooze=now+9*60000L;a.next=a.snooze;}}}
-        return matched;
+        for(Iterator<OrganizerData.Ring> it=s.rings.iterator();it.hasNext();){
+            OrganizerData.Ring r=it.next();
+            if(r.id!=id||r.at!=at)continue;
+            it.remove();
+            if(!snooze)return true;
+            long delay=9*60000L;
+            OrganizerData.Alarm a=s.alarm(id);
+            if(id==OrganizerData.TIMER_ID)startTimer(s,delay,now,elapsed,boot);
+            else if(a!=null){a.enabled=true;a.snooze=now+delay;a.next=a.snooze;}
+            else{
+                OrganizerData.ReminderRecord record=s.reminderRecord(id);
+                if(record==null||record.reminder!=0)return false;
+                record.reminder=now+delay;
+            }
+            return true;
+        }
+        return false;
     }
 }

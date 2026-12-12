@@ -50,7 +50,11 @@ public final class OrganizerAlarms {
     }
     public void openNotificationSettings(Activity activity) {activity.startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,context.getPackageName()));}
     private PendingIntent pending(String action,int id,long at) {
-        Intent i=new Intent(context,OrganizerAlarmReceiver.class).setAction(action).setData(Uri.parse("sony-organizer://alarm/"+id+"/"+action.substring(action.lastIndexOf('.')+1))).putExtra("id",id).putExtra("at",at);
+        // FIRE stays addressable by record ID for cancellation. Notification actions belong
+        // to one occurrence so a stale button can never pick up a newer timestamp.
+        String uri="sony-organizer://alarm/"+id+"/"+action.substring(action.lastIndexOf('.')+1);
+        if(!FIRE.equals(action))uri+="/"+at;
+        Intent i=new Intent(context,OrganizerAlarmReceiver.class).setAction(action).setData(Uri.parse(uri)).putExtra("id",id).putExtra("at",at);
         return PendingIntent.getBroadcast(context,id,i,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     }
     /** Save time and cancellation token before registering the system alarm. */
@@ -64,6 +68,7 @@ public final class OrganizerAlarms {
         });
         for(OrganizerData.Alarm a:state.alarms){if(a.enabled&&a.next>0)schedule(a.id,a.next);else cancel(a.id);}
         if(state.timerDeadline>0)schedule(OrganizerData.TIMER_ID,state.timerDeadline);else cancel(OrganizerData.TIMER_ID);
+        OrganizerLogic.scheduleReminders(state,this::schedule);
     }
     public void cancel(int id) {context.getSystemService(AlarmManager.class).cancel(pending(FIRE,id,0));}
     private void schedule(int id,long at) {
@@ -93,7 +98,7 @@ public final class OrganizerAlarms {
     private void ensureChannel() {
         NotificationManager nm=context.getSystemService(NotificationManager.class);
         NotificationChannel channel=new NotificationChannel(CHANNEL,"Organizer alarms",NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription("Local Sony organizer alarms and timer");channel.enableVibration(true);
+        channel.setDescription("Local Sony organizer alarms, timer and reminders");channel.enableVibration(true);
         channel.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
         channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);nm.createNotificationChannel(channel);
     }

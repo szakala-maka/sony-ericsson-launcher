@@ -4,6 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Organizer
+
+![Notes, Tasks and Calendar on Android](docs/organizer-0.18.0.gif)
+
+Choose **Notes > More > Show in standby** on a saved note. In Calendar,
+press **More > View week**, or open a day and choose **New appointm.**
+Use Left and Right to switch between General and Details. Tasks can hold
+a phone number and a reminder. See [keypad controls and reminder limits](docs/release-0.18.0.md).
+
 ## Display and animated themes
 
 ![Display on Android](docs/display-0.17.0.gif)

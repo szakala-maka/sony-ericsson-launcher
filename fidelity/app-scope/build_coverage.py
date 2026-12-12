@@ -82,7 +82,7 @@ def build(a):
     host = a.read(JAVA + "NativeLauncherActivity.java")
     registration = r"sonyApps\.add\(new dev\.k770\.nativeui\.(\w+\.Sony\w+App)\(sonyUi\)\);"
     direct = host.replace("\r\n", "\n")
-    for field,impl in (("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp"),("keypad","keypad.SonyKeypadApp")):
+    for field,impl in (("organizer","organizer.SonyOrganizerApp"),("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp"),("keypad","keypad.SonyKeypadApp")):
         direct=direct.replace(f"{field}=new dev.k770.nativeui.{impl}(sonyUi);\n            sonyApps.add({field});",
                               f"sonyApps.add(new dev.k770.nativeui.{impl}(sonyUi));")
     order = re.findall(registration, direct)
@@ -123,7 +123,9 @@ def build(a):
         "messages": ("messages/SonyMessagesApp.java", ["writing/WritingSession.java","writing/WritingPanel.java","writing/WordIndex.java","KeypadLetters.java","SonyEditor.java","messages/MessageRepository.java", "messages/SmsAccess.java"]),
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java"]),
-        "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java"]),
+        "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
+            "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
+            "organizer/CalendarView.java","organizer/OrganizerData.java","organizer/OrganizerLogic.java"]),
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/ThemeAnimation.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
@@ -238,7 +240,7 @@ def build(a):
     rule("FMRadio", UNAVAILABLE, "media", "Native unsupported-status screen only.",
          "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
     rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
-         "Real bounded local note/task/appointment CRUD, month/day calendar, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
+         "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, expression calculator, persistent stopwatch/laps, timer, recurring alarms/snooze/dismiss.",
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. Original per-app command set, layout, alarm image/tone choices not complete.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
@@ -362,11 +364,11 @@ def build(a):
     photo = "imaging/NativePhotoActivity.java"
     internal_rule("observed.certificates", ["Trusted certificates","Java certificates"], NATIVE, "security", "security/SonyCertificatesApp.java", 'private static String detail', "Original public certificate metadata list and detail viewer.")
     internal_rule("observed.certificates", ["Client certificates"], UNAVAILABLE, "security", "security/SonyCertificatesApp.java", 'Settings.ACTION_SECURITY_SETTINGS', "Explicit Android security settings link. No native client-certificate management.")
-    internal_rule("observed.notes-more", ["Edit", "Delete"], NATIVE, "organizer", org, 'if(feature.equals("notes")){option(labels,"editNote","Edit")', "Native edit and confirmed delete with real local-store mutation.")
-    internal_rule("observed.tasks-more", ["Mark as done", "Edit", "Delete"], NATIVE, "organizer", org, 'a.done=draftDone;', "Edit/task-done/delete effects exist in native task form; original More menu placement not reproduced.")
-    internal_rule("observed.tasks-new", ["Task"], NATIVE, "organizer", org, 'case "taskText":case "eventText"', "Native task text/form and persisted record creation; no Phone call task type.")
-    internal_rule("observed.calendar-more", ["Reschedule", "Edit", "Delete"], NATIVE, "organizer", org, 'a.minute=draftMinute;', "Existing appointment form edits day/time/subject, confirmed delete mutates local store; exact original More menu differs.")
-    internal_rule("observed.calendar-general", ["Subject", "Start time"], NATIVE, "organizer", org, 'case "eventTime":draftMinute=OrganizerData.parseTime(value)', "Native subject and minute-of-day editors persist appointment fields; duration is absent.")
+    internal_rule("observed.notes-more", ["Show in standby","Edit","Send","Delete"], NATIVE, "organizer", org, 'option(labels,"pin",', "Pin or hide, edit, open a recipient-free SMS draft or confirm deletion.")
+    internal_rule("observed.tasks-more", ["Mark as done","Edit","Send","Copy","Delete","Reminders"], NATIVE, "organizer", org, 'option(labels,"reminders","Reminders")', "Task state, edits, SMS draft, separate copy, confirmed delete and one-shot reminder.")
+    internal_rule("observed.tasks-new", ["Task","Phone call"], NATIVE, "organizer", org, 'new int[]{58853,58856}', "Store text or number and subject. Explicit dialer handoff for a saved phone task.")
+    internal_rule("observed.calendar-more", ["Reschedule","Edit","Send","Copy","Delete"], NATIVE, "organizer", org, 'option(labels,"reschedule","Reschedule")', "Change the series start, edit, prepare SMS text, copy, or confirm deletion of the series.")
+    internal_rule("observed.calendar-general", ["Subject","Start time","Duration"], NATIVE, "organizer", org, 'a.minute=draftMinute;', "General tab persists subject, local minute, duration and date.")
     internal_rule("observed.contacts-fields", ["Name", "New number"], NATIVE, "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native contact name/number editor and PhoneData provider writes; approved contacts access required.")
     internal_rule("observed.file-manage", ["Copy", "Move", "Rename"], NATIVE, "files", files, 'if(action.equals("Copy")||action.equals("Move"))', "Native rename and Copy/Cut/Paste file effects; Move uses verified cut. Directories cannot be copied/moved.")
     internal_rule("observed.file-folder-manage", ["Rename"], NATIVE, "files", files, 'if(action.equals("Rename"))', "Native SAF folder rename with session/provider checks.")
@@ -457,6 +459,11 @@ def build(a):
     operation_rule("op.settings.tips-nine-pages op.settings.tips-scroll", "tips", "tips/SonyTipsApp.java", 'book.key(key, repeat)', "All nine Sony tip pages and scrolling.")
     operation_rule("op.settings.cert-detail", "security", "security/SonyCertificatesApp.java", 'private static String detail', "Read-only trusted and Java firmware metadata with fingerprints.")
     operation_rule("op.contacts.name-crud", "phone", "phone/SonyPhoneApp.java", 'case EDIT_NUMBER:', "Native name/number create/edit/confirmed-delete with real provider writes; approved contacts access required.")
+    operation_rule("op.notes.standby","organizer",org,"notes.standby(c,pinned.text)", "A saved note ID controls the unlocked standby overlay.")
+    operation_rule("op.tasks.copy op.tasks.phone-call-task","organizer",org,"a.phone=fields.phone", "Independent local copies and optional phone number. No automatic call.")
+    operation_rule("op.tasks.reminders op.tasks.reminder-entry op.tasks.reminder-edit op.calendar.reminders","organizer",org,'case "reminderTime":', "Set, change or remove an absolute one-shot alert. Android scheduling and notification access apply.")
+    operation_rule("op.calendar.copy op.calendar.start-duration op.calendar.second-tab","organizer",org,"a.recurrence=fields.recurrence", "Local copy, saved interval and Details tab with location, description, all day and series rules. Editing applies to the whole series.")
+    operation_rule("op.calendar.view-options","organizer",org,"calendar.draw(c,date,state,fields.week,fields.sunday)", "Month, week, date entry, today and weekday start. Partial Advanced menu.")
     operation_rule("op.notes.text-crud op.notes.multiple op.notes.delete-cancel", "organizer", org, 'case "note":', "Independent persisted notes with text editor and native deletion confirmation/cancel.")
     operation_rule("op.tasks.text-crud op.tasks.done", "organizer", org, 'a.done=draftDone;', "Local task CRUD and done toggle through native form, with saved day/text/status.")
     operation_rule("op.calendar.subject-crud op.calendar.reschedule op.calendar.month-boundaries op.calendar.delete-cancel", "organizer", org, 'a.minute=draftMinute;', "Native local appointments subject/day/minute CRUD, delete cancellation and date/month navigation.")
@@ -511,7 +518,7 @@ def build(a):
          "Original MusicRecognition now reaches a service-status page. Generic address entry cannot be counted; remote endpoint availability is unverified independently of the missing native flow."),
         ("P2", "fm", "FMRadio", "Investigate actual target tuner/vendor API; implement native station/tuning/audio controls only if supported.",
          "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception."),
-        ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; finish standby notes, copy/reminders/call tasks/calendar fields, alarms, wallpaper/theme/shortcut behavior.",
+        ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; check planner layouts and alert delivery, alarms, wallpaper/theme/shortcut behavior.",
          "Preserve exact observed option identities; source-backed functional tests for each effect and original layout comparisons remain required."),
         ("P3", "conditional-services-hooks", "SimApplicationToolkit MenuItem_Bt_HID Settings_Synchronisation Settings_DeviceManagement OperatorWebPage InfoBrowserDemo", "Separate missing native local pages/store from SIM/accessory/service/platform execution limits; recover dynamic hook registration only as source evidence permits.",
          "No invented labels for unnamed hooks; read-only evidence does not authorize hardware/firmware-goal revival or protected reset/security changes."),

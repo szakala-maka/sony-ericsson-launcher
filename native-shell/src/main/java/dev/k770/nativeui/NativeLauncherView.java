@@ -135,7 +135,11 @@ public final class NativeLauncherView extends View {
             }
             else if(!host.number().isEmpty())drawNumber();
             else switch(nav.screen()){
-                case HOME:drawHome(lcd,now);break;
+                case HOME:
+                    drawHome(lcd,now);
+                    // Never draw private notes in theme samples or under the keypad lock.
+                    if(!locked&&!showing&&stage!=null&&stage.organizer!=null)stage.organizer.drawStandby(lcd);
+                    break;
                 case MAIN:drawMain();break;
                 case LIST:drawOriginalList();break;
                 case APPS:drawApps();break;

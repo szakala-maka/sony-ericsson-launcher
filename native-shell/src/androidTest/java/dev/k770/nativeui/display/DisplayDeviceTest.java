@@ -305,6 +305,8 @@ public final class DisplayDeviceTest extends Instrumentation {
             ui(()->KeypadDeviceChecks.verify(stage));
             log.append("PASS guard, held keys, standby dial menus, contact draft, certificate details, nine tips, five setup stages, animated keys, Phone status and five language packs, flight chooser, writing menus, animated picker, SMS and Notes prediction, five writing languages and My words\n");
             ui(this::shortcuts);
+            ui(()->log.append("PASS Organizer ").append(dev.k770.nativeui.organizer.OrganizerDeviceChecks.verify(
+                    stage,new File(stage.getFilesDir(),"display-checks"))).append(" isolated planner checks\n"));
             ui(()->dev.k770.nativeui.files.PictureDeviceChecks.verify(stage,new File(stage.getFilesDir(),"display-checks")));
             log.append("PASS animated storage tabs, More, Memory, selected GIF, slideshow controls, isolated picture grid, portrait, landscape, Use as, information, delete cancellation, sorting and keypad search\n");
             ui(()->{
