@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
+        <activity android:name="dev.k770.nativeui.LaunchFixture" android:label="Zinnia K770" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity-alias android:name="dev.k770.nativeui.ZinniaAlias" android:targetActivity="dev.k770.nativeui.LaunchFixture" android:label="Zinnia Notes" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity-alias>
         <provider android:name="dev.k770.launcher.FixtureDocumentsProvider" android:authorities="dev.k770.launcher.test.documents" android:exported="true" android:grantUriPermissions="true" android:permission="android.permission.MANAGE_DOCUMENTS">
             <path-permission android:path="/fixture-control" android:readPermission="android.permission.ACCESS_NETWORK_STATE"/>
             <intent-filter><action android:name="android.content.action.DOCUMENTS_PROVIDER"/></intent-filter>
         </provider>
     </application>
     <instrumentation android:name="dev.k770.nativeui.OriginalResourceDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.AppCatalogDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.activity.ActivityDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.display.DisplayDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.videodj.VideoDjDeviceTest" android:targetPackage="dev.k770.launcher"/>

@@ -4,6 +4,26 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Applications and Android apps
+
+![Opening Android apps, filtering and creating a folder with the keypad](docs/apps-0.21.0.gif)
+
+Open **Organizer > Applications > Android apps** or press **Right** on
+standby with the default shortcuts. FaceWarp and Photo Mate remain the first
+two entries. In Applications and Games, use **More** for information about
+a suite and its permissions.
+
+- Type digits once per letter. For example, 946642 finds Zinnia. You can
+  also type a name, initials or part of a package name with a keyboard.
+- Select an app and press **More > Folders > New folder**. Enter a name
+  using multi-tap, save, confirm **Add** and select **Open**. Folders and
+  favourites refer to individual Android launcher activities. Deleting a
+  folder leaves all apps installed.
+- Press **Clear** to erase a digit. Each **Back** clears one level, from
+  search to favourites to the folder and then the screen you opened from.
+  Returning from another app keeps the same selection if still available.
+- See [the release notes](docs/release-0.21.0.md) for limitations.
+
 ## Calculator, Stopwatch and Timer
 
 ![K770 utility screens on Android](docs/tools-0.20.0.gif)
@@ -117,7 +137,7 @@ If the theme supplies wallpaper, **Up** or **Down** switches between Android hom
 ![Standby shortcuts, Android app grid, File manager and wallpaper adjustment](docs/shortcuts-0.8.0.png)
 
 - **Settings > General > Shortcuts** edits the four standby directions. Browse the original Sony desktop with **Edit**. Use **Select** to enter a folder or the right softkey **Shortcut** to assign the highlighted target. **More** also offers installed Android apps, the full catalog, launcher options, None and Reset key.
-- Standby **Right** opens the Android app list by default. **More > Grid / list view** switches to a 12-icon layout. Use the keypad to filter names, **\*** and **#** to switch pages, and Back to clear a search. Hold Menu to reach launcher options even if all four keys are reassigned.
+- Standby **Right** opens the Android app list by default. **More > Grid view** switches to a 12-icon layout. Choose **List view** to switch back. Use the keypad to filter names, **\*** and **#** to switch pages, and Back to clear a search. Hold Menu to reach launcher options even if all four keys are reassigned.
 
 ## Display, storage and sounds
 
@@ -143,12 +163,12 @@ If the theme supplies wallpaper, **Up** or **Down** switches between Android hom
 - Native SMS settings for delivery reports, app-only service-centre/voicemail overrides, and incoming-alert On/Off. These do not modify SIM/carrier provisioning.
 - Corrected nested title colors, sampled single-line menu spacing, and original small input artwork for Notes, contact names, and alarm text. Physical multiline editing keeps the cursor visible and moves through wrapped rows.
 - Native system controls with actual readback and optional user-approved Shizuku access. If an OEM ROM cannot start the separate service, a direct settings compatibility connection is attempted; its [supported values and limits](fidelity/settings-native.md) are explicit. Required Android permission and role dialogs remain platform boundaries.
-- Android apps catalog with component-specific launching, name/T9 filtering, favourites and app information.
+- Android apps catalog with component-specific launching, multilingual keypad search, folders, favourites and app information.
 - Native shared-volume and scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 
 - SMS contact lookup, picture and voice MMS drafts and explicit transport, plus Email accounts, local folders and explicit TLS mail operations. Carrier and server compatibility depend on the device and account.
 - MusicDJ uses the four original MIDI banks. VideoDJ supports a local timeline and silent AVC/MP4 export. The Android export differs from the original 3GP output.
-- Games and Applications open the bundled Java ME catalogs. Standby Right opens installed Android apps. See [the adapter notes](fidelity/jme-native.md) for missing features and Photo Mate compatibility changes.
+- Games and Applications open the bundled Java ME catalogs. Applications also links to installed Android apps. See [the adapter notes](fidelity/jme-native.md) for missing features and Photo Mate compatibility changes.
 
 The full shell remains **incomplete**. Original commands, font rasterization, compositing, transitions and dynamic visibility still need work. The zero-delay original GIF currently assumes 50 ms per frame. See [application coverage](fidelity/app-scope/README.md), [validation](docs/native-validation.md) and [the fidelity contract](fidelity/README.md).
 

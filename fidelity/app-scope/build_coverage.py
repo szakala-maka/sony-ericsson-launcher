@@ -180,12 +180,17 @@ def build(a):
     rule("Msg_Sett_CB_Reception Msg_Sett_CB_CellInfo Msg_Sett_CB_Language", UNAVAILABLE, "area",
          "Persistent launcher-only preferences with original radio and language controls.",
          "System cell broadcast configuration is unavailable. These preferences have no effect on radio delivery.")
-    rule("Games Applications", NATIVE, "jme", "Fixed two-suite lists launch a dedicated activity with a DEX loader and local MIDP adapters.",
+    rule("Games Applications", NATIVE, "jme", "Two suites per list launch a dedicated activity with a DEX loader and local MIDP adapters. More shows suite details and permissions.",
          "Requires prepared original suites. No general installer, arbitrary JAR support, verified Android execution or suite completion. Camera, messaging and networking are blocked.")
     for id_ in ("Games", "Applications"):
         rules[id_]["evidence"].extend([DISPATCH, E(JAVA + "jme/SonyJmeApp.java", "ui.activity.startActivity"),
                                       E(JAVA + "jme/JmeActivity.java", "new DexClassLoader"),
                                       E(BASE + "AndroidManifest.xml", ".jme.JmeActivity")])
+    rules["Applications"]["evidence"].extend([
+        E(JAVA + "jme/SonyJmeApp.java", "AndroidAppsFromApplications"),
+        E(JAVA + "NativeLauncherActivity.java", "AndroidAppsFromApplications"),
+        E(JAVA + "AppFolders.java", "android-app-folders"),
+        E(JAVA + "AppSearch.java", "int rank(String query)")])
     rule("MidiComposer", NATIVE, "musicdj", "Four-lane block editor, pattern bank reader, tempo, local save/open, MIDI conversion, playback and document export.",
          "Requires packed patterns and Android media support. Imported MIDI compatibility, audible output, timing and original save parity remain unverified.")
     rule("VideoDJ", NATIVE, "videodj", "Picture, video and text timeline with editing, project storage, preview and silent MP4 encoding/export.",
@@ -647,7 +652,7 @@ def readme(report):
         "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
-        "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both use a fixed Java ME selector and a dedicated loader for prepared DEX assets. The separate Android catalog is outside these routes. The four inventory digests match preparation declarations. Packaging, Android execution and individual functions remain unverified. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
+        "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both use a fixed Java ME selector and a dedicated loader for prepared DEX assets. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
         "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale remain separate from Sony screensaver, keypad and LNG menu controls. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.",
         "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",

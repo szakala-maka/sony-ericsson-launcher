@@ -20,6 +20,9 @@ public final class NativeLauncherView extends View {
         int appSelection();
         String appFilter();
         default boolean appGrid(){return false;}
+        default String appFolder(){return "";}
+        default boolean appOptionsVisible(){return false;}
+        default boolean favourite(String id){return false;}
         default boolean favouritesOnly(){return false;}
         List<String> options();
         int optionSelection();
@@ -42,6 +45,7 @@ public final class NativeLauncherView extends View {
     private long menuStart=-1,standbyStart=-1;
     private boolean flashDesktop;
     final MenuMotion motion=new MenuMotion();
+    private final Paint badge=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint moving=new Paint(Paint.FILTER_BITMAP_FLAG);
     private final RectF targetBox=new RectF();
     private long frozenAnimation=-1, frozenTime=-1;
@@ -332,7 +336,18 @@ public final class NativeLauncherView extends View {
             if(icon==null)return;
             appIcons.put(app.componentId,icon);
         }
-        icon.setBounds(x,y,x+size,y+size);icon.draw(lcd);
+        int saved=lcd.save();
+        try{
+            lcd.clipRect(x,y,x+size,y+size);
+            icon.setBounds(x,y,x+size,y+size);icon.draw(lcd);
+        }catch(RuntimeException invalid){appIcons.remove(app.componentId);}
+        finally{lcd.restoreToCount(saved);}
+        if(host.favourite(app.componentId)){
+            int cx=x+size-5,cy=y+size-5;
+            badge.setColor(0xff35254b);lcd.drawCircle(cx,cy,8,badge);
+            badge.setColor(0xffffdf69);badge.setTextSize(15);badge.setTextAlign(Paint.Align.CENTER);
+            lcd.drawText("\u2605",cx,cy+5,badge);
+        }
     }
     private void drawApps()throws IOException{
         List<NativeAndroidBridge.App> entries=host.apps();
@@ -340,7 +355,7 @@ public final class NativeLauncherView extends View {
         boolean grid=host.appGrid();
         firstRow=grid?selected/12*12:Math.max(0,selected-5);
         String query=host.appFilter();
-        String title=host.favouritesOnly()?"Favourites":"Android apps";
+        String title=host.favouritesOnly()?"Favourites":host.appFolder().isEmpty()?"Android apps":host.appFolder();
         if(grid&&!entries.isEmpty())title=entries.get(selected).label;
         if(!query.isEmpty()&&!grid)title="Find";
         if(!query.isEmpty())title+="  ["+query+"]";
@@ -351,7 +366,7 @@ public final class NativeLauncherView extends View {
         int saved=lcd.save();lcd.clipRect(0,57,240,290);
         MenuMotion.Rows fx=motion.enabled()&&!grid&&!entries.isEmpty()?motion.list:null;
         if(fx!=null)fx.sample("android-apps",0,1,64+(selected-firstRow)*36,Math.min(6,entries.size()));
-        if(entries.isEmpty())centered(!query.isEmpty()?"No matches":host.favouritesOnly()?"No favourites":"No Android apps found",143,18,artwork.color("Text"));
+        if(entries.isEmpty())centered(!query.isEmpty()?"No matches":host.favouritesOnly()?"No favourites":!host.appFolder().isEmpty()?"Empty folder":"No Android apps found",143,18,artwork.color("Text"));
         else if(grid){
             OriginalDesktopGeometry.Box border=OriginalDesktopGeometry.selectedBox(selected-firstRow);
             MenuMotion.Grid focus=motion.enabled()?motion.apps:null;
@@ -390,7 +405,7 @@ public final class NativeLauncherView extends View {
         chrome.drawSoftkeys(lcd,entries.isEmpty()?null:original("Open"),count,original("More"));
     }
     private void drawOptions()throws IOException{
-        chrome.drawTitle(lcd,"Android launcher");
+        chrome.drawTitle(lcd,host.appOptionsVisible()?original("More"):"Android launcher");
         List<String> options=host.options();int selected=host.optionSelection();firstRow=Math.max(0,selected-5);
         int focusY=65+(selected-firstRow)*36;
         if(motion.enabled()){

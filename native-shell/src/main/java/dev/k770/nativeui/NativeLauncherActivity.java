@@ -108,6 +108,27 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     public NativeTabs tabs;
     private List<NativeAndroidBridge.App> allApps=Collections.emptyList(),shownApps=Collections.emptyList();
     private int appIndex,optionIndex;
+    private AppFolders folders;
+    private String folder="";
+    private boolean fromApplications;
+    private final SonyApp folderPanel=new SonyApp(){
+        public String appId(){return "app-folders";}
+        public boolean open(String id,Bundle args){return false;}
+        public void draw(android.graphics.Canvas canvas)throws IOException{folders.draw(canvas);}
+        public boolean key(int key,int unicode,int repeat){
+            if(!folders.key(key,unicode,repeat))return false;
+            if(!folders.visible()){
+                String next=folders.selection();
+                if(!folder.equals(next)){
+                    folder=next;filter="";favouritesOnly=false;
+                }
+                closeSonyApp();
+                filterApps(selectedId());
+            }
+            return true;
+        }
+        public Bundle save(){return folders.save();}
+    };
     private String filter="",number="",optionMode="";
     private String helpText="",helpTitle="";
     private int helpScroll;
@@ -130,7 +151,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
     }
     private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help","Activity menu"};
-    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options","Grid / list view"};
+    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options","Folders","Grid / list view"};
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
@@ -166,6 +187,16 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
             sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp,view::drawOriginalMenu);
             sonyUi.motion=view.motion;
+            folders=new AppFolders(sonyUi,prefs);
+            if(state!=null&&nav.screen()==NativeNavigation.Screen.APPS){
+                folder=state.getString("app-folder","");
+                if(folders.name(folder).isEmpty())folder="";
+                fromApplications=state.getBoolean("from-applications");
+                if(folderPanel.appId().equals(state.getString("sony-app"))){
+                    folders.restore(state.getBundle("sony-state"));
+                    if(folders.visible())activeApp=folderPanel;
+                }
+            }
             standbyDial=new StandbyDial(this,sonyUi);
             if(state!=null)guard.restore(state.getBoolean("guard"));
             activityMenu=new dev.k770.nativeui.activity.ActivityMenu(sonyUi);
@@ -207,7 +238,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(new dev.k770.nativeui.status.SonyStatusApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.settings.SonySettingsApp(sonyUi));
             if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
-            if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps();
+            if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps(state==null?null:state.getString("app-component"));
             if(state!=null&&state.containsKey("activity-menu"))activityMenu.restore(state.getBundle("activity-menu"));
             if(homeWhileLoading)home();
             // The resources can finish between onResume and the first window focus.
@@ -253,6 +284,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(activityMenu!=null&&activityMenu.visible())out.putBundle("activity-menu",activityMenu.save());
         out.putBoolean("guard",guard.locked());
         out.putString("navigation",nav.saveState());out.putInt("app-index",appIndex);out.putString("filter",filter);out.putString("number",number);
+        out.putString("app-component",selectedId());out.putString("app-folder",folder);
+        out.putBoolean("from-applications",fromApplications);
         out.putBoolean("favourites-only",favouritesOnly);out.putString("options",optionMode);out.putInt("option-index",optionIndex);super.onSaveInstanceState(out);
         out.putString("help-text",helpText);out.putString("help-title",helpTitle);out.putInt("help-scroll",helpScroll);
         if(activeApp!=null){out.putString("sony-app",activeApp.appId());out.putBundle("sony-state",activeApp.save());}
@@ -262,6 +295,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public NativeNavigation navigation(){return nav;}
     @Override public List<NativeAndroidBridge.App> apps(){return shownApps;}
     @Override public int appSelection(){return appIndex;}
+    @Override public boolean appOptionsVisible(){return "apps".equals(optionMode);}
+    @Override public String appFolder(){return folders.name(folder);}
+    @Override public boolean favourite(String id){return favourites.contains(id);}
     @Override public String appFilter(){return filter;}
     @Override public boolean appGrid(){return prefs.getBoolean("apps-grid",false);}
     @Override public boolean favouritesOnly(){return favouritesOnly;}
@@ -273,24 +309,67 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public String helpText(){return helpText;}
     @Override public String helpTitle(){return helpTitle;}
     @Override public int helpScroll(){return helpScroll;}
-    private void redraw(){if(originalView!=null)originalView.invalidate();}
-    public void home(){interruptStandby();if(activityMenu!=null)activityMenu.hide();if(idle!=null)idle.resetStandby();closeSonyApp();options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();redraw();}
-    public void openApps(){interruptStandby();activityMenu.hide();closeSonyApp();options=null;optionMode="";number="";helpText="";nav.openApps();filter="";appIndex=0;refreshApps();redraw();}
-    public void refreshApps(){
-        String component=appIndex>=0&&appIndex<shownApps.size()?shownApps.get(appIndex).componentId:null;
-        allApps=bridge.apps();originalView.resetAppIcons();filterApps();
-        if(component!=null)for(int i=0;i<shownApps.size();i++)if(component.equals(shownApps.get(i).componentId))appIndex=i;
-        redraw();
+    private void redraw(){
+        if(originalView==null)return;
+        String description="Sony Ericsson native launcher";
+        if(nav.screen()==NativeNavigation.Screen.APPS&&!activityMenu.visible()&&!guard.locked()){
+            if(options!=null)description=options.get(optionIndex);
+            else if(activeApp==folderPanel)description=folders.description();
+            else if(activeApp==null){
+                String title=folder.isEmpty()?"Android apps":appFolder();
+                if(favouritesOnly)title+=", favourites";
+                if(!filter.isEmpty())title+=", find "+filter;
+                description=title+(shownApps.isEmpty()?", no results":", "+shownApps.get(appIndex).label+
+                        ", "+(appIndex+1)+" of "+shownApps.size());
+            }
+        }
+        if(!description.contentEquals(originalView.getContentDescription()))originalView.setContentDescription(description);
+        originalView.invalidate();
     }
-    private void filterApps(){
-        List<NativeAndroidBridge.App> result=new ArrayList<>();String query=filter.toLowerCase(Locale.ROOT);
-        for(NativeAndroidBridge.App app:allApps)if((!favouritesOnly||favourites.contains(app.componentId))
-                &&(app.label.toLowerCase(Locale.ROOT).contains(query)||t9(app.label).contains(query)))result.add(app);
-        shownApps=Collections.unmodifiableList(result);appIndex=Math.min(Math.max(0,appIndex),Math.max(0,result.size()-1));
+    public void home(){interruptStandby();if(activityMenu!=null)activityMenu.hide();if(idle!=null)idle.resetStandby();closeSonyApp();options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();resetApps();redraw();}
+    private void resetApps(){
+        folder="";filter="";appIndex=0;fromApplications=false;favouritesOnly=false;
+        allApps=shownApps=Collections.emptyList();
     }
-    private static String t9(String value){StringBuilder n=new StringBuilder();for(char c:value.toLowerCase(Locale.ROOT).toCharArray()){
-        if(c>='a'&&c<='z')n.append(c<='c'?'2':c<='f'?'3':c<='i'?'4':c<='l'?'5':c<='o'?'6':c<='s'?'7':c<='v'?'8':'9');else if(c>='0'&&c<='9')n.append(c);
-    }return n.toString();}
+    public void openApps(){
+        interruptStandby();activityMenu.hide();closeSonyApp();options=null;optionMode="";number="";helpText="";
+        nav.openApps();resetApps();refreshApps();
+    }
+    private String selectedId(){
+        return appIndex>=0&&appIndex<shownApps.size()?shownApps.get(appIndex).componentId:null;
+    }
+    public void refreshApps(){refreshApps(selectedId());}
+    private void refreshApps(String component){
+        allApps=bridge.apps();originalView.resetAppIcons();filterApps(component);redraw();
+    }
+    private void filterApps(String component){
+        List<NativeAndroidBridge.App> result=new ArrayList<>();
+        Map<NativeAndroidBridge.App,Integer> ranks=new HashMap<>();
+        for(NativeAndroidBridge.App app:allApps){
+            if(favouritesOnly&&!favourites.contains(app.componentId))continue;
+            if(!folder.isEmpty()&&!folders.contains(folder,app.componentId))continue;
+            int rank=app.rank(filter);
+            if(rank<0)continue;
+            result.add(app);
+            if(!filter.isEmpty())ranks.put(app,rank);
+        }
+        if(!filter.isEmpty())result.sort(Comparator.comparingInt(ranks::get));
+        shownApps=Collections.unmodifiableList(result);
+        appIndex=Math.min(Math.max(0,appIndex),Math.max(0,result.size()-1));
+        if(component!=null)for(int i=0;i<result.size();i++)if(component.equals(result.get(i).componentId)){appIndex=i;break;}
+        if("apps".equals(optionMode)){
+            // Never redirect an open component action to its neighbour after removal.
+            if(component!=null&&!component.equals(selectedId())){options=null;optionMode="";}
+            else options=appOptions();
+        }
+    }
+    private List<String> appOptions(){
+        String[] names=APP_OPTIONS.clone();
+        names[1]=favourites.contains(selectedId())?"Remove favourite":"Add favourite";
+        names[3]=favouritesOnly?"Show all":"Favourites";
+        names[7]=appGrid()?"List view":"Grid view";
+        return Arrays.asList(names);
+    }
     @Override public void left(){
         if(standbyDial!=null&&standbyDial.visible()){standbyDial.key(SonyApp.LSK);return;}
         if(activityMenu!=null&&activityMenu.visible()){activityMenu.key(SonyApp.LSK,0);return;}
@@ -332,7 +411,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(captureSoftkey!=0)return;
         if(!number.isEmpty()){callFromStandby();return;}
         if(nav.screen()==NativeNavigation.Screen.APPS){
-            if(!shownApps.isEmpty()){shownApps.get(appIndex).launch();}
+            if(!shownApps.isEmpty()&&!shownApps.get(appIndex).launch())refreshApps();
             return;
         }
         NativeNavigation.Action action=nav.activate();
@@ -351,10 +430,22 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(captureSoftkey!=0){captureSoftkey=0;toast("Key mapping cancelled");}
         else if(!helpText.isEmpty())helpText="";
         else if(!number.isEmpty())number="";
-        else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter="";filterApps();}
+        else if(nav.screen()==NativeNavigation.Screen.APPS){
+            if(!filter.isEmpty()){filter="";filterApps(selectedId());}
+            else if(favouritesOnly){favouritesOnly=false;filterApps(selectedId());}
+            else if(!folder.isEmpty()){folder="";filterApps(selectedId());}
+            else{
+                boolean restore=fromApplications;
+                nav.back();resetApps();
+                if(restore){
+                    Bundle args=new Bundle();args.putBoolean("android-return",true);
+                    openSonyApp("Applications",args);
+                }
+            }
+        }
         else if(!tabs.backToParent(nav))nav.back();redraw();
     }
-    private void clear(){if(activeApp!=null){featureKey(SonyApp.CLEAR,0,0);return;}if(!number.isEmpty())number=number.substring(0,number.length()-1);else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter=filter.substring(0,filter.length()-1);filterApps();}else back();redraw();}
+    private void clear(){if(activeApp!=null){featureKey(SonyApp.CLEAR,0,0);return;}if(!number.isEmpty())number=number.substring(0,number.length()-1);else if(nav.screen()==NativeNavigation.Screen.APPS&&!filter.isEmpty()){filter=filter.substring(0,filter.length()-1);filterApps(selectedId());}else back();redraw();}
     @Override public void touchEntry(int index){
         int count=options!=null?options.size():nav.screen()==NativeNavigation.Screen.APPS?shownApps.size():nav.entries().size();
         if(index<0||index>=count)return;
@@ -366,19 +457,23 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         else if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty()){appIndex=(appIndex+delta+shownApps.size())%shownApps.size();}}
         else nav.move(delta);redraw();
     }
-    private void showOptions(boolean apps){number="";helpText="";options=Arrays.asList(apps?APP_OPTIONS:MAIN_OPTIONS);optionMode=apps?"apps":"launcher";optionIndex=0;redraw();}
+    private void showOptions(boolean apps){number="";helpText="";options=apps?appOptions():Arrays.asList(MAIN_OPTIONS);optionMode=apps?"apps":"launcher";optionIndex=0;redraw();}
     private void activateOption(){
         int selected=optionIndex;boolean appOptions="apps".equals(optionMode);options=null;optionMode="";
         if(appOptions){
             NativeAndroidBridge.App app=shownApps.isEmpty()?null:shownApps.get(appIndex);
             switch(selected){
-                case 0:if(app!=null)app.launch();break;
-                case 1:if(app!=null){if(!favourites.add(app.componentId))favourites.remove(app.componentId);prefs.edit().putStringSet("favourites",new HashSet<>(favourites)).apply();filterApps();}break;
+                case 0:if(app!=null&&!app.launch())refreshApps();break;
+                case 1:if(app!=null){if(!favourites.add(app.componentId))favourites.remove(app.componentId);prefs.edit().putStringSet("favourites",new HashSet<>(favourites)).apply();filterApps(selectedId());}break;
                 case 2:if(app!=null)startAndroid(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.fromParts("package",app.packageName,null)));break;
-                case 3:favouritesOnly=!favouritesOnly;filterApps();toast(favouritesOnly?"Favourite Android apps":"All Android apps");break;
+                case 3:favouritesOnly=!favouritesOnly;filterApps(selectedId());break;
                 case 4:refreshApps();break;
                 case 5:showOptions(false);break;
-                case 6:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
+                case 6:
+                    folders.open(folder,app==null?"":app.componentId,app==null?"":app.label);
+                    activeApp=folderPanel;
+                    break;
+                case 7:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
             }
         }else switch(selected){
             case 0:openApps();break;
@@ -422,6 +517,14 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private void toast(String message){Toast.makeText(this,message,Toast.LENGTH_LONG).show();}
     public void openSonyApp(String originalId,Bundle arguments){
         if(originalId==null||sonyUi==null)return;
+        if("AndroidAppsFromApplications".equals(originalId)){
+            if(activeApp==null||!"jme".equals(activeApp.appId()))return;
+            Bundle source=activeApp.save();
+            if("Applications".equals(source.getString("entry"))&&source.getInt("selected")==2){
+                openApps();fromApplications=true;
+            }
+            return;
+        }
         standbyDial.close();guard.resetTimer();
         activityMenu.hide();
         options=null;optionMode="";helpText="";
@@ -437,7 +540,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(helpTitle.isEmpty())helpTitle="Sony Ericsson";
         helpText="This firmware application has not been implemented in this native build yet.";helpScroll=0;redraw();
     }
-    private void closeSonyApp(){if(activeApp!=null){SonyApp previous=activeApp;activeApp=null;previous.pause();}getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);redraw();}
+    private void closeSonyApp(){if(activeApp!=null){SonyApp previous=activeApp;activeApp=null;previous.pause();if(previous==folderPanel)folders.close();}getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);redraw();}
     private boolean featureKey(int key,int unicode,int repeat){if(activeApp==null)return false;boolean handled=activeApp.key(key,unicode,repeat);redraw();return handled;}
     private void callFromStandby(){
         if("*".equals(number)||"+".equals(number)||"#".equals(number))return;
@@ -532,7 +635,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         // Defer Menu so a long press cannot activate the left softkey first.
         if(captureSoftkey==0&&code==KeyEvent.KEYCODE_MENU){
             if(event.getAction()==KeyEvent.ACTION_UP){boolean held=event.getEventTime()-event.getDownTime()>=650;
-                if(!event.isCanceled()){if(held&&!activityMenu.visible())showOptions(nav.screen()==NativeNavigation.Screen.APPS);else if(!held)left();}
+                if(!event.isCanceled()){if(held&&!activityMenu.visible()&&activeApp!=folderPanel)showOptions(nav.screen()==NativeNavigation.Screen.APPS);else if(!held)left();}
             }return true;
         }
         if(event.getAction()==KeyEvent.ACTION_UP){
@@ -618,7 +721,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             return true;
         }
         if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&ch>=32&&Character.isLetterOrDigit(ch)){
-            if(filter.length()<80)filter+=ch;appIndex=0;filterApps();redraw();return true;
+            if(filter.length()<80)filter+=ch;appIndex=0;filterApps(null);redraw();return true;
         }
         return super.dispatchKeyEvent(event);
     }

@@ -80,7 +80,10 @@ public final class NativeAndroidBridge {
             try {
                 CharSequence loaded = match.loadLabel(packages);
                 if (loaded != null && !loaded.toString().trim().isEmpty())
-                    label = loaded.toString().trim();
+                    label = loaded.toString().trim().replaceAll("[\\p{Cc}\\u202A-\\u202E\\u2066-\\u2069]", " ").trim();
+                if (label.isEmpty()) label = info.packageName;
+                if (label.length() > 256)
+                    label = label.substring(0, Character.isHighSurrogate(label.charAt(255)) ? 255 : 256);
             } catch (RuntimeException ignored) {
                 // Keep a stable component even when its label resource disappeared.
             }
@@ -103,6 +106,13 @@ public final class NativeAndroidBridge {
         /** Flattened ComponentName; stable across label changes and sorting. */
         public final String componentId;
         private final ComponentName component;
+
+        private AppSearch search;
+        int rank(String query) {
+            if (query.isEmpty()) return 0;
+            if (search == null) search = new AppSearch(label, packageName);
+            return search.rank(query);
+        }
 
         private App(String label, ComponentName component) {
             this.label = label;
