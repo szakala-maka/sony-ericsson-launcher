@@ -41481,8 +41481,8 @@
     },
     {
       "path": "android-launcher/fidelity/rss-native.md",
-      "bytes": 6873,
-      "sha256": "76638f35538642aa69ad8ae7a7be81f1273ec0f21c05c7aaaa8ff5b05d238a13"
+      "bytes": 7707,
+      "sha256": "9bcd4c6c3b635cdbf90b6f966f6bfea087c53f678bf6ed0c09b9288a01b83cb8"
     },
     {
       "path": "android-launcher/fidelity/settings-native.md",
@@ -41496,8 +41496,8 @@
     },
     {
       "path": "android-launcher/native-shell/build.gradle",
-      "bytes": 2733,
-      "sha256": "ee0e41cd50e1d9effc494e5de69b03e0019793ce64464463c10839ff4664b2f8"
+      "bytes": 2674,
+      "sha256": "92a3c31ac8b722ad2c3ce20c77b1b80b527a9754494988481298680380ae123b"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -41636,8 +41636,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 19305,
-      "sha256": "f4c6e81f321720c24b10566a23206d500b1ed12af53eb5a793ce3347afda4b85"
+      "bytes": 21457,
+      "sha256": "a4d001b5fdd4a67b6edc593acad687690b209729cb53558193bec2f5366aae7c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/codememo/AndroidCodeMemoStore.java",
@@ -42326,8 +42326,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/rss/RssHttp.java",
-      "bytes": 4300,
-      "sha256": "14a84b5085b908c50e28dcd57d9c2d9877e8727027e4dd95c88cfea69246df02"
+      "bytes": 4574,
+      "sha256": "fb8004145c4dec456de086d116d62d2b7d931c94e4a4b86c93d3c2917f1a93a9"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/rss/RssParser.java",
@@ -42346,8 +42346,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/rss/SonyRssApp.java",
-      "bytes": 15853,
-      "sha256": "695e7f5098ca62da894b325298903e66aa75d27b6884b1677743afffe833da61"
+      "bytes": 21219,
+      "sha256": "e10482056c68bbb17d08bf28ddfb59e1157baf07e89dde4953ccb7d1a883091b"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/settings/DirectSettingsService.java",

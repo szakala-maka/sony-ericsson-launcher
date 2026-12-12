@@ -23,10 +23,14 @@ public final class RssHttp {
         return fetch(address,cancellation,System::nanoTime);
     }
     static RssParser.Result fetch(String address,Cancellation cancellation,Clock clock)throws IOException {
+        return fetch(address,cancellation,clock,url->(HttpURLConnection)url.openConnection());
+    }
+    interface Opener {HttpURLConnection open(URL url)throws IOException;}
+    static RssParser.Result fetch(String address,Cancellation cancellation,Clock clock,Opener opener)throws IOException {
         String current=RssUrls.require(address);long deadline=clock.nanos()+TOTAL_MS*1000000L;
         for(int redirects=0;;redirects++){
             check(cancellation,clock,deadline);
-            HttpURLConnection connection=(HttpURLConnection)new URL(current).openConnection();
+            HttpURLConnection connection=opener.open(new URL(current));
             cancellation.attach(connection);
             try{
                 connection.setInstanceFollowRedirects(false);connection.setConnectTimeout(remaining(clock,deadline,CONNECT_MS));connection.setReadTimeout(remaining(clock,deadline,READ_MS));

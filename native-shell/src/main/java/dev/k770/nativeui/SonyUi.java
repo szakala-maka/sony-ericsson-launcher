@@ -105,6 +105,45 @@ public final class SonyUi {
         c.restoreToCount(save);softkeys(c,left,right);
     }
     /** Captured two-line settings rows; source scroll/disabled variants remain separate. */
+    public void rssFeeds(Canvas c,String heading,List<String> rows,int selected,String detail,String left,String right)throws IOException{
+        title(c,heading);
+        int first=Math.max(0,selected-5),y=64,save=c.save();c.clipRect(0,64,240,290);
+        for(int i=first;i<rows.size()&&i<first+6;i++){
+            boolean focus=i==selected;
+            if(focus)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(18,y,212,y+58),pixels);
+            c.drawBitmap(artwork.icon(61077),4,y+4,pixels);
+            int color=artwork.color(focus?"Highlight_text":"Text");
+            int clip=c.save();c.clipRect(31,y,230,y+(focus?58:32));
+            text(c,rows.get(i),31,y+24,25,color);
+            if(focus)text(c,detail,31,y+49,22,color);
+            c.restoreToCount(clip);y+=focus?58:32;
+        }
+        if(y+17<290){pixels.setColor(artwork.color("Text"));c.drawRect(57,y+17,175,y+18,pixels);}
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public void rssNetworks(Canvas c,String heading,List<String> rows,int selected,int current,String left)throws IOException{
+        title(c,heading);
+        for(int i=0;i<2;i++){
+            int y=64+31*i;
+            if(i==selected)c.drawBitmap(artwork.themeImage("Highlight_small_image"),null,new Rect(0,y,231,y+32),pixels);
+            c.drawBitmap(artwork.icon(i==current?58914:60983),4,y+4,pixels);
+            text(c,rows.get(i),31,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
+        }
+        pixels.setColor(artwork.color("Text"));c.drawRect(57,141,175,142,pixels);softkeys(c,left,"");
+    }
+    public void rssAddress(Canvas c,SonyEditor editor,String left,String right)throws IOException{
+        c.drawColor(0x70000000);
+        int clip=c.save();c.clipRect(2,237,236,290);c.drawColor(Color.WHITE);
+        pixels.setColor(Color.BLACK);pixels.setAlpha(255);
+        c.drawRect(2,237,236,238,pixels);c.drawRect(2,259,236,260,pixels);
+        c.drawBitmap(artwork.icon(61064),6,262,pixels);
+        c.clipRect(35,260,232,289);font.setTextSize(20);
+        float offset=Math.max(0,font.measureText(editor.text,0,editor.cursor)-190);
+        text(c,editor.text,37-offset,281,20,Color.BLACK);
+        float caret=37-offset+font.measureText(editor.text,0,editor.cursor);
+        c.drawRect(caret,265,caret+1,285,pixels);c.restoreToCount(clip);
+        softkeys(c,left,right);
+    }
     /** Email Inbox reference, settings-finish-full-shell-06/email-settings-list.png. */
     public void emailFolder(Canvas c,String heading,List<String> subjects,List<String> people,
                             List<Boolean> unread,int selected,String left,String right)throws IOException{

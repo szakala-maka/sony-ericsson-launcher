@@ -62,6 +62,12 @@ public final class RssNativeTest {
         try{
             ok(RssHttp.fetch(base+"/feed",new RssHttp.Cancellation()).items.size()==1,"real local HTTP fetch");
             ok(RssHttp.fetch(base+"/redirect",new RssHttp.Cancellation()).items.size()==1,"relative HTTP redirect");
+            int[] hops={0};
+            fails(()->RssHttp.fetch(base+"/redirect",new RssHttp.Cancellation(),System::nanoTime,url->{
+                if(++hops[0]==2)throw new java.io.IOException("Roaming");
+                return (java.net.HttpURLConnection)url.openConnection();
+            }),"connection policy can reject redirected request");
+            ok(hops[0]==2,"connection policy evaluated on both hops");
             fails(()->RssHttp.fetch(base+"/loop",new RssHttp.Cancellation()),"redirect count cap");fails(()->RssHttp.fetch(base+"/unsafe",new RssHttp.Cancellation()),"non HTTP redirect refused");
             fails(()->RssHttp.fetch(base+"/large",new RssHttp.Cancellation()),"HTTP declared byte cap");fails(()->RssHttp.fetch(base+"/error",new RssHttp.Cancellation()),"HTTP error");fails(()->RssHttp.fetch(base+"/gzip",new RssHttp.Cancellation()),"unsupported encoding");
             RssHttp.Cancellation c=new RssHttp.Cancellation();c.cancel();fails(()->RssHttp.fetch(base+"/feed",c),"pre-cancelled refresh");

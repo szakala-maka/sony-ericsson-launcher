@@ -90,6 +90,42 @@ public final class IntegratedAppsDeviceTest extends Instrumentation {
                 require(draft.slides.size()==1&&"Private fixture".equals(draft.slides.get(0).text),"MMS first slide");
             });
             render("SMS conversion to MMS draft");
+            route("RSS_Reader","rss");ready("page","FEEDS");
+            ui(()->{
+                dev.k770.nativeui.rss.RssData data=(dev.k770.nativeui.rss.RssData)field("data");
+                require(data.feeds.isEmpty(),"RSS test requires an empty disposable cache");
+                SonyApp rss=stage.activeApp();
+                rss.key(SonyApp.SELECT,0,0);
+                require("www.".equals(((SonyEditor)field("editor")).text),"RSS opens address first");
+                rss.key(SonyApp.LEFT,0,0);
+                require(rss.save().getBundle("editor").getInt("cursor")==3,"RSS draft cursor saved");
+            });
+            render("RSS address");
+            ui(()->{
+                SonyApp rss=stage.activeApp();rss.key(SonyApp.BACK,0,0);
+                dev.k770.nativeui.rss.RssData.Feed feed=new dev.k770.nativeui.rss.RssData.Feed();
+                feed.name="Local";feed.url="https://example.invalid/rss";
+                ((dev.k770.nativeui.rss.RssData)field("data")).feeds.add(feed);
+            });
+            render("RSS feed");
+            ui(()->stage.right());ready("page","OPTIONS");render("RSS More");
+            ui(()->{
+                SonyApp rss=stage.activeApp();
+                for(int i=0;i<3;i++)rss.key(SonyApp.DOWN,0,0);
+                rss.key(SonyApp.SELECT,0,0);
+            });
+            ready("page","INFORMATION");render("RSS Information");
+            ui(()->{
+                SonyApp rss=stage.activeApp();rss.key(SonyApp.BACK,0,0);rss.key(SonyApp.RSK,0,0);
+                for(int i=0;i<6;i++)rss.key(SonyApp.DOWN,0,0);
+                rss.key(SonyApp.SELECT,0,0);rss.key(SonyApp.SELECT,0,0);
+            });
+            ready("page","NETWORK");render("RSS Allow connection");
+            ui(()->{
+                SonyApp rss=stage.activeApp();int initial=rss.save().getInt("option");
+                rss.key(SonyApp.DOWN,0,0);rss.key(SonyApp.BACK,0,0);rss.key(SonyApp.SELECT,0,0);
+                require(rss.save().getInt("option")==initial,"Back preserves RSS network policy");
+            });
             route("Games","jme");render("Games");
             route("Applications","jme");render("Applications");
             for(String suite:new String[]{"solitaire","fotoquest","photomate","facewarp"}){
