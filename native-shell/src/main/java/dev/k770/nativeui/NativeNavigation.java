@@ -117,6 +117,9 @@ public final class NativeNavigation {
                             && !"DesktopCallListLink_Hook_Id".equals(entry.id());
                     reason = "Observed 12-cell visual profile; PlayNow selected over OperatorWebPage; "
                             + "Calls is visual fallback identity, original Calls hook instance unresolved";
+                } else if ("Calls_ManageCalls_Id".equals(menu.id()) && "UINW_SS_CALL_PRIORITY".equals(entry.id())) {
+                    included = false;
+                    reason = "Four choices without carrier priority in settings-deep-b steps 517 and 533";
                 } else if ("Menu_Calls_TimeAndCost_id".equals(menu.id())
                         && "UICLH_MenuItem_CallInfo_CallCost".equals(entry.id())) {
                     included = false;

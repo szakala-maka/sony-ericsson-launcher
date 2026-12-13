@@ -1,5 +1,19 @@
 # Native Android validation
 
+## Music playback on a muted emulator
+
+The **PlaybackDeviceTest** instrumentation runner starts Android's real playback service and MediaPlayer. Run it on a disposable emulator with a fresh launcher queue. The earlier **MusicDeviceTest** remains a separate check for passive navigation without starting playback.
+
+1. Use a project-only emulator with audio output disabled, no personal data and a muted music stream. Confirm the music stream volume is zero. Install the matching debug app and Android test APKs.
+2. Run `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.PlaybackDeviceTest` with that emulator's serial.
+3. Check for `PASS` lines confirming elapsed time, pause, resume, next, natural completion, previous and stop. Read the Android crash buffer if instrumentation stops before reporting a result.
+
+The runner requires a ranchu emulator and checks music volume before playback. It temporarily marks the notification prompt as already shown and uses only the supplied Sony audio. On Android 10 and newer it also creates a pending, unpublished MediaStore row from one of those assets, starts playback from the content URI and deletes its own row. It removes the test queue and restores the prompt flag in cleanup. A process crash can prevent cleanup, which is why the test requires a disposable fixture.
+
+On an Android 9 emulator, pressing Centre on the first bundled song in v0.36.0 terminated the Sony audio thread with an `IllegalStateException` in `MediaPlayer.native_enableDeviceCallback`. The same test passed 37 checks on v0.37.0 after moving routing registration into the prepared callback. On Android 16 both builds passed all 41 checks, including playback from a pending MediaStore row.
+
+These tests exercise app and platform state. They cannot establish sound quality, Bluetooth routing or OEM audio effects.
+
 For v0.10.0, [clock checks](../fidelity/settings-native.md) cover all minutes of the day, field order, leap years and daylight-saving transitions. DisplayDeviceTest checks partial-entry recovery, the local format preferences, canceled Android changes and physical pressed-softkey feedback. [ShellImprovementsDeviceTest](../fidelity/shell-improvements-device-tests.md) exercises the synthetic phonebook and recipient workflows. The synthetic rows do not exercise Android contact access or live messaging.
 
 For v0.9.0, see [Activity menu](../fidelity/activity-native.md), [Demo tour](../fidelity/demo-native.md), [Display](../fidelity/display-native.md) and [File manager](../fidelity/files-native.md). ActivityDeviceTest and DisplayDeviceTest export synthetic fixtures to private activity-checks and display-checks directories. The storage category example uses six temporary folders. The popup test supplies focus and event samples. The browser test intercepts all three outgoing routes.

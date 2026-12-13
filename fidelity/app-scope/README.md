@@ -8,10 +8,10 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 113 | 113 |
+| `native_functional_backend_implemented` | 115 | 115 |
 | `original_menu_only` | 64 | 23 |
 | `explicit_unavailable_or_unsupported` | 17 | 17 |
-| `external_android_redirect` | 40 | 40 |
+| `external_android_redirect` | 38 | 38 |
 | `unverified` | 75 | 75 |
 
 **Native functional means the stated subset has actual backend code; it does not mean complete Sony functionality or device verification. Zero current-module real-function device passes are established by this audit.** Each row states implementation limits, original parity and evidence. Menu/status screens alone never establish an implementation.

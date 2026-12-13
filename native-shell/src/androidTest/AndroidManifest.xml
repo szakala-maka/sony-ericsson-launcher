@@ -43,4 +43,6 @@
     <instrumentation android:name="dev.k770.nativeui.mms.VoiceMessageDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.phone.VideoCallDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.phone.CommandDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.phone.AcceptDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.PlaybackDeviceTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

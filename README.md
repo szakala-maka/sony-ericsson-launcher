@@ -4,6 +4,18 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Music playback fix
+
+**v0.37.0** fixes an Android 9-11 crash when starting playback. Test a bundled track under **Music player > Sony Ericsson**. [Playback checks on a muted emulator](docs/native-validation.md#music-playback-on-a-muted-emulator)
+
+## Accept calls
+
+![Managing the accepted list with the D-pad and simulated call screening](docs/accept-calls-0.37.0.gif)
+
+Open **Settings > Calls > Manage calls > Accept calls**. Highlight **Only from list** and press **Right** to add numbers. On **All callers** or **None**, press **Right** for More and Test number.
+
+Optional screening on Android 10 or later silences eligible calls and leaves them answerable. All callers is the default. [Setup, privacy and Android limits](docs/release-0.37.0.md)
+
 ## Voice control
 
 ![Voice name training, number review and headset answering using synthetic input](docs/voice-control-0.36.0.gif)

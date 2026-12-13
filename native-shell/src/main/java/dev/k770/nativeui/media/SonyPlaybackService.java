@@ -173,17 +173,53 @@ public final class SonyPlaybackService extends Service {
         try{item=MediaLibrary.audio(this,MediaPersistence.ref(item));List<MediaItem> updated=new ArrayList<>(queue);updated.set(order.current(),item);queue=updated;}
         catch(java.io.IOException|IllegalArgumentException unavailable){failed("Track missing or unreadable. Refresh library or remove it from the playlist.");return;}
         wantPlay=true;resumeAfterFocus=false;persistQueue();
-        player=new MediaPlayer();player.setAudioAttributes(attributes);player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);if(ducked)player.setVolume(.2f,.2f);preparing=true;
-        // MediaPlayer only exposes routing callbacks on API 28 and later.
-        if(Build.VERSION.SDK_INT>=28)player.addOnRoutingChangedListener(route->{
-            if(route==player)updateSound();
-        },worker);
-        player.setOnPreparedListener(value->{if(value!=player)return;preparing=false;ready=true;if(bookmarkPosition>0)seekInternal(bookmarkPosition);if(wantPlay)playInternal();else publish(true);});
-        player.setOnCompletionListener(value->{if(value!=player)return;bookmarkPosition=0;if(order.next(true)>=0)loadCurrent();else{wantPlay=false;seekInternal(0);pauseInternal(true);}});
-        player.setOnErrorListener((value,what,extra)->{if(value==player)failed("Cannot play this recording ("+what+"/"+extra+")");return true;});
-        player.setOnSeekCompleteListener(value->{if(value==player){publish(false);persistQueue();}});
-        publish(true);
-        try{player.setDataSource(this,item.uri);player.prepareAsync();}catch(Exception unavailable){failed("Cannot open audio: "+unavailable.getClass().getSimpleName());}
+        try{
+            player=new MediaPlayer();
+            player.setAudioAttributes(attributes);
+            player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);
+            player.setOnPreparedListener(this::prepared);
+            player.setOnCompletionListener(value->{
+                if(value!=player)return;
+                bookmarkPosition=0;
+                if(order.next(true)>=0)loadCurrent();
+                else{wantPlay=false;seekInternal(0);pauseInternal(true);}
+            });
+            player.setOnErrorListener((value,what,extra)->{
+                if(value==player)failed("Cannot play this recording ("+what+"/"+extra+")");
+                return true;
+            });
+            player.setOnSeekCompleteListener(value->{if(value==player){publish(false);persistQueue();}});
+            preparing=true;
+            publish(true);
+            player.setDataSource(this,item.uri);
+            player.prepareAsync();
+        }catch(java.io.IOException|RuntimeException unavailable){
+            failed("Cannot open audio: "+unavailable.getClass().getSimpleName());
+        }
+    }
+    private void prepared(MediaPlayer value){
+        if(value!=player)return;
+        preparing=false;
+        ready=true;
+        // Android 9-11 can throw NO_INIT if routing is enabled before the
+        // native player has a source. Effects can still work without route events.
+        if(Build.VERSION.SDK_INT>=28){
+            try{
+                value.addOnRoutingChangedListener(route->{
+                    if(route==player&&ready)updateSound();
+                },worker);
+            }catch(RuntimeException unsupported){
+                // Optional on vendor media stacks. Apply effects on start as usual.
+            }
+        }
+        if(ducked)value.setVolume(.2f,.2f);
+        if(bookmarkPosition>0)seekInternal(bookmarkPosition);
+        if(wantPlay)playInternal();else publish(true);
+    }
+    private void abandonFocus(){
+        hasFocus=false;
+        try{if(audio!=null)audio.abandonAudioFocusRequest(focus);}
+        catch(RuntimeException ignored){/* Audio service is no longer available. */}
     }
     private boolean acquireFocus(){
         if(hasFocus)return true;
@@ -199,7 +235,9 @@ public final class SonyPlaybackService extends Service {
         if(preparing){publish(true);return;}
         if(!ready)return;
         if(!foreground){try{promote();}catch(RuntimeException failure){failed("Playback service unavailable");return;}}
-        if(!acquireFocus()){error="Audio is in use by another app";pauseInternal(true);return;}
+        try{
+            if(!acquireFocus()){error="Audio is in use by another app";pauseInternal(true);return;}
+        }catch(RuntimeException unavailable){failed("Cannot obtain audio focus");return;}
         try{error="";player.start();updateSound();worker.removeCallbacks(tick);worker.post(tick);publish(true);}catch(RuntimeException failure){failed("Audio playback failed");}
     }
     private void pauseInternal(boolean abandon){
@@ -207,7 +245,7 @@ public final class SonyPlaybackService extends Service {
         wantPlay=false;if(abandon)resumeAfterFocus=false;
         if(player!=null&&ready)try{if(player.isPlaying())player.pause();}catch(RuntimeException ignored){}
         worker.removeCallbacks(tick);
-        if(abandon){if(audio!=null)audio.abandonAudioFocusRequest(focus);hasFocus=false;}
+        if(abandon){abandonFocus();}
         if(ducked&&player!=null){try{player.setVolume(1f,1f);}catch(RuntimeException ignored){}ducked=false;}
         publish(true);
         persistQueue();
@@ -261,7 +299,7 @@ public final class SonyPlaybackService extends Service {
     static void mediaButton(KeyEvent key){SonyPlaybackService service=active;if(service!=null)service.worker.post(()->service.handleButton(key));}
     @Override public void onDestroy(){
         active=null;try{unregisterReceiver(noisy);}catch(IllegalArgumentException ignored){}
-        worker.post(()->{publish(false);persistQueue();releasePlayer();if(audio!=null)audio.abandonAudioFocusRequest(focus);session.setActive(false);session.release();thread.quitSafely();});
+        worker.post(()->{publish(false);persistQueue();releasePlayer();abandonFocus();session.setActive(false);session.release();thread.quitSafely();});
         super.onDestroy();
     }
 }

@@ -77,6 +77,8 @@ public final class CallerAnnouncer implements AutoCloseable {
                 Call call = (Call) token;
                 Call.Details details = call.getDetails();
                 if (call.getState() != Call.STATE_RINGING || details == null
+                        || (android.os.Build.VERSION.SDK_INT >= 29 && details.getExtras() != null
+                            && details.getExtras().getBoolean(Call.EXTRA_SILENT_RINGING_REQUESTED))
                         || details.getHandlePresentation() != TelecomManager.PRESENTATION_ALLOWED
                         || details.getCallerDisplayNamePresentation() == TelecomManager.PRESENTATION_RESTRICTED)
                     return false;

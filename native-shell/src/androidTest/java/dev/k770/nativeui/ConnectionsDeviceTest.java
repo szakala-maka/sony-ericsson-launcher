@@ -141,7 +141,7 @@ public final class ConnectionsDeviceTest extends Instrumentation {
         verify("UINW_SS_BARRING_CHANGE_PWD",SystemPage.CALLS);
         verify("UINW_SS_CALL_WAITING",SystemPage.CALLS);
         verify("UINW_SS_CALLER_ID",SystemPage.CALLS);
-        verify("AllowedCallers_Id",SystemPage.POLICY);
+        verify("AndroidCallPolicy",SystemPage.POLICY);
         verify("MenuItem_USB_Internet_Toggle_ONOFF_ID",SystemPage.TETHER);
         verify("MenuItem_USB_Internet_Account_ID",SystemPage.SIM);
         verify("USB_Mass_Storage",SystemPage.CABLE);

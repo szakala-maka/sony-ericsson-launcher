@@ -37,7 +37,7 @@ public final class NativeLauncherView extends View {
     private final Host host;
     private final Bitmap frame=Bitmap.createBitmap(240,320,Bitmap.Config.ARGB_8888);
     private final Canvas lcd=new Canvas(frame);
-    private final Paint pixels=new Paint(),text=new Paint();
+    final Paint pixels=new Paint(),text=new Paint();
     private final int[] quantized=new int[240*320];
     private final long started=SystemClock.uptimeMillis();
     private int skinRevision=-1;
@@ -78,7 +78,7 @@ public final class NativeLauncherView extends View {
         for(OriginalMenu.Label label:entry.labels())if("name".equals(label.type()))return artwork.language.label(label);
         throw new IOException("Original named entry is unavailable: "+entry.id());
     }
-    private String title()throws IOException{
+    String title()throws IOException{
         NativeNavigation nav=host.navigation();
         if(nav.screen()==NativeNavigation.Screen.MAIN)return entryName(nav.selectedEntry());
         String symbol=nav.currentTitleSymbol();if(symbol!=null&&!symbol.isEmpty())return artwork.language.title(symbol);
@@ -126,6 +126,7 @@ public final class NativeLauncherView extends View {
             boolean showing=panel!=null&&panel.visible();
             if(!fullScreenApp){
                 int indicators=locked?NativeChrome.LOCK:0;
+                if(stage!=null&&stage.screening(false))indicators|=NativeChrome.SCREENING;
                 if(stage!=null&&stage.organizer!=null&&stage.organizer.watchInBackground())indicators|=NativeChrome.WATCH;
                 if(panel!=null){
                     if(panel.missed()>0)indicators|=NativeChrome.MISSED;
@@ -301,6 +302,12 @@ public final class NativeLauncherView extends View {
             NativeTabs tabs=((NativeLauncherActivity)host).tabs;
             if(tabs!=null&&tabs.isTabPage(nav)){tabs.drawMotion(target,nav,animator);return;}
         }
+        if(NestedSettingsView.supports(nav)){
+            firstRow=Math.max(0,nav.selectedIndex()-6);
+            boolean empty=host instanceof NativeLauncherActivity&&((NativeLauncherActivity)host).voiceEmpty();
+            NestedSettingsView.draw(target,nav,this,animator,empty);
+            return;
+        }
         chrome.drawMenuTitle(target,title());
         int selected=nav.selectedIndex(),count=nav.entries().size();firstRow=Math.max(0,selected-6);
         int saved=target.save();target.clipRect(0,62,240,290);
@@ -457,6 +464,7 @@ public final class NativeLauncherView extends View {
         String n=host.number();int end=n.length();for(int y=110;end>0&&y<275;y+=32){int begin=Math.max(0,end-14);lcd.drawText(n.substring(begin,end),234,y,text);end=begin;}
         chrome.drawSoftkeys(lcd,original("Call"),null,original("Clear"));
     }
+    int maxHelpScroll;
     private void drawHelp()throws IOException{
         chrome.drawTitle(lcd,host.helpTitle());font(20,artwork.color("Text"),Paint.Align.LEFT);
         List<String> lines=new ArrayList<>();String remaining=host.helpText();
@@ -467,9 +475,10 @@ public final class NativeLauncherView extends View {
                 if(count<rest.length()){int space=rest.lastIndexOf(' ',count);if(space>0)count=space;}
                 lines.add(rest.substring(0,count));rest=rest.substring(count);if(rest.startsWith(" "))rest=rest.substring(1);
             }
-            lines.add("");
+            if(paragraph.isEmpty())lines.add("");
         }
-        int first=Math.min(host.helpScroll(),Math.max(0,lines.size()-9));
+        maxHelpScroll=Math.max(0,lines.size()-9);
+        int first=Math.min(host.helpScroll(),maxHelpScroll);
         for(int i=0;i<9&&first+i<lines.size();i++)lcd.drawText(lines.get(first+i),4,84+i*23,text);
         chrome.drawSoftkeys(lcd,null,null,original("Back"));
     }

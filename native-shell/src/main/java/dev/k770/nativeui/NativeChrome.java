@@ -90,6 +90,7 @@ public final class NativeChrome {
         for (int id : BATTERY_IDS) loadIcon(id, 39, 24);
         loadIcon(CHARGING_ID, 39, 24);
         loadIcon(61091,26,24);
+        loadIcon(58876,25,25);
         loadIcon(60443,26,24);
         loadIcon(58868,26,24);
         loadIcon(60839,26,24);
@@ -152,7 +153,7 @@ public final class NativeChrome {
         if(freeze&&!frozenStatus)refreshAndroidState();
         frozenStatus=freeze;
     }
-    static final int LOCK=1,SMS=2,MISSED=4,WATCH=8,APP_ALERT=16;
+    static final int LOCK=1,SMS=2,MISSED=4,WATCH=8,APP_ALERT=16,SCREENING=32;
 
     public void drawStatus(Canvas canvas, boolean standby, long nowMillis) {
         drawStatus(canvas,standby,nowMillis,0);
@@ -187,6 +188,7 @@ public final class NativeChrome {
             int cell=airplane||signalLevel>=0?32:88,last=standby?172:88;
             if((indicators&MISSED)!=0){canvas.drawBitmap(icons.get(58868),cell,2,pixels);cell+=28;}
             if(silent&&cell<=last){canvas.drawBitmap(icons.get(61091),cell,2,pixels);cell+=28;}
+            if((indicators&SCREENING)!=0&&cell<=last){canvas.drawBitmap(icons.get(58876),cell,2,pixels);cell+=28;}
             if((indicators&SMS)!=0&&cell<=last){canvas.drawBitmap(icons.get(60839),cell,2,pixels);cell+=28;}
             if((indicators&LOCK)!=0&&cell<=last){canvas.drawBitmap(icons.get(60443),cell,2,pixels);cell+=28;}
             if((indicators&WATCH)!=0&&cell<=last){canvas.drawBitmap(icons.get(62232),cell,2,pixels);cell+=28;}

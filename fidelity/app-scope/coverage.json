@@ -31,17 +31,17 @@
     "internal_leaves": 268,
     "inline_containers": 41,
     "menu_classifications": {
-      "native_functional_backend_implemented": 113,
+      "native_functional_backend_implemented": 115,
       "original_menu_only": 64,
       "explicit_unavailable_or_unsupported": 17,
-      "external_android_redirect": 40,
+      "external_android_redirect": 38,
       "unverified": 75
     },
     "leaf_classifications": {
-      "native_functional_backend_implemented": 113,
+      "native_functional_backend_implemented": 115,
       "original_menu_only": 23,
       "explicit_unavailable_or_unsupported": 17,
-      "external_android_redirect": 40,
+      "external_android_redirect": 38,
       "unverified": 75
     },
     "observed_internal_option_rows": 293,
@@ -104,7 +104,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 238,
+        "line": 249,
         "anchor": "new dev.k770.nativeui.phone.SonyPhoneApp(sonyUi)"
       },
       "frontend": {
@@ -202,7 +202,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 239,
+        "line": 250,
         "anchor": "new dev.k770.nativeui.email.SonyEmailApp(sonyUi)"
       },
       "frontend": {
@@ -231,7 +231,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 240,
+        "line": 251,
         "anchor": "new dev.k770.nativeui.mms.SonyMmsApp(sonyUi)"
       },
       "frontend": {
@@ -305,7 +305,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 241,
+        "line": 252,
         "anchor": "new dev.k770.nativeui.area.SonyAreaApp(sonyUi)"
       },
       "frontend": {
@@ -325,7 +325,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 242,
+        "line": 253,
         "anchor": "new dev.k770.nativeui.push.SonyPushApp(sonyUi)"
       },
       "frontend": {
@@ -354,7 +354,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 243,
+        "line": 254,
         "anchor": "new dev.k770.nativeui.signature.SonySignatureApp(sonyUi)"
       },
       "frontend": {
@@ -377,7 +377,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 244,
+        "line": 255,
         "anchor": "new dev.k770.nativeui.messages.SonyMessagesApp(sonyUi)"
       },
       "frontend": {
@@ -415,7 +415,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 245,
+        "line": 256,
         "anchor": "new dev.k770.nativeui.rss.SonyRssApp(sonyUi)"
       },
       "frontend": {
@@ -444,7 +444,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 246,
+        "line": 257,
         "anchor": "new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi)"
       },
       "frontend": {
@@ -497,7 +497,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 247,
+        "line": 258,
         "anchor": "new dev.k770.nativeui.musicdj.SonyMusicDjApp(sonyUi)"
       },
       "frontend": {
@@ -526,7 +526,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 248,
+        "line": 259,
         "anchor": "new dev.k770.nativeui.videodj.SonyVideoDjApp(sonyUi)"
       },
       "frontend": {
@@ -558,7 +558,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 249,
+        "line": 260,
         "anchor": "new dev.k770.nativeui.jme.SonyJmeApp(sonyUi,menuPins,bridge)"
       },
       "frontend": {
@@ -581,7 +581,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 250,
+        "line": 261,
         "anchor": "new dev.k770.nativeui.media.SonyMediaApp(sonyUi)"
       },
       "frontend": {
@@ -631,7 +631,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 251,
+        "line": 262,
         "anchor": "new dev.k770.nativeui.codememo.SonyCodeMemoApp(sonyUi)"
       },
       "frontend": {
@@ -657,7 +657,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 252,
+        "line": 263,
         "anchor": "new dev.k770.nativeui.organizer.SonyOrganizerApp(sonyUi)"
       },
       "frontend": {
@@ -728,7 +728,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 255,
+        "line": 266,
         "anchor": "new dev.k770.nativeui.files.SonyFilesApp(sonyUi)"
       },
       "frontend": {
@@ -802,7 +802,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 256,
+        "line": 267,
         "anchor": "new dev.k770.nativeui.profiles.SonyProfilesApp(sonyUi)"
       },
       "frontend": {
@@ -834,7 +834,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 259,
+        "line": 270,
         "anchor": "new dev.k770.nativeui.display.SonyDisplayApp(sonyUi)"
       },
       "frontend": {
@@ -875,7 +875,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 260,
+        "line": 271,
         "anchor": "new dev.k770.nativeui.idle.SonyIdleApp(sonyUi)"
       },
       "frontend": {
@@ -901,7 +901,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 262,
+        "line": 273,
         "anchor": "new dev.k770.nativeui.sounds.SonySoundsApp(sonyUi)"
       },
       "frontend": {
@@ -927,7 +927,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 264,
+        "line": 275,
         "anchor": "new dev.k770.nativeui.shortcuts.SonyShortcutsApp(sonyUi)"
       },
       "frontend": {
@@ -956,7 +956,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 265,
+        "line": 276,
         "anchor": "new dev.k770.nativeui.activity.SonyEventsApp(sonyUi)"
       },
       "frontend": {
@@ -991,7 +991,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 266,
+        "line": 277,
         "anchor": "new dev.k770.nativeui.demo.SonyDemoApp(sonyUi)"
       },
       "frontend": {
@@ -1014,7 +1014,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 267,
+        "line": 278,
         "anchor": "new dev.k770.nativeui.keypad.SonyKeypadApp(sonyUi)"
       },
       "frontend": {
@@ -1043,7 +1043,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 269,
+        "line": 280,
         "anchor": "new dev.k770.nativeui.security.SonyCertificatesApp(sonyUi)"
       },
       "frontend": {
@@ -1059,7 +1059,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 270,
+        "line": 281,
         "anchor": "new dev.k770.nativeui.tips.SonyTipsApp(sonyUi)"
       },
       "frontend": {
@@ -1079,7 +1079,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 271,
+        "line": 282,
         "anchor": "new dev.k770.nativeui.status.SonyStatusApp(sonyUi)"
       },
       "frontend": {
@@ -1099,7 +1099,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 272,
+        "line": 283,
         "anchor": "new dev.k770.nativeui.counters.SonyCountersApp(sonyUi)"
       },
       "frontend": {
@@ -1122,7 +1122,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 273,
+        "line": 284,
         "anchor": "new dev.k770.nativeui.light.SonyLightApp(sonyUi)"
       },
       "frontend": {
@@ -1145,7 +1145,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 274,
+        "line": 285,
         "anchor": "new dev.k770.nativeui.bluetooth.SonyBluetoothApp(sonyUi)"
       },
       "frontend": {
@@ -1165,7 +1165,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 275,
+        "line": 286,
         "anchor": "new dev.k770.nativeui.remote.SonyRemoteApp(sonyUi)"
       },
       "frontend": {
@@ -1203,7 +1203,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 276,
+        "line": 287,
         "anchor": "new dev.k770.nativeui.answer.SonyAnswerApp(sonyUi)"
       },
       "frontend": {
@@ -1229,7 +1229,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 277,
+        "line": 288,
         "anchor": "new dev.k770.nativeui.connections.SonyConnectionsApp(sonyUi)"
       },
       "frontend": {
@@ -1252,7 +1252,7 @@
       "registered_in_source": true,
       "registration_evidence": {
         "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-        "line": 278,
+        "line": 289,
         "anchor": "new dev.k770.nativeui.settings.SonySettingsApp(sonyUi)"
       },
       "frontend": {
@@ -1350,7 +1350,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1403,7 +1403,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1456,7 +1456,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1509,7 +1509,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1559,6 +1559,11 @@
     {
       "tag": "activity",
       "name": ".phone.NativeCallActivity",
+      "exported": "true"
+    },
+    {
+      "tag": "service",
+      "name": ".phone.AcceptCallService",
       "exported": "true"
     },
     {
@@ -1709,7 +1714,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 246,
+          "line": 257,
           "anchor": "new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi)"
         },
         {
@@ -1777,7 +1782,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -1836,7 +1841,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -1934,7 +1939,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -1992,7 +1997,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2085,7 +2090,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -2142,7 +2147,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -2207,7 +2212,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2276,7 +2281,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2372,7 +2377,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2388,7 +2393,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 495,
+          "line": 519,
           "anchor": "openSonyApp(action.entryId,new Bundle())"
         },
         {
@@ -2408,7 +2413,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         }
       ],
@@ -2473,7 +2478,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2572,7 +2577,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2668,7 +2673,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2746,7 +2751,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2845,7 +2850,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -2927,7 +2932,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -3018,7 +3023,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -3128,7 +3133,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -3195,7 +3200,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3245,7 +3250,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3295,7 +3300,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3345,7 +3350,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3395,7 +3400,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3445,7 +3450,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3495,7 +3500,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3545,7 +3550,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3595,7 +3600,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3645,7 +3650,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3695,7 +3700,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3745,7 +3750,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3795,7 +3800,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3845,7 +3850,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3895,7 +3900,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -3945,7 +3950,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -4003,7 +4008,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4096,7 +4101,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -4154,7 +4159,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4270,7 +4275,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4378,7 +4383,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -4430,7 +4435,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -4496,7 +4501,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4579,7 +4584,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4662,7 +4667,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4745,7 +4750,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4828,7 +4833,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4911,7 +4916,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -4987,7 +4992,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5070,7 +5075,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5145,7 +5150,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5227,7 +5232,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5302,7 +5307,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5418,7 +5423,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5509,7 +5514,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5600,7 +5605,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5683,7 +5688,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -5741,7 +5746,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5839,7 +5844,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -5939,7 +5944,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -5989,7 +5994,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -6039,7 +6044,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -6089,7 +6094,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -6139,7 +6144,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -6191,7 +6196,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -6244,7 +6249,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -6311,7 +6316,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6394,7 +6399,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6523,7 +6528,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6599,7 +6604,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6677,7 +6682,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6806,7 +6811,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -6928,7 +6933,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7057,7 +7062,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7186,7 +7191,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7307,7 +7312,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -7374,7 +7379,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7443,7 +7448,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -7503,7 +7508,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7578,7 +7583,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7653,7 +7658,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7728,7 +7733,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7789,7 +7794,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -7849,7 +7854,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -7933,7 +7938,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8002,7 +8007,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -8068,7 +8073,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8143,7 +8148,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8218,7 +8223,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8346,7 +8351,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8420,7 +8425,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8503,7 +8508,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8577,7 +8582,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -8635,7 +8640,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8731,7 +8736,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -8851,12 +8856,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 237,
+          "line": 250,
           "anchor": "\"Phonebook\""
         },
         {
@@ -8957,7 +8962,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 502,
+          "line": 522,
           "anchor": "groups.open(contacts)"
         },
         {
@@ -9025,7 +9030,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -9135,7 +9140,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -9193,12 +9198,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 231,
+          "line": 244,
           "anchor": "\"Calls\""
         },
         {
@@ -9343,7 +9348,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -9401,7 +9406,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -9417,7 +9422,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 495,
+          "line": 519,
           "anchor": "openSonyApp(action.entryId,new Bundle())"
         },
         {
@@ -9437,7 +9442,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 130,
+          "line": 135,
           "anchor": ".jme.JmeActivity"
         },
         {
@@ -9447,7 +9452,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 613,
+          "line": 637,
           "anchor": "AndroidAppsFromApplications"
         },
         {
@@ -9515,12 +9520,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 265,
+          "line": 282,
           "anchor": "\"MultimediaTelephony\""
         },
         {
@@ -9659,7 +9664,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -9776,7 +9781,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -9900,7 +9905,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10024,7 +10029,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10093,7 +10098,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10210,7 +10215,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10327,7 +10332,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10403,7 +10408,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10527,7 +10532,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -10591,7 +10596,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -10641,7 +10646,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -10691,7 +10696,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -10741,7 +10746,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -10791,7 +10796,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -10843,7 +10848,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -10895,7 +10900,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -10961,7 +10966,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11034,7 +11039,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -11094,7 +11099,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11195,7 +11200,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11296,7 +11301,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11397,7 +11402,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11505,7 +11510,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11606,7 +11611,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -11666,7 +11671,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11774,7 +11779,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11881,7 +11886,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -11952,7 +11957,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -12019,12 +12024,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 259,
+          "line": 276,
           "anchor": "\"VoiceControl_VoiceDial_Id\""
         },
         {
@@ -12172,12 +12177,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 259,
+          "line": 276,
           "anchor": "\"VoiceControl_AnswerCalls_Id\""
         },
         {
@@ -12325,7 +12330,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -12406,12 +12411,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 260,
+          "line": 277,
           "anchor": "\"VoiceControl_MagicWord_Id\""
         },
         {
@@ -12552,12 +12557,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 260,
+          "line": 277,
           "anchor": "\"VoiceControl_EraseAll_Id\""
         },
         {
@@ -12704,7 +12709,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -12786,7 +12791,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -12869,7 +12874,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -12970,7 +12975,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -13037,7 +13042,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -13115,7 +13120,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -13183,7 +13188,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -13261,7 +13266,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13329,7 +13334,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -13423,7 +13428,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13490,7 +13495,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -13549,7 +13554,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13600,7 +13605,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13651,7 +13656,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13702,7 +13707,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13753,7 +13758,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -13813,7 +13818,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -13880,7 +13885,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -13981,7 +13986,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14082,7 +14087,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14149,7 +14154,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14217,7 +14222,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -14283,7 +14288,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -14349,7 +14354,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -14400,7 +14405,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -14459,7 +14464,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14552,7 +14557,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -14611,7 +14616,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14711,7 +14716,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14784,7 +14789,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14891,7 +14896,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -14991,7 +14996,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15098,7 +15103,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15171,7 +15176,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15236,7 +15241,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -15287,7 +15292,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -15338,7 +15343,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -15389,7 +15394,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -15440,7 +15445,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -15492,7 +15497,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -15551,7 +15556,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15646,7 +15651,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15741,7 +15746,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15814,7 +15819,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15887,7 +15892,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -15967,7 +15972,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -16074,7 +16079,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -16139,7 +16144,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -16190,7 +16195,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -16241,7 +16246,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -16292,7 +16297,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -16343,7 +16348,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -16395,7 +16400,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16461,12 +16466,12 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 269,
+          "line": 286,
           "anchor": "\"SpeedDial\""
         },
         {
@@ -16600,7 +16605,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16654,7 +16659,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -16715,7 +16720,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -16787,7 +16792,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -16859,7 +16864,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -16931,7 +16936,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17003,7 +17008,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17075,7 +17080,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17140,7 +17145,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -17200,7 +17205,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17260,7 +17265,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17320,7 +17325,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17380,7 +17385,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17439,7 +17444,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17498,7 +17503,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17558,7 +17563,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17629,7 +17634,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17691,7 +17696,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -17744,7 +17749,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -17811,7 +17816,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -17873,32 +17878,107 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "external_android_redirect",
-      "module": "connections",
-      "implemented_behavior": "Sony entry titles, contextual help, status where relevant and explicit Android system destinations.",
-      "remaining_or_runtime_limits": "Availability depends on carrier, phone and system handlers. Network and USB reports are read only. No direct forwarding, barring, PIN, provisioning, tethering or sync changes.",
-      "original_function_parity": "not_implemented",
-      "gap_kind": "platform_managed",
+      "classification": "native_functional_backend_implemented",
+      "module": "phone",
+      "implemented_behavior": "Private accepted list with contact lookup, keyed number entry, eligibility preview and optional Android call screening.",
+      "remaining_or_runtime_limits": "Android 10+ can silence eligible calls with the screening role. Calls remain answerable. Delivery and OEM ringing behavior unverified.",
+      "original_function_parity": "partial",
+      "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SonyConnectionsApp.java",
-          "line": 60,
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
+          "line": 272,
           "anchor": "\"AllowedCallers_Id\""
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/NetworkSnapshot.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SystemPage.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyInCallService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistory.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoDialer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandMic.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VoicePrint.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/InCallPanel.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -17952,7 +18032,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -18013,7 +18093,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18074,7 +18154,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18146,7 +18226,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18218,7 +18298,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18290,7 +18370,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18362,7 +18442,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18434,7 +18514,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18506,7 +18586,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18578,7 +18658,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18638,7 +18718,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -18698,7 +18778,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -18751,7 +18831,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -18811,7 +18891,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -18881,7 +18961,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -18941,7 +19021,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19012,7 +19092,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19119,7 +19199,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19183,7 +19263,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -19243,7 +19323,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19331,7 +19411,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19390,7 +19470,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -19441,7 +19521,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -19492,7 +19572,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -19543,7 +19623,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -19594,7 +19674,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -19646,7 +19726,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -19706,7 +19786,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -19766,7 +19846,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19874,7 +19954,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -19949,7 +20029,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20024,7 +20104,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20099,7 +20179,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20174,7 +20254,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20252,7 +20332,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20360,7 +20440,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20453,7 +20533,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -20505,7 +20585,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -20557,7 +20637,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -20609,7 +20689,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -20661,7 +20741,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -20721,7 +20801,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -20782,7 +20862,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -20843,7 +20923,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20915,7 +20995,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -20993,7 +21073,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21070,7 +21150,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21147,7 +21227,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21218,7 +21298,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -21278,7 +21358,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21349,7 +21429,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21420,7 +21500,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21491,7 +21571,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21569,7 +21649,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21647,7 +21727,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21711,7 +21791,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -21771,7 +21851,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21872,7 +21952,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -21973,7 +22053,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22074,7 +22154,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22145,7 +22225,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -22212,7 +22292,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22320,7 +22400,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22420,7 +22500,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22514,7 +22594,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -22581,7 +22661,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22664,7 +22744,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -22777,7 +22857,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -22828,7 +22908,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -22879,7 +22959,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -22930,7 +23010,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -22981,7 +23061,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23048,7 +23128,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -23100,7 +23180,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23152,7 +23232,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23204,7 +23284,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23256,7 +23336,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23308,7 +23388,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23360,7 +23440,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23412,7 +23492,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23464,7 +23544,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23516,7 +23596,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23568,7 +23648,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23620,7 +23700,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23672,7 +23752,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23724,7 +23804,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23776,7 +23856,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23828,7 +23908,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -23885,7 +23965,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -23942,7 +24022,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24040,7 +24120,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24145,7 +24225,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24243,7 +24323,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24341,7 +24421,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24411,7 +24491,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -24467,7 +24547,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -24515,32 +24595,107 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "external_android_redirect",
-      "module": "connections",
-      "implemented_behavior": "Sony entry titles, contextual help, status where relevant and explicit Android system destinations.",
-      "remaining_or_runtime_limits": "Availability depends on carrier, phone and system handlers. Network and USB reports are read only. No direct forwarding, barring, PIN, provisioning, tethering or sync changes.",
-      "original_function_parity": "not_implemented",
-      "gap_kind": "platform_managed",
+      "classification": "native_functional_backend_implemented",
+      "module": "phone",
+      "implemented_behavior": "Private accepted list with contact lookup, keyed number entry, eligibility preview and optional Android call screening.",
+      "remaining_or_runtime_limits": "Android 10+ can silence eligible calls with the screening role. Calls remain answerable. Delivery and OEM ringing behavior unverified.",
+      "original_function_parity": "partial",
+      "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SonyConnectionsApp.java",
-          "line": 60,
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
+          "line": 272,
           "anchor": "\"AllowedCallers_Id\""
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/NetworkSnapshot.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java"
         },
         {
-          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SystemPage.java"
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyInCallService.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistory.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoDialer.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandMic.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VoicePrint.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/InCallPanel.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -24592,7 +24747,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -24669,7 +24824,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -24739,7 +24894,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ],
@@ -24781,7 +24936,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-          "line": 260,
+          "line": 263,
           "anchor": "List<OriginalMenu.Menu> branches = entry.menus();"
         }
       ],
@@ -24830,7 +24985,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 624,
+          "line": 648,
           "anchor": "for(SonyApp app:sonyApps)if(app.open("
         },
         {
@@ -26582,7 +26737,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 302,
+          "line": 321,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -26693,7 +26848,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 302,
+          "line": 321,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -28606,7 +28761,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28633,7 +28788,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28660,7 +28815,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28687,7 +28842,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28714,7 +28869,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28741,7 +28896,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28768,7 +28923,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28948,7 +29103,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -28975,7 +29130,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33626,7 +33781,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33653,7 +33808,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33680,7 +33835,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33707,7 +33862,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33734,7 +33889,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33761,7 +33916,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -33788,7 +33943,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34031,7 +34186,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34523,7 +34678,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34550,7 +34705,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34577,7 +34732,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34604,7 +34759,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34631,7 +34786,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34658,7 +34813,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34685,7 +34840,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -34712,7 +34867,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35274,7 +35429,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35301,7 +35456,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35668,7 +35823,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35695,7 +35850,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35722,7 +35877,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35749,7 +35904,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35776,7 +35931,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35803,7 +35958,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35830,7 +35985,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35857,7 +36012,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35884,7 +36039,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35911,7 +36066,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35938,7 +36093,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35965,7 +36120,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -35992,7 +36147,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -36019,7 +36174,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -36046,7 +36201,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 634,
+          "line": 658,
           "anchor": "This firmware application has not been implemented"
         }
       ]
@@ -36093,7 +36248,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 302,
+          "line": 321,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -52609,8 +52764,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 95990,
-      "sha256": "22552eba781ecf8049bdac4abcf9ad56c1ea2a3b45af8915cbc9b083aad704c6"
+      "bytes": 96298,
+      "sha256": "d50875f16917c0a0f174cca5da859d2dc69276b165aec07eef3fff9d9c5cdd33"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -52690,12 +52845,12 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2779,
-      "sha256": "a0f70802b8535ca16565d51c186c9a53c432a49ada40ccccc2ca6acdd92ec43e"
+      "sha256": "e76b913bdc0c4a396fbba1a75cbc4ddb9f771b4d0c98a795390bd8a3879dab4a"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-      "bytes": 13770,
-      "sha256": "562b2505528ca8efd86cfbe249a4387ec0e5b82cab6ce3667ec63856419e5c6a"
+      "bytes": 14141,
+      "sha256": "3b776fa4328fc355ca552030c4e1996601de8c0d755d7bd1c42c425856737fad"
     },
     {
       "path": "android-launcher/native-shell/src/main/assets/sony/factory-ca.json",
@@ -52749,28 +52904,33 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "bytes": 19488,
-      "sha256": "1d6b48f4f2206ce8d0e38a22e726b54634caf6d7bbc79a35690b7d0e1e4b518a"
+      "bytes": 19647,
+      "sha256": "155706a8d87f7b215b2c09fe7ff1be1e6f7e45cf56582085fdeeadd2b234fb85"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "bytes": 54886,
-      "sha256": "a6b84f6c636f45c0dc5543c318b7c46fa9095ae14fbeb8e5280fc3ee7250148c"
+      "bytes": 56908,
+      "sha256": "dc998168a278576b73ea644cdc053a472207eccced6920b772232da840e98f31"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 32547,
-      "sha256": "c0c27eb083ab914e3fb2ca66bf77dbc35a21ea6f7ccf0b8eb67fe8b7bcc164cc"
+      "bytes": 33026,
+      "sha256": "21cad772b6cc7806297d76dc5589a3c0f9fd2081c3adbcf232a8960725323457"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
-      "bytes": 22140,
-      "sha256": "ab3272c88d9e6b99fb10d82dab42fd6a6cc30f920fd963c5e89a8554899ffc9f"
+      "bytes": 22405,
+      "sha256": "1c4a36363dab53def8ff673d9e49a6c57de0462a561fae4ed2ff78c3454d17c3"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeTabs.java",
       "bytes": 13589,
       "sha256": "e56b367f6149e9ec75e0e49bb9891caeba57c1512d8fc54861ca0b29e47c73d4"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NestedSettingsView.java",
+      "bytes": 4995,
+      "sha256": "a109c702c9254059b0e7aa06b57bce954b0929d492be76bd485e205119df1496"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalCanvasView.java",
@@ -52919,8 +53079,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/answer/CallerAnnouncer.java",
-      "bytes": 8492,
-      "sha256": "7ca02baa0622b2b98c1342d63ed3b8e6f4363b882d1d48d71f23b38c2e08c711"
+      "bytes": 8690,
+      "sha256": "6df3f5dff1d6f0b1b3ce996caab23f94849af47573cbbc7e19e6d1a55d11484c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/answer/SonyAnswerApp.java",
@@ -52985,7 +53145,7 @@
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SonyConnectionsApp.java",
       "bytes": 11593,
-      "sha256": "f256b476d4c7afff4c1c562d3a19cb477b10043459877973b2ac64c1af238638"
+      "sha256": "a719c73b5f836bd6e4c3afaee087e2ff2889ca656f039d731339d78303ee4ea6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/connections/SystemPage.java",
@@ -53684,8 +53844,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
-      "bytes": 19717,
-      "sha256": "02e1c98f8b49db502762acaaab3aa6943d5e336f16da2682b5741c72dc9a4508"
+      "bytes": 20633,
+      "sha256": "33309010da696ecfd1927ce5f6bc9a26db1baf62db1321deb048445557a33749"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
@@ -54038,6 +54198,26 @@
       "sha256": "8be71c9334890a249815cab59014118c3f5c6b0c4198562576957b5cf33502ad"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/AcceptCallService.java",
+      "bytes": 7571,
+      "sha256": "42f83b8494581a2c54549db10687fd151e501fc6f48dfc819cdf89af2a8f97cb"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/AcceptLabels.java",
+      "bytes": 4255,
+      "sha256": "ab1bbe041b3d18c061d8c331e291f1efe0527d8ba1d514364458909f879ab7f1"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/AcceptPanel.java",
+      "bytes": 19624,
+      "sha256": "6f6033a0d1ec79dca088b7188d01bf7ccb7966b9d9821356ab9f6122a8f812ac"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/AcceptStore.java",
+      "bytes": 9355,
+      "sha256": "b3687d85709ff8da4e62eb22b02c994ae0413e48fdbc0a3066ede4177ed2f7bb"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
       "bytes": 828,
       "sha256": "9526147567f21e5173519c741395c099f684312de1829bcf95f3a01380afd8d1"
@@ -54069,8 +54249,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandPanel.java",
-      "bytes": 23602,
-      "sha256": "e41267a318a784d8381ae8c73c9349174fb61f4ecc63c5ab194a69a38cd3333c"
+      "bytes": 24182,
+      "sha256": "b86fd9f4e6bd839c39d75eef4400f42dd627fc203ffed6c65b6f9f0e3d6fb040"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CommandStore.java",
@@ -54169,8 +54349,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "bytes": 58363,
-      "sha256": "b668439a1def6645b91a80c2308b31b450bc6409a4b150d868bb6a51830e5ada"
+      "bytes": 59850,
+      "sha256": "91399d8b7c7cd68347019b2d6417d53ac882524e9a258dc4cdd7ef1ab06476df"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java",

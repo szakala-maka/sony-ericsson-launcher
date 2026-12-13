@@ -53,6 +53,17 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private KeyEvent volumePress;
     // Only the opt-in standby shortcut defers Volume Up. Replay a short tap to Android.
+    boolean screening(boolean refresh){
+        for(SonyApp app:sonyApps)if(app instanceof dev.k770.nativeui.phone.SonyPhoneApp)
+            return ((dev.k770.nativeui.phone.SonyPhoneApp)app).screening(refresh);
+        return false;
+    }
+    boolean voiceEmpty(){
+        if(nav.currentMenu()!=null&&"Menu_VoiceControl_Id".equals(nav.currentMenu().id()))
+            for(SonyApp app:sonyApps)if(app instanceof dev.k770.nativeui.phone.SonyPhoneApp)
+                return ((dev.k770.nativeui.phone.SonyPhoneApp)app).voiceEmpty();
+        return false;
+    }
     private boolean voiceShortcutEnabled(){
         for(SonyApp app:sonyApps)if(app instanceof dev.k770.nativeui.phone.SonyPhoneApp)
             return ((dev.k770.nativeui.phone.SonyPhoneApp)app).voiceShortcut();
@@ -286,7 +297,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 activeApp.activityResult(state.getInt("mms-camera-request"),state.getInt("mms-camera-result"),
                         uri==null?null:new Intent().setData(android.net.Uri.parse(uri)));
             }
-            pendingState=null;if(resumed)view.start();
+            pendingState=null;if(resumed){screening(true);view.start();}
             // A recreated activity has already restored its editor. Replaying the
             // launch intent would replace edits and create a second MMS draft.
             Intent applicationIntent=pendingApplicationIntent;
@@ -318,7 +329,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
     }
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
-    @Override protected void onResume(){super.onResume();resumed=true;if(activityMenu!=null)activityMenu.start();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
+    @Override protected void onResume(){super.onResume();resumed=true;screening(true);if(activityMenu!=null)activityMenu.start();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
     @Override protected void onPause(){if(keySetup!=null)keySetup.close();interruptStandby();clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
     private void interruptForeground(){
@@ -469,13 +480,25 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         else if(nav.countersMenu())return;
         else if(nav.setupMenu()){
             if(nav.selectedIndex()==0){Bundle more=new Bundle();more.putBoolean("links",true);openSonyApp("ReadyToRun",more);}
-        }else if(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||tabs.isTabPage(nav)){
+        }else if(nav.emailMenu()||nav.securityMenu()||nav.languageMenu()||tabs.isTabPage(nav)||NestedSettingsView.supports(nav)){
+            if(NestedSettingsView.supports(nav)&&!NestedSettingsView.info(nav))return;
             OriginalMenu.Entry entry=nav.selectedEntry();
             if(entry!=null)for(OriginalMenu.Label label:entry.labels())if("helptext".equals(label.type())){
-                try{helpText=originalView.artwork.language.label(label);helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
+                try{helpText=originalView.artwork.language.label(label)+androidHelp(entry.id());helpTitle=originalView.entryName(entry);helpScroll=0;redraw();}
                 catch(IOException ex){toast("The original information text is unavailable");}return;
             }
         }else back();
+    }
+    private static String androidHelp(String entry){
+        switch(entry){
+            case "VoiceControl_VoiceDial_Id":return "\n\nK770 Launcher\nSave a name twice and use Start. Check the number before calling.";
+            case "VoiceControl_AnswerCalls_Id":return "\n\nK770 Launcher\nOn a headset call, press Clear then Record. Confirm the result.";
+            case "VoiceControl_CallerIdPlayBack_Id":return "\n\nK770 Launcher\nUses offline Android speech and contact names.";
+            case "VoiceControl_MagicWord_Id":return "\n\nK770 Launcher\nOnly listens after you press Record. A match starts a second recording for the name.";
+            case "UINW_SS_CALL_WAITING":case "UINW_SS_BARRING":
+                return "\n\nK770 Launcher\nCheck support in your Android calling settings.";
+            default:return "";
+        }
     }
     @Override public void activate(){
         if(standbyDial!=null&&standbyDial.visible()){standbyDial.key(SonyApp.SELECT);return;}
@@ -488,6 +511,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(!shownApps.isEmpty()&&!shownApps.get(appIndex).launch())refreshApps();
             return;
         }
+        if(NestedSettingsView.supports(nav)&&NestedSettingsView.disabled(nav,voiceEmpty()))return;
         NativeNavigation.Action action=nav.activate();
         tabs.enter(nav);
         if(action.kind==NativeNavigation.Kind.APPS)openApps();
@@ -526,7 +550,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(options!=null)optionIndex=index;else if(nav.screen()==NativeNavigation.Screen.APPS)appIndex=index;else nav.selectIndex(index);activate();
     }
     private void move(int delta){
-        if(!helpText.isEmpty())helpScroll=Math.max(0,helpScroll+delta);
+        if(!helpText.isEmpty())helpScroll=Math.min(originalView.maxHelpScroll,Math.max(0,helpScroll+delta));
         else if(options!=null)optionIndex=(optionIndex+delta+options.size())%options.size();
         else if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty()){appIndex=(appIndex+delta+shownApps.size())%shownApps.size();}}
         else nav.move(delta);redraw();
@@ -782,6 +806,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(nav.screen()==NativeNavigation.Screen.HOME&&options==null&&number.isEmpty()&&helpText.isEmpty()){
                 if(event.getRepeatCount()==0)standbyDirection(code);
             }else{
+                if(code==KeyEvent.KEYCODE_DPAD_RIGHT&&options==null&&number.isEmpty()&&helpText.isEmpty()
+                        &&NestedSettingsView.info(nav)){
+                    if(event.getRepeatCount()==0)right();
+                    return true;
+                }
                 if(options==null&&number.isEmpty()&&helpText.isEmpty()&&(code==KeyEvent.KEYCODE_DPAD_LEFT||code==KeyEvent.KEYCODE_DPAD_RIGHT)
                         &&tabs.switchTab(nav,code==KeyEvent.KEYCODE_DPAD_LEFT?-1:1)){redraw();return true;}
                 if(options==null&&nav.screen()==NativeNavigation.Screen.APPS&&appGrid()

@@ -57,7 +57,7 @@ public final class SonyConnectionsApp implements SonyApp {
                 "UINW_SS_CALLER_ID", "MENU_CALLER_ID_TXT");
         add("Choose who can interrupt Do not disturb in Android. Other calls can still arrive. This is a notification policy.",
                 new SystemPage[]{POLICY, CALLS},
-                "AllowedCallers_Id", "MENU_SCREENING_TXT");
+                "AndroidCallPolicy", "MENU_SCREENING_TXT");
         add("Connect a data cable and enable USB tethering in Android. The carrier may charge for mobile data.",
                 new SystemPage[]{TETHER, CABLE, CONNECTION},
                 "MenuItem_USB_Internet_Toggle_ONOFF_ID", "MENU_LC_USB_TURN_ON_TXT");

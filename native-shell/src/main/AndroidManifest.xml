@@ -105,6 +105,11 @@
             <intent-filter><action android:name="android.intent.action.DIAL"/><category android:name="android.intent.category.DEFAULT"/><data android:scheme="tel"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/><data android:scheme="tel"/></intent-filter>
         </activity>
+        <service android:name=".phone.AcceptCallService" android:exported="true"
+            android:enabled="@bool/screening_supported" android:permission="android.permission.BIND_SCREENING_SERVICE"
+            android:label="K770 Accept calls">
+            <intent-filter><action android:name="android.telecom.CallScreeningService"/></intent-filter>
+        </service>
         <service android:name=".phone.SonyInCallService" android:exported="true" android:permission="android.permission.BIND_INCALL_SERVICE">
             <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI" android:value="true"/>
             <meta-data android:name="android.telecom.IN_CALL_SERVICE_RINGING" android:value="false"/>

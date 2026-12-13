@@ -37,6 +37,22 @@ final class CommandPanel {
         boolean shortcut(){return activity.getSharedPreferences("voice-control",0).getBoolean("volume",false);}
         void shortcut(boolean on){activity.getSharedPreferences("voice-control",0).edit().putBoolean("volume",on).apply();}
     }
+    private Boolean empty;
+    boolean emptyForMenu(){
+        if(empty==null){
+            empty=false;
+            int ticket=generation;
+            worker.execute(()->{
+                CommandStore.Snapshot saved=store.read();
+                main.post(()->{
+                    if(ticket!=generation)return;
+                    empty=!saved.damaged&&saved.tags.isEmpty();
+                    ui.invalidate();
+                });
+            });
+        }
+        return empty&&!access.shortcut();
+    }
     boolean shortcutEnabled(){return access.shortcut();}
 
     private enum Page { CLOSED, LOADING, HOME, TAGS, NUMBER, CONTACTS, ITEM, READY, LISTEN,
@@ -109,7 +125,7 @@ final class CommandPanel {
                 &&(!onCall()||host.current(ringing));
     }
     private void snapshot(CommandStore.Snapshot loaded){
-        data=loaded;numbers.clear();
+        empty=!loaded.damaged&&loaded.tags.isEmpty();data=loaded;numbers.clear();
         for(String number:loaded.tags.keySet())if(!special(number))numbers.add(number);
         index=Math.min(index,Math.max(0,numbers.size()-1));
     }
@@ -280,7 +296,7 @@ final class CommandPanel {
         ui.invalidate();
     }
     void close(){
-        generation++;mic.cancel();contacts.close();
+        generation++;empty=null;mic.cancel();contacts.close();
         page=Page.CLOSED;ringing=null;first=null;data=null;
         numbers.clear();editor.set("");body=key=result="";row=item=index=0;
     }
