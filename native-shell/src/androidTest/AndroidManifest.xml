@@ -3,6 +3,7 @@
     <application>
         <activity android:name="dev.k770.nativeui.LaunchFixture" android:label="Zinnia K770" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/zinnia_shortcuts" />
         </activity>
         <activity-alias android:name="dev.k770.nativeui.ZinniaAlias" android:targetActivity="dev.k770.nativeui.LaunchFixture" android:label="Zinnia Notes" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -18,6 +19,7 @@
     <instrumentation android:name="dev.k770.nativeui.PhonebookDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.ConnectionsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.CallsDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.AppActionDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.AppCatalogDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.activity.ActivityDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.display.DisplayDeviceTest" android:targetPackage="dev.k770.launcher"/>

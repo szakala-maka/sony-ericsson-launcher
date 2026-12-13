@@ -103,6 +103,10 @@
       "sha256": "2fff68c25c831b53f782e4788691a07c4c6e807e593e229b2421a4e0324b127c"
     },
     {
+      "path": "docs/app-shortcuts-0.38.0.gif",
+      "sha256": "4c558f5627770f756bb9b468673c98cdb28917c567fdaafb164d029d8dab4e6a"
+    },
+    {
       "path": "docs/apps-0.21.0.gif",
       "sha256": "5f19a2684af232c9e1b26dd6c6e30a4120dee1e8af42c3f02dc5c62ae551a614"
     },
@@ -188,7 +192,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "996f8012882c69a953a2dc5c6b81587bb77c91eb2d9d09b011847bddf6730cf6"
+      "sha256": "ff70222ccb06f652670a7a4c76a798783f40c9fbb9a8621c0f1a191e11bee0fe"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -325,6 +329,10 @@
     {
       "path": "docs/release-0.37.0.md",
       "sha256": "7a31f8b8fb8a583176d09981db29432721772c782e32ac3b079323842e0d9652"
+    },
+    {
+      "path": "docs/release-0.38.0.md",
+      "sha256": "548bab2a196a735310c90bd542ce48886919c47c74e25326494fddf9215257df"
     },
     {
       "path": "docs/release-0.4.0.md",
@@ -631,6 +639,50 @@
       "sha256": "d821bcf34a98d95165e10e29d2f41d9d2c03c4ae6abc554496d98835f8660c6f"
     },
     {
+      "path": "fidelity/app-actions-tests/AppActionsTest.java",
+      "sha256": "e1ed53696c8ff2ff5cde692ff65906196e40e6c7febd79dc2ee20905e58bfe07"
+    },
+    {
+      "path": "fidelity/app-actions-tests/check.py",
+      "sha256": "eceaf0e199018878a155b6e469126de8bedfb22453579b65d1faa3430b510a9b"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/Bundle.java",
+      "sha256": "0991151a6b906ae19497a1861f662c4a115ce1671d7c526e58971a49448a1839"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/ComponentName.java",
+      "sha256": "7ec8bc56c4b26e2311b2b5064a1cb9c8efea564491c3438272290c8803966430"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/Context.java",
+      "sha256": "4cc1500d696b171742d8876ca51d5477d1f2c83e6e586b4ec202190ccb489208"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/LauncherApps.java",
+      "sha256": "ee544ec1e77a3af0f2db2f69a1b73a52201937180842d31472e986c3cc28fac6"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/Process.java",
+      "sha256": "ed47596593da41f753bba8cd3f1f12944ea17e472d83d219763da391eeb706e3"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/Rect.java",
+      "sha256": "ee02ae61d236bca51ddc89f9cf955d3d5ec6025eae533419977e7ae529a5ec00"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/ShortcutInfo.java",
+      "sha256": "d6ab0c497e6dd37d71ed5b9e6598217047e6f7a094924198a7e69a2be0e6cb22"
+    },
+    {
+      "path": "fidelity/app-actions-tests/host/UserHandle.java",
+      "sha256": "410cf85b40a6badde1aa5fabb3277c2e3b14e80c8ee297c07ad246e33d14f58d"
+    },
+    {
+      "path": "fidelity/app-actions-tests/README.md",
+      "sha256": "5c4e6b6e6dff79c3f1bdc01bc82a060f485f99190f57416cefaf865994889ed9"
+    },
+    {
       "path": "fidelity/app-alert-tests/AppAlertTest.java",
       "sha256": "43d04dad2efcf228d03cdbed390963e9c017bfe7c7e390a35b41cdb9bc657f47"
     },
@@ -736,15 +788,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "d50875f16917c0a0f174cca5da859d2dc69276b165aec07eef3fff9d9c5cdd33"
+      "sha256": "d5ad1e159706f5deba7bfca491ffbec695f79487866bb230359050f3e65204c0"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "e71a4c9ade4ca221d89e401030c46259accaa25cf87d4d3242929e17bf069b54"
+      "sha256": "a9724d0efb777876bf95f4576e2d796e000cad8760ac3b6560025e6b202c7c41"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "645e4419bb336a5416802699391c74e10f75bf56231e5da27ad746f99dc2ffd0"
+      "sha256": "56ecb253f03609a3babb2da0b24a8ad30abc63313dcf686c9591d9503b4cd1f8"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -3756,11 +3808,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "e76b913bdc0c4a396fbba1a75cbc4ddb9f771b4d0c98a795390bd8a3879dab4a"
+      "sha256": "7d9725d41eb61c33362adc7c2eb9e42992905d4a0b6890cdaf9a37f43fc05602"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "6b72263138f38478ca87382d8f19d5fcb384adaf17677e6adf6d379594d3928f"
+      "sha256": "114c46958b51d5430b709f299696302d90b2116f9f024f64e624425fed83b677"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -3773,6 +3825,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/activity/AppEventsDeviceTest.java",
       "sha256": "a0d1308bc5039adfb6484d4282e43fb9374101a3b897091f7456ca4cb95ffcc0"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/AppActionDeviceTest.java",
+      "sha256": "4638c12d6d0ec61eef71e44c8cd82288ea3bc66e096bba73326b5eb9a6395859"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/AppCatalogDeviceTest.java",
@@ -3848,7 +3904,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/LaunchFixture.java",
-      "sha256": "f7264cdd53825ab4800911cdebabdba2c8f6acfc45e2970490873e16d4cd1667"
+      "sha256": "b33b6fb53a8f4ea4c622b352f0c10bb6944766633dbe35283888f5352688444f"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/MailboxDeviceTest.java",
@@ -3953,6 +4009,14 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
       "sha256": "54d460f0e47741fb68a37a2635904cb88ebb855cbd64dd05309cb628efc91e46"
+    },
+    {
+      "path": "native-shell/src/androidTest/res/values/zinnia_shortcuts.xml",
+      "sha256": "b18007487c31640e646caf54473fe6043ce4839717bd13fc40e0b829153d2616"
+    },
+    {
+      "path": "native-shell/src/androidTest/res/xml/zinnia_shortcuts.xml",
+      "sha256": "b972ef38238f7c0bb713f9773561f16a9a1fa54641855d8a4833969a878881d1"
     },
     {
       "path": "native-shell/src/main/aidl/dev/k770/nativeui/settings/ISettingsService.aidl",
@@ -13291,6 +13355,14 @@
       "sha256": "70ac164f329cfb09666e53c7a72fb836091c15d5b66a366bce98c2db2b275644"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/AppActionPanel.java",
+      "sha256": "d2ecd19b13bb6c32968101acd148a25539c41a409b8c688c4796808b9238451b"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/AppActions.java",
+      "sha256": "46eedfa294626ffbc22035a4dd2b59d5b85f2bfc9d0d9799fa12d12086062475"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/AppFolders.java",
       "sha256": "c36eda03118b9c589cb3113d05a212e2fe8dc96b21e41689e4cf9f3bdf624032"
     },
@@ -14140,7 +14212,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "dc998168a278576b73ea644cdc053a472207eccced6920b772232da840e98f31"
+      "sha256": "37c8e8841be9269082f110f59e61c177bea0d53676205a314f16ee5702b4e932"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
@@ -14852,7 +14924,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "87650c0f5db7a471ff52300a9c95b0a42b954dbf8680ba7b9056db73a6032969"
+      "sha256": "8b706553ec867ba6117c05e2362d18721c6300b499edb5fd25aabced4573ad36"
     },
     {
       "path": "settings.gradle",

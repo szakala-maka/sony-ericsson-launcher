@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_note"
+        android:shortcutShortLabel="@string/zinnia_new_note"
+        android:shortcutLongLabel="@string/zinnia_new_note_long">
+        <intent
+            android:action="dev.k770.launcher.test.NEW_NOTE"
+            android:targetPackage="dev.k770.launcher.test"
+            android:targetClass="dev.k770.nativeui.LaunchFixture" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="my_notes"
+        android:shortcutShortLabel="@string/zinnia_my_notes"
+        android:shortcutLongLabel="@string/zinnia_my_notes_long">
+        <intent
+            android:action="dev.k770.launcher.test.MY_NOTES"
+            android:targetPackage="dev.k770.launcher.test"
+            android:targetClass="dev.k770.nativeui.LaunchFixture" />
+    </shortcut>
+</shortcuts>

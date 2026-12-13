@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Android app shortcuts
+
+From standby press **Right** to open Android apps with the default shortcuts. Tap **Centre** to launch an app or hold **Centre** to see its published shortcuts. Use **More > App shortcuts** if the phone intercepts a long press. Select an action to review it, then choose **Open**.
+
+[Keypad walkthrough and Home access](docs/release-0.38.0.md)
+
 ## Music playback fix
 
 **v0.37.0** fixes an Android 9-11 crash when starting playback. Test a bundled track under **Music player > Sony Ericsson**. [Playback checks on a muted emulator](docs/native-validation.md#music-playback-on-a-muted-emulator)

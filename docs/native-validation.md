@@ -1,5 +1,15 @@
 # Native Android validation
 
+## Android app shortcuts
+
+The separate test APK publishes two static shortcuts on the Zinnia K770 launcher entry. The second icon, Zinnia Notes, points to the same activity without publishing shortcuts. Only use these tests on a disposable emulator with a fresh launcher profile.
+
+1. Install the matching debug and Android test APKs. Run `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.AppActionDeviceTest` while the system launcher is Home. Confirm the explanation and cancellation checks.
+2. On a separate disposable emulator choose K770 as Home. Repeat the runner. Require both the **My notes** screen and the returned search checks. The runner never changes Home. Keep personal profiles out of this test.
+3. Run **AppCatalogDeviceTest** separately for ordinary app launch and return, favourites, grid and folder navigation. **AppEventsDeviceTest** checks the existing alerts option.
+
+[Host checks](../fidelity/app-actions-tests/README.md) cover dynamic and pinned rows, publisher changes, disabled targets and lost access with simulated data. The real Android launch check uses a static shortcut. The D-pad hold duration is a launcher choice.
+
 ## Music playback on a muted emulator
 
 The **PlaybackDeviceTest** instrumentation runner starts Android's real playback service and MediaPlayer. Run it on a disposable emulator with a fresh launcher queue. The earlier **MusicDeviceTest** remains a separate check for passive navigation without starting playback.

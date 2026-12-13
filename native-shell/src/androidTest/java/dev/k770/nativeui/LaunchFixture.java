@@ -9,10 +9,17 @@ import android.widget.TextView;
 public final class LaunchFixture extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        String action=getIntent().getAction();
+        String text="K770 app launch fixture";
+        if ("dev.k770.launcher.test.NEW_NOTE".equals(action)) {
+            text="K770 new note fixture";
+        } else if ("dev.k770.launcher.test.MY_NOTES".equals(action)) {
+            text="K770 my notes fixture";
+        }
         TextView label=new TextView(this);
         label.setGravity(Gravity.CENTER);
-        label.setText("K770 app launch fixture");
-        label.setContentDescription("K770 app launch fixture");
+        label.setText(text);
+        label.setContentDescription(text);
         setContentView(label);
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="zinnia_new_note">New note</string>
+    <string name="zinnia_new_note_long">Create a new note</string>
+    <string name="zinnia_my_notes">My notes</string>
+    <string name="zinnia_my_notes_long">View my notes</string>
+</resources>
