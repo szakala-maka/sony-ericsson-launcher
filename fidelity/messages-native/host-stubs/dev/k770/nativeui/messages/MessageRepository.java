@@ -28,11 +28,17 @@ final class MessageRepository {
     List<Message> load(){return localDrafts();}
     Message find(long id){return null;}
     void journal(String address,String body,long id){journalWrites++;preferences.edit().putString("draft.address",address).putString("draft.body",body).putLong("draft.id",id).commit();}
+    void clearJournalIfMatches(String address,String body,long id){
+        if(address.equals(preferences.getString("draft.address",""))&&body.equals(preferences.getString("draft.body",""))&&id==preferences.getLong("draft.id",-1))clearJournal();
+    }
     void clearJournal(){preferences.edit().putString("draft.address","").putString("draft.body","").putLong("draft.id",-1).commit();}
     void archiveJournal(){archiveCalls++;String address=preferences.getString("draft.address",""),body=preferences.getString("draft.body","");if(address.isEmpty()&&body.isEmpty())return;Message copy=new Message();copy.address=address;copy.body=body;copy.id=-2-archived.size();copy.type=3;copy.read=true;archived.add(copy);clearJournal();}
-    List<String> templates(){return new ArrayList<>();}
+    List<String> templates(){return new TemplateStore(preferences).bodies();}
+    List<String> templateTitles(){return new TemplateStore(preferences).titles();}
+    void putTemplate(int i,String title,String body){new TemplateStore(preferences).put(i,title,body);}
+    void deleteDraft(Message m){archived.remove(m);}
     void saveTemplate(String body){}
-    void deleteTemplate(int index){}
+    void deleteTemplate(int index){new TemplateStore(preferences).delete(index);}
     void markRead(long id){}
     void delete(long id){}
     void deleteLocal(long id){}

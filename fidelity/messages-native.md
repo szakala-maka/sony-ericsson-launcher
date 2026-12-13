@@ -23,16 +23,59 @@ labels are looked up in the original LNG through `ui.text`. New Android-specific
 permission, failure and delivery explanations are explicit English adaptations.
 No Android text widgets, software keypad, message app redirect or WebView is used.
 
-Inbox lists sender threads, marks unread threads with `*`, opens a thread's
-messages and then a scrollable reader. Opening a reader marks only that incoming
-message read/seen, when this app holds the SMS role. Selecting a thread does not
-mark all its messages read. Reader supports Reply, Forward, Save/Remove from
-saved, delete with confirmation, and edit/resend for failed outgoing messages.
-Deleting a pending outgoing row cannot cancel a modem dispatch, and its
-confirmation says so. Inbox thread rows show addresses; the thread's individual
-message rows show body previews. The reader includes
-address, timestamp, status and full text. Physical Clear deletes the selected
-message after confirmation, or a code point in an editor.
+### Folders, saved drafts and templates in v0.23
+
+Inbox groups incoming SMS by Android thread. A closed envelope indicates any
+unread incoming message in that conversation. Opening the conversation shows
+incoming and outgoing messages with addresses and body previews. Only opening
+a specific incoming message can mark it read, and only while holding the SMS
+role. Left and Right browse within the current list. Back retains the selected
+message and sender by ID across a reorder. SMS setup remains available from
+More and appears above the MMS shortcut when Inbox access is missing.
+
+Drafts displays text above the recipient. Edit opens the body.
+More offers Send message (also opens the editor for review), View, Details,
+Save message and Delete. Save message opens Templates as a destination.
+The full-screen title editor proposes up to 30 UTF-16 units from the body.
+More offers Clear, Copy all and Paste in a private title buffer. Saving
+creates a separate text template. Back cancels without changing the source.
+The original marker and counter in the title strip are omitted because the
+adapted title editor has no dictionary and allows up to 64 units.
+
+More also offers a size display measured in UTF-8 bytes, Mark several and
+deletion of the saved text drafts in the loaded list. These labels and
+byte counts are adaptations. Mark several keeps the envelope, adds checkboxes
+and excludes MMS and the unfinished journal. Select toggles a mark.
+Mark all selects visible saved drafts. More offers Delete marked,
+Mark all, Unmark all and Done. Back ends marking. A fresh confirmation
+operates on the reviewed snapshot. Recreation discards marks and prompts.
+Each deletion checks the original draft and its contents. Provider changes
+and permission failures can interrupt a batch after earlier rows succeeded.
+The app reloads the list on failure. There is no transactional undo.
+
+Templates offers Add and Use. More opens Preview, Edit template and Delete.
+Use offers Text message, Picture msg and Email. Only the text route creates an
+SMS editor. The other routes pass the body to their composers. Email needs a
+configured account. With no account the setup screen opens and the user can
+select the template again after setup. None of these commands sends.
+Add item > Templates shows titles and inserts bodies. The private template
+store retains the previous body keys and supports 30 text entries.
+Original multimedia templates and their audio are outside this text list.
+
+Evidence comes from final-local-02 frames 255-286, 303-317, 335-339 and
+365-367, and pim-followup-01 frames 719 and 721. See
+[message lists](message-list-tests/README.md), [readers](message-reader-tests/README.md)
+and [template storage](template-store-tests/README.md). List entry, moving
+highlight, long-label pan and More expansion reuse MenuMotion. Exact timing,
+populated Inbox spacing and scroll interpolation are inferred.
+The original LCDs show a single draft and two additional stock MMS templates.
+Android uses its own font rasterizer, selected date and time settings, and
+a separate MMS shortcut.
+
+The reader offers Reply, Forward, Save or Remove from saved, Details,
+Save as template, confirmed deletion and Edit and resend for failed rows.
+Deleting a pending outgoing record cannot cancel a modem dispatch.
+A fresh press of Send on the displayed review remains mandatory.
 
 Local Write new now opens the observed four-choice popup: Text message, Picture
 msg, Voice message, Email. Picture and Voice open MmsCompose with the corresponding
@@ -345,7 +388,10 @@ can additionally load an older row. Browsing older history/paging and contact
 display-name lookup are remaining gaps. Thread views are within that snapshot.
 Saved items are a local set of Telephony SMS row IDs, not copied message bodies.
 
-An active editor is journaled privately, including cursor in lifecycle state.
+An active SMS editor is journaled privately, including cursor in lifecycle state.
+Explicit local Save archives that journal as a draft row. Provider Save clears
+the journal only when it still matches the submitted text, number and prior ID.
+A canceled edit leaves the previous saved version intact.
 Opening another external composer/reply archives the previous local draft.
 Provider drafts are saved explicitly; local archived drafts remain accessible in
 Drafts when SMS permissions/role are absent. Templates and saved-ID metadata use
@@ -442,15 +488,28 @@ legacy-state migration, interrupted-dispatch recovery and guarded explicit Send.
 in that host test reaches an **in-memory repository spy**, never SmsManager or
 an Android device. `MessageRecipientMoreTest` adds 35 checks for numeric and
 review menus, private paste, contact cancellation and selection, draft changes,
-restore and Send gating with zero dispatches. `MessageExitTest` adds 32 checks for exit navigation, cursor
+restore and Send gating with zero dispatches. `MessageExitTest` adds 33 checks for exit navigation, cursor
 preservation, save/discard/cancel, restore without storage side effects and one
 explicit provider-spy draft write. `MessageSymbolsTest` adds 424 checks against
 the actual shared palette's 98 source bytes and SHA256, all 37 literal insertions
 and 12 PUA rejections through the actual controller, cursor/journal behavior,
 capacity, cancel, restore and the restricted first-page navigation. The source
 bytes come from the pinned verification report, not a duplicate palette stub.
-The isolated runner passes 780 counted Java checks plus the contacts and copy
+`MailboxTest` adds 22 checks for legacy titles, editing and restoring,
+title copy and paste, stale edits, the unfinished journal and insertion by title.
+The isolated runner passes 803 counted Java checks plus the contacts and copy
 suites, source-label/route checks and actual Java8/API35 package compilation.
+
+On an isolated emulator without the SMS role or SMS read access, run
+`adb shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.MailboxDeviceTest`.
+This runner uses separate private preferences and synthetic rows. It drives
+actual Android key dispatch, checks deletion by the surviving IDs, verifies
+sender and message focus after insertion and exports 41 comparison frames.
+The MMS and Email checks intercept the composer arguments before routing.
+No provider rows, accounts or modem dispatches participate.
+`ShellImprovementsDeviceTest` independently checks journal equality on
+editor recreation and rejected symbol insertion. A draft timestamp must
+only change with the address, body or draft identity.
 
 Standalone javac API35 compilation of this package plus its actual shared UI
 sources passes with Java8 source/target (deprecation/bootstrap warnings only).

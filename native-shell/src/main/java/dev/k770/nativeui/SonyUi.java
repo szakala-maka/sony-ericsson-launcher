@@ -333,6 +333,34 @@ public final class SonyUi {
         }
         softkeys(c,"Select","");
     }
+    /** Full input panel with the title field above a 32-pixel text grid. */
+    public void templateTitle(Canvas c,String label,SonyEditor editor,String left,String right)throws IOException{
+        int save=c.save();c.clipRect(0,28,240,290);
+        c.drawBitmap(artwork.themeImage("Input_image"),0,28,pixels);
+        c.drawBitmap(artwork.icon(60318),138,32,pixels);
+        text(c,label,11,92,25,artwork.color("Input_text"));
+        drawEditorText(c,editor,11,124,218,6,17,25,32,-7,290,1,-1);
+        c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public void messageSaved(Canvas c,String label)throws IOException{
+        dimMessages(c);c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
+        centered(c,label,168,25,artwork.color("Popup_text"));softkeys(c,"","");
+    }
+    public void dimMessages(Canvas c){
+        int saved=c.save();c.clipRect(0,28,240,290);c.drawColor(0x60ffffff);c.restoreToCount(saved);
+    }
+    public void messageDelete(Canvas c,String subject,String question,String yes,String no)throws IOException{
+        c.drawColor(0x60ffffff);c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
+        int color=artwork.color("Popup_text");
+        List<String> lines=subject.isEmpty()?Collections.emptyList():wrap(subject,25,194);
+        int count=Math.min(3,lines.size());
+        c.drawBitmap(artwork.icon(60939),22,95-14*count,pixels);
+        int save=c.save();c.clipRect(17,145,223,285);
+        for(int i=0;i<count;i++)centered(c,lines.get(i),263-(count-i)*29,25,color);
+        font.setTextSize(25);int size=Math.max(16,Math.min(25,(int)(5000/Math.max(1,font.measureText(question)))));
+        centered(c,question,258,size,color);
+        c.restoreToCount(save);softkeys(c,yes,no);
+    }
     public void areaDelete(Canvas c,String name)throws IOException{
         c.drawColor(0x60ffffff);c.drawBitmap(artwork.themeImage("Popup_image"),13,41,pixels);
         int clip=c.save();c.clipRect(19,54,221,227);
@@ -414,6 +442,11 @@ public final class SonyUi {
             int clip=c.save();c.clipRect(57,y,175,y+1);c.drawColor(artwork.color("Text"));c.restoreToCount(clip);
         }
         c.restoreToCount(save);softkeys(c,left,right);
+    }
+    public MenuMotion.Rows messageMotion(String key,int y,int count){
+        if(motion==null||!motion.enabled())return null;
+        motion.list.sample("SMS:"+key,0,1,y,count);
+        return motion.list;
     }
     public MenuMotion.Rows callHistoryMotion(int tab,int focusY,int count){
         if(motion==null||!motion.enabled())return null;
@@ -598,6 +631,9 @@ public final class SonyUi {
         int first=Math.max(0,selected-5),save=c.save();c.clipRect(16,85,223,258);
         if(selected>=0&&selected<rows.size())c.drawBitmap(firmwareSized("Popup_highlight_image",176,33),
                 27,panelY("popup"+title,86+31*(selected-first)),pixels);
+        if(rows.size()==3&&originalIconIds!=null&&originalIconIds.length==3&&originalIconIds[0]==60504){
+            pixels.setColor(artwork.color("Popup_text"));c.drawRect(64,195,168,196,pixels);
+        }
         if(rows.size()==4&&originalIconIds!=null){
             int divider=motion!=null&&motion.enabled()?motion.panel.dividerY():226;
             pixels.setColor(artwork.color("Popup_text"));

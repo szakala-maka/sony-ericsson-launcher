@@ -26,7 +26,13 @@ public final class MessageSettingsTest {
                     Map<String,Object> pending=new HashMap<>();
                     return Proxy.newProxyInstance(SharedPreferences.Editor.class.getClassLoader(),new Class<?>[]{SharedPreferences.Editor.class},(editor,operation,values)->{
                         if(operation.getName().startsWith("put")){pending.put((String)values[0],values[1]);return editor;}
-                        if(operation.getName().equals("commit")){if(writable)disk.putAll(pending);return writable;}
+                        if(operation.getName().equals("remove")){pending.put((String)values[0],null);return editor;}
+                        if(operation.getName().equals("commit")||operation.getName().equals("apply")){
+                            if(writable)for(Map.Entry<String,Object> entry:pending.entrySet()){
+                                if(entry.getValue()==null)disk.remove(entry.getKey());else disk.put(entry.getKey(),entry.getValue());
+                            }
+                            return writable;
+                        }
                         throw new UnsupportedOperationException(operation.getName());
                     });
                 }

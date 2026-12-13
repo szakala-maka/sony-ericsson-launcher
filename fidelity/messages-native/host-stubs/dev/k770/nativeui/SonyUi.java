@@ -27,6 +27,10 @@ public final class SonyUi {
         public void registerContentObserver(android.net.Uri uri,boolean descendants,android.database.ContentObserver observer){}
         public void unregisterContentObserver(android.database.ContentObserver observer){}
     }
+    public void dimMessages(Canvas c){}
+    public void messageSaved(Canvas c,String label){message(c,label,"",0,"","");}
+    public void templateTitle(Canvas c,String label,SonyEditor edit,String left,String right){editor(c,label,edit,left,right);}
+    public void messageDelete(Canvas c,String subject,String question,String yes,String no){message(c,question,subject,0,yes,no);}
     public void invalidate(){}
     public void exit(){exits++;}
     public void open(String id,Bundle args){opened=id;arguments=args;}

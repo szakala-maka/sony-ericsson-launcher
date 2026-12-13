@@ -28,7 +28,13 @@ final class MessageRepository {
     interface Task<T>{T run()throws Exception;}
     final Context context;
     final SharedPreferences preferences;
-    MessageRepository(Context c){context=c.getApplicationContext();preferences=context.getSharedPreferences("sony_messages",Context.MODE_PRIVATE);}
+    private final TemplateStore templateStore;
+    MessageRepository(Context c){this(c,c.getSharedPreferences("sony_messages",Context.MODE_PRIVATE));}
+    MessageRepository(Context c,SharedPreferences file){
+        context=c.getApplicationContext();
+        preferences=file;
+        templateStore=new TemplateStore(preferences);
+    }
     static <T> void async(Task<T> task,Result<T> callback){IO.execute(()->{T result=null;String error=null;try{result=task.run();}catch(Exception e){error=explain(e);}final T value=result;final String problem=error;MAIN.post(()->callback.complete(value,problem));});}
     static String explain(Exception e){if(e instanceof SecurityException)return "SMS access denied. Check default app and permissions.";String s=e.getMessage();return s==null?e.getClass().getSimpleName():s;}
     static final class Message {
@@ -49,11 +55,44 @@ final class MessageRepository {
         if(c==null||!c.moveToFirst())return null;Message m=new Message();m.id=c.getLong(0);m.thread=c.getLong(1);m.address=c.getString(2);m.body=c.getString(3);m.date=c.getLong(4);m.type=c.getInt(5);m.read=c.getInt(6)!=0;m.status=c.getInt(7);return m;
     }}
     void requireDefault(){if(!SmsAccess.isDefault(context))throw new SecurityException("Set as default SMS app to change messages");}
+    /** Compare the reviewed draft with the current row before deleting it. */
+    void deleteDraft(Message row){
+        if(row.type!=Telephony.Sms.MESSAGE_TYPE_DRAFT||row.id==-1)throw new IllegalArgumentException("Expected a saved draft");
+        if(row.id<-1){
+            synchronized(this){
+                String key="local."+row.id+".";
+                if(preferences.getLong(key+"date",-1)!=row.date||
+                        !preferences.getString(key+"body","").equals(row.body)||
+                        !preferences.getString(key+"address","").equals(row.address))
+                    throw new IllegalStateException("Draft changed. Refresh and try again.");
+                deleteLocal(row.id);
+            }
+            return;
+        }
+        requireDefault();
+        List<String> args=new ArrayList<>();
+        args.add(Integer.toString(row.type));args.add(Long.toString(row.date));
+        String where="type=? AND date=?";
+        if(row.body==null)where+=" AND body IS NULL";else{where+=" AND body=?";args.add(row.body);}
+        if(row.address==null)where+=" AND address IS NULL";else{where+=" AND address=?";args.add(row.address);}
+        int n=context.getContentResolver().delete(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,row.id),
+                where,args.toArray(new String[0]));
+        if(n!=1)throw new IllegalStateException("Draft changed. Refresh and try again.");
+        saveItem(row.id,false);
+    }
     void markRead(long id){requireDefault();ContentValues v=new ContentValues();v.put("read",1);v.put("seen",1);context.getContentResolver().update(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),v,null,null);MessageNotifications.cancel(context,id);}
     void delete(long id){if(id<-1){deleteLocal(id);return;}requireDefault();context.getContentResolver().delete(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),null,null);saveItem(id,false);MessageNotifications.cancel(context,id);}
     void saveItem(long id,boolean yes){Set<String> values=new HashSet<>(preferences.getStringSet("saved",new HashSet<>()));if(yes)values.add(Long.toString(id));else values.remove(Long.toString(id));preferences.edit().putStringSet("saved",values).apply();}
-    synchronized void journal(String address,String body,long draftId){preferences.edit().putString("draft.address",address).putString("draft.body",body).putLong("draft.id",draftId).apply();}
-    synchronized void clearJournal(){preferences.edit().remove("draft.address").remove("draft.body").remove("draft.id").apply();}
+    synchronized void journal(String address,String body,long draftId){
+        // Lifecycle snapshots, cursor motion and rejected inputs must not re-date a draft.
+        if(address.equals(preferences.getString("draft.address",""))
+                &&body.equals(preferences.getString("draft.body",""))
+                &&draftId==preferences.getLong("draft.id",-1))return;
+        preferences.edit().putLong("draft.date",System.currentTimeMillis())
+                .putString("draft.address",address).putString("draft.body",body)
+                .putLong("draft.id",draftId).apply();
+    }
+    synchronized void clearJournal(){preferences.edit().remove("draft.address").remove("draft.body").remove("draft.id").remove("draft.date").apply();}
     List<MessageContacts.Contact> contacts(){
         if(!SmsAccess.canReadContacts(context))throw new SecurityException("Contacts permission required.");
         MessageContacts.Builder rows=new MessageContacts.Builder();
@@ -78,7 +117,7 @@ final class MessageRepository {
         String address=preferences.getString("draft.address",""),body=preferences.getString("draft.body","");if(address.isEmpty()&&body.isEmpty())return;
         long id=preferences.getLong("draft.id",-1);if(id>=-1)id=preferences.getLong("local.next",-2);
         String key=Long.toString(id);Set<String> ids=new HashSet<>(preferences.getStringSet("local.ids",new HashSet<>()));ids.add(key);
-        preferences.edit().putStringSet("local.ids",ids).putLong("local.next",Math.min(preferences.getLong("local.next",-2),id-1)).putString("local."+key+".address",address).putString("local."+key+".body",body).putLong("local."+key+".date",System.currentTimeMillis()).remove("draft.address").remove("draft.body").remove("draft.id").apply();
+        preferences.edit().putStringSet("local.ids",ids).putLong("local.next",Math.min(preferences.getLong("local.next",-2),id-1)).putString("local."+key+".address",address).putString("local."+key+".body",body).putLong("local."+key+".date",System.currentTimeMillis()).remove("draft.address").remove("draft.body").remove("draft.id").remove("draft.date").apply();
     }
     synchronized void deleteLocal(long id){String key=Long.toString(id);Set<String> ids=new HashSet<>(preferences.getStringSet("local.ids",new HashSet<>()));ids.remove(key);preferences.edit().putStringSet("local.ids",ids).remove("local."+key+".address").remove("local."+key+".body").remove("local."+key+".date").apply();}
     long saveDraft(String address,String body,long id){
@@ -114,8 +153,9 @@ final class MessageRepository {
         if(draftId<-1)deleteLocal(draftId);
         clearJournalIfMatches(address,body,draftId);return id;
     }
-    List<String> templates(){List<String> result=new ArrayList<>();int n=preferences.getInt("templates.count",0);for(int i=0;i<n;i++)result.add(preferences.getString("template."+i,""));return result;}
-    void saveTemplate(String body){List<String> all=templates();if(all.size()>=30)throw new IllegalStateException("30 templates maximum");all.add(body);writeTemplates(all);}
-    void deleteTemplate(int index){List<String> all=templates();if(index>=0&&index<all.size())all.remove(index);writeTemplates(all);}
-    private void writeTemplates(List<String> all){SharedPreferences.Editor edit=preferences.edit().putInt("templates.count",all.size());for(int i=0;i<all.size();i++)edit.putString("template."+i,all.get(i));edit.apply();}
+    List<String> templates(){return templateStore.bodies();}
+    List<String> templateTitles(){return templateStore.titles();}
+    void saveTemplate(String body){putTemplate(-1,"",body);}
+    void putTemplate(int index,String title,String body){templateStore.put(index,title,body);}
+    void deleteTemplate(int index){templateStore.delete(index);}
 }

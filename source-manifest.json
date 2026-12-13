@@ -135,6 +135,10 @@
       "sha256": "2f65cc4f3d652152cc42e5d387154b30500bb78d69b7120e60c0dc6e41989ddf"
     },
     {
+      "path": "docs/messages-0.23.0.gif",
+      "sha256": "33c641caaf00f900ac8cb593cc8e064bcf357012f2ed8602d1c5cdb40a22b411"
+    },
+    {
       "path": "docs/motion-0.12.0.gif",
       "sha256": "a2ca5bb4781da686d3b02fb83eae8ab18a1a2802b18f8b773d345565205657a0"
     },
@@ -197,6 +201,10 @@
     {
       "path": "docs/release-0.22.0.md",
       "sha256": "1da1975701ae89a46af5bf1b6f28e18b84039d7deba384051e9d530979e6bd19"
+    },
+    {
+      "path": "docs/release-0.23.0.md",
+      "sha256": "bcad7d078b2a821b6658faa7213967288ea3eedb94f0e981a62629c80bb695a5"
     },
     {
       "path": "docs/release-0.3.0.md",
@@ -332,15 +340,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "dde5adc20f428adfe034a7e2668dc35fabae450b99b1aef835fef9263dbd08b1"
+      "sha256": "4138385107113a2ea38afd6b0564fa64b66d36365859647412f5ac94c7831e70"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "2d65ce8f9effbea4653cea4f63facf43dac856add70559fce71cbf98445d2a82"
+      "sha256": "ccecd3b527ea0ebec6e1b337cb2656f16d3d9dd0279091afa17af240aa14120b"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "d9533e2a9439f0fb243f433b4f8c7202bdd1afdb327c26469a3d4e555fb530ec"
+      "sha256": "f6f836409e5e3797a7b351c96fe8c414ea55b1896cd7627ae53f218af018792d"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -1039,6 +1047,62 @@
       "sha256": "c43c2307170b83e77a300cdabdaa03bb3267ea38cb0dcb974997d6d2250f1313"
     },
     {
+      "path": "fidelity/message-list-tests/Bitmap.java",
+      "sha256": "b6afe953d152abe936c433c1cd02f8fdd3b778b6f2c60e218731bedf230456b4"
+    },
+    {
+      "path": "fidelity/message-list-tests/Canvas.java",
+      "sha256": "a7cf00c51a05a7571f8e7acc5169c55c66e4bb7fd263080f05ec99fce8573c23"
+    },
+    {
+      "path": "fidelity/message-list-tests/check.py",
+      "sha256": "de05cb7d58668c8b494efb605710982790a667263d373ae68d36dddca9dacad1"
+    },
+    {
+      "path": "fidelity/message-list-tests/MessageListViewTest.java",
+      "sha256": "b88bcd2c09fdbde41ccef5b8f4ee5f602e9d6843a6dc4d3421b209c693c13048"
+    },
+    {
+      "path": "fidelity/message-list-tests/Paint.java",
+      "sha256": "5d66b57355bf5173ca0f34bfb49075405b648245192cda5a2614e98386ff0ef6"
+    },
+    {
+      "path": "fidelity/message-list-tests/README.md",
+      "sha256": "a827b00387e60fdca2f73c45cf449bf53fd856de68b3e1d4c9ac41c69f4d7401"
+    },
+    {
+      "path": "fidelity/message-list-tests/SonyUi.java",
+      "sha256": "39d821558719142a5fadba486d45bfd8512665e24d15b64c20e7c87494279ae9"
+    },
+    {
+      "path": "fidelity/message-reader-tests/check.py",
+      "sha256": "a555ce55323ec01604b4779381572d649d6f477ea730c306f817a91f51940280"
+    },
+    {
+      "path": "fidelity/message-reader-tests/host/Canvas.java",
+      "sha256": "19b863029c1a6b3f6da05d0d26d70def8a5fe596dd9713a4d110ef5c0e9107c9"
+    },
+    {
+      "path": "fidelity/message-reader-tests/host/Color.java",
+      "sha256": "b22ce2dc26e23949b236b0f74ba4d01bdef8b648230d47fbbbf6d6478bf3c32f"
+    },
+    {
+      "path": "fidelity/message-reader-tests/host/Paint.java",
+      "sha256": "0cc8a2618f640a80c8579050fb1dbbe693d58769c8cc8c9bc2be956b4ba6b072"
+    },
+    {
+      "path": "fidelity/message-reader-tests/host/SonyUi.java",
+      "sha256": "3c11535c1315b2536433f2760836c3a5b559d67da2c0fd6b0b4a83ee6f8a536a"
+    },
+    {
+      "path": "fidelity/message-reader-tests/MessageReaderTest.java",
+      "sha256": "f599d2a0a174122c90425874bd2ab1d2983b4b841e047e9924401d4d12191595"
+    },
+    {
+      "path": "fidelity/message-reader-tests/README.md",
+      "sha256": "2a540461e55490f2cd6b7db752e9184af396b6fb94feb9137390a23ddb64d140"
+    },
+    {
       "path": "fidelity/messages-native/host-stubs/android/database/ContentObserver.java",
       "sha256": "a717aa7e4a5ec24a3e4444955af49efc83987ea4f570930bf8a119aa2ee2c303"
     },
@@ -1059,20 +1123,36 @@
       "sha256": "bd6c5ddb6abf57167f95478c9b8078e0bf27e30da9048b1cd84c3576075d5547"
     },
     {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageListView.java",
+      "sha256": "6eb5078a680488ba77d8847df0207da3e742966fac681038cd1db909f0d9a268"
+    },
+    {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageReader.java",
+      "sha256": "2f539b04ab2b4ff8a84ba1c63657f7aba0d7387c25deffc87b33eef6b38651ff"
+    },
+    {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageRepository.java",
-      "sha256": "a1f9fb28d4454697d119ea9900a3aa9502a851341832298b481f0ae4090a8af5"
+      "sha256": "7a5eaea401bee50375573cea0d8d961bc9ae7422683d9e41a8d6e571d71c098f"
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/SmsAccess.java",
       "sha256": "0d3124d7e52da78a1138e059e072b61f763d522a98562f3392bbf2ab449a5679"
     },
     {
+      "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/settings/SonyClock.java",
+      "sha256": "38532ef1577485050404e4db8f869efef8994152dd4272e8f1b54cf1de8346d5"
+    },
+    {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/SonyUi.java",
-      "sha256": "b88eed931578c2a558ce50327117a0b94402a272cc83f6173487cc61efabc2e7"
+      "sha256": "7ada022a71dc3873c6121e9c095abb06baa033d7eb902232802ea2e721904a60"
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/writing/WritingSession.java",
       "sha256": "8dd643189387affe74df12846a651324ab8a6af7da6c272ff70469b117f517b3"
+    },
+    {
+      "path": "fidelity/messages-native/MailboxTest.java",
+      "sha256": "e1a0ca8cef59564e7898bb19038bc81b106a81246fd3f4d1fa4d9ac93e111b98"
     },
     {
       "path": "fidelity/messages-native/MessageComposeLifecycleTest.java",
@@ -1088,7 +1168,7 @@
     },
     {
       "path": "fidelity/messages-native/MessageExitTest.java",
-      "sha256": "49d6e51175cae308bed094088403e6fdd72e68b404488f525b913991e477098d"
+      "sha256": "3c0327c774fae3e9ab51d6381c42bb795f00c6480d7dfcac84b7ba58dcf7477f"
     },
     {
       "path": "fidelity/messages-native/MessageRecipientMoreTest.java",
@@ -1108,7 +1188,7 @@
     },
     {
       "path": "fidelity/messages-native/MessageSettingsTest.java",
-      "sha256": "95e81032c2a75a1a7d5c2aac641c7e6849c65a5700314787ec5d89c89f3ffced"
+      "sha256": "e74f57fa0703727d2fd1e2b01a209460d065ad3dad16e60614d4f100f63f663f"
     },
     {
       "path": "fidelity/messages-native/MessageSymbolsTest.java",
@@ -1120,11 +1200,11 @@
     },
     {
       "path": "fidelity/messages-native/verify_messages.py",
-      "sha256": "251d75c5664ad6be184b5bb9da01d6bf9734a458d0550ad6f6bda69429d0ee4e"
+      "sha256": "832e69571eef03bffd0762098486064852b1a886ffbf0c07c845cc15fc267047"
     },
     {
       "path": "fidelity/messages-native.md",
-      "sha256": "eef68729b95c387c089aad6be4c2e1997add4e861762800cc257b3653d57bab1"
+      "sha256": "7187eed7324439c0d15b0e11539a09be822e626af7c30835cfdafd6f685583bb"
     },
     {
       "path": "fidelity/mms-native-tests/api-stubs/dev/k770/nativeui/NativeArtwork.java",
@@ -1743,6 +1823,22 @@
       "sha256": "abaa2ea31c313f86e4b3d03790d2c8d3a07b8e4784d3a6c24039b5913378fca4"
     },
     {
+      "path": "fidelity/template-store-tests/README.md",
+      "sha256": "7dd370da7070e9885c63a1a85f4b72f80d586e21587107e0916136a8c3b445fd"
+    },
+    {
+      "path": "fidelity/template-store-tests/run.py",
+      "sha256": "8cea0807e240bcc8e0d811d38cfa1492c107cb6b11e96912dafc16d6c6e40f1a"
+    },
+    {
+      "path": "fidelity/template-store-tests/SharedPreferences.java",
+      "sha256": "3ccf5b7caf2cc01dec9e2cbda6f21489495ab99ecbc786da2295aa6428fe772a"
+    },
+    {
+      "path": "fidelity/template-store-tests/TemplateStoreTest.java",
+      "sha256": "b37582b367879c707dd08c0a3014ff6e64520cc1d9d106fa9486b53dcc680a8b"
+    },
+    {
       "path": "fidelity/Test-Theme.ps1",
       "sha256": "4bdc786d6b87f4613693724caa94a4e6caef62d92b55ee2975b6a924ef49fdfa"
     },
@@ -1876,11 +1972,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "c88ccf5e8cdd9b8e94901530efd4fa8ed89232d23e4ed996cc2478a564861ec3"
+      "sha256": "294db2a71d24067da3ad002f7416a7d62d2c02880178d4163b79b38944f17f2a"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "8be284f7389f8b9056b329e16e5617cd1c69c6548909fffcedbdb253d8212fab"
+      "sha256": "891c5ed7ccead23f3ad0897e6dd21b429c746349604665bc4c125012c81d2304"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -1937,6 +2033,14 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/LaunchFixture.java",
       "sha256": "f7264cdd53825ab4800911cdebabdba2c8f6acfc45e2970490873e16d4cd1667"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/MailboxDeviceTest.java",
+      "sha256": "9561c5f3cb33b88375fdd1bc3fc597e0a6c165ddeb4af54a1652c51af036bf55"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/MailboxFixture.java",
+      "sha256": "a9c4770684d599ad709f5e840f1b92b502e2669e74c1e666d5b18ae370e16fae"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/SmsStatusDeviceTest.java",
@@ -11356,7 +11460,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/email/SonyEmailApp.java",
-      "sha256": "5b48d674fb912332bd5533393ff3269aef2889b9d5b6b6568fd876f79aa06a29"
+      "sha256": "ee2ceb330df2ec6f56451209960c37509048ba570342d183a257a0b36c53e36a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
@@ -11747,12 +11851,20 @@
       "sha256": "3d4ec38599e356a9c53211f61b8d49a53e6dca266723fc70eec1c4df4332b906"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageListView.java",
+      "sha256": "0e1771ae20cc638a1d8d9973d48439cca55e86d5150398c7b115d48c0ebae6d5"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageNotifications.java",
       "sha256": "079742f8b69237609ade20472db13c71f129d111097df7c522629539f267e884"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java",
+      "sha256": "ff7d12c1c554417443595e3a53279b360a81bdc365211d048d9e96030e852fc9"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
-      "sha256": "4cfa2fe1b50f66a83ef9bddfa3ad0c6ff789d9551c3fad172de0c27353ac0bb6"
+      "sha256": "96d9fcf6b0d3bdf8a876525ebc7301cad66e84efb435fcdd969ff33660da99f8"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
@@ -11792,7 +11904,15 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "sha256": "8b0a57a04660192c368b81a8448bd155db169bfe11832250d57c1787b9301a09"
+      "sha256": "33cf35ebc0a24581886753b978feb953bf881bdd783ef48054cc5289caf14ed9"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java",
+      "sha256": "ebed22b8892db7e71c738c3e532a43bf051f962625bbfdff21be9164214f6c8f"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/TemplateStore.java",
+      "sha256": "2032199e394f619f0b77af6a03a62b04fcc9c52a974d73aad7d73bc86ecb1a7f"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
@@ -12236,7 +12356,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "sha256": "cfbd0366a1801fe64aacb515b2ea4bfd03d438e2951f910054530f78c32493f8"
+      "sha256": "a2a5041fac0d93c9355664e59e0ea2389e5a6163a5687dd6e44a4c6a5fe9ee7e"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/sounds/AndroidTones.java",
@@ -12428,7 +12548,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "955e5a551d44f1a827725894829edd51d4265bd7d30aab08639fdfa6ae588669"
+      "sha256": "03b50dd1445180dd5c8fb66a6005fb9faccd8bd7b9e60f1f000aa22bca4d4893"
     },
     {
       "path": "settings.gradle",

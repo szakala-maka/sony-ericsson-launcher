@@ -4,6 +4,17 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Messaging, drafts and templates
+
+![Drafts, templates and inbox on Android](docs/messages-0.23.0.gif)
+
+- **Drafts > More > View** reads a draft without editing it. Press Left or Right to browse adjacent messages.
+- **More > Save message > Templates** saves a titled copy. In **Templates**, press **Use** for the message type or **More** for Preview, Edit template and Delete.
+- **Mark several** selects saved text drafts. The confirmation shows the number selected. Unfinished edits and multimedia drafts stay separate.
+- Inbox remembers the sender and message as new rows arrive. Choose **SMS setup** if Android access is missing.
+
+See [the controls and limits](docs/release-0.23.0.md).
+
 ## Calls and Time & cost
 
 ![Calls, history tabs, number actions and timers on the Android emulator](docs/calls-0.22.0.gif)

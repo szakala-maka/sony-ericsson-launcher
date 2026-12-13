@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 320
+MAX_FILES = 352  # 321 reviewed inputs after adding the four message list, reader and template sources.
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -222,6 +222,12 @@ def build(a):
     rule("Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", NATIVE, "messages",
          "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
          "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established.")
+    for id_ in ("Msg_Templates", "Msg_Drafts", "Msg_Inbox"):
+        rules[id_]["evidence"] += [E(JAVA+"messages/"+name+".java") for name in
+                                     ("TemplatePanel","TemplateStore","MessageListView","MessageReader")]
+    rules["Msg_Templates"]["implemented_behavior"] += " Named local templates, preview, edit, use and confirmed deletion."
+    rules["Msg_Drafts"]["implemented_behavior"] += " View, details, marked deletion and template copies."
+    rules["Msg_Inbox"]["implemented_behavior"] += " Direction icons and selection by conversation and message identity."
     for id_, target in [("Msg_WriteNew", "MmsCompose"), ("Msg_Inbox", "MmsInbox"), ("Msg_Drafts", "MmsInbox")]:
         row = rules[id_]
         row["implemented_behavior"] += (" Picture/voice opens slide composition with picked image/audio parts and Email opens its composer." if id_ == "Msg_WriteNew"
@@ -458,6 +464,10 @@ def build(a):
                 "implemented_behavior": behavior, "original_function_parity": "adapted_function",
                 "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
                 "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
+    operation_rule("op.messaging.templates","messages","messages/TemplatePanel.java","repo.putTemplate(",
+                   "Named text templates with Preview, Edit, confirmation before deletion and Use in three composers. Stock MMS templates are excluded.")
+    operation_rule("op.messaging.drafts-folder-options","messages","messages/SonyMessagesApp.java","repo.deleteDraft(target)",
+                   "Read details, mark several, delete confirmed saved drafts, switch to byte sizes and copy to Templates. Only the loaded text draft snapshot is eligible.")
     operation_rule("op.files.memory-status","files","files/MemoryStatus.java","getAvailableBytes()","Mounted capacity and bounded read-only category scan, with absent card and partial states.")
     operation_rule("op.files.type-tabs","files","files/SonyFilesApp.java","storageRows[storageTab]=selected","Three tabs over mounted primary and secondary roots, with per-tab selection.")
     operation_rule("op.files.sort","files","files/FolderView.java","Comparator<Info> order","Sort file listings on mounted storage and SAF.")

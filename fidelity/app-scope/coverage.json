@@ -3,7 +3,7 @@
   "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
   "rules_version": 2,
   "bounds": {
-    "max_files": 320,
+    "max_files": 352,
     "max_file_bytes": 8388608,
     "max_total_bytes": 33554432,
     "menu_declarations_expected": 309,
@@ -54,11 +54,11 @@
     },
     "historical_operation_records": 406,
     "historical_operation_classifications": {
-      "native_functional_backend_implemented": 67,
+      "native_functional_backend_implemented": 69,
       "original_menu_only": 0,
       "explicit_unavailable_or_unsupported": 0,
       "external_android_redirect": 0,
-      "unverified": 339
+      "unverified": 337
     },
     "current_native_device_function_passes_established_by_this_audit": 0
   },
@@ -3580,7 +3580,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 106,
+          "line": 137,
           "anchor": "\"Msg_WriteNew\""
         },
         {
@@ -3606,7 +3606,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 335,
+          "line": 445,
           "anchor": "ui.open(\"MmsCompose\""
         },
         {
@@ -3626,7 +3626,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 334,
+          "line": 444,
           "anchor": "ui.open(\"Msg_Email_WriteNew\""
         }
       ],
@@ -3684,7 +3684,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Separate MMS row opens private non-draft records including outgoing results.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Direction icons and selection by conversation and message identity. Separate MMS row opens private non-draft records including outgoing results.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send/manual download. No verified carrier transaction or voice recording.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3696,7 +3696,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 57,
+          "line": 67,
           "anchor": "\"Msg_Inbox\""
         },
         {
@@ -3721,8 +3721,20 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplateStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 642,
+          "line": 794,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4704,7 +4716,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Separate MMS row opens private drafts.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. View, details, marked deletion and template copies. Separate MMS row opens private drafts.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send/manual download. No verified carrier transaction or voice recording.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -4716,7 +4728,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 118,
+          "line": 154,
           "anchor": "\"Msg_Drafts\""
         },
         {
@@ -4741,8 +4753,20 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplateStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 642,
+          "line": 794,
           "anchor": "ui.open(\"MmsInbox\""
         },
         {
@@ -4820,7 +4844,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 118,
+          "line": 154,
           "anchor": "\"Msg_Outbox\""
         },
         {
@@ -4911,7 +4935,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 118,
+          "line": 154,
           "anchor": "\"Msg_SentItems\""
         },
         {
@@ -5002,7 +5026,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 118,
+          "line": 154,
           "anchor": "\"Msg_SavedItems\""
         },
         {
@@ -5143,7 +5167,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 113,
+          "line": 144,
           "anchor": "\"Msg_VoiceMail\""
         },
         {
@@ -5229,7 +5253,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "messages",
-      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
+      "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Named local templates, preview, edit, use and confirmed deletion.",
       "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -5241,7 +5265,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 112,
+          "line": 121,
           "anchor": "\"Msg_Templates\""
         },
         {
@@ -5264,6 +5288,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplateStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -5697,7 +5733,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -5846,7 +5882,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -6454,7 +6490,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7148,7 +7184,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7223,7 +7259,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -7544,7 +7580,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -20960,7 +20996,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 218,
+          "line": 296,
           "anchor": "drawSettings(c)"
         },
         {
@@ -26731,7 +26767,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 416,
+          "line": 526,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -26782,7 +26818,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 416,
+          "line": 526,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -26833,7 +26869,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 416,
+          "line": 526,
           "anchor": "Page.EXIT_CHOOSER"
         },
         {
@@ -28028,7 +28064,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 380,
+          "line": 490,
           "anchor": "Page.SYMBOLS"
         },
         {
@@ -28119,7 +28155,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 325,
+          "line": 435,
           "anchor": "Page.BODY_COPY"
         },
         {
@@ -28170,7 +28206,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-          "line": 384,
+          "line": 494,
           "anchor": "Writing tips"
         },
         {
@@ -45999,9 +46035,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate stock text/picture templates, view read-only, create/edit/delete only own local template and instantiate unsent draft if stock UI permits.",
       "historical_evidence": [
         {
@@ -46037,6 +46073,37 @@
           "path": "artifacts/native-offline-apps/cell24-apps/94-servicecentre-list-cleanup.png",
           "kind": "native_capture",
           "capture_name": "94-servicecentre-list-cleanup"
+        }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Named text templates with Preview, Edit, confirmation before deletion and Use in three composers. Stock MMS templates are excluded.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java",
+          "line": 93,
+          "anchor": "repo.putTemplate("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
         }
       ]
     },
@@ -46499,9 +46566,9 @@
       "historical_qualification": "",
       "original_resource_ids": [],
       "linked_declaration_paths": [],
-      "classification": "unverified",
+      "classification": "native_functional_backend_implemented",
       "device_function_verified": false,
-      "reason": "Exact historical (sometimes compound) firmware operation has not been requalified against current Android source/backend and device. No family-wide inheritance.",
+      "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
       "candidate_action": "Enumerate local mark/sort/delete/copy choices, test only own drafts and cancel confirmation; do not select Send.",
       "historical_evidence": [
         {
@@ -46537,6 +46604,37 @@
           "path": "artifacts/native-offline-apps/cell24-apps/94-servicecentre-list-cleanup.png",
           "kind": "native_capture",
           "capture_name": "94-servicecentre-list-cleanup"
+        }
+      ],
+      "module": "messages",
+      "implemented_behavior": "Read details, mark several, delete confirmed saved drafts, switch to byte sizes and copy to Templates. Only the loaded text draft snapshot is eligible.",
+      "original_function_parity": "adapted_function",
+      "evidence": [
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
+          "line": 900,
+          "anchor": "repo.deleteDraft(target)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingSession.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WritingPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/writing/WordIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SmsAccess.java"
         }
       ]
     },
@@ -50292,8 +50390,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 86816,
-      "sha256": "dde5adc20f428adfe034a7e2668dc35fabae450b99b1aef835fef9263dbd08b1"
+      "bytes": 88062,
+      "sha256": "4138385107113a2ea38afd6b0564fa64b66d36365859647412f5ac94c7831e70"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -50332,8 +50430,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 30369,
-      "sha256": "eef68729b95c387c089aad6be4c2e1997add4e861762800cc257b3653d57bab1"
+      "bytes": 34087,
+      "sha256": "7187eed7324439c0d15b0e11539a09be822e626af7c30835cfdafd6f685583bb"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -50373,7 +50471,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "c88ccf5e8cdd9b8e94901530efd4fa8ed89232d23e4ed996cc2478a564861ec3"
+      "sha256": "294db2a71d24067da3ad002f7416a7d62d2c02880178d4163b79b38944f17f2a"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -50547,8 +50645,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 44986,
-      "sha256": "cfbd0366a1801fe64aacb515b2ea4bfd03d438e2951f910054530f78c32493f8"
+      "bytes": 47160,
+      "sha256": "a2a5041fac0d93c9355664e59e0ea2389e5a6163a5687dd6e44a4c6a5fe9ee7e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -50712,8 +50810,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/email/SonyEmailApp.java",
-      "bytes": 35786,
-      "sha256": "5b48d674fb912332bd5533393ff3269aef2889b9d5b6b6568fd876f79aa06a29"
+      "bytes": 36070,
+      "sha256": "ee2ceb330df2ec6f56451209960c37509048ba570342d183a257a0b36c53e36a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
@@ -51191,14 +51289,24 @@
       "sha256": "3d4ec38599e356a9c53211f61b8d49a53e6dca266723fc70eec1c4df4332b906"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageListView.java",
+      "bytes": 6751,
+      "sha256": "0e1771ae20cc638a1d8d9973d48439cca55e86d5150398c7b115d48c0ebae6d5"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageNotifications.java",
       "bytes": 2877,
       "sha256": "079742f8b69237609ade20472db13c71f129d111097df7c522629539f267e884"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java",
+      "bytes": 6880,
+      "sha256": "ff7d12c1c554417443595e3a53279b360a81bdc365211d048d9e96030e852fc9"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
-      "bytes": 12911,
-      "sha256": "4cfa2fe1b50f66a83ef9bddfa3ad0c6ff789d9551c3fad172de0c27353ac0bb6"
+      "bytes": 14608,
+      "sha256": "96d9fcf6b0d3bdf8a876525ebc7301cad66e84efb435fcdd969ff33660da99f8"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
@@ -51247,8 +51355,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "bytes": 66389,
-      "sha256": "8b0a57a04660192c368b81a8448bd155db169bfe11832250d57c1787b9301a09"
+      "bytes": 75877,
+      "sha256": "33cf35ebc0a24581886753b978feb953bf881bdd783ef48054cc5289caf14ed9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java",
+      "bytes": 9393,
+      "sha256": "ebed22b8892db7e71c738c3e532a43bf051f962625bbfdff21be9164214f6c8f"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/TemplateStore.java",
+      "bytes": 3613,
+      "sha256": "2032199e394f619f0b77af6a03a62b04fcc9c52a974d73aad7d73bc86ecb1a7f"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
