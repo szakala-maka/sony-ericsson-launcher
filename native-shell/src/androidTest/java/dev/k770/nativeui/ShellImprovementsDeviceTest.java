@@ -439,12 +439,16 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
                 Field page=SonyPhoneApp.class.getDeclaredField("page");page.setAccessible(true);page.setInt(app,1);
                 active.set(stage,app);storage.syntheticContacts=true;
                 type(app,"3");check("E".equals(field(app,"searchInitial")),"phonebook jump to E");
-                exportFrame("phone-jump.png");key(app,SonyApp.RSK);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+                exportFrame("phone-jump.png");key(app,SonyApp.RSK);
+                for(int i=0;i<5;i++)key(app,SonyApp.DOWN);
+                key(app,SonyApp.SELECT);
                 check(page.getInt(app)==15,"default number page");exportFrame("phone-default.png");
                 key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
                 check(storage.getSharedPreferences("phone_defaults",0).getLong("contact.91",-1)==101,"synthetic preferred number");
                 key(app,SonyApp.RSK);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);key(app,SonyApp.DOWN);
-                exportFrame("phone-share.png");key(app,SonyApp.SELECT);
+                key(app,SonyApp.DOWN);exportFrame("phone-share.png");key(app,SonyApp.SELECT);
+                stage.originalView.copyNativeFrame().recycle();
+                key(app,SonyApp.SELECT);
             }finally{storage.syntheticContacts=false;active.set(stage,previous);app.destroy();}
         });
         waitForIdleSync();

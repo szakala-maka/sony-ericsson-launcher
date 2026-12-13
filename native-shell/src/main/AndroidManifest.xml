@@ -72,6 +72,7 @@
         <intent><action android:name="android.intent.action.EDIT"/><data android:mimeType="vnd.android.cursor.item/contact"/></intent>
     </queries>
     <application android:requestLegacyExternalStorage="true" android:label="K770 Native Launcher" android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar" android:enableOnBackInvokedCallback="false">
+        <provider android:name=".phone.VCardProvider" android:authorities="${applicationId}.vcards" android:exported="false" android:grantUriPermissions="true"/>
         <provider android:name=".files.FilesShareProvider" android:authorities="${applicationId}.files.share" android:exported="false" android:grantUriPermissions="true"/>
         <service android:name=".activity.AppAlertService" android:exported="false"
             android:label="K770 app alerts" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">

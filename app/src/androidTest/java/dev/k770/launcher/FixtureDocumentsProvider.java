@@ -80,7 +80,8 @@ public final class FixtureDocumentsProvider extends DocumentsProvider {
                         | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
                 reset();
                 getContext().grantUriPermission(TARGET, TREE, Intent.FLAG_GRANT_READ_URI_PERMISSION
-                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+                        | (extras!=null&&extras.getBoolean("testTree")?Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION:0));
             } else if ("cleanup".equals(arg)) {
                 if (readbackRelease != null) readbackRelease.countDown();
                 getContext().revokeUriPermission(TREE, Intent.FLAG_GRANT_READ_URI_PERMISSION

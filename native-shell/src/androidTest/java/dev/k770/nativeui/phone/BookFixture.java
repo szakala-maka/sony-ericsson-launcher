@@ -49,6 +49,11 @@ public final class BookFixture implements ContactPanel.Source {
     public void save(ContactCard snapshot,PhoneData.Result<Boolean> result){saves++;saved=snapshot;pending=result;}
     public boolean androidEdit(PhoneData.Contact who){edits++;return true;}
     public void finish(boolean success){PhoneData.Result<Boolean> callback=pending;pending=null;callback.done(success,success?null:"Changed");}
+    public boolean imported(){
+        return saved!=null&&saved.source()==null&&"Amy".equals(saved.name)&&saved.numbers.size()==1
+                &&"5550100".equals(saved.numbers.get(0).value)&&saved.numbers.get(0).rowId()==0
+                &&saved.note.isEmpty()&&saved.email.isEmpty()&&saved.company.isEmpty();
+    }
     public boolean correct(){
         return saved!=null&&"A".equals(saved.name)&&saved.numbers.size()==2
             &&"000".equals(saved.numbers.get(0).value)&&saved.numbers.get(0).type==2

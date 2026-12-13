@@ -1,5 +1,25 @@
 # Native Android validation
 
+## Business card checks
+
+On an isolated emulator with the matching debug and test packages use
+`adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.VCardDeviceTest`.
+Run it separately from FileManagerDeviceTest. They share the disposable
+document provider, reset its test tree and remove the temporary grant.
+The business card test briefly persists read access to that fixture
+tree only, opens Amy.VCF with Centre in File manager and checks the
+folder on return. It releases access in a finally block.
+The test exercises the Contacts menu, checked fields, review, Android
+read-only contact provider, save cancellation, file round trip, multiple
+contacts, permission loss and new contact editor. The Android chooser
+and document picker are intercepted. The test substitutes a contact
+source and never saves to the actual Contacts provider.
+
+Host evidence covers the [codec](../fidelity/vcard-codec-tests/check.py),
+[sharing grants](../fidelity/vcard-provider-tests/check.py),
+[checklist](../fidelity/vcard-field-tests/README.md) and
+[original labels](../fidelity/vcard-label-tests/README.md).
+
 ## Message alert checks
 
 On a disposable Android 16 AVD with audio output disabled, install the matching launcher and test APKs. Run `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.messages.MessageToneDeviceTest`. This runner creates and removes a uniquely named test notification channel. It verifies Android's stored URI without posting a notification or requesting a role. It decodes eight original clips to PCM in memory. It uses isolated preferences for the picker and restores the list from a saved review without committing the choice.

@@ -116,6 +116,7 @@ public final class SonyFilesApp implements SonyApp {
                 seenBoundary=session.boundaryVersion;scroll=0;
                 if("photo".equals(session.boundaryAction))openPhoto();
                 else if("video".equals(session.boundaryAction))openVideo();
+                else if("vcard".equals(session.boundaryAction))openVCard();
                 else if(Arrays.asList("theme","wallpaper","saver","startup").contains(session.boundaryAction))openDisplay();
                 else mode=BOUNDARY;
             }
@@ -811,9 +812,19 @@ public final class SonyFilesApp implements SonyApp {
         if(item.directory){selected=0;session.enter(item);}
         else if(!item.regular)show("This file is unavailable, linked or incomplete.");
         else if(chooseSend){chooseSend=false;session.prepareBoundary(item,"share");}
+        else if(item.name.toLowerCase(Locale.ROOT).endsWith(".vcf"))session.prepareBoundary(item,"vcard");
         else if(PictureBrowser.isVideo(item))session.prepareBoundary(item,"video");
         else if(item.name.toLowerCase(Locale.ROOT).endsWith(".thm"))session.prepareBoundary(item,"theme");
         else{landscape=false;session.preview(item);}
+    }
+    private void openVCard(){
+        FilesTransfer.Info item=session.boundaryEntry;
+        session.boundaryEntry=null;mode=BROWSE;
+        if(item==null)return;
+        try{
+            Bundle args=new Bundle();args.putParcelable("uri",link(item));
+            ui.open("ImportVCard",args);
+        }catch(RuntimeException unavailable){show("Cannot open this business card. Refresh and try again.");}
     }
     Intent videoIntent(FilesTransfer.Info item){
         if(!PictureBrowser.isVideo(item))throw new IllegalArgumentException("Expected a video");

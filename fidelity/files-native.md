@@ -1,5 +1,11 @@
 # Native Sony File manager
 
+Opening a regular .vcf entry runs the existing access and version
+check, then passes a content URI to the native phonebook. The receiving
+screen shows only supported fields. A new copy requires **Save** in
+the editor. Back returns to the same File manager session. **Open with**
+still offers Android viewers. This path is an Android adaptation.
+
 `dev.k770.nativeui.files.SonyFilesApp(SonyUi)` implements `SonyApp`, reports `appId() == "files"`, and handles the exact original menu ID `FileManager`. The app uses the shared Sony Canvas, original font, theme, list highlight and physical editor. It has no dependency on `FilesActivity`.
 
 ## Storage tabs in v0.16.0

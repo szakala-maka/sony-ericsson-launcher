@@ -1350,7 +1350,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1403,7 +1403,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1456,7 +1456,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1509,13 +1509,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         }
       ]
     }
   ],
   "manifest_components": [
+    {
+      "tag": "provider",
+      "name": ".phone.VCardProvider",
+      "exported": "false"
+    },
     {
       "tag": "provider",
       "name": ".files.FilesShareProvider",
@@ -2413,7 +2418,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         }
       ],
@@ -8771,7 +8776,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "files",
-      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
       "remaining_or_runtime_limits": "Requires Android storage approval or a selected SAF tree. Batch operations cover up to 32 regular files. No directory transfers or recursive deletion. Providers can fail partway through. Sharing and Open with require explicit handoff. Test provider access is temporary.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8891,8 +8896,8 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "phone",
-      "implemented_behavior": "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups and confirmed deletion.",
-      "remaining_or_runtime_limits": "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization or voice tags. Provider mutations unverified on hardware.",
+      "implemented_behavior": "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups, selective vCard import and export, and confirmed deletion.",
+      "remaining_or_runtime_limits": "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization. Voice commands use local templates. Provider mutations unverified on hardware.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8903,7 +8908,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 250,
+          "line": 268,
           "anchor": "\"Phonebook\""
         },
         {
@@ -8989,7 +8994,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java",
-          "line": 250,
+          "line": 255,
           "anchor": "source.save(card.copy()"
         },
         {
@@ -8998,13 +9003,23 @@
           "anchor": "resolver.applyBatch"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardPanel.java",
+          "line": 177,
+          "anchor": "VCardCodec.encode(fields.selected())"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardPanel.java",
+          "line": 124,
+          "anchor": "VCardCodec.read(input)"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java",
           "line": 19,
           "anchor": "new AppSearch("
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 522,
+          "line": 570,
           "anchor": "groups.open(contacts)"
         },
         {
@@ -9245,7 +9260,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 244,
+          "line": 262,
           "anchor": "\"Calls\""
         },
         {
@@ -9484,7 +9499,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 135,
+          "line": 136,
           "anchor": ".jme.JmeActivity"
         },
         {
@@ -9577,7 +9592,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 282,
+          "line": 300,
           "anchor": "\"MultimediaTelephony\""
         },
         {
@@ -12081,7 +12096,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 276,
+          "line": 294,
           "anchor": "\"VoiceControl_VoiceDial_Id\""
         },
         {
@@ -12234,7 +12249,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 276,
+          "line": 294,
           "anchor": "\"VoiceControl_AnswerCalls_Id\""
         },
         {
@@ -12468,7 +12483,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 277,
+          "line": 295,
           "anchor": "\"VoiceControl_MagicWord_Id\""
         },
         {
@@ -12614,7 +12629,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 277,
+          "line": 295,
           "anchor": "\"VoiceControl_EraseAll_Id\""
         },
         {
@@ -16551,7 +16566,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 286,
+          "line": 308,
           "anchor": "\"SpeedDial\""
         },
         {
@@ -17972,7 +17987,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 272,
+          "line": 290,
           "anchor": "\"AllowedCallers_Id\""
         },
         {
@@ -24689,7 +24704,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 272,
+          "line": 290,
           "anchor": "\"AllowedCallers_Id\""
         },
         {
@@ -26817,7 +26832,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 321,
+          "line": 350,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -26928,7 +26943,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 321,
+          "line": 350,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -27039,7 +27054,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 230,
+          "line": 231,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -27126,7 +27141,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 460,
+          "line": 461,
           "anchor": "session.view.sort=menuSelected"
         },
         {
@@ -27213,7 +27228,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 479,
+          "line": 480,
           "anchor": "memory.open(session.places"
         },
         {
@@ -27300,7 +27315,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 480,
+          "line": 481,
           "anchor": "show(place.title"
         },
         {
@@ -27387,7 +27402,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 230,
+          "line": 231,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -27474,7 +27489,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 841,
+          "line": 852,
           "anchor": "startActivity(photoIntent(item))"
         },
         {
@@ -27601,7 +27616,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 761,
+          "line": 762,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -27688,7 +27703,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 761,
+          "line": 762,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -27775,7 +27790,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 772,
+          "line": 773,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -27862,7 +27877,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 772,
+          "line": 773,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -27949,7 +27964,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 772,
+          "line": 773,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -28036,7 +28051,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 778,
+          "line": 779,
           "anchor": "if(action.equals(\"Rename\"))"
         },
         {
@@ -36496,7 +36511,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 321,
+          "line": 350,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -41371,7 +41386,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 148,
+          "line": 149,
           "anchor": "private void slideKey"
         },
         {
@@ -41558,7 +41573,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 571,
+          "line": 572,
           "anchor": "storageRows[storageTab]=selected"
         },
         {
@@ -53007,13 +53022,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 24268,
-      "sha256": "ff70222ccb06f652670a7a4c76a798783f40c9fbb9a8621c0f1a191e11bee0fe"
+      "bytes": 26207,
+      "sha256": "a737cccc4cf4e76612a088faa87c61c37ac92e42116154c22a9b55dc29f2c8dd"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 97416,
-      "sha256": "0ab57c9e40dbc4c23f018e8124f29cc3d7f999dbe4e7a2a3359aad8e2b9884e6"
+      "bytes": 97789,
+      "sha256": "28138401beea5e41e6cd7f70aa47c4b1786cccdd0ff2f60ace2f7986c377c200"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -53032,8 +53047,8 @@
     },
     {
       "path": "android-launcher/fidelity/files-native.md",
-      "bytes": 20571,
-      "sha256": "26e7ea8ca9c4e520324a2e85d064d7f80e7cfb17258b5f2b330f762318f87cf4"
+      "bytes": 20923,
+      "sha256": "04888a698d4f3a76e914116274a6d6bc1d9b21f3f14a3dc581f3acdf024fec10"
     },
     {
       "path": "android-launcher/fidelity/imaging-native.md",
@@ -53052,8 +53067,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 34629,
-      "sha256": "22eb5feea43db5987cc57bec05db83d4e70e838c2e91142cd451e1a4b0078e0c"
+      "bytes": 34889,
+      "sha256": "512b202ef09c40df8df37180b98272438dca1f160bced70119ba37a1f5580a45"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -53067,8 +53082,8 @@
     },
     {
       "path": "android-launcher/fidelity/phone-native.md",
-      "bytes": 25191,
-      "sha256": "366f191360c57a58b929f9e2e619e8125a7800e7c3c178daa97160d779322e44"
+      "bytes": 25714,
+      "sha256": "f5bf3e6aa6b2b29acfad874d0571f21188b8169bee6fce7b18069afd2184c300"
     },
     {
       "path": "android-launcher/fidelity/profiles-native.md",
@@ -53093,12 +53108,12 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 3850,
-      "sha256": "04a94a4b82a3b0b3ca918a307492e43c17496406144ff3bbecf6c6bc46880af4"
+      "sha256": "6210ecf557054abe5f518f0284346ab134cc9649310b09d96f15624edcc39dd4"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-      "bytes": 14141,
-      "sha256": "3b776fa4328fc355ca552030c4e1996601de8c0d755d7bd1c42c425856737fad"
+      "bytes": 14303,
+      "sha256": "7291a429b71cf6015fe9992016fd378a2022b1fab394cb702e793b05abaf4182"
     },
     {
       "path": "android-launcher/native-shell/src/main/assets/sony/factory-ca.json",
@@ -53287,8 +53302,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 48486,
-      "sha256": "964c3f63060eea76442a3f5c29960d4f4db00a0a316066fabd0b8d5746fbc1c1"
+      "bytes": 48996,
+      "sha256": "70faf3c8bf96123fdac2bb718c858af8a1a9c21ec80570151832e6ae1b3d2891"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -53597,8 +53612,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "bytes": 57865,
-      "sha256": "70b99a36317993cabb7b7b7e8c7f98fe5e2ce0dcf0603c30cc7d5eb83488f59a"
+      "bytes": 58456,
+      "sha256": "6464603093498769829f9f07cde90958a08819b54188a742cc63e709c8da4d87"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java",
@@ -54592,8 +54607,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java",
-      "bytes": 21699,
-      "sha256": "208c7899a7af012f7de1f2a86fad59a1f674497be7ed323b18e8de167e1a7921"
+      "bytes": 21979,
+      "sha256": "10380cd789e1314f0bcd0ad27ac414f1704cee55cbbc60a1e9a6e7ef226d6795"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java",
@@ -54637,8 +54652,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "bytes": 59850,
-      "sha256": "91399d8b7c7cd68347019b2d6417d53ac882524e9a258dc4cdd7ef1ab06476df"
+      "bytes": 63948,
+      "sha256": "0f30283d5dd8923e18718c57b32c14c6ae2c8efacc79a7b33c738c6148390a3f"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java",
@@ -54649,6 +54664,31 @@
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/UssdPanel.java",
       "bytes": 10323,
       "sha256": "d848a743415d62accf1675702784db7823c68e5a242230cf3bc168e09cfe78ea"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardCodec.java",
+      "bytes": 17429,
+      "sha256": "5eb2256b08b0d0b9478eead3185927eaa05de1ee720c33a7b8281d2100bc0c5a"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardFields.java",
+      "bytes": 8875,
+      "sha256": "3a5468526b9338d6ea9fe7b9e882a279c6c26143be8daf12521f8170113addc9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardLabels.java",
+      "bytes": 5456,
+      "sha256": "a1c8abe73a063f0e0d50f105db3364cb6c718b746ddd7f9ea7d58bf41a4c2989"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardPanel.java",
+      "bytes": 11764,
+      "sha256": "aa2235515b76b739ab1b868cd4546d913c662357f7324356cc3ad6f2d48c7e6e"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VCardProvider.java",
+      "bytes": 6822,
+      "sha256": "3806c0a8b877e081e83a1a2805f9c265ca32de44a2d8d8dd34061a04d31388a3"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallLabels.java",

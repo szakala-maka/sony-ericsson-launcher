@@ -179,17 +179,43 @@ number (904, 936). Default number uses radio icons 58914 and 60983 (903).
 Changing the local choice keeps provider order. Open highlights that row.
 
 More opens over the contact list using the shared side panel (938).
-With multiple numbers, Default number
-remains the third option. Send contact follows it, or follows Edit for a
-single number or name only. The original menu shows Send contact (900).
-The Android adaptation opens Msg_WriteNew with just the display name and
-preferred number as editable body text. The recipient stays empty. No
-vCard, attachment, automatic send or provider update is requested. Messages
-owns local draft retention and Back behavior after the handoff. The Call
-key is ignored in More and Default number. Back returns directly to Contacts.
-The list uses text arrows for switching numbers. Long selected numbers
-scroll when animation is enabled. Long names can clip. Video calls are
-unavailable.
+The first six actions for a contact with several numbers follow
+steps 900 and 938. Open contact, Make video call, Send message,
+Edit contact, Send contact and Default number precede Delete contact
+and Options. The four name-only actions follow pim-recovery-01 step
+362. The selected number supplies the video editor and the SMS or
+picture message draft. Android video support varies. The reference
+video action is dimmed, while the port enables a valid number for review.
+
+Send contact has a submenu in the original. The three choices and
+checklist in this build are adaptations. As text message opens
+Msg_WriteNew with the name and preferred number in the editable
+body. No recipient is supplied. Share vCard offers a temporary
+read-only content URI. Save to file uses ACTION_CREATE_DOCUMENT.
+The chooser only receives the checked fields after a drawn review.
+Incoming cards use a new draft without source or phone row IDs.
+The user chooses Save in the ordinary editor. An interrupted picker
+or recreated activity can lose the draft. Copied contact fields and
+pending exports are excluded from saved instance state.
+
+In the 0.40.0 Android 16 capture, the six visible More labels matched
+the original step 900 positions. For each of the six 31-pixel rows
+starting at y=101, the best binary ink-mask alignment in x=30..214
+was (0,0) after changing the Contacts origin from x=45 to x=33.
+The shared Messaging origin stays at 45. The selected label starts
+left of the highlight as in the original, which reduces its contrast.
+This comparison measures position. Font edges, arrows, overlay and
+scrollbar still differ.
+
+The business card checklist uses the original checkbox art. Across
+23 placements in the initial, marked, unmarked and file import
+frames, all 5,996 opaque pixel samples matched the same controls
+in pim-followup-01 steps 238 and 240 after RGB565 conversion. These
+reference frames are from MMS settings. The checklist layout itself
+is a launcher adaptation.
+
+See [business card formats and controls](../docs/release-0.40.0.md)
+and [evidence](vcard-label-tests/README.md).
 
 Only explicit selection stores a private Android preference keyed by contact
 ID with the phone-data ID as value. No phone text is copied, no provider

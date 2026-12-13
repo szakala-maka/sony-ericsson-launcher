@@ -231,10 +231,12 @@ def build(a):
          "Only the explicit external system dialer receives a number. Video depends on the dialer and network. No native video streams. Video apps open without recipient data.")
     rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
          "Contacts permission for the picker. Saved numbers do not track provider edits. An additional explicit Call is required.")
-    rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups and confirmed deletion.",
-         "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization or voice tags. Provider mutations unverified on hardware.")
+    rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups, selective vCard import and export, and confirmed deletion.",
+         "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization. Voice commands use local templates. Provider mutations unverified on hardware.")
     rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/ContactPanel.java", "source.save(card.copy()"),
                                           E(JAVA + "phone/ContactCardStore.java", "resolver.applyBatch"),
+                                          E(JAVA + "phone/VCardPanel.java", "VCardCodec.encode(fields.selected())"),
+                                          E(JAVA + "phone/VCardPanel.java", "VCardCodec.read(input)"),
                                           E(JAVA + "phone/ContactFinder.java", "new AppSearch("),
                                           E(JAVA + "phone/SonyPhoneApp.java", "groups.open(contacts)"),
                                           E(JAVA + "phone/PhoneData.java", "resolver.applyBatch"),
@@ -297,7 +299,7 @@ def build(a):
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
-    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
          "Requires Android storage approval or a selected SAF tree. Batch operations cover up to 32 regular files. No directory transfers or recursive deletion. Providers can fail partway through. Sharing and Open with require explicit handoff. Test provider access is temporary.")
 
     rule("Settings_Status_Id", NATIVE, "status", "Sony status summary, current device readings, detail and refresh.", "Uses ringer state for profile. OEM status and battery fields vary.")
@@ -712,7 +714,7 @@ def readme(report):
         "- Firmware TrackID `MusicRecognition` now reaches its native service-status page. Recognition/fingerprint/backend remain unimplemented; endpoint availability is a separate unknown.",
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.",
-        "- Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
+        "- Phonebook has a five-tab editor, local groups, keypad search and selective vCard transfer. File manager opens .vcf files in the new contact flow. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
         "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, AMR voice recordings, contact lookup, private drafts, a separate non-draft list, bounded PDUs and carrier downloads. Manual is the default. Automatic retrieval requires a confirmed server and SIM. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",

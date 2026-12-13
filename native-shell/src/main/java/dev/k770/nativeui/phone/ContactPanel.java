@@ -32,6 +32,7 @@ final class ContactPanel {
         boolean readable();
         boolean writable();
         void done(boolean saved);
+        void send(PhoneData.Contact who);
         void dial(String value,boolean call);
         void voice(String value);
         boolean recorded(String value);
@@ -73,6 +74,10 @@ final class ContactPanel {
     void close(){
         epoch++;card=null;who=null;media=null;page=null;notice=pending=digits=reloadName="";
         fields.clear();values.clear();icons.clear();editor.set("");reload=false;
+    }
+    void imported(ContactCard draft){
+        close();limited=returnReader=false;tab=row=0;initialPhone=-1;
+        card=draft;form();
     }
     void open(PhoneData.Contact contact,boolean edit,long phone){
         load(contact,edit,phone,0,0,false,false);
@@ -260,7 +265,7 @@ final class ContactPanel {
     private List<String> more(){
         List<String> items=new ArrayList<>();
         if(phoneRow())items.add(t("Send message"));
-        items.add(t("Edit contact"));items.add("Android Contacts");return items;
+        items.add(t("Edit contact"));items.add(t("Send contact"));items.add("Android Contacts");return items;
     }
     private void readKey(int key,boolean ok){
         if(key==BACK){host.done(false);return;}
@@ -290,7 +295,8 @@ final class ContactPanel {
         }else if(choice==0&&!limited){
             if(phoneRow())initialPhone=card.numbers.get(row).rowId();
             returnReader=true;tab=row=0;form();
-        }else androidPrompt();
+        }else if(choice==1)host.send(who);
+        else androidPrompt();
     }
     void key(int key,int unicode,int repeat){
         boolean ok=key==SELECT||key==LSK;
@@ -420,7 +426,7 @@ final class ContactPanel {
                 ui.message(c,t("Contacts"),"Open this contact in Android Contacts? Picture and ringtone options depend on the phone.",0,t("Yes"),t("No"));break;
             case READER:case MORE:
                 view.reader(c,name(),values,imageIds,row,phoneRow()?t("Call"):email()?t("Send to"):t("Open"),t("More"));
-                if(page==Page.MORE){ui.dimMessages(c);ui.messageMore(c,more(),option,t("Select"),t("Back"));}
+                if(page==Page.MORE){ui.dimMessages(c);ui.messageMore(c,more(),option,t("Select"),t("Back"),1<<(phoneRow()?2:1));}
                 break;
             case FORM:drawForm(c);break;
         }

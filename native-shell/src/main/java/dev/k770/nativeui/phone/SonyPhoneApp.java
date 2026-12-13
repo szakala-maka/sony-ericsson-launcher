@@ -40,7 +40,9 @@ public final class SonyPhoneApp implements SonyApp {
             EDIT_NAME=6,EDIT_NUMBER=7,DELETE=8,NOTICE=9,ACCOUNTS=10,USSD=11,EMERGENCY=12,EDIT_PICK=13,CONTACT_MORE=14,DEFAULT_NUMBER=15;
     private final SonyUi ui;
     private static final int SPEED=16,CONTACT_OPTIONS=17;
-    private static final int CARD=18,GROUPS=19,FIND=20,VIDEO=21,COMMAND=22,ACCEPT=23;
+    private static final int CARD=18,GROUPS=19,FIND=20,VIDEO=21,COMMAND=22,ACCEPT=23,VCARD=24,MESSAGE_KIND=25;
+    private final VCardPanel exchange;
+    private boolean importingCard;
     private final AcceptPanel accepted;
     public boolean screening(boolean refresh){
         if(refresh)accepted.refresh();
@@ -111,7 +113,7 @@ public final class SonyPhoneApp implements SonyApp {
     }
     boolean ringerKey(int key,int repeat){return inCall.ringerKey(key,repeat);}
     public boolean voiceShortcut(){return !inCall.live()&&commands.shortcutEnabled();}
-    public void interruptForeground(){if(page==ACCEPT)accepted.interrupt();if(page==VIDEO)video.interrupt();commands.interrupt();}
+    public void interruptForeground(){exchange.interrupt();if(page==ACCEPT)accepted.interrupt();if(page==VIDEO)video.interrupt();commands.interrupt();}
     private boolean callSurface(){
         return inCall.visible()&&!(page==ACCOUNTS&&accountCall!=null);
     }
@@ -187,6 +189,9 @@ public final class SonyPhoneApp implements SonyApp {
             public boolean readable(){return has(Manifest.permission.READ_CONTACTS);}
             public boolean writable(){return request(Manifest.permission.READ_CONTACTS,Manifest.permission.WRITE_CONTACTS);}
             public void done(boolean saved){closeCard(saved);}
+            public void send(PhoneData.Contact who){
+                contact=who;card.close();closeGroups();startSend();
+            }
             public void voice(String value){commands.card(value);}
             public boolean recorded(String value){return commands.recorded(value);}
             public void dial(String value,boolean call){
@@ -197,6 +202,18 @@ public final class SonyPhoneApp implements SonyApp {
                 clearPanels();dial.set(target);page=DIAL;if(call)beginCall(target);
             }
         },book);
+        exchange=new VCardPanel(ui,data,book,new VCardPanel.Host(){
+            public void finish(boolean files){
+                page=CONTACTS;
+                if(files)ui.open("FileManager",new Bundle());
+                else if(active)loadContacts();
+                ui.invalidate();
+            }
+            public void draft(){draftContact();}
+            public void edit(ContactCard draft){
+                importingCard=true;page=CARD;card.imported(draft);
+            }
+        });
         groups=new ContactGroups(ui,item->{contact=item;fromGroup=true;startCard(item,false);},
                 ()->{closeGroups();page=CONTACT_OPTIONS;selected=1;});
         finder=new ContactFinder(ui,data,item->{
@@ -215,9 +232,10 @@ public final class SonyPhoneApp implements SonyApp {
     }
     private void closeGroups(){groups.close();fromGroup=false;}
     private void closeFinder(){finder.close();}
-    private void clearPanels(){accepted.close();commands.close();video.close();card.close();closeGroups();closeFinder();}
+    private void clearPanels(){importingCard=false;exchange.close();accepted.close();commands.close();video.close();card.close();closeGroups();closeFinder();}
     private void closeCard(boolean saved){
         card.close();
+        if(importingCard){importingCard=false;page=VCARD;exchange.editorClosed(saved);return;}
         if(fromGroup&&!saved){fromGroup=false;page=GROUPS;}
         else{closeGroups();page=CONTACTS;}
         if(active)loadContacts();
@@ -236,7 +254,7 @@ public final class SonyPhoneApp implements SonyApp {
         if(currentNumber>=0)for(int i=0;i<item.numbers.size();i++)if(item.numbers.get(i).dataId==currentNumber)return i;
         return preferred(item);
     }
-    private List<String> bookOptions(){return Arrays.asList(t("Speed dial"),t("Groups"),t("Search"));}
+    private List<String> bookOptions(){return Arrays.asList(t("Speed dial"),t("Groups"),t("Search"),"Import vCard");}
     @Override public boolean writingKeys(){return !callSurface()&&(page==CARD&&card.writingKeys()||page==GROUPS&&groups.writingKeys());}
     @Override public boolean drawsOverStatus(){return callSurface()&&!commands.onCall();}
     @Override public String appId(){return "phone";}
@@ -283,9 +301,14 @@ public final class SonyPhoneApp implements SonyApp {
             contactsVersion++;loading=false;restoreContact=restorePhone=-1;
             clearSearch();contactSearch.cancel();page=VIDEO;
         }
+        else if("ImportVCard".equals(id)){
+            contactsVersion++;loading=false;restoreContact=restorePhone=-1;
+            clearSearch();contactSearch.cancel();page=VCARD;
+        }
         else if("SpeedDial".equals(id)){page=SPEED;speedFromContacts=false;speed.open(1);}
         else return false;
         clearPanels();currentNumber=-1;ussd.reset();
+        if(page==VCARD)exchange.fromFile(args==null?null:args.getParcelable("uri"));
         if(page==ACCEPT)accepted.open();
         if(page==VIDEO)video.open();
         if(page==COMMAND&&!inCall.live())commands.open(id);
@@ -310,10 +333,16 @@ public final class SonyPhoneApp implements SonyApp {
             case DIAL:drawDial(c);break;
             case CONTACTS:drawContacts(c);break;
             case CARD:card.draw(c);break;
+            case VCARD:exchange.draw(c);break;
+            case MESSAGE_KIND:ui.list(c,t("Send message"),Arrays.asList(t("Text message"),t("Picture message")),selected,t("Select"),t("Back"));break;
             case GROUPS:groups.draw(c);break;
             case FIND:finder.draw(c);break;
             case CONTACT_OPTIONS:ui.list(c,t("Options"),bookOptions(),selected,t("Select"),t("Back"));break;
-            case CONTACT_MORE:drawContacts(c);c.drawColor(0x60ffffff);ui.messageMore(c,contactActions(),selected,t("Select"),t("Back"));break;
+            case CONTACT_MORE:
+                drawContacts(c);c.drawColor(0x60ffffff);
+                ui.contactMore(c,contactActions(),selected,t("Select"),numberCount()==0?2:20,
+                        numberCount()>0&&VideoDialer.number(contact.numbers.get(shownNumber(contact)).value).isEmpty()?2:0);
+                break;
             case DEFAULT_NUMBER:case CONTACT:case EDIT_PICK:drawNumbers(c);break;
             case RECENTS:history.draw(c);break;
             case OPTIONS:ui.list(c,t("More"),optionLabels(),selected,t("Select"),t("Back"));break;
@@ -431,6 +460,24 @@ public final class SonyPhoneApp implements SonyApp {
             }else commands.key(key,unicode,repeat);
             return true;
         }
+        if(page==VCARD){exchange.key(key,repeat);return true;}
+        if(page==MESSAGE_KIND){
+            if(!has(Manifest.permission.READ_CONTACTS)){contact=null;page=CONTACTS;clearContactRows();}
+            else if(key==BACK||key==RSK||key==LEFT){selected=2;page=CONTACT_MORE;}
+            else if(key==UP||key==DOWN)selected=1-selected;
+            else if(key==LSK||key==SELECT){
+                String number=PhoneLogic.historyNumber(contact.numbers.get(shownNumber(contact)).value);
+                Bundle args=new Bundle();page=CONTACTS;
+                if(selected==0){args.putString(MessagesContract.ADDRESS,number);ui.open("Msg_WriteNew",args);}
+                else{args.putString("recipient",number);ui.open("MmsCompose",args);}
+            }
+            ui.invalidate();return true;
+        }
+        if(page==CONTACT_MORE&&key==RIGHT&&repeat==0){
+            String action=actions().get(selected);
+            if(action.equals("Send message")||action.equals("Send contact"))activate(SELECT);
+            ui.invalidate();return true;
+        }
         if(page==COMMAND){if(key==BACK)ui.exit();return true;}
         if(page==ACCEPT){accepted.key(key,unicode,repeat);return true;}
         if(page==VIDEO){video.key(key,unicode,repeat);return true;}
@@ -518,6 +565,7 @@ public final class SonyPhoneApp implements SonyApp {
         case CONTACT_OPTIONS:
             if(key==CALL)break;
             if(selected==0){page=SPEED;speedFromContacts=true;speed.open(1);}
+            else if(selected==3){contactsVersion++;loading=false;page=VCARD;exchange.pick();}
             else if(request(Manifest.permission.READ_CONTACTS)){
                 if(selected==1){page=GROUPS;groups.open(contacts);}
                 else{page=FIND;finder.open(active?java.util.Collections.emptyList():contacts);}
@@ -526,14 +574,26 @@ public final class SonyPhoneApp implements SonyApp {
             break;
         case CONTACT_MORE:
             if(key==CALL||loading||contact==null)break;
-            if(selected==0||selected==1)startCard(contact,selected==1);
-            else if(selected==2&&numberCount()>1){page=DEFAULT_NUMBER;selected=preferred(contact);}
-            else if(selected==contactActions().size()-3)draftContact();
-            else if(selected==contactActions().size()-2){
-                String value=numberCount()==0?"":PhoneLogic.historyNumber(contact.numbers.get(shownNumber(contact)).value);
-                if(value.isEmpty())show("Contacts","Choose a regular telephone number.",CONTACTS);
-                else{Bundle args=new Bundle();args.putString(MessagesContract.ADDRESS,value);page=CONTACTS;ui.open("Msg_WriteNew",args);}
-            }else if(selected==contactActions().size()-1){selected=numberCount()+1;page=DELETE;scroll=0;}
+            if(!has(Manifest.permission.READ_CONTACTS)){clearContactRows();break;}
+            switch(actions().get(selected)){
+                case "Open contact":startCard(contact,false);break;
+                case "Edit contact":startCard(contact,true);break;
+                case "Default number":page=DEFAULT_NUMBER;selected=preferred(contact);break;
+                case "Send contact":startSend();break;
+                case "Make video call":{
+                    String number=VideoDialer.number(contact.numbers.get(shownNumber(contact)).value);
+                    if(!number.isEmpty()){page=VIDEO;video.fromDial(number);}
+                    break;
+                }
+                case "Send message":{
+                    String number=PhoneLogic.historyNumber(contact.numbers.get(shownNumber(contact)).value);
+                    if(number.isEmpty())show("Contacts","Choose a regular telephone number.",CONTACTS);
+                    else{page=MESSAGE_KIND;selected=0;}
+                    break;
+                }
+                case "Options":page=CONTACT_OPTIONS;selected=0;break;
+                case "Delete contact":selected=numberCount()+1;page=DELETE;scroll=0;break;
+            }
             break;
         case DEFAULT_NUMBER:
             if(key==CALL||loading||selected>=numberCount())break;
@@ -575,12 +635,20 @@ public final class SonyPhoneApp implements SonyApp {
         return contactSelected>0&&contactSelected<=contacts.size()
                 &&has(Manifest.permission.READ_CONTACTS);
     }
+    private List<String> actions(){
+        if(numberCount()==0)return Arrays.asList("Edit contact","Send contact","Delete contact","Options");
+        List<String> rows=new ArrayList<>(Arrays.asList("Open contact","Make video call","Send message","Edit contact","Send contact"));
+        if(numberCount()>1)rows.add("Default number");
+        rows.add("Delete contact");rows.add("Options");return rows;
+    }
     private List<String> contactActions(){
         List<String> rows=new ArrayList<>();
-        rows.add(t("Open contact"));rows.add(t("Edit contact"));
-        if(numberCount()>1)rows.add(t("Default number"));
-        rows.add(t("Send contact"));rows.add(t("Send message"));rows.add(t("Delete contact"));
+        for(String action:actions())rows.add(action.equals("Make video call")?VideoCallLabels.text(ui,action):t(action));
         return rows;
+    }
+    private void startSend(){
+        contactsVersion++;loading=false;page=VCARD;
+        exchange.send(contact,numberCount()==0?-1:contact.numbers.get(preferred(contact)).dataId);
     }
     private void draftContact(){
         if(!has(Manifest.permission.READ_CONTACTS)){page=CONTACTS;loadContacts();return;}
@@ -678,7 +746,7 @@ public final class SonyPhoneApp implements SonyApp {
             if(contact!=null){PhoneData.Contact found=null;for(PhoneData.Contact item:rows)if(item.id==contact.id){found=item;break;}
                 if(page==CONTACT_MORE||page==DEFAULT_NUMBER){
                     // Refresh by identity. Never apply the old cursor to a replacement row.
-                    if(found==null||(found.numbers.size()>1)!=(numberCount()>1)){page=CONTACTS;contact=found;}
+                    if(found==null||found.numbers.isEmpty()!=(numberCount()==0)||(found.numbers.size()>1)!=(numberCount()>1)){page=CONTACTS;contact=found;}
                     else{
                         contactSelected=rows.indexOf(found)+1;
                         if(page==DEFAULT_NUMBER){
@@ -784,7 +852,7 @@ public final class SonyPhoneApp implements SonyApp {
         catch(RuntimeException ex){show("Call","The call could not be started. Check SIM and network availability.",DIAL);}
     }
     @Override public void permissionResult(int requestCode,String[] permissions,int[] grants){
-        if(requestCode!=REQUEST_PERMISSIONS||page==USSD||page==VIDEO||page==ACCEPT||page==COMMAND||inCall.visible())return;
+        if(requestCode!=REQUEST_PERMISSIONS||page==USSD||page==VIDEO||page==ACCEPT||page==COMMAND||page==VCARD||inCall.visible())return;
         if(page==SPEED){speed.refresh();if(active)observe();ui.invalidate();return;}
         boolean denied=grants.length==0;for(int grant:grants)if(grant!=PackageManager.PERMISSION_GRANTED)denied=true;
         if(page==RECENTS&&permissions!=null&&Arrays.asList(permissions).contains(Manifest.permission.READ_CALL_LOG)){
@@ -798,6 +866,7 @@ public final class SonyPhoneApp implements SonyApp {
         if(active)observe();ui.invalidate();
     }
     @Override public void activityResult(int requestCode,int result,Intent intent){
+        if(page==VCARD){exchange.result(requestCode,result,intent);return;}
         if(requestCode!=REQUEST_DIALER||page==VIDEO||page==ACCEPT||page==COMMAND)return;
         show("Phone",isDefault()?"Default phone enabled. Press Call to place your call. Enable call notification access for incoming calls when the app is closed.":
                 "Default phone was not changed. Sony contacts and number entry remain available.",DIAL);
@@ -805,6 +874,8 @@ public final class SonyPhoneApp implements SonyApp {
     }
     private void observe(){if(!injectedBook)data.observe(has(Manifest.permission.READ_CONTACTS),has(Manifest.permission.READ_CALL_LOG));}
     @Override public void resume(){if(destroyed||active)return;active=true;SonyInCallService.listen(callListener);callsChanged();observe();
+        if(page==VCARD)exchange.resume();
+        if(page==MESSAGE_KIND){page=CONTACTS;contact=null;}
         if(page==ACCEPT)accepted.resume();
         if(page==VIDEO)video.resume();
         commands.resume();
@@ -813,11 +884,12 @@ public final class SonyPhoneApp implements SonyApp {
             else card.resume();
         }
         if(page==SPEED)speed.refresh();else if(isContactPage()||restoreContact>=0)loadContacts();else if(page==RECENTS)history.refresh();ui.invalidate();}
-    @Override public void pause(){clearSearch();contactsOpened=-1;accepted.pause();commands.pause();video.pause();speed.pause();history.pause();if(!active)return;
+    @Override public void pause(){exchange.interrupt();clearSearch();contactsOpened=-1;accepted.pause();commands.pause();video.pause();speed.pause();history.pause();if(!active)return;
         if(page==CONTACTS||page==GROUPS||page==FIND){contactsVersion++;loading=false;}
         active=false;SonyInCallService.unlisten(callListener);data.stopObserving();inCall.pause();main.removeCallbacks(refresh);}
     @Override public void destroy(){pause();destroyed=true;clearPanels();accepted.destroy();commands.destroy();video.destroy();inCall.reset();ussd.reset();data.close();}
     @Override public Bundle save(){Bundle state=new Bundle();
+        if(page==VCARD||page==MESSAGE_KIND){state.putInt("page",CONTACTS);return state;}
         if(page==ACCEPT){state.putInt("page",ACCEPT);return state;}
         if(page==COMMAND){state.putInt("page",COMMAND);return state;}
         if(page==VIDEO){state.putInt("page",VIDEO);return state;}
@@ -878,7 +950,7 @@ public final class SonyPhoneApp implements SonyApp {
         if(page==RECENTS){history.touch(x,y);return;}
         if(page==CONTACT_MORE){
             int count=contactActions().size(),top=101+31*Math.max(0,6-count);
-            if(x>=29&&y>=top&&y<top+31*count){selected=(int)((y-top)/31);key(SELECT,0,0);}
+            if(x>=29&&y>=top&&y<top+31*Math.min(6,count)){selected=Math.max(0,selected-5)+(int)((y-top)/31);key(SELECT,0,0);}
             return;
         }
         if(page==CONTACT_OPTIONS){if(y>=64&&y<64+31*bookOptions().size()){selected=(int)((y-64)/31);key(SELECT,0,0);}return;}
