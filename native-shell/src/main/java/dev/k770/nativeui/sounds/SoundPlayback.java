@@ -99,6 +99,12 @@ public final class SoundPlayback {
             play(SoundCatalog.RING, null, android.net.Uri.parse(resource));
     }
 
+    public void previewMessage(android.net.Uri resource) {
+        if (resource != null && "android.resource".equals(resource.getScheme())
+                && context.getPackageName().equals(resource.getAuthority()))
+            play(SoundCatalog.ALERT, null, resource);
+    }
+
     void play(SoundCatalog menu, String file) {
         play(menu,file,null);
     }

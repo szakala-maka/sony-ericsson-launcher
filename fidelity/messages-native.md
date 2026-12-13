@@ -264,7 +264,7 @@ The original `menu.ml` declares these settings between lines 318–446 and
 | `Msg_Sett_Unified_DeliveryReport` | Delivery report | Same persistent On/Off choice as Text message → Delivery report |
 | `Msg_Sett_SMS_ServiceCentre` | Text message | Direct service-centre override page from Connectivity |
 | `Msg_Sett_VoiceMail` | Voicemail number | App number or SIM/default choice used by Check voicemail |
-| `Msg_Sett_MessageAlert` | Message alert | App gate for future incoming message notifications |
+| `Msg_Sett_MessageAlert` | Message alert | Message tone and future incoming notification controls |
 
 The two `Msg_Sett_MessageAlert` declarations use `MENU_MSG_MESSAGE_ALERT_TXT`
 and `MENU_MESSAGE_ALERT_TXT`; both resolve to “Message alert.” The two
@@ -309,15 +309,11 @@ The confirmation omits the original hold-1 call instruction. Check voicemail act
 saving a number does not open Dial or place a call. It does not update the SIM's
 voicemail configuration. READ_PHONE_STATE remains optional for fallback lookup.
 
-Message alert On allows future incoming SMS/preserved-MMS notifications through
-the existing `sony_messages` channel. Android permission, channel blocking,
-sound, vibration and Do Not Disturb remain authoritative. Off suppresses those
-future incoming notifications while preserving message storage; it leaves
-existing notifications and send-error/reply-review notices alone. No replacement
-channel is created to evade blocking. Ringtone/vibration pickers are not offered
-because Android channel behavior cannot honestly be controlled by such a local
-preference. This is an Android adaptation of the alert leaf, not a reconstruction
-of its original tone-selection UI.
+The two Messaging entries and Sounds & alerts share a picker. The stable raw resource name stays in the private preferences alongside the existing incoming notification switch. The original `sony_messages` channel remains the default. Send errors and reply prompts continue to use it. Off suppresses future incoming alerts and leaves storage unchanged. No sound uses a low-importance notification channel without a sound.
+
+Android does not allow an app to change an existing channel's sound. A confirmed tone uses a separate fixed ID for that tone, created on demand. The launcher never deletes production channels. If the original or selected channel is blocked, new incoming alerts stay blocked. A quiet original channel keeps an otherwise audible selection quiet. App notification permission, system mode and user overrides still apply.
+
+See the [picker walkthrough](../docs/release-0.39.0.md) for keys and limitations.
 
 Validity period, message type, signatures, cell broadcast and WAP push
 settings are not claimed functional. This app does not intercept their original

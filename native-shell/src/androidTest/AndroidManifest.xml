@@ -19,6 +19,7 @@
     <instrumentation android:name="dev.k770.nativeui.PhonebookDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.ConnectionsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.CallsDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.messages.MessageToneDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.AppActionDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.AppCatalogDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.activity.ActivityDeviceTest" android:targetPackage="dev.k770.launcher"/>

@@ -41,11 +41,15 @@ def main():
     assert receiver.index("getResultCode()") < receiver.index("pending=goAsync()")
     assert "PendingIntent.FLAG_MUTABLE" in receiver and "new Intent(c,SmsStatusReceiver.class)" in receiver
     notifications = (OWNED / "MessageNotifications.java").read_text(encoding="utf-8")
-    assert notifications.count("new NotificationChannel(") == 1 and 'CHANNEL="sony_messages"' in notifications
+    channels = (OWNED / "MessageChannels.java").read_text(encoding="utf-8")
+    assert channels.count("new NotificationChannel(") == 1 and 'BASE="sony_messages"' in channels
+    assert "deleteNotificationChannel" not in channels
+    assert "MessageChannels.forPost" in notifications
+    assert notifications.count('true,"Msg_Inbox"')==2 and notifications.count('false,"Msg_')==2
     palette = json.loads((PROJECT / "android-launcher/fidelity/editor-firmware-study/symbol-palette-verification.json").read_text(encoding="utf-8"))["source_table"]
     assert palette["address"] == "0x45cd424c" and palette["bytes"] == 98
     assert hashlib.sha256(bytes.fromhex(palette["hex"])).hexdigest() == palette["sha256"]
-    print("PASS five exact source-backed settings routes, duplicate declarations/labels, result capture and fixed notification channel", flush=True)
+    print("PASS five exact source-backed settings routes, duplicate declarations/labels, result capture and bounded notification channels", flush=True)
     with tempfile.TemporaryDirectory(prefix="sony-messages-validation-") as temporary:
         output = Path(temporary)
         compile_base = [str(jdk / "javac.exe"), "-encoding", "UTF-8", "-source", "8", "-target", "8", "-classpath", str(android), "-sourcepath", str(JAVA), "-d", str(output)]

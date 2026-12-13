@@ -1,5 +1,15 @@
 # Native Android validation
 
+## Message alert checks
+
+On a disposable Android 16 AVD with audio output disabled, install the matching launcher and test APKs. Run `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.messages.MessageToneDeviceTest`. This runner creates and removes a uniquely named test notification channel. It verifies Android's stored URI without posting a notification or requesting a role. It decodes eight original clips to PCM in memory. It uses isolated preferences for the picker and restores the list from a saved review without committing the choice.
+
+- [Original label and audio evidence](../fidelity/message-tone-label-tests/README.md)
+- [Radio icon geometry](../fidelity/message-tone-view-tests/README.md)
+- [Message settings and notification behavior](../fidelity/messages-native.md)
+
+The host preview test uses a playback spy. Speaker playback, actual message receipt, vibration, Android channel sound overrides and vendor restrictions need hardware tests.
+
 ## Android app shortcuts
 
 The separate test APK publishes two static shortcuts on the Zinnia K770 launcher entry. The second icon, Zinnia Notes, points to the same activity without publishing shortcuts. Only use these tests on a disposable emulator with a fresh launcher profile.

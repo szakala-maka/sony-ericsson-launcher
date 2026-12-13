@@ -417,7 +417,8 @@ public final class DisplayDeviceTest extends Instrumentation {
                 check("THEMES".equals(display.save().getString("page")),"Back cancels");
                 log.append("PASS six passive theme screens, isolated menu and softkeys, keypad wrap and cancellation\n");
                 for(String route:new String[]{"Settings_Greeting_Id","Settings_ScreenSaver_Id","Settings_ClockSize_Id","Display_SetLineTags_Id"})open(route,"idle");
-                for(String route:new String[]{"Settings_KeySound_Id","Settings_Sounds_SetRingSignal_Id","Settings_Sounds_SetMessageAlert_Id"})open(route,"sounds");
+                for(String route:new String[]{"Settings_KeySound_Id","Settings_Sounds_SetRingSignal_Id"})open(route,"sounds");
+                open("Settings_Sounds_SetMessageAlert_Id","messages");
                 open("FileManager","files");
             });
             SystemClock.sleep(1000);

@@ -19,6 +19,7 @@ public final class SonyUi {
     public static final class FakeActivity {
         public final SharedPreferences preferences;
         FakeActivity(SharedPreferences preferences){this.preferences=preferences;}
+        public SharedPreferences getSharedPreferences(String name,int mode){return preferences;}
         public FakeResolver getContentResolver(){return new FakeResolver();}
         public int checkSelfPermission(String permission){return -1;}
         public <T> T getSystemService(Class<T> service){return null;}
@@ -32,6 +33,9 @@ public final class SonyUi {
     public void templateTitle(Canvas c,String label,SonyEditor edit,String left,String right){editor(c,label,edit,left,right);}
     public void messageDelete(Canvas c,String subject,String question,String yes,String no){message(c,question,subject,0,yes,no);}
     public void invalidate(){}
+    public void securityRows(Canvas c,String title,String[] names,int[] icons,int row,String left,String right){
+        list(c,title,java.util.Arrays.asList(names),row,left,right);this.icons=icons.clone();
+    }
     public void exit(){exits++;}
     public void open(String id,Bundle args){opened=id;arguments=args;}
     public String text(String english)throws IOException{return english;}

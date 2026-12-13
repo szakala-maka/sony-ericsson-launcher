@@ -35,6 +35,12 @@ public final class SonyMessagesApp implements SonyApp {
     private final SonyUi ui;
     private final MessageRepository repo;
     private final MessageSettings settings;
+    private final MessageTonePanel tones;
+    public void stopTonePreview(){tones.stop();}
+    public static String alertSummary(SonyUi ui){
+        MessageSettings settings=new MessageSettings(ui.activity.getSharedPreferences("sony_messages",0));
+        return MessageToneLabels.text(ui,MessageTones.label(settings.choice()));
+    }
     private final SonyEditor number=new SonyEditor("",true),body=new SonyEditor();
     // Session-local only. Never read or publish Android clipboard contents.
     private String copied="";
@@ -125,14 +131,21 @@ public final class SonyMessagesApp implements SonyApp {
                 }
             }
         });
-        writing=new dev.k770.nativeui.writing.WritingSession(ui,body);settings=new MessageSettings(repo.preferences);number.maximum=64;settingNumber.maximum=64;body.maximum=4000;body.sentenceCase=true;body.hashSeparators=true;preferenceListener=(preferences,key)->{if("mms.pending".equals(key))main.post(()->{rebuild();ui.invalidate();});};}
+        writing=new dev.k770.nativeui.writing.WritingSession(ui,body);settings=new MessageSettings(repo.preferences);
+        tones=new MessageTonePanel(ui,settings);
+        number.maximum=64;settingNumber.maximum=64;body.maximum=4000;body.sentenceCase=true;body.hashSeparators=true;preferenceListener=(preferences,key)->{if("mms.pending".equals(key))main.post(()->{rebuild();ui.invalidate();});};}
     @Override public String appId(){return "messages";}
     @Override public boolean open(String entry,Bundle args){
+        if("Settings_Sounds_SetMessageAlert_Id".equals(entry)){
+            if(args!=null&&args.getBoolean("phone-wide"))return false;
+            entry="Msg_Sett_MessageAlert";
+        }
         if(!handles(entry))return false;
         clearSeparator();
         saveEditorLocally();resetBrowser();labels.clear();writing.reset();body.resetCase();session++;forgetContacts();contactRequested=contactDenied=false;folder=entry;selected=0;scroll=0;optionIndex=0;problem="";messageId=-1;threadId=-1;pendingMessage=-1;pendingThread=-1;voicemailLoading=false;
         if(MessageSettingsPolicy.handles(entry)){page=settingsPage(entry);
             if(page==Page.VOICE_SETTINGS)editVoicemail();
+            if(page==Page.ALERT_SETTINGS)tones.open();
             ui.invalidate();return true;}
         if("Msg_WriteNew".equals(entry)){
             String address=args==null?null:args.getString(MessagesContract.ADDRESS);
@@ -150,7 +163,7 @@ public final class SonyMessagesApp implements SonyApp {
         refresh();ui.invalidate();return true;
     }
     private void resetBrowser(){
-        panel.pause();
+        tones.stop();panel.pause();
         main.removeCallbacks(dismissSaved);generation++;loading=reloadAgain=false;visible.clear();all.clear();deletion.clear();reviewed=null;
         threadRows=marking=showSize=false;marked.clear();folderSelection=0;anchor=Long.MIN_VALUE;
         panelBack=detailBack=Page.FOLDER;
@@ -168,7 +181,7 @@ public final class SonyMessagesApp implements SonyApp {
         if(!active&&page==Page.TEMPLATES)panel.resume();
         active=true;resumeContacts();repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();
     }
-    @Override public void pause(){panel.pause();main.removeCallbacks(dismissSaved);dismissTemplate();clearSeparator();active=false;generation++;loading=reloadAgain=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
+    @Override public void pause(){tones.stop();panel.pause();main.removeCallbacks(dismissSaved);dismissTemplate();clearSeparator();active=false;generation++;loading=reloadAgain=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
     @Override public void destroy(){destroyed=true;generation++;pause();}
     private void registerObserver(){if(observing||!SmsAccess.canRead(ui.activity))return;try{ui.activity.getContentResolver().registerContentObserver(Telephony.Sms.CONTENT_URI,true,observer);observing=true;}catch(SecurityException ignored){}}
     private void unregisterObserver(){if(observing){ui.activity.getContentResolver().unregisterContentObserver(observer);observing=false;}}
@@ -625,8 +638,7 @@ public final class SonyMessagesApp implements SonyApp {
                 rows.add(t("Service centre"));break;
             case REPORT_SETTINGS:
                 heading=settingLabel("MSG_UI_DELIVERY_REPORT_TXT");rows.add(marked(t("On"),settings.reports()));rows.add(marked(t("Off"),!settings.reports()));rows.add(t("Help"));break;
-            case ALERT_SETTINGS:
-                rows.add(marked(t("On"),settings.alerts()));rows.add(marked(t("Off"),!settings.alerts()));rows.add(t("Help"));break;
+            case ALERT_SETTINGS:tones.draw(c);return;
             case SERVICE_SETTINGS:
                 rows.add(marked("Network default",settings.serviceCentre().isEmpty()));rows.add(marked("Set app override",!settings.serviceCentre().isEmpty()));rows.add(t("Current setting"));rows.add(t("Help"));break;
             case VOICE_SETTINGS:
@@ -717,6 +729,11 @@ public final class SonyMessagesApp implements SonyApp {
         page=back;if(!voice)saveEditorLocally();
     }
     private boolean settingsKey(int key,int unicode,int repeat){
+        if(page==Page.ALERT_SETTINGS){
+            boolean handled=tones.key(key,unicode,repeat);
+            ui.invalidate();
+            return handled;
+        }
         if(page==Page.SETTING_NUMBER){
             if(voiceRoute()&&(key==RSK||key==MENU)){
                 settingNumber.commit();copyIndex=0;page=Page.VOICE_COPY;
@@ -735,7 +752,7 @@ public final class SonyMessagesApp implements SonyApp {
             else settingNumber.key(key,unicode,repeat);
             ui.invalidate();return true;
         }
-        if(key==UP||key==DOWN){optionIndex=cycle(optionIndex,key==UP?-1:1,page==Page.SMS_SETTINGS?2:page==Page.REPORT_SETTINGS||page==Page.ALERT_SETTINGS?3:4);}
+        if(key==UP||key==DOWN){optionIndex=cycle(optionIndex,key==UP?-1:1,page==Page.SMS_SETTINGS?2:page==Page.REPORT_SETTINGS?3:4);}
         else if(key==RSK||key==BACK||key==END){
             if("Msg_Sett_SMS".equals(folder)&&page!=Page.SMS_SETTINGS){optionIndex=page==Page.SERVICE_SETTINGS?1:0;page=Page.SMS_SETTINGS;}
             else ui.exit();
@@ -745,9 +762,6 @@ public final class SonyMessagesApp implements SonyApp {
                 else if(page==Page.REPORT_SETTINGS){
                     if(optionIndex<2){settings.reports(optionIndex==0);showNotice("Delivery reports "+(settings.reports()?"On":"Off")+" for future SMS. Carrier support is required. Existing messages keep their original tracking choice.",Page.REPORT_SETTINGS);}
                     else showNotice("On requests a delivery report for each part of future SMS. Off still tracks sending errors, but does not request or imply delivery. Missing reports remain unconfirmed. Carrier support is required.",Page.REPORT_SETTINGS);
-                }else if(page==Page.ALERT_SETTINGS){
-                    if(optionIndex<2){settings.alerts(optionIndex==0);showNotice(settings.alerts()?"Incoming message alerts On. Android notification permission, channel settings and Do Not Disturb still apply.":"Incoming message alerts Off for future SMS and preserved MMS notifications. Messages are still stored. Existing notifications and send-error/reply-review notices are unchanged.",Page.ALERT_SETTINGS);}
-                    else showNotice("On allows incoming notifications through the existing Messages channel. Android controls sound, vibration, permission, blocking and Do Not Disturb. This app does not create replacement channels or override those choices. Off suppresses future incoming notifications only; stored messages remain available.",Page.ALERT_SETTINGS);
                 }else if(page==Page.SERVICE_SETTINGS||page==Page.VOICE_SETTINGS){
                     boolean centre=page==Page.SERVICE_SETTINGS;Page back=page;
                     if(optionIndex==0){if(centre){settings.serviceCentre("");showNotice("Network default selected. Future SMS pass no app service centre override to Android. The carrier/SIM service centre is not read or changed.",back);}else{settings.voicemail("");showNotice("SIM/default voicemail selected. Check voicemail uses the SIM number if Android permits reading it, otherwise opens an empty native dial editor.",back);}}
@@ -957,6 +971,7 @@ public final class SonyMessagesApp implements SonyApp {
         state.putInt("folderSelection",folderSelection);state.putBoolean("showSize",showSize);
         state.putBoolean("readerBack",(page==Page.TEMPLATES||page==Page.TEMPLATE_SAVED?panelBack:detailBack)==Page.READ);
         if(page==Page.TEMPLATES)state.putBundle("panel",panel.state());
+        if(page==Page.ALERT_SETTINGS)state.putInt("tone_row",tones.row());
         state.putBundle("number",number.save());state.putBundle("body",body.save());state.putLong("draft_id",draftId);state.putLong("message_id",messageId);state.putLong("thread_id",threadId);
         state.putInt("selected",selected);state.putInt("scroll",scroll);state.putInt("option_index",optionIndex);
         state.putString("setting_target",settingTarget);state.putString("setting_parent",settingParent.name());state.putBundle("setting_number",settingNumber.save());
@@ -998,7 +1013,8 @@ public final class SonyMessagesApp implements SonyApp {
         if(page==Page.TEMPLATE_SAVED)page=panelBack;
         if(page==Page.OPTIONS||page==Page.NOTICE||page==Page.CONFIRM||page==Page.SETUP)
             page=MessageSettingsPolicy.handles(folder)?settingsPage(folder):threadRows?Page.THREAD:Page.FOLDER;
-        if(isSettingsPage(page)){int count=page==Page.SMS_SETTINGS?2:page==Page.REPORT_SETTINGS||page==Page.ALERT_SETTINGS?3:4;optionIndex=Math.min(count-1,Math.max(0,optionIndex));}
+        if(page==Page.ALERT_SETTINGS)tones.restore(state.getInt("tone_row",-1));
+        else if(isSettingsPage(page)){int count=page==Page.SMS_SETTINGS?2:page==Page.REPORT_SETTINGS?3:4;optionIndex=Math.min(count-1,Math.max(0,optionIndex));}
         if(page==Page.BODY_MORE)optionIndex=Math.min(BODY_MORE_ROWS.length-1,Math.max(0,optionIndex));
         if(page==Page.NUMBER_MORE||page==Page.REVIEW_MORE){
             int count=page==Page.NUMBER_MORE?NUMBER_MORE_ROWS.length:REVIEW_MORE_ROWS.length;

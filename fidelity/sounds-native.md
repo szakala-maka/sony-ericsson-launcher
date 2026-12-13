@@ -8,11 +8,11 @@ Register one `dev.k770.nativeui.sounds.SonySoundsApp(sonyUi)` before `SonySettin
 | --- | --- |
 | `Settings_KeySound_Id` | Off by default, message click, discreet, camera focus or notification. A star marks the saved launcher choice. |
 | `Settings_Sounds_SetRingSignal_Id` | Sony Ericsson MIDI first, followed by music, startup, opening tones and remaining sounds. |
-| `Settings_Sounds_SetMessageAlert_Id` | The six original message alerts first, then notification, discreet and remaining sounds. |
+| `Settings_Sounds_SetMessageAlert_Id` | Messages opens the shared alert picker. More > Phone-wide tones opens the previous system default picker with six original alerts, notification, discreet and remaining sounds. |
 
 The list uses the original menu title symbols. The picker layout, ordering and readable file labels are native adaptations. Key feedback uses short original clips. The extraction does not establish a dedicated keypad sample or the original key-to-sample mapping. Startup, camera, battery and other event sounds can be previewed without automatically playing on those events. `Msg_Sett_MessageAlert` stays with Messages.
 
-## Using the picker
+## Using the phone-wide picker
 
 Up and Down move the cursor and cancel a preview. The right softkey plays or stops one preview. Back closes the list. Centre or Select saves a key choice immediately, or asks before copying and setting an Android default. Move up from the first sound to **Android settings** for the previous Android catalog, Silent option or system key-effects control. The link reopens the same leaf with a private bypass flag.
 

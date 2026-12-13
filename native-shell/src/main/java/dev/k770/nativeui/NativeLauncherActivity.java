@@ -323,6 +323,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private String displaySummary(String id){
         switch(id){
+            case "Settings_Sounds_SetMessageAlert_Id":return dev.k770.nativeui.messages.SonyMessagesApp.alertSummary(sonyUi);
             case "Settings_Background_Id":return display.wallpaperLabel();
             case "Display_SetTheme_Id":return display.themeLabel();
             case "Settings_ClockSize_Id":return idle.clockSize()>22?"Large":"Small";
@@ -342,6 +343,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         centreTarget=null;
         if(activeApp instanceof dev.k770.nativeui.phone.SonyPhoneApp)
             ((dev.k770.nativeui.phone.SonyPhoneApp)activeApp).interruptForeground();
+        if(activeApp instanceof dev.k770.nativeui.messages.SonyMessagesApp)
+            ((dev.k770.nativeui.messages.SonyMessagesApp)activeApp).stopTonePreview();
         if(activeApp instanceof dev.k770.nativeui.remote.SonyRemoteApp)
             ((dev.k770.nativeui.remote.SonyRemoteApp)activeApp).interrupt();
         if(activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp)

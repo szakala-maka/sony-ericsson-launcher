@@ -126,6 +126,7 @@ public final class SonySoundsApp implements SonyApp {
             if (selected == 0) {
                 Bundle bypass = new Bundle();
                 bypass.putBoolean(BYPASS, true);
+                if(menu==SoundCatalog.ALERT)bypass.putBoolean("phone-wide",true);
                 ui.open(menu.entry, bypass);
             } else if (menu == SoundCatalog.KEYS) {
                 choices.edit().putString(menu.entry, file()).apply();

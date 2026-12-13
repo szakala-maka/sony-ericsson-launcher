@@ -8,8 +8,8 @@ android {
         applicationId 'dev.k770.launcher'
         minSdk 26
         targetSdk 35
-        versionCode 43
-        versionName '0.38.0-shell'
+        versionCode 44
+        versionName '0.39.0-shell'
         testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
@@ -36,6 +36,33 @@ dependencies {
     implementation 'dev.rikka.shizuku:provider:13.1.5'
 }
 layout.buildDirectory = file('../../artifacts/android-launcher/native-shell')
+
+// Notification channels need name-stable android.resource URIs. Keep the
+// existing assets as the only source for both previews and the system player.
+abstract class GenerateMessageTones extends DefaultTask {
+    @InputDirectory abstract DirectoryProperty getSounds()
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+    @javax.inject.Inject abstract FileSystemOperations getFileOps()
+
+    @TaskAction void generate() {
+        def sourceDir = sounds.get()
+        def destination = outputDir.get()
+        fileOps.sync {
+            from(sourceDir) {
+                include 'messageclick.3gp', 'messagealert?.3gp'
+                into 'raw'
+            }
+            into destination
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def tones = tasks.register("generate${variant.name.capitalize()}MessageTones", GenerateMessageTones) {
+        sounds.set(layout.projectDirectory.dir('src/main/assets/sony/sounds'))
+    }
+    variant.sources.res.addGeneratedSourceDirectory(tones, { it.outputDir })
+}
 
 // Keep the catalog and its executable contents together on a fresh checkout.
 def verifySuites = tasks.register('verifyBundledSuites') {

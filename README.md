@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Message alerts
+
+Select **Messaging > Settings > Message alert** or **Settings > Sounds & alerts > Message alert**. Press Right to preview, Centre to review, then Save. **#** opens options. Choose **No sound** to keep notifications visible or **Off** to suppress future incoming alerts.
+
+[Keypad walkthrough and channel settings](docs/release-0.39.0.md)
+
 ## Android app shortcuts
 
 From standby press **Right** to open Android apps with the default shortcuts. Tap **Centre** to launch an app or hold **Centre** to see its published shortcuts. Use **More > App shortcuts** if the phone intercepts a long press. Select an action to review it, then choose **Open**.

@@ -52,6 +52,17 @@ public final class MessageSettingsTest {
         check(settings.reports(),"existing send behavior retains delivery reports by default");
         check(settings.alerts(),"incoming alerts remain enabled by default");
         eq("",settings.serviceCentre(),"no invented carrier SMSC");eq("",settings.voicemail(),"no invented voicemail number");
+        check(settings.choice()==MessageTones.DEFAULT,"unmodified installs keep original channel");
+        for(int i=0;i<=MessageTones.DEFAULT;i++){
+            settings.choice(i);
+            check(new MessageSettings(file.instance()).choice()==i,"stable tone "+i);
+        }
+        settings.choice(MessageTones.OFF);
+        check(!settings.alerts(),"Off disables notifications");
+        settings.choice(MessageTones.SILENT);
+        check(settings.alerts()&&settings.tone()==MessageTones.SILENT,"silent alerts still arrive");
+        settings.choice(MessageTones.DEFAULT);
+        check(MessageTones.lookup("other")==MessageTones.DEFAULT,"unrecognized tone cannot inject resource");
         String[] entries={"Msg_Sett_SMS","Msg_Sett_SMS_ServiceCentre","Msg_Sett_Unified_DeliveryReport","Msg_Sett_VoiceMail","Msg_Sett_MessageAlert"};
         for(String entry:entries)check(MessageSettingsPolicy.handles(entry),"exact original route "+entry);
         for(String entry:new String[]{"Msg_Sett_MMS","Msg_Email_Settings","Msg_Sett_SMS_DeliveryReport","msg_sett_sms","Msg_Sett_CB",null})check(!MessageSettingsPolicy.handles(entry),"do not invent unsupported route "+entry);

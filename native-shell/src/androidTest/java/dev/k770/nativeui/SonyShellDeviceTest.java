@@ -320,7 +320,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
             {"Settings_Background_Id", "display"}, {"Display_SetTheme_Id", "display"},
             {"Settings_Greeting_Id", "idle"}, {"Settings_ScreenSaver_Id", "idle"},
             {"Settings_ClockSize_Id", "idle"}, {"Display_SetLineTags_Id", "idle"},
-            {"Settings_KeySound_Id", "sounds"}, {"Settings_Sounds_SetRingSignal_Id", "sounds"}, {"Settings_Sounds_SetMessageAlert_Id", "sounds"},
+            {"Settings_KeySound_Id", "sounds"}, {"Settings_Sounds_SetRingSignal_Id", "sounds"}, {"Settings_Sounds_SetMessageAlert_Id", "messages"},
             {"Settings_RightNow_Id", "events"}, {"DemoMode_Id", "demo"}, {"SetShortcuts_Id", "shortcuts"}, {"FlightMode_Id", "settings"}, {"MenuItem_Bt_Activation", "settings"}, {"Menu_FlashLight", "light"}, {"MenuItem_Bt_MyDevices", "bluetooth"}, {"MenuItem_Bt_HID", "remote"}, {"Settings_AnswerMode_Id", "answer"}, {"UINW_SS_CALL_WAITING", "connections"}, {"InternetAccount", "settings"}
         };
         final Set<String> originalIds = new HashSet<>();

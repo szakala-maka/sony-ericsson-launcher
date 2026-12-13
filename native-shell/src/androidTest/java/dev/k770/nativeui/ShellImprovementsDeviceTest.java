@@ -605,10 +605,17 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         }
         SharedPreferences prefs=storage.getSharedPreferences("sony_messages",Context.MODE_PRIVATE);
         for(String id:new String[]{"Msg_Sett_Unified_DeliveryReport","Msg_Sett_MessageAlert"}) {
-            SonyApp app=open(id,"messages");key(app,SonyApp.DOWN);key(app,SonyApp.SELECT);
+            SonyApp app=open(id,"messages");
+            boolean alert=id.equals("Msg_Sett_MessageAlert");
+            if(alert){key(app,SonyApp.UP);key(app,SonyApp.UP);key(app,SonyApp.UP);}
+            else key(app,SonyApp.DOWN);
+            key(app,SonyApp.SELECT);
+            if(alert){render("confirm alert Off");key(app,SonyApp.LSK);}
             String pref=id.contains("Delivery")?"settings.delivery_reports":"settings.incoming_alerts";
             check(!prefs.getBoolean(pref,true),"Off commits isolated local preference "+pref);render("saved "+id);
-            key(app,SonyApp.RSK);key(app,SonyApp.UP);key(app,SonyApp.SELECT);check(prefs.getBoolean(pref,false),"On commits isolated local preference "+pref);
+            key(app,SonyApp.RSK);key(app,SonyApp.UP);key(app,SonyApp.SELECT);
+            if(alert){render("confirm original channel");key(app,SonyApp.LSK);}
+            check(prefs.getBoolean(pref,false),"On commits isolated local preference "+pref);
         }
         for(String id:new String[]{"Msg_Sett_SMS_ServiceCentre","Msg_Sett_VoiceMail"}) {
             boolean voice=id.equals("Msg_Sett_VoiceMail");

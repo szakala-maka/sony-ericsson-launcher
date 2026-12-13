@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 416
+MAX_FILES = 432
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -271,10 +271,13 @@ def build(a):
     rules["Msg_WriteNew"]["evidence"].append(E(JAVA + "messages/SonyMessagesApp.java", 'ui.open("Msg_Email_WriteNew"'))
     for id_ in "Msg_Sett_SMS Msg_Sett_SMS_ServiceCentre Msg_Sett_Unified_DeliveryReport Msg_Sett_VoiceMail Msg_Sett_MessageAlert".split():
         rules[id_] = {"classification": NATIVE, "module": "messages",
-            "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate on the existing notification channel.",
-            "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning, full Sony alert-tone catalog or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
+            "implemented_behavior": "Native app-local SMS settings: per-send delivery-report policy, service-centre override passed to SmsManager, native voicemail number prefill, incoming-alert gate, selectable Sony tones and Android channel controls.",
+            "remaining_or_runtime_limits": "Does not read or modify SIM/carrier SMSC, network voicemail provisioning or MMS/email settings. Saved policy applies to future sends only; Android channel/carrier behavior requires separate qualification.",
             "original_function_parity": "partial", "gap_kind": "unfinished_native_port",
             "evidence": [HOST, E(JAVA + "messages/MessageSettingsPolicy.java", '"' + id_ + '"'), E(JAVA + "messages/MessageSettings.java"), E(JAVA + "messages/SonyMessagesApp.java", 'drawSettings(c)'), E(JAVA + "messages/MessageDispatchPolicy.java")]}
+    alert=rules["Msg_Sett_MessageAlert"]
+    alert["evidence"].extend(E(JAVA+"messages/"+name+".java") for name in
+        ("MessageTones","MessageTonePanel","MessageToneDevice","MessageToneLabels","MessageToneView","MessageChannels","MessageNotifications"))
     rule("Camera PictureEditor InternetServices", NATIVE, "imaging",
          "Camera2 stills and MP4 video, lens-dependent settings, timed shutter, review and MMS photo return, sampled PhotoDJ rotate/crop/brightness/contrast/red-eye/undo/save-copy, or own-activity WebView address/bookmark/history browsing, respectively.",
          "Hardware/permission/MediaStore/network/WebView dependent. Live camera recording and photo publication depend on hardware and permissions. Finder geometry and PhotoDJ algorithms are adaptations. No full-resolution/decorative editor. PictureEditor reaches imaging before media viewer. No live camera/edit-export/browser qualification here.")
@@ -305,7 +308,10 @@ def build(a):
     rule("SetShortcuts_Id", NATIVE, "shortcuts", "Four standby directions, original menu tree and Android launcher component selection.", "Android defaults and More options are adaptations. Physical Qin dispatch remains unverified.")
     rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper folders, animated picture grid, factory and imported THM preview, animated skin images, theme information, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
     rule("Settings_Greeting_Id Settings_ScreenSaver_Id Settings_ClockSize_Id Display_SetLineTags_Id", NATIVE, "idle", "Startup and idle artwork, text, clock sizes and local line labels.", "Foreground launcher only. Does not change Android boot, lock or SIM identity.")
-    rule("Settings_Sounds_SetRingSignal_Id Settings_Sounds_SetMessageAlert_Id Settings_KeySound_Id", NATIVE, "sounds", "Firmware sound choices, preview, launcher key feedback and confirmed Android tone changes.", "Key clip mapping adapted. System permission, audio mode and channel policies apply.")
+    rules["Settings_Sounds_SetMessageAlert_Id"]=dict(rules["Msg_Sett_MessageAlert"],
+        evidence=alert["evidence"]+[E(JAVA+"messages/SonyMessagesApp.java",'"Settings_Sounds_SetMessageAlert_Id"')],
+        implemented_behavior="Shared K770 message alert chooser, notification channel access and explicit phone-wide tone picker.")
+    rule("Settings_Sounds_SetRingSignal_Id Settings_KeySound_Id", NATIVE, "sounds", "Firmware sound choices, preview, launcher key feedback and confirmed Android tone changes.", "Key clip mapping adapted. System permission, audio mode and channel policies apply.")
     rule("Settings_Sounds_RingVolume_Id Sound_SetSilentMode_Id Settings_Vibrator_Id Settings_Brightness_Id", NATIVE, "settings",
          "Real Android volume/ringer/tone/vibration/key-effect/brightness controls with readback.",
          "Modify-system-settings/DND access or explicitly connected Shizuku may be required; validated stored values can use direct Binder compatibility after service startup failure. OEM/DND/channel policy may override effects. Android key sounds do not install firmware keypad audio.")
@@ -443,6 +449,7 @@ def build(a):
     alarm = "organizer/AlarmPanel.java"
     internal_rule("observed.alarm-firsttab", ["Time","Recurrent","Alarm signal"], NATIVE, "organizer", alarm, "draft.weekdays=marked", "Time, weekday mask and twelve packaged signals plus Android default. Radio unavailable.")
     internal_rule("observed.alarm-secondtab", ["Alarm text","Alarm picture","Silent mode"], NATIVE, "organizer", alarm, "draft.soundInSilent=choice==0", "Saved label, stock or imported photo and silent-mode sound preference. Personal alarm pictures are hidden while locked.")
+    internal_rule("observed.message-alert", ["Click"]+["Message alert"+str(i) for i in range(1,7)], NATIVE, "messages", "messages/MessageTonePanel.java", "settings.choice(row)", "Select and save the Sony alert for Android incoming SMS/MMS notifications. Android channel policy applies.")
     internal_rule("observed.sms-exit", ["Save message", "Dont save", "Continue writing"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.EXIT_CHOOSER', "Original three-choice exit flow: explicit save, discard current unfinished journal or return to body; restore never replays selection. Provider draft storage and exact rendering still need independent device qualification.")
     internal_rule("observed.text-more", ["Copy & paste"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Page.BODY_COPY', "Private Copy all, Mark and copy, Paste and cancel. No Android clipboard.")
     internal_rule("observed.text-more", ["Info"], NATIVE, "messages", "messages/SonyMessagesApp.java", 'Writing tips', "Local keypad tips for supported input modes.")
@@ -711,7 +718,7 @@ def readme(report):
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
         "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites, folders and current-user app shortcuts. Reading shortcuts requires Android Home access. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
         "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale remain separate from Sony screensaver, keypad and LNG menu controls. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.",
-        "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music includes the recovered library, Now playing, local playlists, shuffle, loop, five-band equalizer and stereo widening settings. Cold restore stays silent. Live audio effects depend on the Android device and output route.",
+        "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. The message alert chooser includes Click, six numbered alerts and Drops message. Android notification settings apply. These choices do not provision the SIM/carrier. Music includes the recovered library, Now playing, local playlists, shuffle, loop, five-band equalizer and stereo widening settings. Cold restore stays silent. Live audio effects depend on the Android device and output route.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
         "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/screensaver behavior.",
@@ -720,7 +727,7 @@ def readme(report):
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
-        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 416 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 432 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
         "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
     return "\n".join(lines)
 

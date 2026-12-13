@@ -10,6 +10,13 @@ final class MessageSettings {
     MessageSettings(SharedPreferences preferences) { this.preferences=preferences; }
     boolean reports() { return preferences.getBoolean("settings.delivery_reports",true); }
     boolean alerts() { return preferences.getBoolean("settings.incoming_alerts",true); }
+    int tone() { return MessageTones.lookup(preferences.getString("settings.message_tone","")); }
+    int choice() { return alerts()?tone():MessageTones.OFF; }
+    void choice(int row) {
+        if(row==MessageTones.OFF){alerts(false);return;}
+        store(preferences.edit().putString("settings.message_tone",MessageTones.name(row))
+                .putBoolean("settings.incoming_alerts",true));
+    }
     String serviceCentre() { return preferences.getString("settings.service_centre",""); }
     String voicemail() { return preferences.getString("settings.voicemail",""); }
     MessageDispatchPolicy dispatchPolicy() { return new MessageDispatchPolicy(reports(),serviceCentre()); }
