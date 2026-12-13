@@ -3,7 +3,7 @@
   "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
   "rules_version": 2,
   "bounds": {
-    "max_files": 448,
+    "max_files": 453,
     "max_file_bytes": 8388608,
     "max_total_bytes": 33554432,
     "menu_declarations_expected": 309,
@@ -33,15 +33,15 @@
     "menu_classifications": {
       "native_functional_backend_implemented": 116,
       "original_menu_only": 64,
-      "explicit_unavailable_or_unsupported": 16,
-      "external_android_redirect": 38,
+      "explicit_unavailable_or_unsupported": 15,
+      "external_android_redirect": 39,
       "unverified": 75
     },
     "leaf_classifications": {
       "native_functional_backend_implemented": 116,
       "original_menu_only": 23,
-      "explicit_unavailable_or_unsupported": 16,
-      "external_android_redirect": 38,
+      "explicit_unavailable_or_unsupported": 15,
+      "external_android_redirect": 39,
       "unverified": 75
     },
     "observed_internal_option_rows": 293,
@@ -644,6 +644,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -1744,7 +1759,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 117,
+          "line": 119,
           "anchor": "case \"MusicRecognition\":"
         }
       ]
@@ -2313,12 +2328,12 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "explicit_unavailable_or_unsupported",
+      "classification": "external_android_redirect",
       "module": "media",
-      "implemented_behavior": "Native unsupported-status screen only.",
-      "remaining_or_runtime_limits": "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.",
-      "original_function_parity": "not_implemented",
-      "gap_kind": "hardware_or_platform_capability",
+      "implemented_behavior": "Physical-key app picker, saved target, launch and 20 local frequency notes.",
+      "remaining_or_runtime_limits": "The selected Android app owns radio playback and tuning. Availability depends on installed apps. No automatic tuning, RDS, headset control or radio alarm.",
+      "original_function_parity": "partial",
+      "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
@@ -2327,7 +2342,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 121,
+          "line": 123,
           "anchor": "\"FMRadio\""
         },
         {
@@ -2386,6 +2401,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java",
+          "line": 140,
+          "anchor": "boolean launch("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java",
+          "line": 186,
+          "anchor": "apps.launch(chosen)"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java",
+          "line": 121,
+          "anchor": "boolean put("
         }
       ],
       "native_function_backend_implemented": false,
@@ -2548,7 +2593,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 117,
+          "line": 119,
           "anchor": "\"MusicRecognition\""
         },
         {
@@ -2607,6 +2652,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackIdPanel.java",
@@ -2683,7 +2743,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 119,
+          "line": 121,
           "anchor": "\"MediaPlayer_Video\""
         },
         {
@@ -2742,6 +2802,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -3153,7 +3228,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 120,
+          "line": 122,
           "anchor": "\"SoundRecorder\""
         },
         {
@@ -3212,6 +3287,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -8896,7 +8986,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 33,
+          "line": 34,
           "anchor": "\"MediaPlayer\""
         },
         {
@@ -8955,6 +9045,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -25335,7 +25440,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 122,
+          "line": 124,
           "anchor": "\"LatestPicture\""
         },
         {
@@ -25394,6 +25499,21 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SongIndex.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -53419,7 +53539,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[4]/menu[1]/element[3]"
       ],
       "task": "Investigate actual target tuner/vendor API; implement native station/tuning/audio controls only if supported.",
-      "acceptance_evidence_needed": "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception.",
+      "acceptance_evidence_needed": "Verify the chosen Android radio app on a real handset. Launcher channel notes do not control the tuner.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
     {
@@ -53488,13 +53608,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 35783,
-      "sha256": "ef2bae353e9214c9c87f5951b3af37a00fa7a394ca8b6bcaab8a14b413c9b5a9"
+      "bytes": 37402,
+      "sha256": "a733d1e6f97f68bdcd2ebd00c5bcd1ec27b1cb6dd8ed83d3d0aab7bb6f16c265"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 99564,
-      "sha256": "0ad644312842dd22d21fbe9db536dc6eea7433ce8d301db61df1e9a5088e839a"
+      "bytes": 99865,
+      "sha256": "8f1adef1e012a7844ee1b78f1283e3bd06d65a2ad451fd53264d8fcc0b94821b"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -53574,7 +53694,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 6716,
-      "sha256": "1f613d34f52cc40cee2bdb89c6c7c5990c4a7d634eb10e86960f7cd9fdeb479e"
+      "sha256": "4c4604690a8d79da3f78073168f597d8054a8401c20d197bb197c6ab8a6e7b97"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -53658,8 +53778,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "bytes": 34128,
-      "sha256": "0541bec202ff8ca20c839beb3381b19415f0b13d47f7d334bd5c65cf1510446f"
+      "bytes": 35300,
+      "sha256": "a1e29a7f3d7f5f7670ac95d7f52830851e65d4588eb42e9be344490d143e0d58"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -53752,14 +53872,19 @@
       "sha256": "e058b364bd3aa470bdb2ad47b93570d3faf36faa9b2e5df9d8d742209fc36862"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java",
+      "bytes": 7790,
+      "sha256": "a6a7527cb8e62ff46646c2aaec4ec5505d366a81499610711f3657e1ba776069"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/ResourceValidationActivity.java",
       "bytes": 1308,
       "sha256": "a952c2a60b084472fb912e8c04afa1be7dcaf064f855597a37ab60000100075a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyApp.java",
-      "bytes": 1136,
-      "sha256": "18d1976bccbb3f37053d2c3020866007cca49a2e6d376c5ab2e7050314334865"
+      "bytes": 1278,
+      "sha256": "187e785dda27abe6fe044fbc863686db6edaff0751348364ff47e475ef937e31"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
@@ -54592,6 +54717,26 @@
       "sha256": "08ecfc404da33ee9a594f565f35457b13651483c48f7df8559a1f017321bb2bc"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java",
+      "bytes": 5101,
+      "sha256": "7d89cd402b448ea603be1263f3da07c7e8e181748a91badb5578d73a113fc1e1"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java",
+      "bytes": 2096,
+      "sha256": "529b52ee1559a0f1b4235da5a50807b77c043ebc7e98c3254f0e33365a7c29da"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java",
+      "bytes": 17519,
+      "sha256": "634b55c1da140f66ecc18a9c4224a68a48aa12dd802bdeaf2b874aa195f84195"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java",
+      "bytes": 4725,
+      "sha256": "dd86f03814c5af18edad8de6845117e3998c4ceb2548275bd5b9175e99daed81"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java",
       "bytes": 5602,
       "sha256": "0b2424ccc3739f8f51ccc51a33b5afbbebc0e698088219d2b13896956ec97e71"
@@ -54623,8 +54768,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "bytes": 51958,
-      "sha256": "f5325693c8ae26226b20728d8392b59fae53153aa327cffac3df64bb1a261dcf"
+      "bytes": 52318,
+      "sha256": "dc50d185be10431b820b8eb7e97a1eed2ced44ccccaf12b2b238953e55ec46b3"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",

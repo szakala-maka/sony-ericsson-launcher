@@ -1,5 +1,27 @@
 # Native Android validation
 
+## Radio
+
+Use a disposable ranchu emulator with both APKs installed, empty Radio preferences and the Zinnia K770 launcher fixture. Run separately from the other instrumentation suites.
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.RadioDeviceTest
+```
+
+The test enters Entertainment with the D-pad and steps through the visible entries to FMRadio. The Android profile includes two conditional rows above Radio. The original offline flight-mode screen starts at Radio. The picker filters for the test package using 946642. Only the exact fixture component may launch, once. Android Back returns to the Radio panel. The test restores the recent-apps setting and clears the temporary Radio data.
+
+Check the captured `radio47-*.png` files in the debug application's `files/display-checks` directory. The test covers repeated OK, cancellation, recreation, editing, duplicate frequencies, two spaces from two # presses, restoring a station draft, rejecting confirmation swipes and tapping the left softkey. A vendor tuner and physical headset still need device tests.
+
+To verify the panel geometry, copy the five Radio frames named home, selected, saved, returned and removed to one directory. Keep their `radio47-` prefixes. Pass the directory to `fidelity/radio-label-tests/compare.py` with Python, Pillow and NumPy. It composites the original bank records over the factory background, applies LCD color conversion and checks the scale ticks, pointer and digits. This verifies the Android rendering against the supplied artwork. The original handset screen layout remains unverified.
+
+Run the host checks from the directory containing the launcher source tree. Adjust the prefix if using the standalone checkout.
+
+```sh
+python -B android-launcher/fidelity/radio-app-tests/check.py
+python -B android-launcher/fidelity/radio-channel-tests/check.py
+python -B android-launcher/fidelity/radio-label-tests/check.py
+```
+
 ## Screen redraws
 
 Use the isolated factory Android 16 emulator with the normal clock, animations enabled and an unlocked standby screen. Install the application and test APKs. Run the tests separately.

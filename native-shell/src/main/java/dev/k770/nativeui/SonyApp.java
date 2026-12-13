@@ -14,6 +14,8 @@ public interface SonyApp {
     void draw(Canvas canvas)throws IOException;
     /** Opt out only if all time-sensitive changes already request a frame. */
     default boolean needsContinuousRedraw(){return true;}
+    /** A sensitive choice needs a softkey tap instead of a release over the body. */
+    default boolean requiresSoftkeyTap(){return false;}
     default boolean drawsOverStatus(){return false;}
     boolean key(int key,int unicode,int repeat);
     default boolean writingKeys(){return false;}

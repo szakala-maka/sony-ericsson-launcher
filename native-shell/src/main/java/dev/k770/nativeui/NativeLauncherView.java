@@ -514,7 +514,31 @@ public final class NativeLauncherView extends View {
         scale=Math.min(getWidth()/240f,getHeight()/320f);left=(getWidth()-240*scale)/2;top=(getHeight()-320*scale)/2;
         if(scale>0)canvas.drawBitmap(frame,null,new RectF(left,top,left+240*scale,top+320*scale),pixels);
     }
+    private SonyApp touchOwner;
+    private float downX,downY;
+    private int tapSide;
+    private int softkeyAt(MotionEvent event){
+        if(scale<=0)return 0;
+        float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
+        return x<0||x>=240||y<290||y>=320?0:x<120?-1:1;
+    }
+    private boolean allowSoftkeyTap(MotionEvent event){
+        int action=event.getActionMasked();
+        SonyApp app=host.activeApp();
+        if(action==MotionEvent.ACTION_DOWN){
+            touchOwner=app!=null&&app.requiresSoftkeyTap()?app:null;
+            downX=event.getX();downY=event.getY();
+            tapSide=softkeyAt(event);
+        }
+        if(touchOwner==null)return app==null||!app.requiresSoftkeyTap();
+        int slop=android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop();
+        if(app!=touchOwner||event.getPointerCount()!=1||softkeyAt(event)!=tapSide
+                ||Math.hypot(event.getX()-downX,event.getY()-downY)>slop)tapSide=0;
+        if(action==MotionEvent.ACTION_UP||action==MotionEvent.ACTION_CANCEL)touchOwner=null;
+        return tapSide!=0;
+    }
     @Override public boolean onTouchEvent(MotionEvent event){
+        if(!allowSoftkeyTap(event))return true;
         if(event.getAction()!=MotionEvent.ACTION_UP)return true;
         if(host instanceof NativeLauncherActivity&&((NativeLauncherActivity)host).keySetup.visible())return true;
         if(host.idle()!=null&&host.idle().dismiss())return true;

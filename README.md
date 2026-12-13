@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Radio
+
+Open **Entertainment > Radio**. Press **Choose**, use the keypad to find your Android radio app, then **Save**. Press **Open** to launch it. **Down** opens 20 local channel slots. Enter **1017** for 101.7 MHz. Your radio app handles tuning and audio. Enter the frequency there to listen.
+
+[Radio controls and walkthrough](docs/release-0.47.0.md)
+
 ## Screen updates
 
 Static menus now wait between redraws. Physical keys, incoming results and menu animations still request their own frames.

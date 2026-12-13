@@ -204,7 +204,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "a733d1e6f97f68bdcd2ebd00c5bcd1ec27b1cb6dd8ed83d3d0aab7bb6f16c265"
+      "sha256": "4088e33d9fcbae221284053513cbd18e66144f56566bcf73c72a97e78660e940"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -221,6 +221,10 @@
     {
       "path": "docs/picture-messages-0.24.0.gif",
       "sha256": "a2ce56b5b5f91b3697a8983464ae82ef275ff6c580e02227cebae68d901c2613"
+    },
+    {
+      "path": "docs/radio-0.47.0.gif",
+      "sha256": "fe009c98b04aea701bc60e78534855151424a1bd48b3f22af8ed40bb0891fcc8"
     },
     {
       "path": "docs/release-0.10.0.md",
@@ -385,6 +389,10 @@
     {
       "path": "docs/release-0.46.0.md",
       "sha256": "19e9e99fce589d5df3d8b74925dec7888286f74a71fd91dfe3b6875db339a08c"
+    },
+    {
+      "path": "docs/release-0.47.0.md",
+      "sha256": "bbf0009124ebcc6aeee1a04cd639ed8c135841ab606f28346503f93a57b40167"
     },
     {
       "path": "docs/release-0.5.0.md",
@@ -844,15 +852,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "0ad644312842dd22d21fbe9db536dc6eea7433ce8d301db61df1e9a5088e839a"
+      "sha256": "8f1adef1e012a7844ee1b78f1283e3bd06d65a2ad451fd53264d8fcc0b94821b"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "f7ec61937c297fec3c8fd6a99f8bf67926a64307eb38be273700697f8fbcd396"
+      "sha256": "9ede11ddbd0d4b7ddd1c18e9543cfd729c0a42fba9e063ae0530ee5dbdd33f83"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "9034b03db335d3f2e7cb15191dd39ada76cc20d3d32ef78cf494e8fa89092136"
+      "sha256": "820cf25b754f1a1de8c9eadb3fcac611217b90b42c8de338acbfbdd7770868ec"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -3187,6 +3195,98 @@
       "sha256": "d8f7fb2655056affcdbf46cb4ffb3e5a368f642bc4c4fea8446f78c5ceb90866"
     },
     {
+      "path": "fidelity/radio-app-tests/check.py",
+      "sha256": "ca5a022bc3fe4a69970e03388db737417b3dfe061128e473dbe86bd4cde84989"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/Activity.java",
+      "sha256": "a091d9013f24a2e4ef517fcb2688f9669a2d53802c320e0678111e0be0fbb702"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/ActivityInfo.java",
+      "sha256": "581ec05989ca88c1f22e030cb4e162c2ac4e696353ee66ac55b117da77805ca2"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/ApplicationInfo.java",
+      "sha256": "83f0fa86b054fe64d9bf588883288e41237571636e4d5eab96b6b7c287cbed7d"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/ComponentName.java",
+      "sha256": "4cb61653fc52e7f3fb11618b28c91dd12f421914e8ace7fa12f381de0699a244"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/Context.java",
+      "sha256": "1fc6eed8fb94511f0dcc4d5443d94f7de5d5f64bcc55fe1193222f44b2afc427"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/Intent.java",
+      "sha256": "acc0340a66fc1209ecc11fa80ea78261209f9914d5965bf96378c19dbc13124a"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/Looper.java",
+      "sha256": "f7e46dfaace10272b09b913a3a074dd48724f9898453514b03d7f91954591234"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/PackageInfo.java",
+      "sha256": "2528646f2aa751219ed7ca23e9777624d9b0f34aeeffd4984f8714d3ee9d2ddf"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/PackageManager.java",
+      "sha256": "c7953eae648bccfe3b198c053744e044a15ad47448457084f6eacce99b16d7f9"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/ResolveInfo.java",
+      "sha256": "d0804af7f592e12fc97070622cb9e9c69c12c22968042305c2b185cc36c93cf5"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/SharedPreferences.java",
+      "sha256": "f8e261b9773c5378b73d230a578e88c1f00035d1b53f18065a7521b6f9750812"
+    },
+    {
+      "path": "fidelity/radio-app-tests/host/Toast.java",
+      "sha256": "645f7f2b423623232cfe76c417dfa1d41c188528db1cd62863e6d4c64025cc9c"
+    },
+    {
+      "path": "fidelity/radio-app-tests/RadioAppsTest.java",
+      "sha256": "70edb8c5201f78d0867784ec7d3c24accab22606bad4eddce90fcb709b026ec8"
+    },
+    {
+      "path": "fidelity/radio-app-tests/RecentApps.java",
+      "sha256": "8bcaa4290049f7707fdb3086b0442a4501ea158128a2b512f6857606206065dd"
+    },
+    {
+      "path": "fidelity/radio-channel-tests/check.py",
+      "sha256": "798756ab990d904182e742512cf5901f3a998b0a547c46f9bf852e955eacc77f"
+    },
+    {
+      "path": "fidelity/radio-channel-tests/host/SharedPreferences.java",
+      "sha256": "ea77096aec48d7c93b382c827f03f905e3bd50b79b97baa11b9c904241aa8f10"
+    },
+    {
+      "path": "fidelity/radio-channel-tests/RadioChannelsTest.java",
+      "sha256": "9eb85b357205f68efdcb233410805707235bb8b0a4de1fe00ef582843df56070"
+    },
+    {
+      "path": "fidelity/radio-label-tests/check.py",
+      "sha256": "ed21ad992fcc8c32f9de38229567b4061e2e90d2cf1594a628faadaebfcd067d"
+    },
+    {
+      "path": "fidelity/radio-label-tests/compare.py",
+      "sha256": "167e2a5f8fab3a2390a0842eb954761b95e822fffa40f6a7cbc0ed980080b1f8"
+    },
+    {
+      "path": "fidelity/radio-label-tests/RadioLabelsTest.java",
+      "sha256": "5ba63264acc9f36e7b754ecbf99dd68d44354570c89af079f07dbc5fe54193a5"
+    },
+    {
+      "path": "fidelity/radio-label-tests/README.md",
+      "sha256": "1859547fc6053fd128ee48a1223a409a58a74436d6c064388a4f0be6bd49ac14"
+    },
+    {
+      "path": "fidelity/radio-label-tests/SonyUi.java",
+      "sha256": "e0f152dc64744ca6763be9160d60f11be534f5c817740a55f688722c53209859"
+    },
+    {
       "path": "fidelity/README.md",
       "sha256": "456082f4541457cd2b8422682d5177be45a9e325dde359ac473c58667dfecf97"
     },
@@ -4316,11 +4416,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "1f613d34f52cc40cee2bdb89c6c7c5990c4a7d634eb10e86960f7cd9fdeb479e"
+      "sha256": "4c4604690a8d79da3f78073168f597d8054a8401c20d197bb197c6ab8a6e7b97"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "553fad12806268c5604990bb498def16f46ea9a63361fa4e7486af572d0d7366"
+      "sha256": "ac0cefaf5c606423c3f5de815faf4d663019402548b475fc202673138759fb68"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -4525,6 +4625,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/push/PushChecks.java",
       "sha256": "dc53ecc7cda2f67cea37ce88bf3646184cdf4278c071de8100d7f7f806bb42b7"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/RadioDeviceTest.java",
+      "sha256": "e7a89564fb36daa80bc87de4ab7749903b586a5e1736aa6b07a723db274eec18"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/RedrawDeviceTest.java",
@@ -14547,6 +14651,22 @@
       "sha256": "08ecfc404da33ee9a594f565f35457b13651483c48f7df8559a1f017321bb2bc"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/RadioChannels.java",
+      "sha256": "7d89cd402b448ea603be1263f3da07c7e8e181748a91badb5578d73a113fc1e1"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java",
+      "sha256": "529b52ee1559a0f1b4235da5a50807b77c043ebc7e98c3254f0e33365a7c29da"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/RadioPanel.java",
+      "sha256": "634b55c1da140f66ecc18a9c4224a68a48aa12dd802bdeaf2b874aa195f84195"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/media/RadioView.java",
+      "sha256": "dd86f03814c5af18edad8de6845117e3998c4ceb2548275bd5b9175e99daed81"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java",
       "sha256": "0b2424ccc3739f8f51ccc51a33b5afbbebc0e698088219d2b13896956ec97e71"
     },
@@ -14572,7 +14692,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "sha256": "f5325693c8ae26226b20728d8392b59fae53153aa327cffac3df64bb1a261dcf"
+      "sha256": "dc50d185be10431b820b8eb7e97a1eed2ced44ccccaf12b2b238953e55ec46b3"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
@@ -14860,7 +14980,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "sha256": "0541bec202ff8ca20c839beb3381b19415f0b13d47f7d334bd5c65cf1510446f"
+      "sha256": "a1e29a7f3d7f5f7670ac95d7f52830851e65d4588eb42e9be344490d143e0d58"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -15255,6 +15375,10 @@
       "sha256": "2627affe2590def410756a691c979a6229bb30f664a006ec7d20722da27bf633"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/RadioApps.java",
+      "sha256": "a6a7527cb8e62ff46646c2aaec4ec5505d366a81499610711f3657e1ba776069"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/remote/AndroidRemoteLink.java",
       "sha256": "11bba37279334e96575cc6ec1f3d7be6e0c74474311dc939a43e9a07ecee04be"
     },
@@ -15396,7 +15520,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyApp.java",
-      "sha256": "18d1976bccbb3f37053d2c3020866007cca49a2e6d376c5ab2e7050314334865"
+      "sha256": "187e785dda27abe6fe044fbc863686db6edaff0751348364ff47e475ef937e31"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/SonyEditor.java",
@@ -15612,7 +15736,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "d122da4b002f4397c3cd427d7551d531a7e77b9e4c281d4f3ea4003b870e2123"
+      "sha256": "db0affdd34be2e74a2477c1bafbfa2feea94e49c0bd5eb5992264c74d7a83718"
     },
     {
       "path": "settings.gradle",

@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 448
+MAX_FILES = 453
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -133,7 +133,7 @@ def build(a):
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java",
             "imaging/CameraSession.java", "imaging/CameraControls.java", "imaging/CameraConfig.java", "imaging/CameraMovie.java",
             "imaging/CameraOption.java", "imaging/CameraPanel.java", "imaging/CameraLabels.java", "imaging/CameraView.java"]),
-        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java", "media/TrackIdPanel.java", "media/TrackIdView.java", "media/TrackIdLabels.java", "media/SongLibrary.java", "media/SongMic.java", "media/SongDecoder.java", "media/SongPrint.java", "media/SongIndex.java"]),
+        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java", "media/TrackIdPanel.java", "media/TrackIdView.java", "media/TrackIdLabels.java", "media/SongLibrary.java", "media/SongMic.java", "media/SongDecoder.java", "media/SongPrint.java", "media/SongIndex.java","RadioApps.java","media/RadioPanel.java","media/RadioView.java","media/RadioChannels.java","media/RadioLabels.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
             "organizer/AlarmPanel.java","organizer/AlarmView.java","organizer/AlarmFace.java","organizer/AlarmActivity.java",
@@ -302,8 +302,10 @@ def build(a):
     rule("MediaPlayer MediaPlayer_Video SoundRecorder LatestPicture", NATIVE, "media",
          "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
          "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
-    rule("FMRadio", UNAVAILABLE, "media", "Native unsupported-status screen only.",
-         "No public Android FM API or verified tuner/vendor backend. Hardware capability and optional vendor integration require investigation; no reception/station implementation.", "not_implemented", "hardware_or_platform_capability")
+    rule("FMRadio", REDIRECT, "media", "Physical-key app picker, saved target, launch and 20 local frequency notes.",
+         "The selected Android app owns radio playback and tuning. Availability depends on installed apps. No automatic tuning, RDS, headset control or radio alarm.")
+    rules["FMRadio"]["evidence"] += [E(JAVA+"RadioApps.java","boolean launch("), E(JAVA+"media/RadioPanel.java","apps.launch(chosen)"),
+                                      E(JAVA+"media/RadioChannels.java","boolean put(")]
     rule("Menu_ViewNotes Application_Calculator_Id Menu_StopWatch Menu_Timer MenuItem_SetTemporaryAlarm Menu_CalendarMain Menu_ViewAllToDos", NATIVE, "organizer",
          "Real bounded local note/task/appointment CRUD, month/week/day calendar with recurring appointments and one-shot reminders, seven-key and scientific calculators, persistent stopwatch/splits, timed standby countdown, recurring alarms/snooze/dismiss.",
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.")
@@ -610,7 +612,7 @@ def build(a):
         ("P2", "trackid", "MusicRecognition", "Measure local music identification on real microphones with known and absent tracks.",
          "Verify true and false matches in different rooms, interruptions and permission loss. Local matching cannot identify music outside the chosen library."),
         ("P2", "fm", "FMRadio", "Investigate actual target tuner/vendor API; implement native station/tuning/audio controls only if supported.",
-         "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception."),
+         "Verify the chosen Android radio app on a real handset. Launcher channel notes do not control the tuner."),
         ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; check planner layouts and alert delivery, alarms, wallpaper/theme/shortcut behavior.",
          "Preserve exact observed option identities; source-backed functional tests for each effect and original layout comparisons remain required."),
         ("P3", "conditional-services-hooks", "SimApplicationToolkit MenuItem_Bt_HID Settings_Synchronisation Settings_DeviceManagement OperatorWebPage InfoBrowserDemo", "Separate missing native local pages/store from SIM/accessory/service/platform execution limits; recover dynamic hook registration only as source evidence permits.",

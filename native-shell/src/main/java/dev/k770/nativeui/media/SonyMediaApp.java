@@ -24,6 +24,7 @@ public final class SonyMediaApp implements SonyApp {
     private final ExecutorService io=Executors.newSingleThreadExecutor(r->new Thread(r,"Sony media IO"));
     private final NativeRecorder recorder;
     private final TrackIdPanel trackId;
+    private RadioPanel radio;
     private Page page=Page.MUSIC;
     private List<MediaItem> audio=Collections.emptyList(),images=Collections.emptyList(),videos=Collections.emptyList(),shown=Collections.emptyList(),recordings=Collections.emptyList();
     private List<String> groups=Collections.emptyList();
@@ -108,6 +109,7 @@ public final class SonyMediaApp implements SonyApp {
         playlistName.maximum=80;loadSavedMusic();
     }
     @Override public String appId(){return "media";}
+    @Override public boolean requiresSoftkeyTap(){return page==Page.RADIO&&radio.requiresSoftkeyTap();}
     @Override public boolean needsContinuousRedraw(){return page==Page.NOW||page==Page.RECORDER;}
     private void connect(){connect(true);}
     private void connect(boolean create){if(!bound){try{bound=ui.activity.bindService(new Intent(ui.activity,SonyPlaybackService.class),connection,create?Context.BIND_AUTO_CREATE:0);if(!bound&&create)status="Audio service unavailable";}catch(RuntimeException failure){status="Audio service unavailable";}}}
@@ -123,6 +125,10 @@ public final class SonyMediaApp implements SonyApp {
             default:return false;
         }
         if(page==Page.TRACK_ID)trackId.open();else trackId.close();
+        if(page==Page.RADIO){
+            if(radio==null)radio=new RadioPanel(ui,io);
+            radio.open();
+        }else if(radio!=null)radio.pause();
         if(recording)stopRecording();
         generation++;bitmapGeneration++;entry=originalEntryId;previewIndex=0;selected=page==Page.MUSIC?1:0;scroll=0;
         pendingRows=null;pendingAction=null;options.close();append=details=null;marked.clear();
@@ -170,7 +176,7 @@ public final class SonyMediaApp implements SonyApp {
             }catch(RuntimeException unavailable){main.post(()->{if(destroyed||token!=generation)return;loading=false;status="Media unavailable. Use Allow to grant access, or refresh.";ui.invalidate();});}
         });
     }
-    public void interruptTrackId(){if(page==Page.TRACK_ID)trackId.interrupt();}
+    public void interruptTrackId(){if(page==Page.TRACK_ID)trackId.interrupt();else if(page==Page.RADIO)radio.interrupt();}
     @Override public void activityResult(int request,int result,Intent data){
         if(page==Page.TRACK_ID)trackId.picked(request,result,data);
     }
@@ -228,7 +234,7 @@ public final class SonyMediaApp implements SonyApp {
                 if(selected<images.size())line(canvas,images.get(selected).title,283,18);ui.softkeys(canvas,label("Open"),label("Back"));break;
             case RECORDER:drawRecorder(canvas);break;
             case RECORDINGS:drawItems(canvas,label("Recordings"),recordings);break;
-            case RADIO:ui.message(canvas,titleSymbol("FMR_FM_RADIO_TXT","FM radio"),"FM tuner unavailable. Android exposes no public FM tuner API and this device has no verified radio integration. No stations or reception are simulated.",scroll,"",label("Back"));break;
+            case RADIO:radio.draw(canvas);return;
         }
         if(options.visible()){options.draw(canvas);return;}
         if("MediaPlayer".equals(entry)){
@@ -497,6 +503,10 @@ public final class SonyMediaApp implements SonyApp {
         }
     }
     @Override public boolean key(int key,int unicode,int repeat){
+        if(page==Page.RADIO){
+            if(key==END||key==BACK&&radio.homeVisible())return false;
+            radio.key(key,unicode,repeat);return true;
+        }
         if(page==Page.TRACK_ID){trackId.key(key,unicode,repeat);return true;}
         if(repeat!=0&&key!=UP&&key!=DOWN&&key!=LEFT&&key!=RIGHT&&page!=Page.PLAYLIST_NAME)return true;
         if(key==END){leave();return true;}
@@ -564,7 +574,6 @@ public final class SonyMediaApp implements SonyApp {
             else if(key==DOWN&&!recording&&!recordBusy){page=Page.RECORDINGS;selected=0;loadRecordings();}
             ui.invalidate();return true;
         }
-        if(page==Page.RADIO){if(key==UP)scroll=Math.max(0,scroll-1);if(key==DOWN)scroll++;ui.invalidate();return true;}
         if(page==Page.IMAGE){
             if(key==LEFT||key==RIGHT){int count=images.size();if(count>0){selected=(selected+(key==RIGHT?1:count-1))%count;decodePicture();}}
             ui.invalidate();return true;
@@ -765,15 +774,17 @@ public final class SonyMediaApp implements SonyApp {
     @Override public void resume(){
         visible=true;
         if(page==Page.TRACK_ID)trackId.resume();
+        if(page==Page.RADIO)radio.resume();
         if("MediaPlayer".equals(entry)&&!allowed(permission(MediaLibrary.AUDIO))&&audio.size()>1){
             options.close();root(1);audio=Collections.singletonList(MediaLibrary.stock(0));
             shown=artistRows=Collections.emptyList();artists=groups=Collections.emptyList();
         }
         if(SonyPlaybackService.running())connect(false);main.removeCallbacks(refresh);main.post(refresh);}
-    @Override public void pause(){if(page==Page.TRACK_ID)trackId.pause();visible=false;pendingRows=null;pendingAction=null;main.removeCallbacks(refresh);if(recording)stopRecording();}
-    @Override public Bundle save(){Bundle b=new Bundle();b.putString("entry",entry);b.putString("page",page.name());b.putInt("selected",selected);return b;}
-    @Override public void restore(Bundle state){if(state==null)return;open(state.getString("entry","MediaPlayer"),null);if("MediaPlayer".equals(entry)){String saved=state.getString("page","");if("NOW".equals(saved))page=Page.NOW;else if(saved.startsWith("PLAYLIST")){page=Page.PLAYLISTS;selected=0;}}/* Passive restore never connects a stopped audio service or resumes recording. */}
+    @Override public void pause(){if(page==Page.RADIO)radio.pause();if(page==Page.TRACK_ID)trackId.pause();visible=false;pendingRows=null;pendingAction=null;main.removeCallbacks(refresh);if(recording)stopRecording();}
+    @Override public Bundle save(){Bundle b=new Bundle();b.putString("entry",entry);b.putString("page",page.name());b.putInt("selected",selected);if(page==Page.RADIO)radio.save(b);return b;}
+    @Override public void restore(Bundle state){if(state==null)return;open(state.getString("entry","MediaPlayer"),null);if(page==Page.RADIO)radio.restore(state);if("MediaPlayer".equals(entry)){String saved=state.getString("page","");if("NOW".equals(saved))page=Page.NOW;else if(saved.startsWith("PLAYLIST")){page=Page.PLAYLISTS;selected=0;}}/* Passive restore never connects a stopped audio service or resumes recording. */}
     @Override public void destroy(){
+        if(radio!=null)radio.pause();
         trackId.destroy();destroyed=true;visible=false;generation++;bitmapGeneration++;main.removeCallbacks(refresh);
         // Serial cleanup also handles a start operation that is still in flight.
         io.execute(()->{try{recorder.stop();}catch(IOException ignored){}});io.shutdown();
