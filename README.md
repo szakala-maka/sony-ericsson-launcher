@@ -4,6 +4,25 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Activity menu
+
+Press **F3** or hold **Menu** and choose **Activity menu**. Aperture,
+Clarity and Grid line now use the full window. The top row shows the
+earlier layout and the bottom row shows the fix.
+
+![Activity menu window comparison](docs/activity-0.25.0.png)
+
+## Light, answering and connections
+
+![Settings on the Android emulator](docs/connectivity-0.25.0.gif)
+
+- **Organizer > Light** offers timed or continuous light while the page is open.
+- **Settings > Calls > Handsfree > Answering mode** can add number keys, star and D-pad directions to the answer keys.
+- **General > Voice control > Play caller name** can announce a matched contact when unlocked. This is off by default.
+- In **Connectivity > Bluetooth**, open a device to see headset and stereo audio status. On carrier and network pages, press **Help** for guidance before opening Android settings.
+
+See the [preview notes](docs/release-0.25.0.md) for permissions and limitations.
+
 ## Applications, Games and voice calls
 
 ![Adding one app to Applications and Games](docs/app-shortcuts-0.24.0.png)

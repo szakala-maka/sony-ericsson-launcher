@@ -122,6 +122,10 @@ final class InCallPanel {
         selected=Math.max(0,selected-5)+(int)(y-top)/31;
         key(SELECT,0,0);
     }
+    static boolean anyAnswer(android.content.Context context,int key,int unicode){
+        return (key==UP||key==DOWN||key==LEFT||key==RIGHT||unicode=='*'||(unicode>='0'&&unicode<='9'))
+                &&dev.k770.nativeui.answer.SonyAnswerApp.anyKey(context);
+    }
     void key(int key,int unicode,int repeat){
         boolean ok=key==LSK||key==SELECT;
         if(ended){if(repeat==0&&(ok||key==RSK||key==BACK||key==SonyApp.END))close();return;}
@@ -142,6 +146,7 @@ final class InCallPanel {
                 if(ok||key==CALL)perform(ANSWER,'\0');
                 else if(key==RSK)perform(VoiceCall.Action.END,'\0');
                 else if(unicode=='#')perform(SILENCE,'\0');
+                else if(anyAnswer(ui.activity,key,unicode))perform(ANSWER,'\0');
             }else if(!shown.ending()){
                 if(key==LSK)perform(VoiceCall.Action.END,'\0');
                 else if(key==SELECT&&shown.choosing())perform(ACCOUNT,'\0');

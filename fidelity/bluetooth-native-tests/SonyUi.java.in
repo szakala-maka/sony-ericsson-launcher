@@ -1,0 +1,49 @@
+package dev.k770.nativeui;
+
+import android.app.Activity;
+import android.graphics.Canvas;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+
+/** Host-only LCD recorder. Validate requested strings against the packed English LNG. */
+public final class SonyUi {
+    public final Activity activity = new Activity();
+    public List<String> rows;
+    public String title, body;
+    public int exits;
+    private final Set<String> english = new HashSet<>();
+    private final OriginalLanguage language;
+    private final OriginalSymbolTable labels;
+
+    public SonyUi(Path assets) throws IOException {
+        labels = new OriginalSymbolTable(Files.readAllBytes(assets.resolve("linked/text.tbl")), "K770");
+        language = OriginalLanguage.parse(Files.readAllBytes(assets.resolve("fs/tpa/preset/system/language/en.lng")));
+        for (int i = 0; i < language.resourceCount(); i++) english.add(language.slot(i).text);
+    }
+
+    public String text(String original) {
+        if (!english.contains(original)) throw new AssertionError("Missing LNG string " + original);
+        return original;
+    }
+
+    public String label(String key) throws IOException { return language.slot((int)labels.primaryId(key)).text; }
+    public void invalidate() {}
+    public void exit() { exits++; }
+    public List<String> wrap(String value, int size, int width) { return Arrays.asList(value.split("\n")); }
+    public void message(Canvas c, String title, String value, int scroll, String left, String right) {
+        this.title = title;
+        body = value;
+        rows = Collections.emptyList();
+    }
+    public void list(Canvas c, String title, List<String> values, int index, String left, String right) {
+        this.title = title;
+        body = "";
+        rows = values;
+        assert index >= 0 && index < values.size();
+    }
+    public void messageMore(Canvas c, List<String> values, int index, String left, String right) {
+        list(c, title, values, index, left, right);
+    }
+}

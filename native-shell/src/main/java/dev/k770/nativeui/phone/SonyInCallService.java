@@ -87,14 +87,19 @@ public final class SonyInCallService extends InCallService {
         int presentation=details.getHandlePresentation();
         if(presentation!=android.telecom.TelecomManager.PRESENTATION_ALLOWED)
             return presentation==android.telecom.TelecomManager.PRESENTATION_RESTRICTED?"Withheld":"Unknown";
-        String contact=current==null||!number(call).equals(current.lookupNumbers.get(call))
-                ||current.checkSelfPermission(Manifest.permission.READ_CONTACTS)!=PackageManager.PERMISSION_GRANTED?
-                null:current.contactNames.get(call);
+        String contact=current==null?"":current.allowedContact(call);
         if(contact!=null&&!contact.isEmpty())return contact;
         if(details.getCallerDisplayNamePresentation()==android.telecom.TelecomManager.PRESENTATION_ALLOWED){
             String name=details.getCallerDisplayName();if(name!=null&&!name.isEmpty())return name;
         }
         return number(call).isEmpty()?"Unknown":number(call);
+    }
+    private String allowedContact(Call call){
+        String handle=number(call);
+        if(handle.isEmpty()||!handle.equals(lookupNumbers.get(call))
+                ||checkSelfPermission(Manifest.permission.READ_CONTACTS)!=PackageManager.PERMISSION_GRANTED)return "";
+        String name=contactNames.get(call);
+        return name==null?"":name;
     }
     static String number(Call call){
         if(call==null||call.getDetails()==null)return "";
@@ -151,7 +156,17 @@ public final class SonyInCallService extends InCallService {
             call.playDtmfTone(digit);service.toneCall=call;service.main.postDelayed(service.stopTone,180);return null;
         }catch(RuntimeException ex){return "Unable to send tone";}
     }
+    private dev.k770.nativeui.answer.CallerAnnouncer announcer;
+    private final Map<Call,Boolean> quiet=new IdentityHashMap<>();
+    static void silenceAnnouncement(){
+        SonyInCallService service=current;
+        if(service==null)return;
+        for(Call c:service.calls)if(c.getState()==Call.STATE_RINGING)service.quiet.put(c,true);
+        if(service.announcer!=null)service.announcer.update(null,"");
+    }
+    @Override public void onSilenceRinger(){if(current==this)silenceAnnouncement();}
     @Override public void onCreate(){super.onCreate();current=this;
+        announcer=new dev.k770.nativeui.answer.CallerAnnouncer(this);
         NotificationManager manager=getSystemService(NotificationManager.class);
         if(manager!=null){NotificationChannel channel=new NotificationChannel(CHANNEL,"Phone calls",NotificationManager.IMPORTANCE_HIGH);
             // Telecom retains ringing responsibility (IN_CALL_SERVICE_RINGING=false).
@@ -199,7 +214,7 @@ public final class SonyInCallService extends InCallService {
     }
     private void removed(Call call){
         updateConnection(call);Call.Callback callback=callbacks.remove(call);if(callback!=null)call.unregisterCallback(callback);
-        calls.remove(call);connected.remove(call);actionTokens.forget(call);contactNames.remove(call);lookupNumbers.remove(call);
+        calls.remove(call);quiet.remove(call);connected.remove(call);actionTokens.forget(call);contactNames.remove(call);lookupNumbers.remove(call);
         if(toneCall==call){main.removeCallbacks(stopTone);stopTone.run();}publish();
     }
     @Override public void onCallRemoved(Call call){removed(call);super.onCallRemoved(call);}
@@ -207,7 +222,15 @@ public final class SonyInCallService extends InCallService {
     @Override public void onBringToForeground(boolean showDialpad){showUi();}
     private void showUi(){try{startActivity(new Intent(this,NativeCallActivity.class).putExtra(NativeCallActivity.EXTRA_IN_CALL,true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_SINGLE_TOP));}catch(RuntimeException ignored){/* notification fallback */}}
-    private void publish(){for(Listener listener:listeners)listener.changed();notifyCall();}
+    private void publish(){
+        if(announcer!=null){
+            Call ringing=current==this?primary():null;
+            // Keep a waiting caller private while another call is in progress.
+            if(ringing==null||ringing.getState()!=Call.STATE_RINGING||calls.size()!=1||quiet.containsKey(ringing))ringing=null;
+            announcer.update(ringing,ringing==null?"":allowedContact(ringing));
+        }
+        for(Listener listener:listeners)listener.changed();notifyCall();
+    }
     private void notifyCall(){
         NotificationManager manager=getSystemService(NotificationManager.class);if(manager==null)return;
         Call call=primary();if(call==null){manager.cancel(NOTICE);return;}
@@ -245,9 +268,10 @@ public final class SonyInCallService extends InCallService {
         return PendingIntent.getBroadcast(this,NOTICE,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     }
     @Override public void onDestroy(){
+        if(announcer!=null){announcer.close();announcer=null;}
         main.removeCallbacks(stopTone);stopTone.run();
         for(Map.Entry<Call,Call.Callback> entry:callbacks.entrySet())entry.getKey().unregisterCallback(entry.getValue());
-        callbacks.clear();connected.clear();actionTokens.clear();contactNames.clear();lookupNumbers.clear();contactLookup.shutdown();calls.clear();if(current==this)current=null;
+        callbacks.clear();quiet.clear();connected.clear();actionTokens.clear();contactNames.clear();lookupNumbers.clear();contactLookup.shutdown();calls.clear();if(current==this)current=null;
         NotificationManager manager=getSystemService(NotificationManager.class);if(manager!=null)manager.cancel(NOTICE);
         for(Listener listener:listeners)listener.changed();super.onDestroy();
     }

@@ -10,6 +10,45 @@ The existing five-tab menu and its tab geometry remain owned by the launcher.
 These are native Android implementations under the original visual shell, not
 recovered firmware implementations of the individual settings applications.
 
+## Connections, Bluetooth and answering
+
+The launcher registers dedicated modules before the settings fallback.
+[Bluetooth](bluetooth-native-tests/README.md) provides paired, connected
+audio and handsfree lists plus visibility status. Android owns pairing.
+The [answer module](answer-native-tests/README.md) stores call preferences.
+[Light](light-native-tests/README.md) lives under Organizer.
+
+The connections module maps 35 exact menu IDs to the original titles,
+contextual help, read-only reports and explicit system actions. The
+[status reader](network-snapshot-tests/README.md) uses existing grants and
+runs off the UI thread. A generation counter rejects late results after
+leaving a report. A restored report refreshes without reopening settings.
+
+Call forwarding, barring, waiting and caller ID all go to Android call
+settings. There is no direct network command. Allowed callers points to
+Do Not Disturb interruption rules. USB information covers charging and host
+devices. The USB notification may be the only way to choose file transfer.
+SIM toolkit targets system launchers in the Android STK packages. Vendor
+variants may be unavailable. Other destinations include Android account
+sync, data access points, mobile networks, tethering, security, device
+management, update information and voice commands. Some use a related
+parent page if the specific action is absent. New connection actions
+resolve exported system handlers with no number, subscription or command
+extras. Status and action descriptions are in English.
+
+On an isolated Android 16 AVD, `ConnectionsDeviceTest` exercised all 35
+routes and intercepted system launches before dispatch. It checked the
+actual package resolver for 13 system destinations. Use the Android
+mobile network list for SIMs. The SIM preference action opens onboarding
+on that image. USB preferences, voice command and SIM toolkit handlers
+depend on the device. Only synthetic reports and Bluetooth data appear
+in the walkthrough.
+
+The original reference run shows the Connectivity menu at steps 055-067.
+Several entries were disabled in Flight mode. These Android pages are
+adaptations using the shared Sony layout. The reports, service listings
+and Android-specific rows are new.
+
 ## Setup wizard, phone language and startup mode
 
 The original menu exposes Settings download, Basic setup and Tips and tricks.
@@ -87,7 +126,7 @@ Run `python android-launcher/fidelity/settings-native-tests/verify_settings.py` 
 | `MenuItem_Bt_Activation` | Real adapter state and Bluetooth on/off. Normal Android API before Android 13 where permitted; Shizuku otherwise. Nearby devices consent is explicit on Android 12+. |
 | `MenuItem_Bt_PhoneName` | Sony multi-tap editor and public Bluetooth adapter rename. Reports request acceptance and the immediately observed name separately because adapter changes can be asynchronous. |
 | `UINW_PS_PREF_SERVICE` | Actual default-subscription mobile-data status/toggle and network information. Shizuku toggle, explicit confirmation. No SIM-specific policy is invented. |
-| `InternetAccount`, `WAP_ProfileSettings` | Read-only count from the APN provider where permitted. Falls back to a fixed Shizuku query of APN IDs only. Permission denial, unreadable provider output and output limit are reported; no credentials or APN writes. |
+| `InternetAccount`, `WAP_ProfileSettings` | Access points opens Android settings. Account status shows a read-only count from the APN provider where permitted. Falls back to a fixed Shizuku query of APN IDs only. Permission denial, unreadable provider output and output limit are reported; no credentials or APN writes. |
 | `Settings_Status_Id` | Actual build/model/API/security patch, uptime, effective Android app locale, time zone and battery. Native links to Wi-Fi, mobile data, Bluetooth, airplane mode, global rotation, screen timeout and access setup. |
 | `Settings_Battery_Id` | Actual sticky battery broadcast: percentage, Android status/plug type, temperature and voltage. |
 
@@ -105,21 +144,18 @@ These original IDs are handled as read-only information or explicit limitations:
 | `MenuItem_Clock_SetDST` | Current real zone and DST state; Android derives DST from its zone rules and has no separate supported DST switch. |
 | `Settings_InputLanguage_Id` | Actual Android default input-method component and explanation that the bundled Sony multi-tap groups are independent. |
 | `Settings_Sounds_IncreasingRingSignal_Id` | No supported Android public/shell equivalent; no synthetic saved switch. |
-| `MenuItem_Bt_Visibility`, `MenuItem_Bt_MyDevices`, `MenuItem_Bt_Connected`, `MenuItem_Bt_Handsfree` | Actual Bluetooth name/state, paired-device count and scan mode. No invented discovery/pairing/connected-device list. |
-| `MenuItem_Bt_Internet`, `MenuItem_Bt_Multilink` | Actual adapter state and explicit unsupported tethering/original power-policy explanation. |
-| `TechMode`, `UINW_NET_NEW_SEARCH`, `UINW_NET_SELECT_NET`, `UINW_NET_SEARCH_MODE`, `UINW_NET_PREFERRED_LIST`, `UINW_NET_SYSTEM_MODE_SWITCH`, `UINW_PS_SMS_PREF_BEARER`, `UINW_PS_CLOSE_CONNECTION`, `JavaSettings`, `Streaming_MediaPlayer` | Actual network transport/operator/SIM/data/airplane status, with an explicit explanation that original carrier selection, bearer preferences, closing other apps' connections and Java/streaming profiles are not implemented. |
+| `MenuItem_Bt_Multilink` | Adapter state and unsupported Sony power policy. |
+| `UINW_PS_SMS_PREF_BEARER`, `JavaSettings`, `Streaming_MediaPlayer` | Network information only. Bearer selection and Java or streaming profiles are unavailable. |
 
 Unknown IDs return `false` from `open`; no unrelated apps or original call/SMS
-settings are swallowed by a broad prefix match. Total: 43 exact original IDs,
-plus the explicit launcher route `ShellSetup`.
+settings are swallowed by a broad prefix match. The launcher route `ShellSetup` remains available.
 
 ## Access and lifecycle
 
 `ShellSetup` is a native Access list. Only explicit user selection opens
 Android's required consent panels: Modify system settings and Do Not Disturb
 access. Nearby devices and phone-state access use runtime permission requests.
-No ordinary control opens `ACTION_SETTINGS`, Wi-Fi settings, Bluetooth settings,
-APN settings, date settings or language settings.
+The connection screens also offer the Android destinations described above.
 
 Request codes: `7720` Nearby devices, `7721` special access activity result,
 `7722` Shizuku's own permission callback, `7723` phone state. The launcher must

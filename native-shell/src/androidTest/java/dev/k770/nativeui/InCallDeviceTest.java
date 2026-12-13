@@ -107,6 +107,21 @@ public final class InCallDeviceTest extends Instrumentation {
         animation("dial",STATE_DIALING);
         keys(YES);action("END");
         animation("incoming",STATE_RINGING);
+        android.content.SharedPreferences answer=stage.getSharedPreferences("sony-answer-v1",0);
+        boolean existed=answer.contains("any-key"),old=answer.getBoolean("any-key",false);
+        try{
+            int start=fake.count;
+            answer.edit().putBoolean("any-key",false).apply();
+            keys(KEYCODE_7,DOWN);check(fake.count==start,"Normal ignores digits and directions");
+            answer.edit().putBoolean("any-key",true).apply();
+            phone.key(SonyApp.UP,0,1);phone.key(KEYCODE_7,'7',1);
+            check(fake.count==start,"Any key ignores repeated digits and directions");
+            keys(KEYCODE_7);action("ANSWER");keys(LEFT);action("ANSWER");
+            keys(KEYCODE_STAR);action("ANSWER");keys(KEYCODE_POUND);action("SILENCE");
+        }finally{
+            if(existed)answer.edit().putBoolean("any-key",old).apply();
+            else answer.edit().remove("any-key").apply();
+        }
         keys(KEYCODE_POUND);action("SILENCE");
         fake.volume();action("SILENCE");fake.volume();action("END");
         keys(MORE);action("END");

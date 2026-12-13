@@ -12,6 +12,21 @@ All UI is Canvas at 240×320 using the shared original Sony font, theme,
 highlight and status/softkey chrome. Android dialer/contacts activities are
 not the primary phone or contact UI.
 
+## Answering settings
+
+The answer module owns Answering mode and Play caller name. Both are local
+preferences. Any key adds fresh presses of digits, star and direction keys.
+Pound silences the ringer. End, Busy and Back retain their existing behavior.
+
+The call service supplies a name only for a single ringing call with a
+presentation-allowed number, a current matching contact lookup and Contacts
+access. Silencing suppresses pending lookups for that call. The speech
+controller checks the default dialer, lock, DND, ringer, presentation,
+voice availability and name before playback. It rejects numeric labels,
+requires an installed offline voice and stops on state changes. See the
+[synthetic speech and resource checks](answer-native-tests/README.md).
+Hardware key timing, audio routing and real Telecom calls remain untested.
+
 ## Original evidence and adaptation boundary
 
 - `native-shell/src/main/assets/sony/fs/tpa/system/layout/CallInput.xml`:

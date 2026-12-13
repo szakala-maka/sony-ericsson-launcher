@@ -464,7 +464,18 @@ public final class DisplayDeviceTest extends Instrumentation {
                     stage.dispatchKeyEvent(KeyEvent.changeFlags(release,release.getFlags()|KeyEvent.FLAG_CANCELED));
                     check(stage.activeApp()==null&&stage.options()==null,key+" canceled Menu never activates");
                     check(frame(key+"-released").sameAs(first),key+" original softkeys after release");
-                    stage.activityMenu().show();frame(key+"-activity");stage.activityMenu().hide();
+                    stage.activityMenu().show();
+                    Bitmap panel=frame(key+"-activity");
+                    Bitmap source=view.artwork.themeImage("Home_screen_image");
+                    if(source.getWidth()==240){
+                        // Side margins, space below the fifth icon, and the strip beside the scrollbar.
+                        for(int[] point:new int[][]{{16,154},{215,172},{151,271},{200,271},{16,222}}){
+                            int x=point[0],y=point[1],rgb=source.getPixel(x,y-26);
+                            int expected=0xff000000|(((rgb>>>19)&31)*255/31<<16)|(((rgb>>>10)&63)*255/63<<8)|((rgb>>>3)&31)*255/31;
+                            check((rgb>>>24)==255&&panel.getPixel(x,y)==expected,key+" original window at "+x+","+y);
+                        }
+                    }
+                    stage.activityMenu().hide();
                     view.freezeComparison(1700000000000L,1300);
                     Bitmap second=frame(key+"-next");
                     if(choice.skin.wallpaper.animated())check(!first.sameAs(second),key+" animation advanced");

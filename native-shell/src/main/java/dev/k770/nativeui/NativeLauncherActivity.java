@@ -239,6 +239,10 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(new dev.k770.nativeui.tips.SonyTipsApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.status.SonyStatusApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.counters.SonyCountersApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.light.SonyLightApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.bluetooth.SonyBluetoothApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.answer.SonyAnswerApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.connections.SonyConnectionsApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.settings.SonySettingsApp(sonyUi));
             if(state!=null&&state.containsKey("sony-app"))for(SonyApp app:sonyApps)if(app.appId().equals(state.getString("sony-app"))){activeApp=app;app.restore(state.getBundle("sony-state"));app.resume();if("codememo".equals(app.appId()))getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);break;}
             if(nav.screen()==NativeNavigation.Screen.APPS)refreshApps(state==null?null:state.getString("app-component"));

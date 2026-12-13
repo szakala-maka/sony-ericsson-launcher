@@ -37,9 +37,8 @@ public final class SonySettingsApp implements SonyApp {
         "Settings_Brightness_Id", "Settings_ScreenSaver_Id", "UIPhonelock_Id",
         "MenuItem_Clock_SetTime", "MenuItem_Clock_SetDate", "MenuItem_Clock_SetTimeZone", "MenuItem_Clock_SetDST", "MenuItem_Clock_Nitz",
         "Settings_SetLanguage_Id", "Settings_InputLanguage_Id", "FlightMode_Id",
-        "MenuItem_Bt_Activation", "MenuItem_Bt_Visibility", "MenuItem_Bt_MyDevices", "MenuItem_Bt_Connected", "MenuItem_Bt_Handsfree", "MenuItem_Bt_Internet", "MenuItem_Bt_Multilink", "MenuItem_Bt_PhoneName",
-        "TechMode", "UINW_NET_NEW_SEARCH", "UINW_NET_SELECT_NET", "UINW_NET_SEARCH_MODE", "UINW_NET_PREFERRED_LIST", "UINW_NET_SYSTEM_MODE_SWITCH",
-        "InternetAccount", "UINW_PS_DATA_COUNTERS", "UINW_PS_PREF_SERVICE", "UINW_PS_SMS_PREF_BEARER", "UINW_PS_CLOSE_CONNECTION", "WAP_ProfileSettings", "JavaSettings", "Streaming_MediaPlayer"
+        "MenuItem_Bt_Activation", "MenuItem_Bt_Multilink", "MenuItem_Bt_PhoneName",
+        "InternetAccount", "UINW_PS_DATA_COUNTERS", "UINW_PS_PREF_SERVICE", "UINW_PS_SMS_PREF_BEARER", "WAP_ProfileSettings", "JavaSettings", "Streaming_MediaPlayer"
     )));
     private interface Task { String run() throws Exception; }
     private interface Save { void accept(String value); }
@@ -324,24 +323,27 @@ public final class SonySettingsApp implements SonyApp {
             case "$wifi": p.title = "Wi-Fi"; radio(p, "wifi"); break;
             case "$data": p.title = "Mobile data"; radio(p, "data"); break;
             case "MenuItem_Bt_Activation": radio(p, "bluetooth"); break;
-            case "MenuItem_Bt_Visibility": case "MenuItem_Bt_MyDevices": case "MenuItem_Bt_Connected": case "MenuItem_Bt_Handsfree":
-                p.body = backend.bluetoothInfo(); p.left = "Refresh"; break;
             case "MenuItem_Bt_PhoneName": {
                 final String name = backend.bluetoothName(); current(p, name);
                 item(p, "Edit", () -> edit(p.title, name, false, 64, input -> perform(p.title, () -> backend.bluetoothName(input))));
                 accessLinks(p); break;
             }
-            case "MenuItem_Bt_Internet": case "MenuItem_Bt_Multilink":
-                p.body = "Bluetooth tethering and the original power saving policy are not exposed by supported Android APIs.\n" + backend.radio("bluetooth"); p.left = "Refresh"; break;
+            case "MenuItem_Bt_Multilink":
+                p.body = "The original power saving policy is not exposed by supported Android APIs.\n" + backend.radio("bluetooth"); p.left = "Refresh"; break;
             case "InternetAccount": case "WAP_ProfileSettings":
-                p.body = backend.apnInfo(); p.left = "Refresh"; break;
+                final String count = backend.apnInfo();
+                item(p, "Access points", () -> {
+                    if (!dev.k770.nativeui.connections.SystemPage.APN.open(ui.activity))
+                        show(p.title, "Access points are unavailable on this phone.");
+                });
+                item(p, "Account status", () -> show(p.title, count));
+                item(p, "Refresh", this::reload); break;
             case "UINW_PS_PREF_SERVICE": {
                 final String snapshot = backend.networkInfo();
                 radio(p, "data"); item(p, "Network information", () -> show(p.title, snapshot)); break;
             }
-            case "TechMode": case "UINW_NET_NEW_SEARCH": case "UINW_NET_SELECT_NET": case "UINW_NET_SEARCH_MODE": case "UINW_NET_PREFERRED_LIST": case "UINW_NET_SYSTEM_MODE_SWITCH":
-            case "UINW_PS_SMS_PREF_BEARER": case "UINW_PS_CLOSE_CONNECTION": case "JavaSettings": case "Streaming_MediaPlayer":
-                p.body = backend.networkInfo() + "\nCarrier selection, bearer preferences, closing other apps' connections and original Java/streaming profiles are not implemented. Android/carrier policy owns these operations."; p.left = "Refresh"; break;
+            case "UINW_PS_SMS_PREF_BEARER": case "JavaSettings": case "Streaming_MediaPlayer":
+                p.body = backend.networkInfo() + "\nBearer preferences and original Java/streaming profiles are not implemented. Android/carrier policy owns these operations."; p.left = "Refresh"; break;
             default: p.body = "This original setting is not supported on Android."; p.left = "OK";
         }
     }

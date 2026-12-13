@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 352  # 321 reviewed inputs after adding the four message list, reader and template sources.
+MAX_FILES = 352
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -92,7 +92,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "counters.SonyCountersApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "counters.SonyCountersApp", "light.SonyLightApp", "bluetooth.SonyBluetoothApp", "answer.SonyAnswerApp", "connections.SonyConnectionsApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -112,6 +112,10 @@ def build(a):
     DISPATCH = E(JAVA + "NativeLauncherActivity.java", "openSonyApp(action.entryId,new Bundle())")
     FALLBACK = E(JAVA + "NativeLauncherActivity.java", 'This firmware application has not been implemented')
     MODULES = {
+        "light": ("light/SonyLightApp.java", ["light/CameraLightBackend.java","light/LightSession.java"]),
+        "bluetooth": ("bluetooth/SonyBluetoothApp.java", ["bluetooth/AndroidBluetoothBackend.java"]),
+        "answer": ("answer/SonyAnswerApp.java", ["answer/CallerAnnouncer.java","phone/InCallPanel.java","phone/SonyInCallService.java"]),
+        "connections": ("connections/SonyConnectionsApp.java", ["connections/NetworkSnapshot.java","connections/SystemPage.java"]),
         "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java"]),
         "counters": ("counters/SonyCountersApp.java", ["counters/AndroidCounters.java", "counters/CounterTotals.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
@@ -304,9 +308,17 @@ def build(a):
     rule("UIPhonelock_Id", UNAVAILABLE, "settings",
          "Android secure lock delay.",
          "Android credentials remain managed by Android.", "not_implemented")
-    rule("MenuItem_Clock_SetDST Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Visibility MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree MenuItem_Bt_Internet MenuItem_Bt_Multilink InternetAccount WAP_ProfileSettings TechMode UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_NET_SYSTEM_MODE_SWITCH UINW_PS_SMS_PREF_BEARER UINW_PS_CLOSE_CONNECTION JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
-         "Read-only Android diagnostics and/or explicit unsupported explanation.",
-         "No named DST override, Sony input-language switch, increasing ring, discovery/pairing/connected-device manager, tethering/powersave policy, APN account editor, carrier selection/search, SMS bearer, close-connection, Java/streaming profile operation. An API/carrier restriction may apply; unsupported wording alone is not proof that a native implementation is impossible.", "not_implemented", "unfinished_native_port_or_platform_limit")
+    rule("MenuItem_Clock_SetDST Settings_Sounds_IncreasingRingSignal_Id MenuItem_Bt_Multilink UINW_PS_SMS_PREF_BEARER JavaSettings Streaming_MediaPlayer", UNAVAILABLE, "settings",
+         "Read-only Android diagnostics or unsupported explanation.",
+         "No named DST override, increasing ring, Bluetooth power policy, SMS bearer or Java/streaming profile operation.", "not_implemented", "unfinished_native_port_or_platform_limit")
+    rule("Menu_FlashLight", NATIVE, "light", "One-minute, continuous and off controls for a rear Android torch.", "A compatible free flash is required. Leaving the page releases the light.")
+    rule("Settings_AnswerMode_Id VoiceControl_CallerIdPlayBack_Id", NATIVE, "answer", "Normal or Any key and opt-in spoken contact names in the launcher dialer.", "No automatic pickup. Requires dialer role, contact access, an offline voice and unlocked audible conditions for announcements.")
+    rule("MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree", NATIVE, "bluetooth", "Paired devices, connected audio profiles, handsfree lists and device details.", "Nearby devices permission applies. Headset and A2DP only. Pairing is delegated to Android.")
+    rule("MenuItem_Bt_Visibility", REDIRECT, "bluetooth", "Visibility summary and explicit Android Bluetooth settings handoff.", "No discovery or discoverability request. Visibility unknown on Android 12 and newer.")
+    rule("InternetAccount WAP_ProfileSettings", REDIRECT, "settings", "APN record count where permitted and explicit Android access point settings.", "No direct edits or Sony WAP account engine.")
+    rule("UINW_SS_DIVERT_ALL_LINE1 UINW_SS_DIVERT_ALL_LINE2 UINW_SS_DIVERT_WHEN_BUSY UINW_SS_DIVERT_WHEN_NOT_REACHABLE UINW_SS_DIVERT_WHEN_NO_REPLY UINW_SS_DIVERT_CONDITIONAL UINW_SS_DIVERT_CHECK_STATUS_ALL UINW_SS_DIVERT_CANCEL_ALL UINW_SS_BARRING_ALL_OUTGOING UINW_SS_BARRING_OUTGOING_INTERNATIONAL UINW_SS_BARRING_OUTGOING_INT_WHEN_ROAMING UINW_SS_BARRING_INCOMING UINW_SS_BARRING_INCOMING_WHEN_ROAMING UINW_SS_BARRING_CANCEL_ALL UINW_SS_BARRING_CHANGE_PWD UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id MenuItem_USB_Internet_Toggle_ONOFF_ID MenuItem_USB_Internet_Account_ID USB_Mass_Storage MenuItem_Bt_Internet Settings_Synchronisation Settings_DeviceManagement Fota_Discovery_Id UILocks_Cardlock_Id VoiceControl_VoiceDial_Id SimApplicationToolkit TechMode UINW_NET_SYSTEM_MODE_SWITCH UINW_NET_NEW_SEARCH UINW_NET_SELECT_NET UINW_NET_SEARCH_MODE UINW_NET_PREFERRED_LIST UINW_PS_CLOSE_CONNECTION", REDIRECT, "connections",
+         "Sony entry titles, contextual help, status where relevant and explicit Android system destinations.",
+         "Availability depends on carrier, phone and system handlers. Network and USB reports are read only. No direct forwarding, barring, PIN, provisioning, tethering or sync changes.", "not_implemented", "platform_managed")
 
     line_hits = iter([(m.group(1), menu_text[:m.start()].count("\n") + 1)
                       for m in re.finditer(r'<element\b[^>]*\bid="([^"]+)"', menu_text)])
@@ -685,7 +697,7 @@ def readme(report):
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
-        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 320 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 352 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
         "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
     return "\n".join(lines)
 

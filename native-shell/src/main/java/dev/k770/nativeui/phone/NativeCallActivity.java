@@ -86,21 +86,22 @@ public final class NativeCallActivity extends Activity {
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         if(event.getKeyCode()==KeyEvent.KEYCODE_BACK)return super.dispatchKeyEvent(event);
         int logical=logical(event.getKeyCode());int unicode=event.getUnicodeChar();
+        if(event.getKeyCode()==KeyEvent.KEYCODE_STAR)unicode='*';if(event.getKeyCode()==KeyEvent.KEYCODE_POUND)unicode='#';
         if(phone==null&&event.getAction()==KeyEvent.ACTION_DOWN&&SonyInCallService.hasCalls()){
             // Hardware call controls must remain responsive while original fonts decode.
             if(event.getRepeatCount()==0){
                 android.telecom.Call target=SonyInCallService.primary();
                 boolean incoming=target!=null&&target.getState()==android.telecom.Call.STATE_RINGING;
-                if(incoming&&(logical==SonyApp.CALL||logical==SonyApp.LSK||logical==SonyApp.SELECT))
+                if(incoming&&(logical==SonyApp.CALL||logical==SonyApp.LSK||logical==SonyApp.SELECT||InCallPanel.anyAnswer(this,logical,unicode)))
                     SonyInCallService.answer();
                 else if(logical==SonyApp.END||incoming&&logical==SonyApp.RSK)SonyInCallService.end();
+                else if(incoming&&unicode=='#')VoiceCall.Telecom.silence(this);
             }
-            if(logical!=0)return true;
+            if(logical!=0||unicode>=32)return true;
         }
         if(phone!=null&&event.getAction()==KeyEvent.ACTION_DOWN&&
                 (event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_UP||event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_DOWN)
                 &&phone.ringerKey(event.getKeyCode(),event.getRepeatCount()))return true;
-        if(event.getKeyCode()==KeyEvent.KEYCODE_STAR)unicode='*';if(event.getKeyCode()==KeyEvent.KEYCODE_POUND)unicode='#';
         if(event.getAction()==KeyEvent.ACTION_DOWN&&phone!=null&&phone.key(logical,unicode,event.getRepeatCount()))return true;
         if(event.getAction()==KeyEvent.ACTION_UP&&(logical!=0||unicode>=32))return true;
         return super.dispatchKeyEvent(event);

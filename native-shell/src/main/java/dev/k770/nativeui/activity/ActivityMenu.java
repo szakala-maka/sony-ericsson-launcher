@@ -246,13 +246,25 @@ public final class ActivityMenu {
         paint.setColor(color);c.drawRect(x,y,x+w,y+1,paint);
     }
     private void drawTabs(Canvas c)throws IOException{
-        bitmap(c,"Home_screen_image",13,40,213,235);
+        Bitmap window=ui.artwork.themeImage("Home_screen_image");
+        // Some THMs supply the whole content plane including transparent margins.
+        // Centre that plane between the bars once. VanillaGlow supplies the window alone.
+        boolean full=window.getWidth()==240&&(window.getHeight()==266||window.getHeight()==262);
+        int clip=c.save();
+        c.clipRect(0,28,240,290);
+        int tint=ui.artwork.themedColor("Popup_dim",0xffffffff);
+        c.drawColor(tint==0xffffffff?0x65d8e8d8:0x65000000|(tint&0x00ffffff));
+        if(full)c.drawBitmap(window,0,28+(262-window.getHeight())/2,null);
+        else bitmap(c,"Home_screen_image",13,40,213,235);
+        c.restoreToCount(clip);
         bitmap(c,"Home_screen_tab_image",19,44,203,68);
         for(int i=0;i<4;i++)if(i!=tab){
-            bitmap(c,"Home_screen_tab_unselected_image",13+48*i,46,48,30);
+            if(full)bitmap(c,"Home_screen_tab_unselected_image",11+48*i,44,48,33);
+            else bitmap(c,"Home_screen_tab_unselected_image",13+48*i,46,48,30);
             c.drawBitmap(ui.artwork.icon(NORMAL[i]),15+48*i,46,null);
         }
-        bitmap(c,"Home_screen_tab_selected_image",X[tab],46,68,34);
+        if(full)bitmap(c,"Home_screen_tab_selected_image",X[tab]-2,44,69,39);
+        else bitmap(c,"Home_screen_tab_selected_image",X[tab],46,68,34);
         c.drawBitmap(ui.artwork.icon(SELECTED[tab]),X[tab]+1,46,null);
         ui.centered(c,title(),102,23,ui.artwork.color("Home_screen_tab_text"));
         int n=count(),selected=rows[tab],ink=ui.artwork.color("Home_screen_text");
@@ -262,13 +274,13 @@ public final class ActivityMenu {
             ui.softkeys(c,"","");return;
         }
         boolean add=tab==2&&selected==shortcuts.size();
-        int first=Math.max(0,selected-(add?2:tab==2?3:4)),x=tab==3?9:18;
+        int first=Math.max(0,selected-(add?2:tab==2?3:4)),x=tab==3&&!full?9:18;
         for(int i=first;i<Math.min(n,first+5);i++){
             int y=118+(i-first)*31;
             boolean last=tab==2&&i==shortcuts.size(),focus=selected==i;
             if(last&&!add){line(c,64,y+16,104,ink);break;}
             if(last){line(c,64,y+16,104,ink);y+=31;line(c,64,y+47,104,ink);}
-            if(focus)bitmap(c,"Home_screen_highlight_small_image",x+9,y,176,33);
+            if(focus)bitmap(c,"Home_screen_highlight_small_image",full?18:x+9,y,full?197:176,33);
             int color=focus?ui.artwork.color("Home_screen_highlight_text"):ink;
             if(last){ui.text(c,"New shortcut",46,y+24,25,color);break;}
             int activeIcon="demo".equals(activeId())?60111:"messages".equals(activeId())?60510:"media".equals(activeId())?61025:61026;

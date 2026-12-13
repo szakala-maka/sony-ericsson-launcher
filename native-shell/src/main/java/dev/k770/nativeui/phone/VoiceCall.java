@@ -65,7 +65,8 @@ final class VoiceCall {
         // Telecom accepts the default dialer in lieu of privileged MODIFY_PHONE_STATE.
         // Check the current role on every press and handle vendor refusal locally.
         @android.annotation.SuppressLint("MissingPermission")
-        private String silence(){
+        static String silence(android.content.Context context){
+            SonyInCallService.silenceAnnouncement();
             try{
                 TelecomManager telecom=context.getSystemService(TelecomManager.class);
                 if(telecom==null||!context.getPackageName().equals(telecom.getDefaultDialerPackage()))
@@ -86,7 +87,7 @@ final class VoiceCall {
                 case TONE:return SonyInCallService.dtmf(tone);
                 case SILENCE:
                     if(!shown.ringing())break;
-                    return silence();
+                    return silence(context);
                 case CONTINUE:case CANCEL:
                     if(!shown.postDial)break;
                     try{((Call)shown.token).postDialContinue(action==Action.CONTINUE);return null;}
