@@ -4,6 +4,31 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Applications, Games and voice calls
+
+![Adding one app to Applications and Games](docs/app-shortcuts-0.24.0.png)
+
+Highlight an app in **Android apps** and press **More > Add to Applications**
+or **Add to Games**. You can add it to both. Press **Select** to launch the
+shortcut, or **More > Remove shortcut** to remove it from one menu.
+
+![Voice calls and a simulated carrier response](docs/in-call-0.24.0.gif)
+
+- Incoming calls use **Answer / Busy**. Press **#** to silence ringing.
+- During a call use **End call / More**. Hold **C** to mute or unmute.
+- Enter a carrier code such as `*102#` on standby. Press **Call**, choose
+  the SIM when prompted and confirm with **Send**. Charges may apply.
+  Android handles a single reply. Interactive menus are unsupported.
+
+## Picture templates
+
+![Picture templates on Android](docs/picture-messages-0.24.0.gif)
+
+Open **Messaging > Templates**. **More > Preview** plays either original
+presentation, including audio. **Edit template** on an original saves a
+separate copy. **Use** creates a recipient-free picture draft.
+See [controls, permissions and device limits](docs/release-0.24.0.md).
+
 ## Messaging, drafts and templates
 
 ![Drafts, templates and inbox on Android](docs/messages-0.23.0.gif)
@@ -207,7 +232,7 @@ The full shell remains **incomplete**. Original commands, font rasterization, co
 | Main menu | Arrows: original wrap rules; centre/left softkey: select; `1…9,*0#`: original cell selection and activation; Back: standby |
 | Lists | Up/Down: selection; centre/left softkey: open; Back: previous menu |
 | Settings tab pages | Left/Right: original tabs; Up/Down: rows; right softkey: original Info when present; Back: main menu |
-| Android apps | Type name/T9 digits: filter; centre: launch; right softkey: favourites, info and refresh |
+| Android apps | Type name/T9 digits: filter; centre: launch; right softkey: shortcuts, favourites, folders, info and refresh |
 | Qin F22 | Menu operates the left softkey. Hold Menu for options. Back or Escape navigates back. F2 or the mapped right softkey opens the displayed action. |
 | Anywhere | End: hang up/standby; F1/F2 or Soft Left/Right: softkeys |
 

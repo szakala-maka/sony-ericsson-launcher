@@ -8,9 +8,10 @@ python fidelity/messages-native/verify_messages.py
 ```
 
 The MMS runner checks synthetic PDUs, location validation, private storage,
-folder filtering, stale draft writes and one-shot operations with an in-memory
-transport. The API 35 step compiles production MMS code against shared UI
-signatures. The Messages controller tests check both folder routes and the
+folder filtering, stale draft writes, dual picture and sound edits, fractional
+slide timing and one-shot operations with an in-memory transport. The API 35
+step compiles production MMS code with the real shared UI source path.
+The Messages controller tests check both folder routes and the
 picture, voice and email chooser targets.
 
 Inbox includes all non-draft private records, including outgoing results.

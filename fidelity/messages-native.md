@@ -23,6 +23,15 @@ labels are looked up in the original LNG through `ui.text`. New Android-specific
 permission, failure and delivery explanations are explicit English adaptations.
 No Android text widgets, software keypad, message app redirect or WebView is used.
 
+### Picture templates in v0.24
+
+New template opens a choice between text and picture messages.
+The Templates list shows user text templates, private picture templates,
+then Good morning and Good night. A private entry uses its unique ID and
+revision. Back from a preview restores the selected template by ID.
+Existing SMS insertion still lists only text bodies. See
+[picture messages](mms-native.md) for stock playback and copying.
+
 ### Folders, saved drafts and templates in v0.23
 
 Inbox groups incoming SMS by Android thread. A closed envelope indicates any

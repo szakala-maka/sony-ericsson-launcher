@@ -27,7 +27,7 @@ public final class MailboxTest {
         prefs.disk.put("templates.count",1);prefs.disk.put("template.0","Legacy");
         app.open("Msg_Templates",null);app.draw(null);
         check(ui.rows.get(1).equals("Legacy"),"Legacy visible");
-        keys(SELECT);panel("EDIT");type("Hello");keys(SELECT);panel("TITLE");
+        keys(SELECT);panel("ADD");keys(SELECT);panel("EDIT");type("Hello");keys(SELECT);panel("TITLE");
         keys(RSK,SELECT);type("Greeting");keys(RSK,DOWN,SELECT);keys(RSK,SELECT);
         keys(RSK,UP,SELECT);app.draw(null);check(ui.editor.equals("Greeting"),"private title paste");
         app.restore(app.save());keys(SELECT);

@@ -79,13 +79,46 @@ public final class MmsPdu {
     private static void len(ByteArrayOutputStream o,int n){if(n<31)o.write(n);else{o.write(31);uint(o,n);}}
     private static void text(ByteArrayOutputStream o,String s)throws IOException{byte[] b=s.getBytes(StandardCharsets.UTF_8);if(b.length>MAX_STRING||s.indexOf(0)>=0)throw bad();if(b.length>0&&(b[0]&255)>=128)o.write(127);o.write(b);o.write(0);}
     private static void encoded(ByteArrayOutputStream o,String s)throws IOException{ByteArrayOutputStream v=new ByteArrayOutputStream();v.write(0xea);text(v,s);len(o,v.size());o.write(v.toByteArray());}
-    private static String xml(String s){return s.replace("&","&amp;").replace("<","&lt;").replace("\"","&quot;");}
+    private static String color(int value){return String.format(Locale.ROOT,"#%06x",value&0xffffff);}
+    private static void background(StringBuilder smil,int value){
+        if(value!=0)smil.append(" background-color=\"").append(color(value)).append("\"");
+    }
+    private static void attachment(List<Part> parts,StringBuilder smil,String stem,String mime,byte[] data,boolean textTop)throws IOException{
+        if(!allowed(mime))throw new IOException("Attachment type not supported");
+        Part p=new Part();p.id=p.name=stem+extension(mime);p.mime=mime;p.data=data;
+        parts.add(p);
+        // Only generated ASCII part names appear in SMIL, never a local file name.
+        if(mime.startsWith("image/")){
+            smil.append("<img src=\"").append(p.name).append("\" region=\"").append(textTop?"BottomImage":"Image").append("\"/>");
+        }else smil.append("<audio src=\"").append(p.name).append("\"/>");
+    }
     public static byte[] send(MmsMessage m,String transaction)throws IOException{
-        if(!MmsMessage.recipient(m.recipient)||m.slides.isEmpty()||m.slides.size()>MmsMessage.MAX_SLIDES||m.payloadBytes()>MmsMessage.MAX_BYTES)throw new IOException("MMS requires a phone number and bounded message content");
-        List<Part> parts=new ArrayList<>();StringBuilder smil=new StringBuilder("<smil><head><layout><root-layout width=\"240\" height=\"240\"/><region id=\"Image\" left=\"0\" top=\"0\" width=\"240\" height=\"160\" fit=\"meet\"/><region id=\"Text\" left=\"0\" top=\"160\" width=\"240\" height=\"80\"/><region id=\"TopText\" left=\"0\" top=\"0\" width=\"240\" height=\"80\"/><region id=\"BottomImage\" left=\"0\" top=\"80\" width=\"240\" height=\"160\" fit=\"meet\"/></layout></head><body>");
-        for(int i=0;i<m.slides.size();i++){MmsMessage.Slide s=m.slides.get(i);if(s.seconds<1||s.seconds>60||s.text.length()>MmsMessage.MAX_TEXT)throw bad();smil.append("<par dur=\"").append(s.seconds).append("s\">");
-            if(s.media.length>0){if(!allowed(s.mime))throw new IOException("Attachment type not supported");String name="media"+i+extension(s.mime);Part p=new Part();p.id=name;p.name=name;p.mime=s.mime;p.data=s.media;parts.add(p);smil.append(s.mime.startsWith("image/")?"<img":"<audio").append(" src=\"").append(xml(name)).append("\" region=\"").append(s.textTop?"BottomImage":"Image").append("\"/>");}
-            if(!s.text.isEmpty()){Part p=new Part();p.id=p.name="text"+i+".txt";p.mime="text/plain";p.data=s.text.getBytes(StandardCharsets.UTF_8);parts.add(p);smil.append("<text src=\"").append(p.name).append("\" region=\"").append(s.textTop?"TopText":"Text").append("\"/>");}smil.append("</par>");
+        if(!MmsMessage.recipient(m.recipient)||m.slides.isEmpty())throw new IOException("MMS requires a phone number and bounded message content");
+        m.validateSlides();
+        int sharedBackground=m.slides.get(0).background;
+        for(MmsMessage.Slide s:m.slides)if(s.background!=sharedBackground){sharedBackground=0;break;}
+        List<Part> parts=new ArrayList<>();
+        StringBuilder smil=new StringBuilder("<smil><head><layout><root-layout width=\"240\" height=\"240\"");
+        background(smil,sharedBackground);
+        smil.append("/><region id=\"Image\" left=\"0\" top=\"0\" width=\"240\" height=\"160\" fit=\"meet\"/>")
+            .append("<region id=\"Text\" left=\"0\" top=\"160\" width=\"240\" height=\"80\"/>")
+            .append("<region id=\"TopText\" left=\"0\" top=\"0\" width=\"240\" height=\"80\"/>")
+            .append("<region id=\"BottomImage\" left=\"0\" top=\"80\" width=\"240\" height=\"160\" fit=\"meet\"/></layout></head><body>");
+        for(int i=0;i<m.slides.size();i++){
+            MmsMessage.Slide s=m.slides.get(i);
+            smil.append("<par dur=\"").append(s.durationMs()).append("ms\"");
+            if(sharedBackground==0)background(smil,s.background);
+            smil.append(">");
+            if(s.media.length>0)attachment(parts,smil,"media"+i,s.mime,s.media,s.textTop);
+            if(s.audio.length>0)attachment(parts,smil,"audio"+i,s.audioMime,s.audio,false);
+            if(!s.text.isEmpty()){
+                Part p=new Part();p.id=p.name="text"+i+".txt";p.mime="text/plain";
+                p.data=s.text.getBytes(StandardCharsets.UTF_8);parts.add(p);
+                smil.append("<text src=\"").append(p.name).append("\" region=\"").append(s.textTop?"TopText":"Text").append("\"");
+                if(s.foreground==0)smil.append("/>");
+                else smil.append("><param name=\"foreground-color\" value=\"").append(color(s.foreground)).append("\"/></text>");
+            }
+            smil.append("</par>");
         }
         smil.append("</body></smil>");Part root=new Part();root.id=root.name="presentation.smil";root.mime="application/smil";root.data=smil.toString().getBytes(StandardCharsets.UTF_8);parts.add(0,root);
         ByteArrayOutputStream o=new ByteArrayOutputStream();o.write(0x8c);o.write(SEND_REQ);o.write(0x98);text(o,transaction);o.write(0x8d);o.write(0x92);o.write(0x89);o.write(1);o.write(0x81);o.write(0x97);encoded(o,m.recipient+"/TYPE=PLMN");if(!m.subject.isEmpty()){o.write(0x96);encoded(o,m.subject);}o.write(0x8a);o.write(0x80);o.write(0x86);o.write(0x81);o.write(0x90);o.write(0x81);o.write(0x84);
@@ -93,8 +126,40 @@ public final class MmsPdu {
         for(Part p:parts){ByteArrayOutputStream h=new ByteArrayOutputStream();if(p.mime.equals("text/plain")){h.write(3);h.write(0x83);h.write(0x81);h.write(0xea);}else text(h,p.mime);h.write(0xc0);h.write(34);text(h,"<"+p.id+">");h.write(0x8e);text(h,p.name);uint(o,h.size());uint(o,p.data.length);o.write(h.toByteArray());o.write(p.data);}
         if(o.size()>MmsMessage.MAX_BYTES)throw new IOException("Encoded MMS exceeds 600 KB safety limit");return o.toByteArray();
     }
-    public static boolean allowed(String mime){return Arrays.asList("image/jpeg","image/png","image/gif","audio/amr","audio/3gpp","audio/mp4","audio/mpeg","audio/aac").contains(mime);}
+    public static boolean allowed(String mime){return MmsMessage.allowedMedia(mime);}
     private static String extension(String mime){if(mime.equals("image/jpeg"))return ".jpg";if(mime.equals("image/png"))return ".png";if(mime.equals("image/gif"))return ".gif";if(mime.equals("audio/amr"))return ".amr";if(mime.equals("audio/3gpp"))return ".3gp";if(mime.equals("audio/mp4"))return ".m4a";if(mime.equals("audio/mpeg"))return ".mp3";return ".aac";}
+    private static int parseColor(String value)throws SAXException{
+        if(value==null||!value.startsWith("#"))return 0;
+        if(!value.matches("#[0-9a-fA-F]{6}"))throw new SAXException("SMIL color");
+        return 0xff000000|Integer.parseInt(value.substring(1),16);
+    }
+    private static void duration(MmsMessage.Slide slide,String value)throws SAXException{
+        if(value==null)return;
+        int ms;
+        if(value.matches("[0-9]{1,5}ms")){
+            ms=Integer.parseInt(value.substring(0,value.length()-2));
+        }else if(value.matches("[0-9]{1,2}(\\.[0-9]{1,3})?s?")){
+            String seconds=value.endsWith("s")?value.substring(0,value.length()-1):value;
+            ms=new java.math.BigDecimal(seconds).movePointRight(3).intValueExact();
+        }else throw new SAXException("SMIL duration");
+        if(ms<1000||ms>60000)throw new SAXException("SMIL duration");
+        slide.seconds=ms/1000;slide.extraMillis=ms%1000;
+    }
+    private static void addMedia(MmsMessage.Slide slide,String tag,Part p)throws SAXException{
+        boolean image=tag.equals("img");
+        if(p.data.length==0||!allowed(p.mime)||!p.mime.startsWith(image?"image/":"audio/"))
+            throw new SAXException("Invalid SMIL media");
+        if(slide.media.length>0){
+            if(slide.audio.length>0||image==slide.mime.startsWith("image/"))throw new SAXException("Duplicate SMIL media");
+            if(!image){
+                slide.audio=p.data;slide.audioMime=p.mime;slide.audioName=p.name;
+                return;
+            }
+            // Audio first. Keep standalone sound in the legacy slot until an image arrives.
+            slide.audio=slide.media;slide.audioMime=slide.mime;slide.audioName=slide.name;
+        }
+        slide.media=p.data;slide.mime=p.mime;slide.name=p.name;
+    }
     public static void presentation(Decoded d,MmsMessage m)throws IOException{
         m.sender=d.from;m.recipient=d.to;m.subject=d.subject;final Map<String,Part> references=new HashMap<>();Part smil=null;
         for(Part p:d.parts){String id=p.id;if(id.startsWith("\""))id=id.substring(1);if(id.startsWith("<")&&id.endsWith(">"))id=id.substring(1,id.length()-1);if(!id.isEmpty())references.put(id,p);if(!p.name.isEmpty())references.put(p.name,p);if(p.mime.equals("application/smil")||p.mime.equals("application/smil+xml")){if(smil!=null||p.data.length>32768)throw bad();smil=p;}}
@@ -104,14 +169,45 @@ public final class MmsPdu {
             // Android's Expat does not expose Xerces' disallow-doctype feature.
             // Strict UTF-8 conversion and rejecting markup declarations precede parsing.
             for(String feature:new String[]{"http://xml.org/sax/features/external-general-entities","http://xml.org/sax/features/external-parameter-entities"})try{f.setFeature(feature,false);}catch(javax.xml.parsers.ParserConfigurationException|SAXNotRecognizedException|SAXNotSupportedException unavailable){}
-            f.newSAXParser().parse(new InputSource(new StringReader(xmlText)),new DefaultHandler(){MmsMessage.Slide slide;int depth,elements;
+            f.newSAXParser().parse(new InputSource(new StringReader(xmlText)),new DefaultHandler(){
+                MmsMessage.Slide slide;
+                int depth,elements,rootBackground,textDepth;
                 @Override public InputSource resolveEntity(String publicId,String systemId)throws SAXException{throw new SAXException("External entities refused");}
-                @Override public void startElement(String uri,String local,String q,Attributes a)throws SAXException{if(++depth>16||++elements>512)throw new SAXException("SMIL bounds");String tag=local.isEmpty()?q:local;
-                    if(tag.equals("par")){if(slide!=null||m.slides.size()>=MmsMessage.MAX_SLIDES)throw new SAXException("SMIL slides");slide=new MmsMessage.Slide();String dur=a.getValue("dur");try{if(dur!=null){double seconds=dur.endsWith("ms")?Double.parseDouble(dur.substring(0,dur.length()-2))/1000:Double.parseDouble(dur.replace("s",""));if(!Double.isFinite(seconds)||seconds<1||seconds>60)throw new NumberFormatException();slide.seconds=(int)seconds;}}catch(NumberFormatException e){throw new SAXException("SMIL duration");}m.slides.add(slide);}
-                    if(slide!=null&&(tag.equals("img")||tag.equals("text")||tag.equals("audio"))){String src=a.getValue("src");Part p=references.get(src!=null&&src.startsWith("cid:")?src.substring(4):src);if(p==null)throw new SAXException("Missing local MMS part");try{if(tag.equals("text")&&p.mime.equals("text/plain")){slide.text=utf8(p.data);if(slide.text.length()>MmsMessage.MAX_TEXT)throw bad();slide.textTop="TopText".equals(a.getValue("region"));}else if(allowed(p.mime)&&slide.media.length==0){slide.mime=p.mime;slide.name=p.name;slide.media=p.data;}}catch(IOException ex){throw new SAXException(ex);}}
+                @Override public void startElement(String uri,String local,String q,Attributes a)throws SAXException{
+                    if(++depth>16||++elements>512)throw new SAXException("SMIL bounds");
+                    String tag=local.isEmpty()?q:local;
+                    if(tag.equals("root-layout")&&slide==null){
+                        rootBackground=parseColor(a.getValue("background-color"));
+                    }else if(tag.equals("par")){
+                        if(slide!=null||m.slides.size()>=MmsMessage.MAX_SLIDES)throw new SAXException("SMIL slides");
+                        slide=new MmsMessage.Slide();
+                        duration(slide,a.getValue("dur"));
+                        String bg=a.getValue("background-color");
+                        slide.background=bg==null?rootBackground:parseColor(bg);
+                        m.slides.add(slide);
+                    }else if(slide!=null&&tag.equals("param")&&textDepth!=0&&depth==textDepth+1
+                            &&"foreground-color".equals(a.getValue("name"))){
+                        slide.foreground=parseColor(a.getValue("value"));
+                    }else if(slide!=null&&(tag.equals("img")||tag.equals("text")||tag.equals("audio"))){
+                        String src=a.getValue("src");
+                        Part p=references.get(src!=null&&src.startsWith("cid:")?src.substring(4):src);
+                        if(p==null)throw new SAXException("Missing local MMS part");
+                        if(tag.equals("text")){
+                            if(!p.mime.equals("text/plain")||textDepth!=0)throw new SAXException("Invalid SMIL text");
+                            try{slide.text=utf8(p.data);}catch(IOException ex){throw new SAXException(ex);}
+                            if(slide.text.length()>MmsMessage.MAX_TEXT)throw new SAXException("SMIL text bounds");
+                            slide.textTop="TopText".equals(a.getValue("region"));textDepth=depth;
+                        }else addMedia(slide,tag,p);
+                    }
                 }
-                @Override public void endElement(String uri,String local,String q){if((local.isEmpty()?q:local).equals("par"))slide=null;depth--;}
+                @Override public void endElement(String uri,String local,String q){
+                    if((local.isEmpty()?q:local).equals("par"))slide=null;
+                    if(depth==textDepth)textDepth=0;
+                    depth--;
+                }
             });
+            // Repeated references must also fit the private store's aggregate byte limit.
+            m.validateSlides();
         }catch(Exception invalid){m.slides.clear();throw new IOException("MMS presentation could not be decoded; original parts preserved");}}
         if(m.slides.isEmpty()){for(Part p:d.parts){if(p.mime.equals("text/plain")||allowed(p.mime)){if(m.slides.size()>=MmsMessage.MAX_SLIDES)throw bad();MmsMessage.Slide s=new MmsMessage.Slide();if(p.mime.equals("text/plain")){s.text=utf8(p.data);if(s.text.length()>MmsMessage.MAX_TEXT)throw bad();}else{s.mime=p.mime;s.name=p.name;s.media=p.data;}m.slides.add(s);}}}
     }

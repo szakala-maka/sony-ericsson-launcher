@@ -89,11 +89,17 @@ public final class NativeCallActivity extends Activity {
         if(phone==null&&event.getAction()==KeyEvent.ACTION_DOWN&&SonyInCallService.hasCalls()){
             // Hardware call controls must remain responsive while original fonts decode.
             if(event.getRepeatCount()==0){
-                if(logical==SonyApp.CALL||logical==SonyApp.LSK)SonyInCallService.answer();
-                else if(logical==SonyApp.END||logical==SonyApp.RSK)SonyInCallService.end();
+                android.telecom.Call target=SonyInCallService.primary();
+                boolean incoming=target!=null&&target.getState()==android.telecom.Call.STATE_RINGING;
+                if(incoming&&(logical==SonyApp.CALL||logical==SonyApp.LSK||logical==SonyApp.SELECT))
+                    SonyInCallService.answer();
+                else if(logical==SonyApp.END||incoming&&logical==SonyApp.RSK)SonyInCallService.end();
             }
             if(logical!=0)return true;
         }
+        if(phone!=null&&event.getAction()==KeyEvent.ACTION_DOWN&&
+                (event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_UP||event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_DOWN)
+                &&phone.ringerKey(event.getKeyCode(),event.getRepeatCount()))return true;
         if(event.getKeyCode()==KeyEvent.KEYCODE_STAR)unicode='*';if(event.getKeyCode()==KeyEvent.KEYCODE_POUND)unicode='#';
         if(event.getAction()==KeyEvent.ACTION_DOWN&&phone!=null&&phone.key(logical,unicode,event.getRepeatCount()))return true;
         if(event.getAction()==KeyEvent.ACTION_UP&&(logical!=0||unicode>=32))return true;
@@ -114,7 +120,7 @@ public final class NativeCallActivity extends Activity {
         final Canvas nativeCanvas=new Canvas(frame);final Paint pixels=new Paint();
         LcdView(){super(NativeCallActivity.this);setFocusable(true);setFocusableInTouchMode(true);pixels.setFilterBitmap(false);}
         @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);canvas.drawColor(Color.BLACK);if(ui==null||phone==null)return;
-            try{ui.background(nativeCanvas);ui.chrome.drawStatus(nativeCanvas,false,System.currentTimeMillis());phone.draw(nativeCanvas);}
+            try{ui.background(nativeCanvas);if(!phone.drawsOverStatus())ui.chrome.drawStatus(nativeCanvas,false,System.currentTimeMillis());phone.draw(nativeCanvas);}
             catch(IOException ex){resourceFailure();return;}
             float scale=Math.min(getWidth()/240f,getHeight()/320f);if(scale<=0)return;
             float left=(getWidth()-240*scale)/2,top=(getHeight()-320*scale)/2;

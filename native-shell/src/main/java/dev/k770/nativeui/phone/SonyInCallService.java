@@ -70,6 +70,11 @@ public final class SonyInCallService extends InCallService {
         }catch(RuntimeException ignored){service.publish();}
     }
     static boolean muted(){return current!=null&&current.audio!=null&&current.audio.isMuted();}
+    static boolean headset(){
+        if(current==null||current.audio==null)return false;
+        int route=current.audio.getRoute();
+        return route==CallAudioState.ROUTE_BLUETOOTH||route==CallAudioState.ROUTE_WIRED_HEADSET;
+    }
     static boolean speaker(){return current!=null&&current.audio!=null&&current.audio.getRoute()==CallAudioState.ROUTE_SPEAKER;}
     static long seconds(Call call){
         if(current==null||call==null)return 0;
@@ -77,19 +82,29 @@ public final class SonyInCallService extends InCallService {
         return start==null?0:Math.max(0,(SystemClock.elapsedRealtime()-start)/1000);
     }
     static String identity(Call call){
-        if(call==null||call.getDetails()==null)return "Private number";
-        String contact=current==null?null:current.contactNames.get(call);if(contact!=null&&!contact.isEmpty())return contact;
+        if(call==null||call.getDetails()==null)return "Unknown";
         Call.Details details=call.getDetails();
+        int presentation=details.getHandlePresentation();
+        if(presentation!=android.telecom.TelecomManager.PRESENTATION_ALLOWED)
+            return presentation==android.telecom.TelecomManager.PRESENTATION_RESTRICTED?"Withheld":"Unknown";
+        String contact=current==null||!number(call).equals(current.lookupNumbers.get(call))
+                ||current.checkSelfPermission(Manifest.permission.READ_CONTACTS)!=PackageManager.PERMISSION_GRANTED?
+                null:current.contactNames.get(call);
+        if(contact!=null&&!contact.isEmpty())return contact;
         if(details.getCallerDisplayNamePresentation()==android.telecom.TelecomManager.PRESENTATION_ALLOWED){
             String name=details.getCallerDisplayName();if(name!=null&&!name.isEmpty())return name;
         }
-        return number(call).isEmpty()?"Private number":number(call);
+        return number(call).isEmpty()?"Unknown":number(call);
     }
     static String number(Call call){
         if(call==null||call.getDetails()==null)return "";
         Call.Details details=call.getDetails();
-        return details.getHandlePresentation()==android.telecom.TelecomManager.PRESENTATION_ALLOWED&&details.getHandle()!=null?
-                details.getHandle().getSchemeSpecificPart():"";
+        if(details.getHandlePresentation()!=android.telecom.TelecomManager.PRESENTATION_ALLOWED||details.getHandle()==null)return "";
+        String value=details.getHandle().getSchemeSpecificPart();
+        if(value==null)return "";
+        int end=0;
+        while(end<value.length()&&",;".indexOf(value.charAt(end))<0)end++;
+        return value.substring(0,end);
     }
     static String state(Call call){
         if(call==null)return lastEnd;
@@ -142,7 +157,7 @@ public final class SonyInCallService extends InCallService {
             // Telecom retains ringing responsibility (IN_CALL_SERVICE_RINGING=false).
             channel.setSound(null,null);channel.enableVibration(false);channel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);manager.createNotificationChannel(channel);}
     }
-    @Override public void onCallAdded(Call call){super.onCallAdded(call);calls.add(call);
+    @Override public void onCallAdded(Call call){super.onCallAdded(call);lastEnd="Call ended";calls.add(call);
         Call.Callback callback=new Call.Callback(){
             @Override public void onStateChanged(Call changed,int state){updateConnection(changed);publish();}
             @Override public void onDetailsChanged(Call changed,Call.Details details){updateConnection(changed);lookupContact(changed);publish();}
@@ -159,6 +174,8 @@ public final class SonyInCallService extends InCallService {
             long elapsed=Math.max(0,System.currentTimeMillis()-call.getDetails().getConnectTimeMillis());
             connected.put(call,SystemClock.elapsedRealtime()-elapsed);
         }
+        if(call.getState()==Call.STATE_ACTIVE&&!connected.containsKey(call))
+            connected.put(call,SystemClock.elapsedRealtime());
         if(call.getState()==Call.STATE_DISCONNECTED){
             CharSequence reason=call.getDetails()==null||call.getDetails().getDisconnectCause()==null?null:call.getDetails().getDisconnectCause().getLabel();
             lastEnd=reason==null||reason.length()==0?"Call ended":reason.toString();

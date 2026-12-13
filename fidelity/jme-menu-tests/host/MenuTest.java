@@ -10,15 +10,15 @@ import java.lang.reflect.Field;
 import javax.imageio.ImageIO;
 
 public final class MenuTest {
-    private static void check(boolean ok, String message) {
+    static void check(boolean ok, String message) {
         if (!ok) throw new AssertionError(message);
     }
 
-    private static void press(SonyJmeApp menu, int... keys) {
+    static void press(SonyJmeApp menu, int... keys) {
         for (int key : keys) check(menu.key(key, 0, 0), "unhandled " + key);
     }
 
-    private static void state(SonyJmeApp menu, int row, int page, int option) {
+    static void state(SonyJmeApp menu, int row, int page, int option) {
         Bundle saved = menu.save();
         check(saved.getInt("selected") == row && saved.getInt("page") == page
                 && saved.getInt("option") == option, "expected row/page/option " + row + "/" + page + "/" + option);
@@ -94,6 +94,7 @@ public final class MenuTest {
         routes("Games", "fotoquest", "solitaire");
         routes("Applications", "facewarp", "photomate", null);
         System.out.println("Routes, wraps, More, restore, return, repeat guard and Back passed");
+        PinTest.run();
         Field suites = SonyJmeApp.class.getDeclaredField("SUITES");
         suites.setAccessible(true);
         ImageIO.setUseCache(false);

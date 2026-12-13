@@ -140,13 +140,17 @@ public final class SonyMessagesApp implements SonyApp {
             boolean external=address!=null||content!=null;
             if(external){repo.archiveJournal();number.set(address==null?"":clip(address,64));body.set(content==null?"":clip(content,4000));draftId=-1;page=Page.BODY;}
             else openTypeChooser(true,Page.FOLDER);
-        }else if("Msg_Templates".equals(entry)){page=Page.TEMPLATES;panel.open(null);}
+        }else if("Msg_Templates".equals(entry)){
+            page=Page.TEMPLATES;panel.open(null,args==null?null:args.getString("pictureTemplate"));
+            if(active)panel.resume();
+        }
         else if("Msg_VoiceMail".equals(entry)){page=Page.VOICEMAIL;}
         else {page=Page.FOLDER;if(args!=null){pendingMessage=args.getLong(MessagesContract.MESSAGE_ID,-1);pendingThread=args.getLong(MessagesContract.THREAD_ID,-1);}}
         if(args!=null&&args.getBoolean("mmsEnrollment",false)){returnPage=Page.FOLDER;page=Page.SETUP;optionIndex=0;}
         refresh();ui.invalidate();return true;
     }
     private void resetBrowser(){
+        panel.pause();
         main.removeCallbacks(dismissSaved);generation++;loading=reloadAgain=false;visible.clear();all.clear();deletion.clear();reviewed=null;
         threadRows=marking=showSize=false;marked.clear();folderSelection=0;anchor=Long.MIN_VALUE;
         panelBack=detailBack=Page.FOLDER;
@@ -160,8 +164,11 @@ public final class SonyMessagesApp implements SonyApp {
         String settingSymbol=MessageSettingsPolicy.labelSymbol(folder);if(settingSymbol!=null)symbol=settingSymbol;
         try{return ui.label(symbol);}catch(IOException e){return t("Messages");}
     }
-    @Override public void resume(){active=true;resumeContacts();repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();}
-    @Override public void pause(){main.removeCallbacks(dismissSaved);dismissTemplate();clearSeparator();active=false;generation++;loading=reloadAgain=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
+    @Override public void resume(){
+        if(!active&&page==Page.TEMPLATES)panel.resume();
+        active=true;resumeContacts();repo.preferences.registerOnSharedPreferenceChangeListener(preferenceListener);registerObserver();refresh();
+    }
+    @Override public void pause(){panel.pause();main.removeCallbacks(dismissSaved);dismissTemplate();clearSeparator();active=false;generation++;loading=reloadAgain=false;reviewPresented=false;voicemailGeneration++;voicemailLoading=false;forgetContacts();repo.preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener);saveEditorLocally();unregisterObserver();main.removeCallbacks(reload);}
     @Override public void destroy(){destroyed=true;generation++;pause();}
     private void registerObserver(){if(observing||!SmsAccess.canRead(ui.activity))return;try{ui.activity.getContentResolver().registerContentObserver(Telephony.Sms.CONTENT_URI,true,observer);observing=true;}catch(SecurityException ignored){}}
     private void unregisterObserver(){if(observing){ui.activity.getContentResolver().unregisterContentObserver(observer);observing=false;}}
@@ -846,7 +853,7 @@ public final class SonyMessagesApp implements SonyApp {
             case "Save message":case "Remove from saved":case "Save as template":
                 if(m==null)break;
                 if(drafts()||"Save as template".equals(action)){
-                    panelBack=page;panel.open(m.body==null?"":m.body);page=Page.TEMPLATES;break;
+                    panelBack=page;panel.open(m.body==null?"":m.body,null);page=Page.TEMPLATES;break;
                 }
                 boolean save="Save message".equals(action);
                 int started=session;busy=true;
@@ -1001,6 +1008,10 @@ public final class SonyMessagesApp implements SonyApp {
         // A killed process may already have handed this SMS to the modem. Show the
         // Outbox for inspection instead of restoring an apparently unsent review.
         if(state.getBoolean("send_in_progress")){resetBrowser();folder="Msg_Outbox";page=Page.FOLDER;selected=0;}
-        if(page==Page.TEMPLATES)panel.restore(state.getBundle("panel"));refresh();if(active)resumeContacts();
+        if(page==Page.TEMPLATES){
+            panel.restore(state.getBundle("panel"));
+            if(active)panel.resume();
+        }
+        refresh();if(active)resumeContacts();
     }
 }

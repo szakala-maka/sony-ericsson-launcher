@@ -109,6 +109,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private List<NativeAndroidBridge.App> allApps=Collections.emptyList(),shownApps=Collections.emptyList();
     private int appIndex,optionIndex;
     private AppFolders folders;
+    private AppMenuPins menuPins;
     private String folder="";
     private boolean fromApplications;
     private final SonyApp folderPanel=new SonyApp(){
@@ -151,7 +152,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
     }
     private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help","Activity menu"};
-    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Refresh","Launcher options","Folders","Grid / list view"};
+    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Add to Applications","Add to Games","Refresh","Launcher options","Folders","Grid / list view"};
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
@@ -188,6 +189,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp,view::drawOriginalMenu);
             sonyUi.motion=view.motion;
             folders=new AppFolders(sonyUi,prefs);
+            menuPins=new AppMenuPins(prefs);
             if(state!=null&&nav.screen()==NativeNavigation.Screen.APPS){
                 folder=state.getString("app-folder","");
                 if(folders.name(folder).isEmpty())folder="";
@@ -213,7 +215,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             sonyApps.add(new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.musicdj.SonyMusicDjApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.videodj.SonyVideoDjApp(sonyUi));
-            sonyApps.add(new dev.k770.nativeui.jme.SonyJmeApp(sonyUi));
+            sonyApps.add(new dev.k770.nativeui.jme.SonyJmeApp(sonyUi,menuPins,bridge));
             sonyApps.add(new dev.k770.nativeui.media.SonyMediaApp(sonyUi));
             sonyApps.add(new dev.k770.nativeui.codememo.SonyCodeMemoApp(sonyUi));
             organizer=new dev.k770.nativeui.organizer.SonyOrganizerApp(sonyUi);
@@ -284,7 +286,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
         if(activityMenu!=null&&activityMenu.visible())out.putBundle("activity-menu",activityMenu.save());
         out.putBoolean("guard",guard.locked());
-        out.putString("navigation",nav.saveState());out.putInt("app-index",appIndex);out.putString("filter",filter);out.putString("number",number);
+        out.putString("navigation",nav.saveState());out.putInt("app-index",appIndex);out.putString("filter",filter);if(!number.contains("*")&&!number.contains("#"))out.putString("number",number);
         out.putString("app-component",selectedId());out.putString("app-folder",folder);
         out.putBoolean("from-applications",fromApplications);
         out.putBoolean("favourites-only",favouritesOnly);out.putString("options",optionMode);out.putInt("option-index",optionIndex);super.onSaveInstanceState(out);
@@ -368,7 +370,12 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         String[] names=APP_OPTIONS.clone();
         names[1]=favourites.contains(selectedId())?"Remove favourite":"Add favourite";
         names[3]=favouritesOnly?"Show all":"Favourites";
-        names[7]=appGrid()?"List view":"Grid view";
+        String id=selectedId();
+        if(id!=null){
+            if(menuPins.contains(false,id))names[4]="Remove from Applications";
+            if(menuPins.contains(true,id))names[5]="Remove from Games";
+        }
+        names[9]=appGrid()?"List view":"Grid view";
         return Arrays.asList(names);
     }
     @Override public void left(){
@@ -469,13 +476,22 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 case 1:if(app!=null){if(!favourites.add(app.componentId))favourites.remove(app.componentId);prefs.edit().putStringSet("favourites",new HashSet<>(favourites)).apply();filterApps(selectedId());}break;
                 case 2:if(app!=null)startAndroid(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.fromParts("package",app.packageName,null)));break;
                 case 3:favouritesOnly=!favouritesOnly;filterApps(selectedId());break;
-                case 4:refreshApps();break;
-                case 5:showOptions(false);break;
-                case 6:
+                case 4:case 5:
+                    if(app==null)toast("Select an app first");
+                    else{
+                        boolean games=selected==5;
+                        String menu=games?"Games":"Applications";
+                        if(!menuPins.toggle(games,app.componentId))toast("Could not update "+menu);
+                        else toast((menuPins.contains(games,app.componentId)?"Added to ":"Removed from ")+menu);
+                    }
+                    break;
+                case 6:refreshApps();break;
+                case 7:showOptions(false);break;
+                case 8:
                     folders.open(folder,app==null?"":app.componentId,app==null?"":app.label);
                     activeApp=folderPanel;
                     break;
-                case 7:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
+                case 9:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
             }
         }else switch(selected){
             case 0:openApps();break;
@@ -546,6 +562,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private boolean featureKey(int key,int unicode,int repeat){if(activeApp==null)return false;boolean handled=activeApp.key(key,unicode,repeat);redraw();return handled;}
     private void callFromStandby(){
         if("*".equals(number)||"+".equals(number)||"#".equals(number))return;
+        if((number.contains("*")||number.contains("#"))&&!number.endsWith("#")){
+            toast("Complete the carrier code with #");return;
+        }
         // K770 Tips: digit then Call. Show the stored destination before a second, fresh Call.
         if(number.length()==1&&number.charAt(0)>='1'&&number.charAt(0)<='9'){
             String target=dev.k770.nativeui.phone.SonyPhoneApp.speedNumber(this,number.charAt(0)-'0');
@@ -553,7 +572,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         dialInSony(number,!number.isEmpty());
     }
-    private void dialInSony(String value,boolean callKey){Bundle args=new Bundle();args.putString("number",value);openSonyApp("Dial",args);if(callKey&&activeApp!=null&&!value.isEmpty())featureKey(SonyApp.CALL,0,0);}
+    private void dialInSony(String value,boolean callKey){
+        if(value.contains("*")||value.contains("#"))number="";
+        Bundle args=new Bundle();args.putString("number",value);openSonyApp("Dial",args);if(callKey&&activeApp!=null&&!value.isEmpty())featureKey(SonyApp.CALL,0,0);}
     private boolean handleApplicationIntent(Intent intent){
         if(intent==null)return false;
         if(Intent.ACTION_VIEW.equals(intent.getAction())&&intent.getData()!=null&&"content".equals(intent.getScheme())
@@ -675,7 +696,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(code==KeyEvent.KEYCODE_CALL){if(event.getRepeatCount()==0&&!featureKey(SonyApp.CALL,0,0))callFromStandby();return true;}
         if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)){if(event.getRepeatCount()==0)left();return true;}
         if(code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){if(event.getRepeatCount()==0)right();return true;}
-        if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){clear();return true;}
+        if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){
+            if(activeApp instanceof dev.k770.nativeui.phone.SonyPhoneApp)featureKey(SonyApp.CLEAR,0,event.getRepeatCount());
+            else clear();
+            return true;
+        }
         if(code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER){if(event.getRepeatCount()==0)activate();return true;}
         if(code>=KeyEvent.KEYCODE_DPAD_UP&&code<=KeyEvent.KEYCODE_DPAD_RIGHT){
             if(activeApp!=null&&options==null){featureKey(code==KeyEvent.KEYCODE_DPAD_UP?SonyApp.UP:code==KeyEvent.KEYCODE_DPAD_DOWN?SonyApp.DOWN:code==KeyEvent.KEYCODE_DPAD_LEFT?SonyApp.LEFT:SonyApp.RIGHT,0,event.getRepeatCount());return true;}

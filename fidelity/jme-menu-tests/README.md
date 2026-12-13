@@ -6,13 +6,15 @@ Run from the workspace root with JDK 17, ANDROID_HOME pointing to an SDK with AP
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelity/jme-menu-tests/Test-JmeMenu.ps1
 ```
 
-The runner compiles the menu and its dependencies from source with `javac --release 8` against API 35, then runs the compiled menu with host doubles for Android dispatch, state and UI. These doubles belong outside the APK. No suite classes or firmware execute. The host checks cover routes, wrapping, repeat suppression, state restoration, Android return, More, Back, manifest reads, icon dimensions and reference pixels. They do not exercise Android drawing, the Activity lifecycle or drawer navigation.
+The runner compiles the menu and its dependencies from source with `javac --release 8` against API 35, then runs the compiled menu with host doubles for Android dispatch, preferences, state and UI. These doubles belong outside the APK. No suite classes or firmware execute. The host checks cover routes, wrapping, repeat suppression, state restoration, Android return, More, Back, manifest reads, icon dimensions and reference pixels. They also check shortcut persistence, exact activity selection, unavailable apps, refreshed labels, scrolling and icon coordinates. Actual Android rendering, the Activity lifecycle and drawer navigation require device tests.
 
 ## Integration
 
-- Applications opens on FaceWarp. Down selects Photo Mate. Down again selects Android apps. Up from FaceWarp wraps to Android apps. Games wraps between FotoQuestFishing and Solitaire 4 Pack.
+- Applications opens on FaceWarp. Down selects Photo Mate. Down again selects Android apps. Games begins with FotoQuestFishing and Solitaire 4 Pack. Up from the first row wraps to the last row in each menu.
+- Shortcuts follow these built-in rows in pin order. The first shortcut has zero-based index 3 in Applications and 2 in Games. Each menu stores its own newline-separated component IDs in `android-menu-applications` or `android-menu-games`. The host calls `resume()` after opening or restoring to resolve current labels and icons. A missing component stays removable. Recreating the menu restores shortcut focus by the saved `component` ID.
+- For shortcuts, Select launches the exact activity. Right softkey then Select removes only that shortcut. Right softkey then Down and Select opens Android App info.
 - Center or the left softkey selects the focused item on an initial key press. Only the four suites send a `suite` extra to JmeActivity. Android apps posts `ui.open("AndroidAppsFromApplications", new Bundle())`. The host must handle that internal route and call `open("Applications", args)` with boolean `android-return` true on drawer return, or restore the saved menu bundle. The saved row is zero-based, excluding the offline web header. Opening and restoring do not launch anything.
-- Right softkey opens More. Center opens Information. Down then Center from More opens Permissions. OK or Back returns to More. Back again returns to the same row. Back from the list exits. The host can map hardware Menu separately.
+- For built-in rows, right softkey opens More. Center opens Information. Down then Center from More opens Permissions. OK or Back returns to More. Back again returns to the same row. Back from the list exits. The host can map hardware Menu separately.
 
 ## Evidence and adaptations
 

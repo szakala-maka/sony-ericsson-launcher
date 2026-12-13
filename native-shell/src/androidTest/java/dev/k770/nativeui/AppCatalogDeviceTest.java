@@ -163,10 +163,12 @@ public final class AppCatalogDeviceTest extends Instrumentation {
         Context base=getTargetContext();
         SharedPreferences prefs=base.getSharedPreferences("native-launcher",0);
         String folders=prefs.getString(FOLDERS,null);
+        String appsKey="android-menu-applications",gamesKey="android-menu-games";
+        String priorApps=prefs.getString(appsKey,null),priorGames=prefs.getString(gamesKey,null);
         Set<String> fav=prefs.getStringSet("favourites",null);
         boolean grid=prefs.getBoolean("apps-grid",false),had=prefs.contains("apps-grid");
         try{
-            prefs.edit().remove(FOLDERS).remove("favourites").remove("apps-grid").commit();
+            prefs.edit().remove(appsKey).remove(gamesKey).remove(FOLDERS).remove("favourites").remove("apps-grid").commit();
             stage=(NativeLauncherActivity)startActivitySync(new Intent(base,NativeLauncherActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             long end=SystemClock.uptimeMillis()+30000;
@@ -202,10 +204,44 @@ public final class AppCatalogDeviceTest extends Instrumentation {
                 stage.openSonyApp("Games",new Bundle());
                 keys(DOWN,DOWN);
                 check(stage.activeApp().save().getInt("selected")==0,"two games");
+                stage.home();stage.openApps();digits("946642");
+                check(ID.equals(selected()),"pin exact component");
+                keys(MORE,DOWN,DOWN,DOWN,DOWN);
+                check(description().equals("Add to Applications"),"Applications action");
+                frame("pin");keys(OK,MORE,DOWN,DOWN,DOWN,DOWN,DOWN);
+                check(description().equals("Add to Games"),"Games action");
+                keys(OK);
+                check(ID.equals(selected()),"pinning keeps All apps selection");
+                stage.home();stage.openSonyApp("Applications",new Bundle());keys(UP);
+                check(ID.equals(stage.activeApp().save().getString("component")),"Applications pin");
+                frame("app-pin");
+            });
+            recreate();
+            ui(()->{
+                check(ID.equals(stage.activeApp().save().getString("component")),"pin restored");
+                stage.home();stage.openSonyApp("Games",new Bundle());keys(UP);
+                check(ID.equals(stage.activeApp().save().getString("component")),"game pin");
+                frame("game-pin");keys(OK);
+            });
+            waitWindow(TEST);
+            long pressed=SystemClock.uptimeMillis();
+            check(getUiAutomation().injectInputEvent(new KeyEvent(pressed,pressed,KeyEvent.ACTION_DOWN,BACK,0),true),"game back down");
+            check(getUiAutomation().injectInputEvent(new KeyEvent(pressed,SystemClock.uptimeMillis(),KeyEvent.ACTION_UP,BACK,0),true),"game back up");
+            waitWindow(base.getPackageName());waitForIdleSync();
+            ui(()->{
+                check(ID.equals(stage.activeApp().save().getString("component")),"game launch return");
+                keys(MORE,OK);
+                AppMenuPins pins=new AppMenuPins(prefs);
+                check(!pins.contains(true,ID)&&pins.contains(false,ID),"remove one shortcut");
+                stage.home();stage.openApps();digits("946642");
+                keys(MORE,DOWN,DOWN,DOWN,DOWN);
+                check(description().equals("Remove from Applications"),"unpin action");
+                keys(OK);
+                check(!pins.contains(false,ID)&&ID.equals(selected()),"unpin keeps app installed");
             });
         }finally{
             if(stage!=null)ui(()->stage.finish());
-            SharedPreferences.Editor restore=prefs.edit().putString(FOLDERS,folders)
+            SharedPreferences.Editor restore=prefs.edit().putString(appsKey,priorApps).putString(gamesKey,priorGames).putString(FOLDERS,folders)
                     .putStringSet("favourites",fav==null?null:new HashSet<>(fav));
             if(had)restore.putBoolean("apps-grid",grid);else restore.remove("apps-grid");
             check(restore.commit(),"restore preferences");

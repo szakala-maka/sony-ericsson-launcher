@@ -188,8 +188,8 @@ holding 0 converts its initial 0 to `+`.
 
 The independent `NativeCallActivity` maps Qin Menu to LSK, Back to navigation, and
 End to reject/disconnect an actual call. Menu/LSK or Call answers a ringing
-call; the right softkey rejects it. During a connected call, LSK opens native
-controls, the right softkey/End disconnects, and digits send short DTMF tones.
+call. Busy rejects it. During a connected call, LSK or End disconnects,
+the right softkey opens More, and digits send short DTMF tones.
 Controls include hold/unhold, resume held call, mute, speaker route, and explicit
 continuation/cancellation of post-dial waiting digits. Telecom's call-account
 selection state can be resolved through More > Calling account. Call state
@@ -278,9 +278,46 @@ account require another explicit Call softkey in a native account list. No
 enabled account/SIM produces an explanation. Emergency numbers are refused by
 the native placement path and may be reviewed in Android's built-in system
 dialer on API 29+; this is the sole secondary ACTION_DIAL handoff. Older devices
-are directed to the Android lock-screen Emergency button. Service/USSD codes,
-video-call UI, conference-management UI and SIM-card contact storage are not
-implemented. Carrier/account restrictions remain Android/Telecom decisions.
+are directed to the Android lock-screen Emergency button. Video calls,
+conference management and SIM-card contacts remain outside this subset.
+
+## Voice call screens and carrier requests in v0.24
+
+See [original artwork evidence](incall-art-tests/README.md) and
+[localization and hardware controls](incall-label-tests/README.md).
+The handset uses five 195 by 94 frames in each direction. Wired and Bluetooth
+routes use the six-frame headset sets. The renderer interprets each 300
+timing field as milliseconds. It uses 62233, 62235 and 62245 through 62247
+for audio state, 62234 behind the identity rows and a single outlined clock.
+The identity panel starts at y219. Timer placement, softkey sides, mapping
+wired routes to headset art and the 3.2 second end screen are inferred.
+There is no captured live K770 call to establish exact geometry.
+The Android 16 synthetic run matched 92,703 of 92,711 opaque artwork
+pixels over 21 placements after the launcher's channel mapping and RGB565
+expansion. This includes all ten handset frames and both final headset
+frames. The eight differences are at x157-159, y194-196 beneath the clock
+in the active and speaker views. This measures rendering of known bank
+assets at the chosen coordinates, independent of the placement inference.
+
+The launcher listens to Telecom callbacks. A change to call identity or
+available controls invalidates the displayed menu. Hold Clear to toggle
+mute. During ringing press # or a volume key to silence or double-press
+the same volume key within 450 ms to reject in NativeCallActivity.
+Restricted numbers bypass contact lookup.
+The Android 15 [TelecomManager source](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android-15.0.0_r1/telecomm/java/android/telecom/TelecomManager.java)
+documents the default phone role as sufficient for silenceRinger even
+though the permission annotation only names MODIFY_PHONE_STATE. The
+adapter checks the role immediately and handles vendor denial. DTMF digits stay off screen.
+
+UssdPanel uses Android 8+ sendUssdRequest on the selected subscription.
+Enter *102# or a numeric multipart request, choose the SIM if needed and
+press Send. Review long codes by scrolling. Only use known carrier codes.
+Phone permission approval never sends automatically. A reply is read-only.
+After 60 seconds the UI stops waiting. A timeout does not establish
+whether the network processed the request. Reopening or recreating a
+panel does not replay a request. Run fidelity/ussd-tests/check.py and
+the InCallDeviceTest instrumentation with simulated subscriptions.
+
 
 ## Validation
 

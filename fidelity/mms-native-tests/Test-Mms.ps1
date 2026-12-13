@@ -14,8 +14,7 @@ if($Api35){
     $sdkRoot=if($env:ANDROID_HOME){$env:ANDROID_HOME}else{Join-Path $env:LOCALAPPDATA 'Android/Sdk'}
     $androidJar=Join-Path $sdkRoot 'platforms/android-35/android.jar'
     $all=@(Get-ChildItem -LiteralPath $package -Filter '*.java' -File | ForEach-Object FullName)
-    $stubs=@(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'api-stubs') -Filter '*.java' -File -Recurse | ForEach-Object FullName)
-    & javac -encoding UTF-8 -source 8 -target 8 -cp $androidJar -d $classes @all @stubs (Join-Path $source 'dev/k770/nativeui/SonyApp.java') (Join-Path $source 'dev/k770/nativeui/SonyEditor.java')
+    & javac -encoding UTF-8 -source 8 -target 8 -cp $androidJar -sourcepath $source -d $classes @all
     if($LASTEXITCODE -ne 0){throw 'MMS focused API35 compilation failed'}
-    Write-Output 'PASS all MMS production sources compile against API35 (Java8); shared UI represented by signature stubs'
+    Write-Output 'PASS all MMS production sources and shared UI compile against API35 (Java8)'
 }

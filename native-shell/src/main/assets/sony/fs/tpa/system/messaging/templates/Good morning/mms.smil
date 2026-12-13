@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<smil>
+	<head>
+		<meta name="Good Morning" content="MMS"/>
+		<meta name="SonyEricsson" content="MMS"/>
+		<layout>
+			<root-layout width="160" height="160" background-color="#a7b601"/>
+			<region id="Image" width="160" height="120" left="0" top="0"/>
+			<region id="Text" width="160" height="20" left="0" top="120"/>
+		</layout>
+	</head>
+	<body>
+		<par dur="4000ms">
+		<img src="Slide1.jpg" region="Image"/>
+		<audio src="Slide1.amr"/>
+		<text src="Slide1.txt" region="Text">
+		<param name="foreground-color" value="#ffffff"/></text>
+		</par>
+		<par dur="4500ms">
+		<img src="Slide2.jpg" region="Image"/>
+		<text src="Slide2.txt" region="Text">
+		<param name="foreground-color" value="#ffffff"/></text>
+		</par>
+	</body>
+</smil>

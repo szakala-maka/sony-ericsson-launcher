@@ -10,6 +10,23 @@ The three internal entries in the bundled Sony menu open in `SonyMmsApp` (app ID
 
 Use the saved selection when testing an existing profile. Move the cursor, cancel and reopen to check the original mark. Select a different row, reopen to check persistence, then restore the original value. Creation mode's right softkey opens `NOTICE` for Info.
 
+## Templates and audio in v0.24
+
+See [original slide assets](stock-mms-tests/README.md),
+[writer comparisons](mms-composer-tests/README.md) and
+[transport checks](mms-slide-tests/README.md). Each slide can carry a JPEG
+and a sound with a millisecond duration. Legacy records remain readable.
+Good morning plays for 4 and 4.5 seconds, Good night for 4 and 4 seconds.
+Both include first-slide AMR. The stock presentations are protected.
+
+Preview from Templates opens without a draft. Use creates an independent
+draft with a new ID and a blank recipient and subject. Edit template keeps
+edits in memory until Save. Activity recreation can discard unsaved template
+changes. Private copies are kept separately from message drafts. Composer
+More offers Save as template. The recovered toolbar graphics are paired with
+the available Android actions. PictureMessageDeviceTest runs muted with
+private fixture files. Actual sound output and carrier delivery need a device.
+
 ## Evidence and scope
 
 The pim-followup-01 captures at steps 219–233 show the creation and scaling choices and their checked values after reopening. Steps 235–249 cover unrelated reception settings. Downloads remain manual. Steps 429–433 show Layout → Text position in a template editor. Steps 435–445 cover other editor actions. The native composer opens Text position directly from More → Layout. Background editing and the small position illustrations are absent.
@@ -22,4 +39,4 @@ The firmware help describes content restrictions without giving thresholds. The 
 
 ## Verification
 
-From the launcher directory run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File fidelity/mms-native-tests/Test-Mms.ps1 -Api35`. The host suite checks dimensions, sampling, policy, staged replacement, payload bounds, private draft and SMIL round trips, and existing transport fixtures. API 35 compilation uses shared UI signature stubs. Android bitmap codecs, picker lifecycle, rendering, preferences and route dispatch still require device verification.
+From the launcher directory run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File fidelity/mms-native-tests/Test-Mms.ps1 -Api35`. The host suite checks dimensions, sampling, policy, staged replacement, payload bounds, private draft and SMIL round trips, and existing transport fixtures. API 35 compilation includes the shared UI sources. Android bitmap codecs, picker lifecycle, rendering, preferences and route dispatch still require device verification.

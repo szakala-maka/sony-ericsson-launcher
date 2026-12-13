@@ -39,10 +39,47 @@ final class MmsPicture {
         }
     }
 
+    static boolean hasPicture(MmsMessage.Slide slide){
+        return slide.media.length>0&&slide.mime.startsWith("image/");
+    }
+
+    static byte[] sound(MmsMessage.Slide slide){
+        return slide.mime.startsWith("audio/")?slide.media:slide.audio;
+    }
+
+    private static void clearMedia(MmsMessage.Slide slide){
+        slide.media=new byte[0];slide.mime="";slide.name="";
+    }
+
+    static void removePicture(MmsMessage.Slide slide){
+        if(hasPicture(slide))clearMedia(slide);
+    }
+
+    static void removeSound(MmsMessage.Slide slide){
+        if(slide.mime.startsWith("audio/"))clearMedia(slide);
+        slide.audio=new byte[0];slide.audioMime="";slide.audioName="";
+    }
+
+    static void duration(MmsMessage.Slide slide,int seconds){
+        if(seconds<1||seconds>60)throw new IllegalArgumentException();
+        slide.seconds=seconds;slide.extraMillis=0;
+    }
+
     static MmsMessage attach(MmsMessage original,int index,String mime,byte[] data,int maximum)throws IOException{
+        if(!MmsMessage.allowedMedia(mime)||data==null||data.length==0)
+            throw new IOException("Attachment type or length not supported");
         MmsMessage next=original.copy();
         MmsMessage.Slide slide=next.slides.get(index);
-        slide.media=data;slide.mime=mime;slide.name="";
+        if(mime.startsWith("audio/")){
+            removeSound(slide);
+            slide.audio=data;slide.audioMime=mime;
+        }else{
+            // Version 1 records stored a standalone sound in the primary media slot.
+            if(slide.mime.startsWith("audio/")){
+                slide.audio=slide.media;slide.audioMime=slide.mime;slide.audioName=slide.name;
+            }
+            slide.media=data;slide.mime=mime;slide.name="";
+        }
         if(next.payloadBytes()>Math.min(maximum,MmsMessage.MAX_BYTES))
             throw new IOException("Attachment exceeds selected message-size limit");
         return next;

@@ -14,13 +14,22 @@ import java.util.concurrent.*;
 /** Original picture-message local workflow on shared Sony Canvas primitives. */
 public final class SonyMmsApp implements SonyApp {
     public static final int PICK_IMAGE=7770,PICK_AUDIO=7771;
-    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT}
+    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND}
     private final SonyUi ui;private final SonyEditor editor=new SonyEditor();private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"sony-mms-ui");t.setDaemon(true);return t;});
     private final Paint paint=new Paint();private final SharedPreferences preferences;
     private Page page=Page.INBOX,back=Page.INBOX,noticeBack=Page.INBOX;private String notice="";private MmsMessage message;private List<MmsMessage> messages=new ArrayList<>();
     private int row,slide,tool,scroll,epoch;private boolean active,destroyed,drafts,reviewPresented;private String attachmentId="";private int attachmentSlide=-1,attachmentRequest;private Intent deferredPicker;private Bitmap picture;
-    private android.media.MediaPlayer audio;
+    private final MmsComposerView composerView;
+    private final MmsPreview previewView;
+    private final PictureTemplates library;
+    private boolean previewOnly,templateEdit,startOnLoad,playing;
+    private String templateKey="",templateTitle="";
+    private long revision;
+    private Page previewBack;
+    private static final String[] MORE={"Send","Add picture","Add sound","Edit text","Slide","Layout",
+            "Subject","Save message","Preview","Delete message","Save as template"};
+    private static final String[] TEMPLATE_MORE={"Save","Add picture","Add sound","Edit text","Slide","Layout","Preview"};
     private MmsMessage proposed;
     private boolean direct;
     private static Page setting(String id){
@@ -60,18 +69,33 @@ public final class SonyMmsApp implements SonyApp {
         c.drawRect(57,line,175,line+1,paint);
         ui.softkeys(c,t("Select"),page==Page.CREATION?t("Info"):"");
     }
-    private final Runnable tick=new Runnable(){@Override public void run(){if(active&&page==Page.PREVIEW&&message!=null&&!message.slides.isEmpty()){slide=(slide+1)%message.slides.size();picture=null;playAudio();ui.invalidate();main.postDelayed(this,current().seconds*1000L);}}};
-    public SonyMmsApp(SonyUi ui){this.ui=ui;preferences=ui.activity.getSharedPreferences("sony-mms-ui",Context.MODE_PRIVATE);editor.sentenceCase=true;editor.hashSeparators=true;}
+    private final Runnable tick=this::advance;
+    public SonyMmsApp(SonyUi ui){this(ui,false);}
+    SonyMmsApp(SonyUi ui,boolean mutePlayback){
+        this.ui=ui;
+        composerView=new MmsComposerView(ui);
+        previewView=new MmsPreview(ui,mutePlayback);
+        library=new PictureTemplates(ui.activity);
+        preferences=ui.activity.getSharedPreferences("sony-mms-ui",Context.MODE_PRIVATE);
+        editor.sentenceCase=true;editor.hashSeparators=true;
+    }
     @Override public String appId(){return "mms";}
     @Override public boolean open(String id,Bundle args){
+        if(destroyed)return false;
         Page target=setting(id);
         if(target==null&&!Arrays.asList("Msg_Sett_MMS","Msg_Sett_MMS_Profile","MmsCompose","MmsInbox","MmsRead").contains(id))return false;
-        main.removeCallbacks(tick);stopAudio();message=null;messages.clear();drafts=false;reviewPresented=false;
-        active=true;epoch++;row=slide=tool=scroll=0;picture=null;deferredPicker=null;attachmentId="";attachmentSlide=-1;
+        stopPreview();message=null;messages.clear();drafts=false;reviewPresented=false;
+        active=true;epoch++;row=slide=scroll=0;tool=-1;picture=null;
+        previewOnly=templateEdit=false;templateKey=templateTitle="";revision=0;
+        deferredPicker=null;attachmentId="";attachmentSlide=-1;
         proposed=null;direct=target!=null;
         if(direct){choices(target,Page.SETTINGS);return true;}
         if(id.equals("Msg_Sett_MMS")){page=Page.SETTINGS;return true;}if(id.equals("Msg_Sett_MMS_Profile")){page=Page.PROFILE;return true;}
         if(id.equals("MmsCompose")){
+            if(args!=null&&(args.containsKey("pictureTemplate")||args.getBoolean("templateEdit")||args.getBoolean("previewOnly"))){
+                openTemplate(args,false);
+                return true;
+            }
             String draft=args==null?null:args.getString("draft");
             if(MmsMessage.validId(draft)){load(draft,Page.COMPOSE);return true;}
             message=new MmsMessage();message.voice=args!=null&&args.getBoolean("voice");
@@ -86,10 +110,78 @@ public final class SonyMmsApp implements SonyApp {
         if(id.equals("MmsRead")){load(args==null?"":args.getString("id",""),Page.READ);return true;}
         drafts=args!=null&&args.getBoolean("drafts");refresh();return true;
     }
+    private void openTemplate(Bundle args,boolean restoring){
+        previewOnly=args.getBoolean("previewOnly");
+        templateEdit=!previewOnly&&args.getBoolean("templateEdit");
+        templateKey=args.getString("pictureTemplate","");
+        revision=args.getLong("revision");
+        templateTitle=args.getString("title","");
+        if(templateEdit&&templateKey.isEmpty()){
+            message=new MmsMessage();
+            MmsMessage.Slide first=new MmsMessage.Slide();
+            first.textTop=preferences.getBoolean("textTop",false);
+            message.slides.add(first);
+            page=Page.COMPOSE;
+            return;
+        }
+        final String key=templateKey;
+        final long version=revision;
+        final boolean use=!previewOnly&&!templateEdit;
+        startOnLoad=previewOnly&&!restoring;
+        job(()->{
+            MmsMessage source=library.open(key,version);
+            if(source.slides.isEmpty())throw new IOException("Empty picture template");
+            // Transfer only the independently loaded slides. Stock titles must not become subjects.
+            MmsMessage fresh=new MmsMessage();
+            fresh.slides.addAll(source.slides);
+            return ()->{
+                message=fresh;
+                current();
+                if(use){
+                    // Only the current load may create a draft. A superseded worker only read the library.
+                    templateKey=templateTitle="";revision=0;
+                    persist(Page.COMPOSE,true);
+                    return;
+                }
+                if(previewOnly){
+                    previewBack=Page.TEMPLATES;
+                    if(active&&startOnLoad)startSlide();
+                }
+            };
+        },previewOnly?Page.PREVIEW:Page.COMPOSE);
+    }
+    private void templates(String key){
+        stopPreview();
+        epoch++;active=false;page=Page.TEMPLATES;
+        Bundle args=new Bundle();
+        args.putString("pictureTemplate",key);
+        ui.open("Msg_Templates",args);
+    }
+    private void titleEditor(){
+        edit(Page.TEMPLATE_TITLE,templateEdit?templateTitle:"",false,64);
+    }
+    private void saveTemplate(){
+        String title=editor.text;
+        if(title.trim().isEmpty()){note("Enter a template title",Page.TEMPLATE_TITLE);return;}
+        MmsMessage snapshot=message.copy();
+        boolean editing=templateEdit;
+        String replace=editing&&MmsMessage.validId(templateKey)?templateKey:"";
+        long version=revision;
+        job(()->{
+            String key=library.save(snapshot,title,replace,version);
+            return ()->{
+                if(editing){
+                    templateKey=key;
+                    if(active)templates(key);
+                    else page=Page.TEMPLATES;
+                }else note(t("Saved"),Page.COMPOSE);
+            };
+        },Page.COMPOSE);
+    }
     private String t(String s){try{return ui.text(s);}catch(IOException missing){return s;}}
     private List<String> tr(String... values){List<String> out=new ArrayList<>();for(String v:values)out.add(t(v));return out;}
     private MmsMessage.Slide current(){if(message==null||message.slides.isEmpty())return null;slide=Math.max(0,Math.min(slide,message.slides.size()-1));return message.slides.get(slide);}
-    private boolean editable(){return message!=null&&!message.incoming&&!message.pending&&message.status.equals("Draft");}
+    private boolean editable(){return !previewOnly&&message!=null&&!message.incoming&&!message.pending&&message.status.equals("Draft");}
     private void note(String value,Page destination){notice=value;noticeBack=destination;page=Page.NOTICE;scroll=0;ui.invalidate();}
     // Workers operate on snapshots. Only a current completion may change the screen or selection.
     private interface Job{Runnable run()throws Exception;}
@@ -109,7 +201,9 @@ public final class SonyMmsApp implements SonyApp {
                 String error=failed instanceof IOException&&failed.getMessage()!=null?failed.getMessage():"MMS operation could not complete.";
                 main.post(()->{
                     if(destroyed||generation!=epoch)return;
-                    note(error,message==null?Page.INBOX:destination==Page.READ?Page.READ:editable()?Page.COMPOSE:Page.READ);
+                    Page failure=message==null?Page.INBOX:destination==Page.READ?Page.READ:editable()?Page.COMPOSE:Page.READ;
+                    if(message==null&&(previewOnly||templateEdit||!templateKey.isEmpty()))failure=Page.TEMPLATES;
+                    note(error,failure);
                 });
             }
         });
@@ -130,6 +224,7 @@ public final class SonyMmsApp implements SonyApp {
     private void persist(Page destination){persist(destination,false);}
     private void persist(Page destination,boolean fresh){
         if(!editable()){page=Page.READ;return;}
+        if(templateEdit){picture=null;page=Page.COMPOSE;return;}
         MmsMessage snapshot=message.copy();
         job(()->{
             MmsBackend.store(ui.activity).saveDraft(snapshot,fresh);
@@ -157,8 +252,11 @@ public final class SonyMmsApp implements SonyApp {
     }
     @Override public void draw(Canvas c)throws IOException{
         ui.background(c);switch(page){
-            case COMPOSE:case PREVIEW:composer(c);break;
-            case MORE:composer(c);ui.popup(c,t("More"),tr("Send","Add picture","Add sound","Edit text","Slide","Layout","Subject","Save message","Preview","Delete message"),Math.min(row,9),null,t("Select"),t("Back"));break;
+            case COMPOSE:composer(c);break;
+            case PREVIEW:previewView.draw(c,current(),picture(),t(playing?"Stop":"Play"),t("Back"));break;
+            case MORE:composer(c);ui.dimMessages(c);ui.messageMore(c,tr(templateEdit?TEMPLATE_MORE:MORE),row,t("Select"),t("Back"));break;
+            case TEMPLATE_TITLE:ui.smallEditor(c,t("Save as template"),t("Title:"),editor,t("Save"),t("Cancel"));break;
+            case SOUND:ui.list(c,t("Sound"),tr("Replace","Remove"),row,t("Select"),t("Back"));break;
             case SLIDE:ui.list(c,t("Slide"),tr("Add before","Add after","Delete slide","Slide timing"),Math.min(row,3),t("Select"),t("Back"));break;
             case PICTURE:ui.list(c,t("Picture options"),tr("Replace","Timing","Rotate","Resize","Edit","Information"),Math.min(row,5),t("Select"),t("Back"));break;
             case IMAGE_EDIT:ui.list(c,t("Edit"),tr("Rotate","Resize","Remove"),Math.min(row,2),t("Select"),t("Back"));break;
@@ -178,36 +276,157 @@ public final class SonyMmsApp implements SonyApp {
             case NOTICE:ui.message(c,t("Picture msg"),notice,scroll,t("OK"),t("Back"));break;
             case DELETE:ui.message(c,t("Delete message"),t("Delete message?"),0,t("Yes"),t("No"));break;
             case EXIT:ui.messageExit(c,Math.min(row,2),t("Select"),t("Back"));break;
-            case BUSY:ui.message(c,t("Picture msg"),t("Please wait"),0,"","");break;
+            case TEMPLATES:case BUSY:ui.message(c,t("Picture msg"),t("Please wait"),0,"","");break;
         }
     }
     private int encodedSize(){if(message==null)return 0;return (message.payloadBytes()+1023)/1024;}
-    private void composer(Canvas c)throws IOException{
-        MmsMessage.Slide s=current();paint.setColor(Color.rgb(223,223,227));c.drawRect(0,29,240,290,paint);paint.setColor(Color.rgb(170,170,174));c.drawRect(0,30,240,55,paint);ui.centered(c,(slide+1)+" / "+(message==null?1:message.slides.size()),48,18,Color.WHITE);ui.text(c,encodedSize()+" KB",190,48,18,Color.WHITE);
-        paint.setColor(Color.rgb(240,240,244));c.drawRect(5,60,231,251,paint);if(s!=null){if(s.mime.startsWith("image/")&&s.media.length>0){if(picture==null)picture=decode(s.media,720);if(picture!=null){float scale=Math.min(150f/picture.getWidth(),122f/picture.getHeight());int w=(int)(picture.getWidth()*scale),h=(int)(picture.getHeight()*scale),y=s.textTop?126:59;c.drawBitmap(picture,null,new Rect((231-w)/2,y,(231+w)/2,y+h),paint);}}
-            else if(s.media.length>0)c.drawBitmap(ui.artwork.icon(62153),104,103,paint);
-            int y=s.textTop?65:188;paint.setColor(Color.WHITE);c.drawRect(5,y,226,y+63,paint);paint.setColor(Color.BLACK);paint.setStyle(Paint.Style.STROKE);c.drawRect(5,y,226,y+63,paint);paint.setStyle(Paint.Style.FILL);List<String> lines=ui.wrap(s.text,22,214);for(int i=0;i<Math.min(2,lines.size());i++)ui.text(c,lines.get(i),9,y+24+i*29,22,Color.BLACK);
+    private Bitmap picture(){
+        MmsMessage.Slide s=current();
+        if(!MmsPicture.hasPicture(s))return null;
+        if(picture==null){
+            try{picture=decode(s.media,720);}
+            catch(IOException invalid){return null;}
         }
-        int[] icons={62151,62157,62153,62149,62155,62160};paint.setColor(Color.rgb(192,192,197));c.drawRect(0,254,240,290,paint);for(int i=0;i<6;i++)c.drawBitmap(ui.artwork.icon(icons[i]),5+i*40,256,paint);if(page!=Page.PREVIEW){paint.setColor(Color.WHITE);paint.setStyle(Paint.Style.STROKE);c.drawRect(tool*40+2,255,tool*40+38,287,paint);paint.setStyle(Paint.Style.FILL);}ui.softkeys(c,t(page==Page.PREVIEW?"Stop":editable()?"Continue":"Back"),t("More"));
+        return picture;
+    }
+    private void composer(Canvas c)throws IOException{
+        String left=tool==-1?(templateEdit?"Save":"Continue"):"Select";
+        composerView.draw(c,message,slide,tool,picture(),t(left),t("More"));
     }
     static Bitmap decode(byte[] bytes,int edge)throws IOException{BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(bytes,0,bytes.length,o);if(o.outWidth<=0||o.outHeight<=0||o.outWidth>12000||o.outHeight>12000||((long)o.outWidth*o.outHeight)>40000000)throw new IOException("Image dimensions exceed safety limit");o.inJustDecodeBounds=false;o.inSampleSize=1;while(o.outWidth/o.inSampleSize>edge||o.outHeight/o.inSampleSize>edge)o.inSampleSize*=2;Bitmap b=BitmapFactory.decodeByteArray(bytes,0,bytes.length,o);if(b==null)throw new IOException("Image could not be decoded");return b;}
-    private String readText(){if(message==null)return "";StringBuilder out=new StringBuilder();out.append(message.sender.isEmpty()?message.recipient:message.sender).append('\n').append(message.subject).append('\n').append(message.status).append('\n');if(message.declaredSize>0)out.append((message.declaredSize+1023)/1024).append(" KB\n");if(!message.error.isEmpty())out.append(message.error).append('\n');for(MmsMessage.Slide s:message.slides){out.append(s.text).append('\n');if(s.media.length>0)out.append(s.mime).append(" · ").append((s.media.length+1023)/1024).append(" KB\n");}if(message.status.equals("Download available"))out.append("Download uses mobile carrier data only after you select Download.");return out.toString();}
+    private String readText(){if(message==null)return "";StringBuilder out=new StringBuilder();out.append(message.sender.isEmpty()?message.recipient:message.sender).append('\n').append(message.subject).append('\n').append(message.status).append('\n');if(message.declaredSize>0)out.append((message.declaredSize+1023)/1024).append(" KB\n");if(!message.error.isEmpty())out.append(message.error).append('\n');for(MmsMessage.Slide s:message.slides){out.append(s.text).append('\n');if(s.audio.length>0)out.append(s.audioMime).append(" · ").append((s.audio.length+1023)/1024).append(" KB\n");if(s.media.length>0)out.append(s.mime).append(" · ").append((s.media.length+1023)/1024).append(" KB\n");}if(message.status.equals("Download available"))out.append("Download uses mobile carrier data only after you select Download.");return out.toString();}
     private void edit(Page target,String text,boolean numeric,int max){back=page;page=target;editor.maximum=max;editor.numeric=numeric;editor.set(text);}
-    private void preview(){if(current()==null)return;page=Page.PREVIEW;main.removeCallbacks(tick);playAudio();main.postDelayed(tick,current().seconds*1000L);}
-    private void stopAudio(){if(audio!=null){audio.release();audio=null;}}
-    private void playAudio(){stopAudio();MmsMessage.Slide s=current();if(s==null||!s.mime.startsWith("audio/")||s.media.length==0)return;final byte[] data=s.media;try{android.media.MediaPlayer player=new android.media.MediaPlayer();audio=player;player.setAudioAttributes(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build());player.setDataSource(new android.media.MediaDataSource(){@Override public int readAt(long position,byte[] buffer,int offset,int size){if(position<0||position>=data.length)return -1;int n=Math.min(size,data.length-(int)position);System.arraycopy(data,(int)position,buffer,offset,n);return n;}@Override public long getSize(){return data.length;}@Override public void close(){}});player.setOnPreparedListener(p->{if(active&&page==Page.PREVIEW&&audio==p)p.start();});player.setOnErrorListener((p,what,extra)->{if(audio==p){stopAudio();note("This audio attachment cannot be played on this Android device.",editable()?Page.COMPOSE:Page.READ);}return true;});player.prepareAsync();}catch(RuntimeException failed){stopAudio();note("Audio preview unavailable on this device.",editable()?Page.COMPOSE:Page.READ);}}
+    private void preview(){
+        if(current()==null||!active)return;
+        previewBack=page==Page.READ||page==Page.READ_MORE?Page.READ:Page.COMPOSE;
+        page=Page.PREVIEW;
+        slide=0;
+        startSlide();
+    }
+    private void stopPreview(){
+        playing=startOnLoad=false;
+        main.removeCallbacks(tick);
+        previewView.stop();
+    }
+    private void startSlide(){
+        stopPreview();
+        picture=null;
+        if(!active||destroyed||page!=Page.PREVIEW||current()==null)return;
+        playing=true;
+        main.postDelayed(tick,current().durationMs());
+        previewView.play(MmsPicture.sound(current()),()->{
+            stopPreview();
+            note("This audio attachment cannot be played on this Android device.",Page.PREVIEW);
+        });
+    }
+    private void advance(){
+        if(!playing||!active||destroyed||page!=Page.PREVIEW)return;
+        if(slide+1<message.slides.size()){slide++;startSlide();}
+        else stopPreview();
+        ui.invalidate();
+    }
+    private void previewKey(int key,boolean previous,int repeat){
+        if((key==LSK||key==SELECT)&&repeat!=0)return;
+        if(previous||key==RSK||((key==LSK||key==SELECT)&&playing)){
+            stopPreview();
+            if(previewOnly)templates(templateKey);
+            else page=previewBack;
+        }else if(key==LEFT||key==RIGHT){
+            int count=message.slides.size();
+            slide=(slide+count+(key==RIGHT?1:-1))%count;
+            startSlide();
+        }else if(key==LSK||key==SELECT){
+            slide=0;startSlide();
+        }
+    }
+    private void soundAction(){
+        if(MmsPicture.sound(current()).length==0)pick(true);
+        else{page=Page.SOUND;row=0;}
+    }
+    private void composeKey(int key,int unicode,int repeat,boolean previous){
+        if(!editable()){page=Page.READ;return;}
+        if(previous){page=Page.EXIT;row=0;}
+        else if(key==RSK||key==MENU){page=Page.MORE;row=0;}
+        else if(key==LEFT||key==RIGHT){
+            if(tool>=0)tool=(tool+(key==RIGHT?1:5))%6;
+            else{
+                slide=Math.max(0,Math.min(message.slides.size()-1,slide+(key==RIGHT?1:-1)));
+                picture=null;
+                if(tool==-2&&!MmsPicture.hasPicture(current()))tool=-1;
+            }
+        }else if(key==DOWN){
+            if(tool==-2)tool=-1;
+            else if(tool==-1)tool=0;
+        }else if(key==UP){
+            if(tool>=0)tool=-1;
+            else if(MmsPicture.hasPicture(current()))tool=-2;
+        }else if(key==LSK&&tool==-1){
+            if(templateEdit)titleEditor();
+            else edit(Page.NUMBER,message.recipient,true,21);
+        }else if(key==SELECT||key==LSK){
+            switch(tool){
+                case -2:case 0:
+                    if(MmsPicture.hasPicture(current())){page=Page.PICTURE;row=0;}
+                    else pick(false);
+                    break;
+                case 1:page=Page.SLIDE;row=0;break;
+                case 2:soundAction();break;
+                case 3:persist(Page.COMPOSE);ui.open("Camera",null);break;
+                case -1:case 4:edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);break;
+                case 5:preview();break;
+            }
+        }else if(unicode>=32){
+            tool=-1;
+            edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);
+            editor.key(key,unicode,repeat);
+        }
+    }
+    private void editorKey(int key,int unicode,int repeat,boolean previous,boolean select){
+        if(previous||key==RSK){page=back;return;}
+        if(!select){editor.key(key,unicode,repeat);return;}
+        if(!editable()||repeat!=0)return;
+        switch(page){
+            case TEXT:current().text=editor.text;tool=-1;break;
+            case NUMBER:
+                if(templateEdit)return;
+                if(!MmsMessage.recipient(editor.text)){note("Enter one phone number (optional leading +).",Page.NUMBER);return;}
+                message.recipient=editor.text;break;
+            case SUBJECT:message.subject=editor.text;break;
+            case TEMPLATE_TITLE:saveTemplate();return;
+            case DURATION:
+                try{MmsPicture.duration(current(),Integer.parseInt(editor.text));}
+                catch(IllegalArgumentException invalid){note("Duration must be between 1 and 60 seconds.",Page.DURATION);return;}
+                break;
+            default:return;
+        }
+        persist(page==Page.NUMBER?Page.REVIEW:Page.COMPOSE);
+    }
     @Override public boolean key(int key,int unicode,int repeat){
-        if(destroyed||!active)return false;if(page==Page.BUSY)return true;
+        if(destroyed||!active)return false;
         boolean select=key==SELECT||key==LSK,previous=key==BACK||key==END;
-        if(page==Page.TEXT||page==Page.NUMBER||page==Page.SUBJECT||page==Page.DURATION){if(previous||key==RSK){page=back;ui.invalidate();return true;}if(select){if(!editable())return true;switch(page){case TEXT:current().text=editor.text;break;case NUMBER:if(!MmsMessage.recipient(editor.text)){note("Enter one phone number (optional leading +).",Page.NUMBER);return true;}message.recipient=editor.text;break;case SUBJECT:message.subject=editor.text;break;case DURATION:try{int n=Integer.parseInt(editor.text);if(n<1||n>60)throw new NumberFormatException();current().seconds=n;}catch(NumberFormatException invalid){note("Duration must be between 1 and 60 seconds.",Page.DURATION);return true;}break;default:break;}Page next=page==Page.NUMBER?Page.REVIEW:Page.COMPOSE;persist(next);}else editor.key(key,unicode,repeat);ui.invalidate();return true;}
-        if(page==Page.NOTICE){if(select||previous||key==RSK)page=noticeBack;else if(key==DOWN)scroll++;else if(key==UP)scroll=Math.max(0,scroll-1);ui.invalidate();return true;}
-        if(page==Page.PREVIEW){if(select||previous||key==RSK){main.removeCallbacks(tick);stopAudio();page=editable()?Page.COMPOSE:Page.READ;}else if(key==LEFT||key==RIGHT){slide=(slide+(key==RIGHT?1:message.slides.size()-1))%message.slides.size();picture=null;playAudio();}ui.invalidate();return true;}
-        if(page==Page.COMPOSE){if(previous){if(editable()){page=Page.EXIT;row=0;}else page=Page.READ;}else if(key==RSK||key==MENU){page=Page.MORE;row=0;}else if(key==LEFT||key==RIGHT)tool=(tool+(key==RIGHT?1:5))%6;else if(key==UP||key==DOWN){slide=(slide+(key==DOWN?1:message.slides.size()-1))%message.slides.size();picture=null;}else if(key==LSK){if(editable())edit(Page.NUMBER,message.recipient,true,21);else page=Page.READ;}else if(key==SELECT){if(!editable()){preview();}else switch(tool){case 0:if(current().media.length>0&&current().mime.startsWith("image/")){page=Page.PICTURE;row=0;}else pick(false);break;case 1:page=Page.SLIDE;row=0;break;case 2:pick(true);break;case 3:persist(Page.COMPOSE);ui.open("Camera",null);break;case 4:edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);break;case 5:preview();break;default:break;}}else if(editable()&&unicode>=32){edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);editor.key(key,unicode,repeat);}ui.invalidate();return true;}
+        if(page==Page.BUSY){
+            if((previous||key==RSK)&&message==null&&(previewOnly||!templateKey.isEmpty()))templates(templateKey);
+            return true;
+        }
+        if(page==Page.TEXT||page==Page.NUMBER||page==Page.SUBJECT||page==Page.DURATION||page==Page.TEMPLATE_TITLE){
+            editorKey(key,unicode,repeat,previous,select);ui.invalidate();return true;
+        }
+        if(page==Page.NOTICE){
+            if(select||previous||key==RSK){
+                if(noticeBack==Page.TEMPLATES)templates(templateKey);
+                else page=noticeBack;
+            }else if(key==DOWN)scroll++;else if(key==UP)scroll=Math.max(0,scroll-1);
+            ui.invalidate();return true;
+        }
+        if(page==Page.PREVIEW){previewKey(key,previous,repeat);ui.invalidate();return true;}
+        if(previewOnly)return true;
+        if(page==Page.COMPOSE){composeKey(key,unicode,repeat,previous);ui.invalidate();return true;}
         if(page==Page.IMPORT_CONFIRM){
             if(previous||key==RSK){proposed=null;page=Page.COMPOSE;}
             else if(select&&repeat==0&&proposed!=null){
                 MmsMessage next=proposed;proposed=null;
-                job(()->{MmsBackend.store(ui.activity).saveDraft(next,false);return ()->message=next;},Page.COMPOSE);
+                if(templateEdit){message=next;picture=null;page=Page.COMPOSE;}
+                else job(()->{MmsBackend.store(ui.activity).saveDraft(next,false);return ()->message=next;},Page.COMPOSE);
             }
             ui.invalidate();return true;
         }
@@ -216,8 +435,8 @@ public final class SonyMmsApp implements SonyApp {
             return true;
         }
         if(page==Page.READ&&key==RSK){page=Page.READ_MORE;row=0;ui.invalidate();return true;}
-        if(previous||key==RSK){switch(page){case READ:refresh();break;case READ_MORE:page=Page.READ;break;case IMAGE_EDIT:page=Page.PICTURE;row=0;break;case MORE:case PICTURE:case SLIDE:case REVIEW:case EXIT:page=editable()?Page.COMPOSE:Page.READ;break;case DELETE:page=Page.READ;break;case RESIZE:case CREATION:case LAYOUT:closeChoices();break;case SIZE:page=back;break;case PROFILE:page=Page.SETTINGS;break;default:active=false;ui.exit();}ui.invalidate();return true;}
-        int max=page==Page.MORE?9:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?7:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
+        if(previous||key==RSK){switch(page){case READ:refresh();break;case READ_MORE:page=Page.READ;break;case IMAGE_EDIT:page=Page.PICTURE;row=0;break;case MORE:case PICTURE:case SOUND:case SLIDE:case REVIEW:case EXIT:page=editable()?Page.COMPOSE:Page.READ;break;case DELETE:page=Page.READ;break;case RESIZE:case CREATION:case LAYOUT:closeChoices();break;case SIZE:page=back;break;case PROFILE:page=Page.SETTINGS;break;default:active=false;ui.exit();}ui.invalidate();return true;}
+        int max=page==Page.MORE?(templateEdit?TEMPLATE_MORE:MORE).length-1:page==Page.SOUND?1:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?7:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
         if(key==UP||key==DOWN){if(page==Page.READ)scroll=Math.max(0,scroll+(key==DOWN?1:-1));else row=Math.max(0,Math.min(max,row+(key==DOWN?1:-1)));ui.invalidate();return true;}
         if(key==CLEAR&&page==Page.READ){page=Page.DELETE;ui.invalidate();return true;}
         if(!select)return false;
@@ -228,8 +447,16 @@ public final class SonyMmsApp implements SonyApp {
             case READ_MORE:if(message==null)break;if(row==0){if(!message.slides.isEmpty())preview();else note(readText(),Page.READ);}else if(row==1){if(message.slides.isEmpty()){note("No decoded content is available to copy.",Page.READ);break;}message=message.copy();message.id=UUID.randomUUID().toString();message.created=System.currentTimeMillis();message.incoming=false;message.pending=false;message.token="";message.transaction="";message.location="";message.raw=new byte[0];message.status="Draft";message.error="";persist(Page.COMPOSE,true);}else if(row==2)page=Page.DELETE;else{String id=message.id,token=message.token;job(()->{new MmsOperations(MmsBackend.store(ui.activity),new MmsBackend(ui.activity)).abandon(id);if(MmsMessage.validId(token))MmsTransferProvider.revoke(ui.activity,token);return loaded(id);},Page.READ);}break;
             case SLIDE:slideAction();break;
             case PICTURE:pictureAction();break;
-            case IMAGE_EDIT:if(row==0)transform(true);else if(row==1)transform(false);else{current().media=new byte[0];current().mime="";current().name="";persist(Page.COMPOSE);}break;
-            case REVIEW:if(key!=LSK||repeat!=0||!reviewPresented||!editable())break;if(!enrollment())break;if(message.payloadBytes()>preferences.getInt("maximum",300*1024)){note("Message exceeds selected message-size limit.",Page.COMPOSE);break;}final String sendId=message.id;job(()->{new MmsOperations(MmsBackend.store(ui.activity),new MmsBackend(ui.activity)).send(sendId);return loaded(sendId);},Page.READ);break;
+            case SOUND:
+                if(row==0)pick(true);
+                else{MmsPicture.removeSound(current());persist(Page.COMPOSE);}
+                break;
+            case IMAGE_EDIT:
+                if(row==0)transform(true);
+                else if(row==1)transform(false);
+                else{MmsPicture.removePicture(current());tool=-1;persist(Page.COMPOSE);}
+                break;
+            case REVIEW:if(templateEdit||key!=LSK||repeat!=0||!reviewPresented||!editable())break;if(!enrollment())break;if(message.payloadBytes()>preferences.getInt("maximum",300*1024)){note("Message exceeds selected message-size limit.",Page.COMPOSE);break;}final String sendId=message.id;job(()->{new MmsOperations(MmsBackend.store(ui.activity),new MmsBackend(ui.activity)).send(sendId);return loaded(sendId);},Page.READ);break;
             case SETTINGS:switch(row){case 0:page=Page.PROFILE;break;case 1:note("Off\nDownloads are always manual. Select Download on a received notification to use carrier data.",Page.SETTINGS);break;case 2:choices(Page.LAYOUT,Page.SETTINGS);break;case 6:choices(Page.RESIZE,Page.SETTINGS);break;case 7:choices(Page.CREATION,Page.SETTINGS);break;case 3:back=Page.SETTINGS;page=Page.SIZE;row=1;break;case 4:drafts=true;row=0;refresh();break;case 5:drafts=false;row=0;refresh();break;default:break;}break;
             case PROFILE:try{ui.activity.startActivity(new Intent(android.provider.Settings.ACTION_APN_SETTINGS));}catch(RuntimeException unavailable){note("Android carrier APN settings unavailable.",Page.PROFILE);}break;
             case RESIZE:preferences.edit().putInt("scaling",row).apply();closeChoices();break;
@@ -237,19 +464,69 @@ public final class SonyMmsApp implements SonyApp {
             case LAYOUT:if(back==Page.SETTINGS){preferences.edit().putBoolean("textTop",row==1).apply();closeChoices();}else if(editable()){current().textTop=row==1;persist(Page.COMPOSE);}break;
             case SIZE:preferences.edit().putInt("maximum",new int[]{100,300,600}[row]*1024).apply();page=Page.SETTINGS;break;
             case DELETE:if(message!=null){String id=message.id;delete(id);}break;
-            case EXIT:if(row==0){persist(Page.INBOX);}else if(row==1){String id=message.id;delete(id);}else page=Page.COMPOSE;break;
+            case EXIT:
+                if(row==0){if(templateEdit)titleEditor();else persist(Page.INBOX);}
+                else if(row==1){if(templateEdit)templates(templateKey);else delete(message.id);}
+                else page=Page.COMPOSE;
+                break;
             default:break;
         }ui.invalidate();return true;
     }
     private boolean enrollment(){if(MmsBackend.enrolled(ui.activity))return true;note("Complete messaging enrollment, then return and select Send or Download again.",Page.READ);Bundle b=new Bundle();b.putBoolean("mmsEnrollment",true);ui.open("Msg_Inbox",b);return false;}
-    private void more(){if(!editable()){note("This message is read-only. Clear deletes it after confirmation.",Page.READ);return;}switch(row){case 0:edit(Page.NUMBER,message.recipient,true,21);break;case 1:pick(false);break;case 2:pick(true);break;case 3:edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);break;case 4:page=Page.SLIDE;row=0;break;case 5:choices(Page.LAYOUT,Page.COMPOSE);break;case 6:edit(Page.SUBJECT,message.subject,false,120);break;case 7:persist(Page.COMPOSE);break;case 8:preview();break;case 9:page=Page.DELETE;break;default:break;}}
+    private void more(){
+        if(!editable()){note("This message is read-only. Clear deletes it after confirmation.",Page.READ);return;}
+        if(templateEdit&&row==0){titleEditor();return;}
+        if(templateEdit&&row==6){preview();return;}
+        switch(row){
+            case 0:edit(Page.NUMBER,message.recipient,true,21);break;
+            case 1:pick(false);break;
+            case 2:soundAction();break;
+            case 3:edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);break;
+            case 4:page=Page.SLIDE;row=0;break;
+            case 5:choices(Page.LAYOUT,Page.COMPOSE);break;
+            case 6:edit(Page.SUBJECT,message.subject,false,120);break;
+            case 7:persist(Page.COMPOSE);break;
+            case 8:preview();break;
+            case 9:page=Page.DELETE;break;
+            case 10:titleEditor();break;
+        }
+    }
     private void slideAction(){if(!editable())return;if(row==3){edit(Page.DURATION,String.valueOf(current().seconds),true,2);return;}if(row==2){if(message.slides.size()==1){note("A message must contain at least one slide.",Page.COMPOSE);return;}message.slides.remove(slide);slide=Math.min(slide,message.slides.size()-1);}else{if(message.slides.size()>=MmsMessage.MAX_SLIDES){note("Maximum 20 slides.",Page.COMPOSE);return;}if(row==1)slide++;MmsMessage.Slide s=new MmsMessage.Slide();s.textTop=preferences.getBoolean("textTop",false);message.slides.add(slide,s);}persist(Page.COMPOSE);}
     private void pictureAction(){if(!editable())return;switch(row){case 0:pick(false);break;case 1:edit(Page.DURATION,String.valueOf(current().seconds),true,2);break;case 2:transform(true);break;case 3:transform(false);break;case 4:page=Page.IMAGE_EDIT;row=0;break;case 5:BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeByteArray(current().media,0,current().media.length,o);note(o.outWidth+"x"+o.outHeight+"\n"+(current().media.length+1023)/1024+" KB\n"+current().mime,Page.PICTURE);break;default:break;}}
-    private void transform(boolean rotate){MmsMessage next=message.copy();MmsMessage.Slide s=next.slides.get(slide);byte[] raw=s.media;job(()->{Bitmap b=decode(raw,1600);Bitmap result;if(rotate){Matrix matrix=new Matrix();matrix.postRotate(90);result=Bitmap.createBitmap(b,0,0,b.getWidth(),b.getHeight(),matrix,false);}else{float ratio=Math.min(160f/Math.max(b.getWidth(),b.getHeight()),1f);result=Bitmap.createScaledBitmap(b,Math.max(1,(int)(b.getWidth()*ratio)),Math.max(1,(int)(b.getHeight()*ratio)),true);}ByteArrayOutputStream out=new ByteArrayOutputStream();if(!result.compress(Bitmap.CompressFormat.JPEG,85,out))throw new IOException("Picture conversion failed");s.media=out.toByteArray();s.mime="image/jpeg";if(result!=b)result.recycle();b.recycle();MmsBackend.store(ui.activity).saveDraft(next,false);return ()->message=next;},Page.COMPOSE);}
+    private void transform(boolean rotate){
+        boolean draft=!templateEdit;
+        MmsMessage next=message.copy();
+        MmsMessage.Slide s=next.slides.get(slide);
+        int maximum=preferences.getInt("maximum",300*1024);
+        job(()->{
+            Bitmap source=decode(s.media,1600),result=null;
+            try{
+                if(rotate){
+                    Matrix matrix=new Matrix();matrix.postRotate(90);
+                    result=Bitmap.createBitmap(source,0,0,source.getWidth(),source.getHeight(),matrix,false);
+                }else{
+                    float ratio=Math.min(160f/Math.max(source.getWidth(),source.getHeight()),1f);
+                    result=Bitmap.createScaledBitmap(source,Math.max(1,(int)(source.getWidth()*ratio)),
+                            Math.max(1,(int)(source.getHeight()*ratio)),true);
+                }
+                ByteArrayOutputStream out=new ByteArrayOutputStream();
+                if(!result.compress(Bitmap.CompressFormat.JPEG,85,out))throw new IOException("Picture conversion failed");
+                s.media=out.toByteArray();s.mime="image/jpeg";s.name="";
+            }finally{
+                if(result!=null&&result!=source)result.recycle();
+                source.recycle();
+            }
+            if(next.payloadBytes()>Math.min(maximum,MmsMessage.MAX_BYTES))
+                throw new IOException("Picture exceeds selected message-size limit");
+            if(draft)MmsBackend.store(ui.activity).saveDraft(next,false);
+            return ()->message=next;
+        },Page.COMPOSE);
+    }
     private void pick(boolean audio){if(!editable())return;attachmentId=message.id;attachmentSlide=slide;attachmentRequest=audio?PICK_AUDIO:PICK_IMAGE;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType(audio?"audio/*":"image/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{ui.activity.startActivityForResult(i,audio?PICK_AUDIO:PICK_IMAGE);}catch(RuntimeException unavailable){attachmentId="";note("Android document picker unavailable.",Page.COMPOSE);}}
     @Override public void activityResult(int request,int result,Intent data){if(destroyed||request!=attachmentRequest||attachmentId.isEmpty())return;
         if(page==Page.BUSY&&message==null&&result==Activity.RESULT_OK&&data!=null){deferredPicker=data;return;}
         String id=attachmentId;int index=attachmentSlide;attachmentId="";attachmentSlide=-1;if(result!=Activity.RESULT_OK||data==null||data.getData()==null||message==null||!id.equals(message.id)||index<0||index>=message.slides.size()||!editable())return;Uri uri=data.getData();if(!"content".equals(uri.getScheme())){note("Choose a document from Android's document picker.",Page.COMPOSE);return;}
+        boolean draft=!templateEdit;
         MmsMessage original=message.copy();
         int mode=request==PICK_IMAGE?scaling():0,creationMode=creation();
         int maximum=preferences.getInt("maximum",300*1024);
@@ -279,7 +556,7 @@ public final class SonyMmsApp implements SonyApp {
             }
             MmsMessage next=MmsPicture.attach(original,index,mime,bytes,maximum);
             if(decision==MmsPicture.Decision.CONFIRM)return ()->{proposed=next;page=Page.IMPORT_CONFIRM;};
-            MmsBackend.store(ui.activity).saveDraft(next,false);
+            if(draft)MmsBackend.store(ui.activity).saveDraft(next,false);
             return ()->message=next;
         },Page.COMPOSE);
     }
@@ -302,9 +579,82 @@ public final class SonyMmsApp implements SonyApp {
             source.recycle();
         }
     }
-    @Override public void pause(){reviewPresented=false;main.removeCallbacks(tick);stopAudio();if(active&&page!=Page.BUSY&&editable()){if(page==Page.TEXT)current().text=editor.text;else if(page==Page.SUBJECT)message.subject=editor.text;else if(page==Page.NUMBER&&MmsMessage.recipient(editor.text))message.recipient=editor.text;final MmsMessage snapshot=message.copy();worker.execute(()->{try{MmsBackend.store(ui.activity).saveDraft(snapshot,false);}catch(IOException ignored){}});}active=false;}
-    @Override public void resume(){active=true;if(page==Page.PREVIEW)page=editable()?Page.COMPOSE:Page.READ;if(page==Page.READ&&message!=null&&message.pending)load(message.id,Page.READ);ui.invalidate();}
-    @Override public void destroy(){pause();destroyed=true;epoch++;worker.shutdown();main.removeCallbacksAndMessages(null);if(picture!=null)picture.recycle();picture=null;}
-    @Override public Bundle save(){Bundle b=new Bundle();b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());b.putString("id",message==null?"":message.id);b.putInt("slide",slide);b.putInt("tool",tool);b.putInt("row",row);b.putBoolean("drafts",drafts);b.putBundle("editor",editor.save());b.putString("attachmentId",attachmentId);b.putInt("attachmentSlide",attachmentSlide);b.putInt("attachmentRequest",attachmentRequest);return b;}
-    @Override public void restore(Bundle b){if(b==null)return;epoch++;message=null;proposed=null;direct=b.getBoolean("direct");reviewPresented=false;active=true;slide=Math.max(0,Math.min(19,b.getInt("slide")));tool=Math.max(0,Math.min(5,b.getInt("tool")));row=0;drafts=b.getBoolean("drafts");attachmentId=b.getString("attachmentId","");attachmentSlide=b.getInt("attachmentSlide",-1);attachmentRequest=b.getInt("attachmentRequest",0);String id=b.getString("id","");editor.restore(b.getBundle("editor"));Page restored;try{restored=Page.valueOf(b.getString("page","INBOX"));back=Page.valueOf(b.getString("back","COMPOSE"));}catch(IllegalArgumentException bad){restored=Page.INBOX;}if(restored==Page.IMPORT_CONFIRM)restored=Page.COMPOSE;if(restored==Page.REVIEW||restored==Page.BUSY||restored==Page.PREVIEW||restored==Page.DELETE||restored==Page.EXIT||restored==Page.NOTICE)restored=Page.READ;final Page destination=restored;if(destination==Page.INBOX)refresh();else if(MmsMessage.validId(id))load(id,destination);else if(destination==Page.RESIZE||destination==Page.CREATION||destination==Page.LAYOUT&&back==Page.SETTINGS)choices(destination,Page.SETTINGS);else if(destination==Page.SETTINGS||destination==Page.PROFILE||destination==Page.SIZE)page=destination;else refresh();}
+    @Override public void pause(){
+        reviewPresented=false;
+        stopPreview();
+        if(active&&!templateEdit&&page!=Page.BUSY&&editable()){
+            if(page==Page.TEXT)current().text=editor.text;
+            else if(page==Page.SUBJECT)message.subject=editor.text;
+            else if(page==Page.NUMBER&&MmsMessage.recipient(editor.text))message.recipient=editor.text;
+            final MmsMessage snapshot=message.copy();
+            worker.execute(()->{
+                try{MmsBackend.store(ui.activity).saveDraft(snapshot,false);}
+                catch(IOException ignored){}
+            });
+        }
+        active=false;
+    }
+    @Override public void resume(){
+        if(destroyed)return;
+        active=true;
+        if(page==Page.TEMPLATES){templates(templateKey);return;}
+        if(page==Page.PREVIEW&&!previewOnly){stopPreview();page=previewBack;}
+        if(page==Page.READ&&message!=null&&message.pending)load(message.id,Page.READ);
+        ui.invalidate();
+    }
+    @Override public void destroy(){
+        pause();destroyed=true;epoch++;
+        worker.shutdown();main.removeCallbacksAndMessages(null);
+        if(picture!=null)picture.recycle();
+        picture=null;
+    }
+    @Override public Bundle save(){
+        Bundle b=new Bundle();
+        b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());
+        b.putInt("slide",slide);b.putInt("tool",tool);b.putInt("row",row);b.putBoolean("drafts",drafts);
+        if(previewOnly||templateEdit||!templateKey.isEmpty()){
+            b.putString("pictureTemplate",templateKey);b.putLong("revision",revision);
+            b.putBoolean("previewOnly",previewOnly);b.putBoolean("templateEdit",templateEdit);
+            b.putString("title",templateTitle);
+        }else{
+            b.putString("id",message==null?"":message.id);
+            b.putBundle("editor",editor.save());
+            b.putString("attachmentId",attachmentId);b.putInt("attachmentSlide",attachmentSlide);
+            b.putInt("attachmentRequest",attachmentRequest);
+        }
+        return b;
+    }
+    @Override public void restore(Bundle b){
+        if(b==null||destroyed)return;
+        stopPreview();epoch++;message=null;proposed=null;picture=null;deferredPicker=null;
+        templateKey=templateTitle="";previewOnly=templateEdit=false;revision=0;
+        direct=b.getBoolean("direct");reviewPresented=false;active=true;
+        slide=Math.max(0,Math.min(MmsMessage.MAX_SLIDES-1,b.getInt("slide")));
+        tool=Math.max(-2,Math.min(5,b.getInt("tool",-1)));row=0;
+        drafts=b.getBoolean("drafts");attachmentId=b.getString("attachmentId","");
+        attachmentSlide=b.getInt("attachmentSlide",-1);attachmentRequest=b.getInt("attachmentRequest",0);
+        if(b.containsKey("pictureTemplate")){
+            // A recreation can reopen a template, never repeat Use, Save, or playback.
+            if(Page.TEMPLATES.name().equals(b.getString("page"))||!b.getBoolean("previewOnly")&&!b.getBoolean("templateEdit")){
+                templateKey=b.getString("pictureTemplate","");page=Page.TEMPLATES;
+            }else openTemplate(b,true);
+            return;
+        }
+        String id=b.getString("id","");
+        editor.restore(b.getBundle("editor"));
+        Page restored;
+        try{
+            restored=Page.valueOf(b.getString("page","INBOX"));
+            back=Page.valueOf(b.getString("back","COMPOSE"));
+        }catch(IllegalArgumentException bad){restored=Page.INBOX;}
+        if(restored==Page.IMPORT_CONFIRM)restored=Page.COMPOSE;
+        if(restored==Page.REVIEW||restored==Page.BUSY||restored==Page.PREVIEW||restored==Page.DELETE
+                ||restored==Page.EXIT||restored==Page.NOTICE)restored=Page.READ;
+        if(restored==Page.INBOX)refresh();
+        else if(MmsMessage.validId(id))load(id,restored);
+        else if(restored==Page.RESIZE||restored==Page.CREATION||restored==Page.LAYOUT&&back==Page.SETTINGS)
+            choices(restored,Page.SETTINGS);
+        else if(restored==Page.SETTINGS||restored==Page.PROFILE||restored==Page.SIZE)page=restored;
+        else refresh();
+    }
 }

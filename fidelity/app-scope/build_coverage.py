@@ -85,6 +85,7 @@ def build(a):
     for field,impl in (("organizer","organizer.SonyOrganizerApp"),("idle","idle.SonyIdleApp"),("sounds","sounds.SonySoundsApp"),("keypad","keypad.SonyKeypadApp")):
         direct=direct.replace(f"{field}=new dev.k770.nativeui.{impl}(sonyUi);\n            sonyApps.add({field});",
                               f"sonyApps.add(new dev.k770.nativeui.{impl}(sonyUi));")
+    direct = direct.replace("jme.SonyJmeApp(sonyUi,menuPins,bridge)", "jme.SonyJmeApp(sonyUi)")
     order = re.findall(registration, direct)
     if len(order) != host.count("sonyApps.add("):
         raise ValueError("Unreviewed registration form")
@@ -149,8 +150,9 @@ def build(a):
     for implementation in order:
         key = implementation.split(".")[0]
         front, backs = MODULES[key]
+        args = "sonyUi,menuPins,bridge" if key == "jme" else "sonyUi"
         module_reports.append({"module": key, "registered_in_source": True,
-            "registration_evidence": E(JAVA + "NativeLauncherActivity.java", f"new dev.k770.nativeui.{implementation}(sonyUi)"),
+            "registration_evidence": E(JAVA + "NativeLauncherActivity.java", f"new dev.k770.nativeui.{implementation}({args})"),
             "frontend": E(JAVA + front), "backends": [E(JAVA + p) for p in backs],
             "manifest_reviewed": BASE + "AndroidManifest.xml",
             "device_function_verified": False,
@@ -181,11 +183,11 @@ def build(a):
     rule("Msg_Sett_CB_Reception Msg_Sett_CB_CellInfo Msg_Sett_CB_Language", UNAVAILABLE, "area",
          "Persistent launcher-only preferences with original radio and language controls.",
          "System cell broadcast configuration is unavailable. These preferences have no effect on radio delivery.")
-    rule("Games Applications", NATIVE, "jme", "Two suites per list launch a dedicated activity with a DEX loader and local MIDP adapters. More shows suite details and permissions.",
+    rule("Games Applications", NATIVE, "jme", "Two suites per list launch a dedicated activity with a DEX loader and local MIDP adapters. More shows suite details and permissions. Independent Android shortcuts appear below the built-in entries.",
          "Requires prepared original suites. No general installer, arbitrary JAR support, verified Android execution or suite completion. Camera, messaging and networking are blocked.")
     for id_ in ("Games", "Applications"):
         rules[id_]["evidence"].extend([DISPATCH, E(JAVA + "jme/SonyJmeApp.java", "ui.activity.startActivity"),
-                                      E(JAVA + "jme/JmeActivity.java", "new DexClassLoader"),
+                                      E(JAVA + "AppMenuPins.java", "toggle("), E(JAVA + "jme/JmeActivity.java", "new DexClassLoader"),
                                       E(BASE + "AndroidManifest.xml", ".jme.JmeActivity")])
     rules["Applications"]["evidence"].extend([
         E(JAVA + "jme/SonyJmeApp.java", "AndroidAppsFromApplications"),
@@ -217,15 +219,19 @@ def build(a):
          "Requires access. Retained provider history only, up to 5000 rows per kind. No carrier billing.")
     rule("UINW_PS_DATA_COUNTERS", NATIVE, "settings", "Mobile byte totals and deltas, Android data usage link.",
          "Android traffic counters can be unavailable. Since opening and since boot replace original session accounting.")
-    rule("Calls", NATIVE, "phone", "Four call history tabs, number actions, message drafts and explicit dial/Telecom flow.",
-         "Default dialer role, contacts/call-log/call permissions and enabled account/SIM gate operations. No live call, provider mutation or incoming-call qualification established here. SIM contacts, service codes, conference/video UI remain absent.")
+    rule("Calls", NATIVE, "phone", "Four history tabs, number actions, draft messaging, animated voice controls and SIM-specific USSD requests.",
+         "Default dialer role, contacts/call-log/call permissions and enabled account/SIM gate operations. No live call, provider mutation or incoming-call qualification established here. One-shot USSD requires phone permissions. Interactive USSD, SIM contacts and conference/video UI remain absent.")
+    rules["Calls"]["evidence"] += [E(JAVA+"phone/"+name+".java") for name in
+                                    ("UssdPanel","InCallPanel","InCallLabels","VoiceCall")]
     rule("Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Outbox Msg_SentItems Msg_SavedItems Msg_Templates Msg_VoiceMail", NATIVE, "messages",
          "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling.",
          "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established.")
     for id_ in ("Msg_Templates", "Msg_Drafts", "Msg_Inbox"):
         rules[id_]["evidence"] += [E(JAVA+"messages/"+name+".java") for name in
                                      ("TemplatePanel","TemplateStore","MessageListView","MessageReader")]
-    rules["Msg_Templates"]["implemented_behavior"] += " Named local templates, preview, edit, use and confirmed deletion."
+    rules["Msg_Templates"]["implemented_behavior"] += " Named text and picture templates, preview, edit, use, deletion and two protected stock presentations."
+    rules["Msg_Templates"]["evidence"] += [E(JAVA+"mms/"+name+".java") for name in
+                                           ("PictureTemplates","StockMms","MmsComposerView","MmsPreview")]
     rules["Msg_Drafts"]["implemented_behavior"] += " View, details, marked deletion and template copies."
     rules["Msg_Inbox"]["implemented_behavior"] += " Direction icons and selection by conversation and message identity."
     for id_, target in [("Msg_WriteNew", "MmsCompose"), ("Msg_Inbox", "MmsInbox"), ("Msg_Drafts", "MmsInbox")]:
@@ -465,7 +471,7 @@ def build(a):
                 "reason": "Matching concrete Android operation/effect has source/backend implementation; historical specific input, placement, timing and test outcome are NOT claimed replayed.",
                 "evidence": [E(JAVA + source, needle)] + [E(JAVA + b) for b in MODULES[module][1]]}
     operation_rule("op.messaging.templates","messages","messages/TemplatePanel.java","repo.putTemplate(",
-                   "Named text templates with Preview, Edit, confirmation before deletion and Use in three composers. Stock MMS templates are excluded.")
+                   "Named text templates with Preview, Edit, confirmation before deletion and Use in three composers. Includes two original MMS templates, timed preview and editable private copies.")
     operation_rule("op.messaging.drafts-folder-options","messages","messages/SonyMessagesApp.java","repo.deleteDraft(target)",
                    "Read details, mark several, delete confirmed saved drafts, switch to byte sizes and copy to Templates. Only the loaded text draft snapshot is eligible.")
     operation_rule("op.files.memory-status","files","files/MemoryStatus.java","getAvailableBytes()","Mounted capacity and bounded read-only category scan, with absent card and partial states.")
@@ -588,7 +594,7 @@ def build(a):
             "evidence": [E("research/offline-feature-inventory/static-app-resources.json", jar["jar_sha256"]),
                          E(source, declaration.strip()), E("jme-native-tests/prepare_originals.py", "in JARS.items()"),
                          E("android-launcher/native-shell/build.gradle", "jme-study/prepared-assets"),
-                         E(JAVA + "jme/SonyJmeApp.java", f'"{suite}"'), E(JAVA + "jme/JmeActivity.java", "new DexClassLoader"),
+                         E(JAVA + "jme/SonyJmeApp.java", f'"{suite}"'), E(JAVA + "AppMenuPins.java", "toggle("), E(JAVA + "jme/JmeActivity.java", "new DexClassLoader"),
                          E(BASE + "AndroidManifest.xml", ".jme.JmeActivity")]})
     if suites:
         raise ValueError("Missing original suite inventory rows")
@@ -668,7 +674,7 @@ def readme(report):
         "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
-        "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both use a fixed Java ME selector and a dedicated loader for prepared DEX assets. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
+        "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
         "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale remain separate from Sony screensaver, keypad and LNG menu controls. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.",
         "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. These do not provision the SIM/carrier or recreate Sony's full tone catalog. Music now has local named playlists and stopped queue restoration; cold restore never autoplays.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",

@@ -29,4 +29,6 @@
     <instrumentation android:name="dev.k770.launcher.FilesProviderSmokeTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.jme.JmeStartupDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.MailboxDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.InCallDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.mms.PictureMessageDeviceTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

@@ -6,7 +6,7 @@ import java.util.*;
 
 /** Atomic private records. Corrupt records are preserved and surfaced, never overwritten by an empty load. */
 public final class MmsStore {
-    private static final int MAGIC=0x4d4d5301, MAX_RECORD=2*MmsMessage.MAX_BYTES+100000, MAX_MESSAGES=200;
+    private static final int LEGACY_MAGIC=0x4d4d5301, MAGIC=0x4d4d5302, MAX_RECORD=2*MmsMessage.MAX_BYTES+100000, MAX_MESSAGES=200;
     public final File directory;
     public MmsStore(File directory)throws IOException{this.directory=directory;if(!directory.isDirectory()&&!directory.mkdirs())throw new IOException("Private MMS storage unavailable");}
     private File path(String id)throws IOException{if(!MmsMessage.validId(id))throw new IOException("Invalid MMS record ID");return new File(directory,id+".mms");}
@@ -27,15 +27,40 @@ public final class MmsStore {
         }
     }
     public synchronized MmsMessage load(String id)throws IOException{File file=path(id);if(file.length()>MAX_RECORD)throw new IOException("MMS record too large");try(DataInputStream in=new DataInputStream(new BufferedInputStream(new FileInputStream(file)))){
-        if(in.readInt()!=MAGIC)throw new IOException("Unknown MMS record format");MmsMessage m=new MmsMessage();m.id=id;m.recipient=string(in,256);m.sender=string(in,256);m.subject=string(in,1024);m.location=string(in,2048);m.transaction=string(in,1024);m.status=string(in,100);m.token=string(in,100);m.error=string(in,1000);m.created=in.readLong();m.declaredSize=in.readLong();m.subscription=in.readInt();m.incoming=in.readBoolean();m.pending=in.readBoolean();m.voice=in.readBoolean();m.raw=blob(in,MmsMessage.MAX_BYTES);int count=in.readInt();if(count<0||count>MmsMessage.MAX_SLIDES)throw new IOException("Invalid MMS slide count");long total=0;
-        for(int i=0;i<count;i++){MmsMessage.Slide s=new MmsMessage.Slide();s.text=string(in,MmsMessage.MAX_TEXT);s.mime=string(in,100);s.name=string(in,256);s.seconds=in.readInt();s.textTop=in.readBoolean();s.media=blob(in,MmsMessage.MAX_BYTES);total+=s.media.length+s.text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;if(total>MmsMessage.MAX_BYTES||s.seconds<1||s.seconds>60)throw new IOException("MMS slide bounds exceeded");m.slides.add(s);}if(in.read()!=-1)throw new IOException("Trailing MMS record bytes");return m;
+        int format=in.readInt();
+        if(format!=MAGIC&&format!=LEGACY_MAGIC)throw new IOException("Unknown MMS record format");
+        MmsMessage m=new MmsMessage();m.id=id;m.recipient=string(in,256);m.sender=string(in,256);m.subject=string(in,1024);m.location=string(in,2048);m.transaction=string(in,1024);m.status=string(in,100);m.token=string(in,100);m.error=string(in,1000);m.created=in.readLong();m.declaredSize=in.readLong();m.subscription=in.readInt();m.incoming=in.readBoolean();m.pending=in.readBoolean();m.voice=in.readBoolean();m.raw=blob(in,MmsMessage.MAX_BYTES);int count=in.readInt();if(count<0||count>MmsMessage.MAX_SLIDES)throw new IOException("Invalid MMS slide count");int remaining=MmsMessage.MAX_BYTES;
+        for(int i=0;i<count;i++){
+            MmsMessage.Slide s=new MmsMessage.Slide();
+            s.text=string(in,MmsMessage.MAX_TEXT);s.mime=string(in,100);s.name=string(in,256);
+            s.seconds=in.readInt();s.textTop=in.readBoolean();
+            remaining-=s.text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
+            s.media=blob(in,remaining);remaining-=s.media.length;
+            if(format==MAGIC){
+                s.extraMillis=in.readInt();s.background=in.readInt();s.foreground=in.readInt();
+                s.audioMime=string(in,100);s.audioName=string(in,256);
+                s.audio=blob(in,remaining);remaining-=s.audio.length;
+            }
+            s.validate();
+            m.slides.add(s);
+        }
+        if(in.read()!=-1)throw new IOException("Trailing MMS record bytes");
+        return m;
     }}
     public synchronized void save(MmsMessage m)throws IOException{
-        File file=path(m.id);if(m.slides.size()>MmsMessage.MAX_SLIDES||m.payloadBytes()>MmsMessage.MAX_BYTES||m.raw.length>MmsMessage.MAX_BYTES)throw new IOException("MMS bounds exceeded");
+        File file=path(m.id);
+        m.validateSlides();
+        if(m.raw==null||m.raw.length>MmsMessage.MAX_BYTES)throw new IOException("MMS bounds exceeded");
         field(m.recipient,256);field(m.sender,256);field(m.subject,1024);field(m.location,2048);field(m.transaction,1024);field(m.status,100);field(m.token,100);field(m.error,1000);
-        for(MmsMessage.Slide s:m.slides){field(s.text,MmsMessage.MAX_TEXT);field(s.mime,100);field(s.name,256);if(s.seconds<1||s.seconds>60)throw new IOException("MMS duration out of bounds");}
         File[] records=directory.listFiles((d,n)->n.endsWith(".mms"));if(records==null)throw new IOException("Private MMS storage unavailable");long total=0;for(File r:records)total+=r.length();if((!file.exists()&&records.length>=MAX_MESSAGES)||total-file.length()>32L*1024*1024)throw new IOException("MMS archive full; delete old local messages");
-        ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(DataOutputStream out=new DataOutputStream(bytes)){out.writeInt(MAGIC);out.writeUTF(m.recipient);out.writeUTF(m.sender);out.writeUTF(m.subject);out.writeUTF(m.location);out.writeUTF(m.transaction);out.writeUTF(m.status);out.writeUTF(m.token);out.writeUTF(m.error);out.writeLong(m.created);out.writeLong(m.declaredSize);out.writeInt(m.subscription);out.writeBoolean(m.incoming);out.writeBoolean(m.pending);out.writeBoolean(m.voice);writeBlob(out,m.raw);out.writeInt(m.slides.size());for(MmsMessage.Slide s:m.slides){out.writeUTF(s.text);out.writeUTF(s.mime);out.writeUTF(s.name);out.writeInt(s.seconds);out.writeBoolean(s.textTop);writeBlob(out,s.media);}}
+        ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(DataOutputStream out=new DataOutputStream(bytes)){out.writeInt(MAGIC);out.writeUTF(m.recipient);out.writeUTF(m.sender);out.writeUTF(m.subject);out.writeUTF(m.location);out.writeUTF(m.transaction);out.writeUTF(m.status);out.writeUTF(m.token);out.writeUTF(m.error);out.writeLong(m.created);out.writeLong(m.declaredSize);out.writeInt(m.subscription);out.writeBoolean(m.incoming);out.writeBoolean(m.pending);out.writeBoolean(m.voice);writeBlob(out,m.raw);out.writeInt(m.slides.size());
+            for(MmsMessage.Slide s:m.slides){
+                out.writeUTF(s.text);out.writeUTF(s.mime);out.writeUTF(s.name);
+                out.writeInt(s.seconds);out.writeBoolean(s.textTop);writeBlob(out,s.media);
+                out.writeInt(s.extraMillis);out.writeInt(s.background);out.writeInt(s.foreground);
+                out.writeUTF(s.audioMime);out.writeUTF(s.audioName);writeBlob(out,s.audio);
+            }
+        }
         if(bytes.size()>MAX_RECORD)throw new IOException("MMS record bounds exceeded");atomic(file,bytes.toByteArray());
     }
     public synchronized void delete(String id)throws IOException{MmsMessage m=load(id);if(m.pending)throw new IOException("Transport result is pending; this message cannot be deleted yet");Files.delete(path(id).toPath());}

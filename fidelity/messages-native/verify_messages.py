@@ -58,7 +58,7 @@ def main():
         lifecycle.mkdir()
         stub_root = HERE / "host-stubs"
         controller_sources = [OWNED / (name + ".java") for name in ("SonyMessagesApp", "TemplatePanel", "TemplateStore", "MessageContacts", "MessageRules", "MessageSettings", "MessageSettingsPolicy", "MessageDispatchPolicy")]
-        controller_tests = ("MessageSettingsLifecycleTest", "MessageComposeLifecycleTest", "MessageContactsTest", "MessageSendReviewTest", "MessageRecipientMoreTest", "MessageCopyTest", "MessageExitTest", "MailboxTest")
+        controller_tests = ("MessageSettingsLifecycleTest", "MessageComposeLifecycleTest", "MessageContactsTest", "MessageSendReviewTest", "MessageRecipientMoreTest", "MessageCopyTest", "MessageExitTest", "MailboxTest", "PictureTemplateTest")
         lifecycle_tests = [HERE / (name + ".java") for name in ("MessageSettingsTest", *controller_tests, "MessageSymbolsTest")]
         subprocess.run([str(jdk / "javac.exe"), "-encoding", "UTF-8", "-source", "8", "-target", "8", "-classpath", str(android), "-sourcepath", os.pathsep.join((str(stub_root), str(JAVA))), "-d", str(lifecycle), *map(str, sorted(stub_root.rglob("*.java"))), *map(str, controller_sources), str(JAVA / "dev/k770/nativeui/SonyApp.java"), str(JAVA / "dev/k770/nativeui/SonyEditor.java"), str(JAVA / "dev/k770/nativeui/OriginalSymbolPalette.java"), *map(str, lifecycle_tests)], check=True)
         for test in controller_tests:

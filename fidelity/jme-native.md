@@ -14,7 +14,16 @@ Only package `artifacts/android-launcher/jme-study/prepared-assets` as an assets
 
 ## Integration
 
-Register SonyJmeApp(SonyUi) in the native application list. Games opens FotoQuestFishing or Solitaire 4 Pack. Applications opens FaceWarp or Photo Mate. Its third row hands off to the Android app drawer with Back returning to that row. More shows suite details and permissions. Declare dev.k770.nativeui.jme.JmeActivity non-exported in a dedicated :jme process with portrait orientation and keyboard configuration changes handled. The host accepts four fixed asset identifiers and loads a private read-only copy with DexClassLoader. Finishing the activity terminates the dedicated process after cleanup to stop original timers and game threads. This is a trusted bundled-code adapter, not a sandbox for downloaded software.
+Register SonyJmeApp(sonyUi,menuPins,bridge) in the native application list.
+Android apps > More can add the selected launcher activity to Applications,
+Games or both. AppMenuPins stores ordered component IDs separately for
+each menu. The list resolves them against installed launcher activities on
+resume. A missing component remains removable. Its position never authorizes
+launching a different activity. More on a pinned row offers Remove shortcut
+and App info. AppCatalogDeviceTest uses the isolated Zinnia fixture to
+check independent membership, recreation, launch, return and removal.
+
+ Games opens FotoQuestFishing or Solitaire 4 Pack. Applications opens FaceWarp or Photo Mate. Its third row hands off to the Android app drawer with Back returning to that row. More shows suite details and permissions. Declare dev.k770.nativeui.jme.JmeActivity non-exported in a dedicated :jme process with portrait orientation and keyboard configuration changes handled. The host accepts four fixed asset identifiers and loads a private read-only copy with DexClassLoader. Finishing the activity terminates the dedicated process after cleanup to stop original timers and game threads. This is a trusted bundled-code adapter, not a sandbox for downloaded software.
 
 The LCD uses 240 × 320 pixels. Use the D-pad, center or Enter, configured launcher softkeys or F1/F2, digits, star, pound and Clear. Menu operates the left softkey. F2 or the configured right softkey operates the right softkey. Press Back or Escape to exit. RMS snapshots and virtual file roots live in internal storage per suite. Record IDs survive deletion and reopening. HTTP, SMS, MMS, camera capture and platform requests are blocked. No external storage, camera or messaging permission is needed by the adapter.
 

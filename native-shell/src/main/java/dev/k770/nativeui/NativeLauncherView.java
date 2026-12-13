@@ -423,7 +423,11 @@ public final class NativeLauncherView extends View {
         selection(focusY,36);
         for(int row=0;row<6&&firstRow+row<options.size();row++){
             int index=firstRow+row,y=65+row*36;
-            font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);lcd.drawText(options.get(index),5,y+25,text);
+            font(20,artwork.color(index==selected?"Highlight_text":"Text"),Paint.Align.LEFT);
+            float width=text.measureText(options.get(index));
+            if(width>230)text.setTextScaleX(230/width);
+            lcd.drawText(options.get(index),5,y+25,text);
+            text.setTextScaleX(1);
         }
         chrome.drawSoftkeys(lcd,original("Select"),null,original("Back"));
     }

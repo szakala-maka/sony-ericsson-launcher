@@ -16,6 +16,7 @@ public final class MmsNativeTest {
     private static byte[] wire(String headers,String location){return append(hex(headers),(location+"\0").getBytes(StandardCharsets.US_ASCII));}
     private static MmsMessage draft(){MmsMessage m=new MmsMessage();m.recipient="+15550000000";MmsMessage.Slide s=new MmsMessage.Slide();s.text="Hello €\nsecond line";m.slides.add(s);return m;}
     public static void main(String[] args)throws Exception{
+        attachments();
         MmsPicture off=new MmsPicture(1200,900,0);
         ok(!off.resize&&off.width==1200&&off.height==900,"Off preserves source");
         ok(off.decision(0)==MmsPicture.Decision.ACCEPT&&off.decision(1)==MmsPicture.Decision.CONFIRM
@@ -90,5 +91,44 @@ public final class MmsNativeTest {
         rejects(()->MmsStore.bounded(new ByteArrayInputStream(new byte[101]),100),"stream byte bound");
         byte[] saved=Files.readAllBytes(root.resolve(id+".mms"));Files.write(root.resolve(id+".mms"),Arrays.copyOf(saved,saved.length-1));rejects(()->store.load(id),"truncated private record rejected");ok(Files.size(root.resolve(id+".mms"))==saved.length-1,"corrupt record preserved");
         System.out.println("PASS "+checks+" MMS protocol/storage/one-shot fixture checks; zero modem/network/device actions");System.out.println("Private synthetic fixture directory: "+root);
+    }
+    private static void attachments()throws Exception{
+        MmsMessage legacy=draft();
+        MmsMessage.Slide old=legacy.slides.get(0);
+        old.media=hex("23 21 41 4d 52");old.mime="audio/amr";old.name="first.amr";
+        old.extraMillis=500;old.background=0xffa7b601;old.foreground=0xffffffff;
+        byte[] image=hex("ff d8 ff d9");
+        MmsMessage pair=MmsPicture.attach(legacy,0,"image/jpeg",image,100);
+        MmsMessage.Slide s=pair.slides.get(0);
+        ok(MmsPicture.hasPicture(s)&&Arrays.equals(s.media,image)&&Arrays.equals(s.audio,old.media)
+                &&s.audioMime.equals("audio/amr")&&s.audioName.equals("first.amr")
+                &&s.name.isEmpty()&&old.audio.length==0,"image promotes legacy sound without changing source");
+        ok(s.durationMs()==4500&&s.background==old.background&&s.foreground==old.foreground,"timing and colors survive attachment");
+        rejects(()->MmsPicture.attach(legacy,0,"image/jpeg",image,pair.payloadBytes()-1),"sound counted against picture limit");
+        rejects(()->MmsPicture.attach(pair,0,"audio/amr",new byte[8],pair.payloadBytes()),"picture counted against sound limit");
+        s.name="original.jpg";
+        MmsMessage changed=MmsPicture.attach(pair,0,"audio/mpeg",hex("aa bb"),100);
+        MmsMessage.Slide replaced=changed.slides.get(0);
+        ok(replaced.name.equals("original.jpg")&&Arrays.equals(replaced.media,image)
+                &&replaced.audioName.isEmpty()&&replaced.audioMime.equals("audio/mpeg")
+                &&Arrays.equals(MmsPicture.sound(replaced),hex("aa bb")),"replace only audio and its metadata");
+        MmsMessage.Slide replacedPicture=MmsPicture.attach(pair,0,"image/png",hex("89 50"),100).slides.get(0);
+        ok(replacedPicture.name.isEmpty()&&replacedPicture.audioName.equals("first.amr")
+                &&Arrays.equals(replacedPicture.audio,old.media),"replace only picture and its metadata");
+        MmsPicture.removeSound(replaced);
+        ok(MmsPicture.hasPicture(replaced)&&replaced.audio.length==0&&replaced.audioName.isEmpty()
+                &&replaced.audioMime.isEmpty(),"clear sound metadata independently");
+        MmsPicture.removePicture(s);
+        ok(s.media.length==0&&s.mime.isEmpty()&&s.name.isEmpty()&&Arrays.equals(MmsPicture.sound(s),old.media),
+                "remove picture preserves sound");
+        pair.validateSlides();
+        MmsPicture.removeSound(old);
+        ok(old.media.length==0&&old.mime.isEmpty()&&old.name.isEmpty()&&MmsPicture.sound(old).length==0,
+                "clear legacy sound metadata");
+        MmsPicture.duration(s,5);
+        ok(s.durationMs()==5000&&s.extraMillis==0,"explicit whole seconds discard fractional remainder");
+        MmsMessage audioFirst=MmsPicture.attach(draft(),0,"audio/amr",hex("aa bb"),100);
+        ok(Arrays.equals(MmsPicture.sound(MmsPicture.attach(audioFirst,0,"image/jpeg",image,100).slides.get(0)),
+                hex("aa bb")),"standalone sound survives adding a picture");
     }
 }
