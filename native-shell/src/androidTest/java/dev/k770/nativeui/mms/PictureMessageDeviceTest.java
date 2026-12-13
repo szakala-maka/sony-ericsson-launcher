@@ -2,15 +2,25 @@ package dev.k770.nativeui.mms;
 
 import android.app.Activity;
 import android.app.Instrumentation;
+import android.content.ContentProvider;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
 import dev.k770.nativeui.NativeArtwork;
 import dev.k770.nativeui.NativeChrome;
 import dev.k770.nativeui.SonyUi;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -25,15 +35,50 @@ import static dev.k770.nativeui.SonyApp.*;
 
 /** Muted local picture-message tests. Only the LCD exports outlive the fixture. */
 public final class PictureMessageDeviceTest extends Instrumentation {
+    private static final Uri PHOTO=Uri.parse("content://fixture.mms/photo");
+    // Wrapped in-process only. Never register a provider, grant access, or visit MediaStore.
+    private static final class PhotoProvider extends ContentProvider {
+        private final File photo;
+        PhotoProvider(File root)throws IOException{
+            photo=new File(root,"photo.jpg");
+            Bitmap bitmap=Bitmap.createBitmap(1280,960,Bitmap.Config.ARGB_8888);
+            try(FileOutputStream out=new FileOutputStream(photo)){
+                bitmap.eraseColor(0xff70bc61);
+                if(!bitmap.compress(Bitmap.CompressFormat.JPEG,90,out))throw new IOException("Fixture JPEG");
+            }finally{bitmap.recycle();}
+        }
+        @Override public boolean onCreate(){return true;}
+        @Override public String getType(Uri uri){return PHOTO.equals(uri)?"image/jpeg":null;}
+        @Override public ParcelFileDescriptor openFile(Uri uri,String mode)throws FileNotFoundException{
+            if(!PHOTO.equals(uri)||!"r".equals(mode))throw new FileNotFoundException();
+            return ParcelFileDescriptor.open(photo,ParcelFileDescriptor.MODE_READ_ONLY);
+        }
+        @Override public Cursor query(Uri u,String[] p,String s,String[] a,String o){throw new AssertionError();}
+        @Override public Uri insert(Uri u,ContentValues v){throw new AssertionError();}
+        @Override public int update(Uri u,ContentValues v,String s,String[] a){throw new AssertionError();}
+        @Override public int delete(Uri u,String s,String[] a){throw new AssertionError();}
+    }
     private static final class Fixture extends Activity {
         final File root;
         final Set<String> preferences=new HashSet<>();
+        Intent launch;
+        int request,launches;
+        ContentResolver photos;
         Fixture(Context base)throws IOException{
             attachBaseContext(base);
             root=Files.createTempDirectory(base.getCacheDir().toPath(),"pic24-").toFile();
         }
         @Override public Context getApplicationContext(){return this;}
         @Override public File getFilesDir(){return root;}
+        @Override public ContentResolver getContentResolver(){
+            return photos==null?super.getContentResolver():photos;
+        }
+        @Override public void startActivityForResult(Intent intent,int code){
+            launch=intent;request=code;launches++;
+        }
+        @Override public void startActivityForResult(Intent intent,int code,Bundle options){
+            startActivityForResult(intent,code);
+        }
         @Override public SharedPreferences getSharedPreferences(String name,int mode){
             String key=root.getName()+"-"+name;
             preferences.add(key);
@@ -305,6 +350,116 @@ public final class PictureMessageDeviceTest extends Instrumentation {
         library.delete(item);
     }
 
+    private int launchCamera(){
+        int before=fixture.launches;
+        check(page("COMPOSE").getInt("tool")==3,"camera tool focused");
+        app.key(SELECT,0,1);
+        check(fixture.launches==before,"no capture on repeat");
+        keys(SELECT);
+        Intent intent=fixture.launch;
+        check(fixture.launches==before+1&&intent.getComponent()!=null
+                &&fixture.getPackageName().equals(intent.getComponent().getPackageName())
+                &&"dev.k770.nativeui.imaging.NativeCameraActivity".equals(intent.getComponent().getClassName())
+                &&intent.getBooleanExtra("mms-photo",false),"explicit MMS camera");
+        check(SonyMmsApp.cameraRequest(fixture.request)
+                &&fixture.request!=SonyMmsApp.PICK_IMAGE&&fixture.request!=SonyMmsApp.PICK_AUDIO,
+                "camera has its own request");
+        page("COMPOSE");
+        app.pause();
+        return fixture.request;
+    }
+    private void camera(PictureTemplates.Item stock)throws Exception{
+        int count=store.list().size();
+        String[] id={null};
+        // Continue the single-slide private draft from saveFromComposer.
+        main(()->{
+            id[0]=page("COMPOSE").getString("id");
+            keys(DOWN,RIGHT,SELECT,DOWN,SELECT); // Slide > Add after
+        });
+        settle();
+        Intent invalid=new Intent().setData(Uri.parse("file:///invalid.jpg"));
+        main(()->{
+            check(page("COMPOSE").getInt("slide")==1,"capture on second slide");
+            keys(RIGHT,RIGHT);
+            int cancelled=launchCamera();
+            app.activityResult(cancelled,Activity.RESULT_CANCELED,invalid);
+            app.resume();
+            check(page("COMPOSE").getString("attachmentId").isEmpty(),"cancel consumed");
+            int next=launchCamera();
+            app.activityResult(cancelled,Activity.RESULT_OK,invalid);
+            app.activityResult(SonyMmsApp.PICK_IMAGE,Activity.RESULT_OK,invalid);
+            check(page("COMPOSE").getInt("attachmentRequest")==next,"stale and unrelated callbacks ignored");
+            app.activityResult(next,Activity.RESULT_OK,invalid);
+            app.resume();
+            page("NOTICE");keys(BACK);page("COMPOSE");
+            int lost=launchCamera();
+            app.resume();
+            keys(LEFT,RIGHT);
+            app.activityResult(lost,Activity.RESULT_OK,invalid);
+            check(page("COMPOSE").getString("attachmentId").isEmpty(),"new input invalidates lost request");
+            int interrupted=launchCamera();
+            recreate();
+            page("BUSY");
+            app.activityResult(interrupted,Activity.RESULT_CANCELED,null);
+            app.activityResult(interrupted,Activity.RESULT_OK,invalid);
+        });
+        settle();
+        main(()->check(page("COMPOSE").getInt("slide")==1,"interrupted cancellation stays on slide"));
+        MmsMessage draft=store.load(id[0]);
+        check(draft.slides.size()==2&&draft.slides.get(1).media.length==0&&store.list().size()==count,
+                "cancel and bad URI leave original draft intact");
+        if(Build.VERSION.SDK_INT>=29){
+            fixture.photos=ContentResolver.wrap(new PhotoProvider(fixture.root));
+            Intent photo=new Intent().setData(PHOTO);
+            main(()->{
+                int request=launchCamera();
+                SonyMmsApp old=app;
+                recreate();
+                old.activityResult(request,Activity.RESULT_OK,photo);
+                page("BUSY");
+                app.activityResult(request,Activity.RESULT_OK,photo);
+                recreate(); // Interrupt the deferred result before the store read completes.
+                app.activityResult(request,Activity.RESULT_OK,invalid);
+            });
+            settle();
+            main(()->{
+                Bundle state=page("COMPOSE");
+                check(state.getInt("slide")==1&&id[0].equals(state.getString("id"))
+                        &&state.getString("attachmentId").isEmpty(),"restored original editor after Use");
+            });
+            MmsMessage saved=store.load(id[0]);
+            MmsMessage.Slide captured=saved.slides.get(1);
+            BitmapFactory.Options size=new BitmapFactory.Options();
+            size.inJustDecodeBounds=true;
+            BitmapFactory.decodeByteArray(captured.media,0,captured.media.length,size);
+            check("image/jpeg".equals(captured.mime)&&size.outWidth==640&&size.outHeight==480,
+                    "default VGA copy of private JPEG");
+            check(saved.slides.get(0).text.equals(draft.slides.get(0).text)
+                    &&saved.slides.get(0).media.length==0&&saved.recipient.equals(draft.recipient)
+                    &&!saved.pending&&"Draft".equals(saved.status)&&store.list().size()==count,
+                    "other slide and address preserved, no send or extra draft");
+            main(()->{
+                int stale=launchCamera();
+                open(stock,false,true);
+                app.activityResult(stale,Activity.RESULT_OK,invalid);
+            });
+            settle();
+            main(()->{
+                keys(DOWN,RIGHT,RIGHT,RIGHT);
+                int request=launchCamera();
+                app.activityResult(request,Activity.RESULT_OK,photo);
+                app.resume();
+            });
+            settle();
+            main(()->{
+                MmsMessage edited=(MmsMessage)field(app,"message").get(app);
+                check(page("COMPOSE").getBoolean("templateEdit")
+                        &&Arrays.equals(captured.media,edited.slides.get(0).media),"Use before resume edits template copy");
+            });
+        }
+        check(routes==0&&exits==0&&store.list().size()==count,"camera never exits or creates a draft");
+    }
+
     private void exercise()throws Exception{
         main(this::setup);
         List<PictureTemplates.Item> stock=library.list();
@@ -315,6 +470,7 @@ public final class PictureMessageDeviceTest extends Instrumentation {
         catch(IOException expected){check(library.list().size()==2,"stock protected");}
         drafts(editCopy(stock.get(0)));
         saveFromComposer();
+        camera(stock.get(0));
     }
     private void cleanup()throws Exception{
         if(app!=null){

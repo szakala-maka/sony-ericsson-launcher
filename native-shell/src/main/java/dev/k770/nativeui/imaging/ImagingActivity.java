@@ -74,8 +74,10 @@ abstract class ImagingActivity extends Activity {
     abstract void drawLcd(Canvas c)throws IOException;
     abstract boolean key(int key,int unicode,int repeat);
     void touch(float x,float y){key(SonyApp.SELECT,0,0);}
+    boolean extraKey(KeyEvent event){return false;}
     @Override public boolean dispatchKeyEvent(KeyEvent raw){
         KeyEvent event=HardwareKeys.normalize(this,raw);
+        if(extraKey(event))return true;
         int code=event.getKeyCode(),mapped=0;
         switch(code){
             case KeyEvent.KEYCODE_DPAD_UP:mapped=SonyApp.UP;break;case KeyEvent.KEYCODE_DPAD_DOWN:mapped=SonyApp.DOWN;break;

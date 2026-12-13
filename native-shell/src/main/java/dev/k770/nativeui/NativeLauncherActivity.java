@@ -254,6 +254,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(state!=null&&state.containsKey("activity-menu"))activityMenu.restore(state.getBundle("activity-menu"));
             if(homeWhileLoading)home();
             // The resources can finish between onResume and the first window focus.
+            if(state!=null&&state.containsKey("mms-camera-request")&&activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp){
+                String uri=state.getString("mms-camera-photo");
+                activeApp.activityResult(state.getInt("mms-camera-request"),state.getInt("mms-camera-result"),
+                        uri==null?null:new Intent().setData(android.net.Uri.parse(uri)));
+            }
             pendingState=null;if(resumed)view.start();
             // A recreated activity has already restored its editor. Replaying the
             // launch intent would replace edits and create a second MMS draft.
@@ -302,7 +307,20 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         out.putString("help-text",helpText);out.putString("help-title",helpTitle);out.putInt("help-scroll",helpScroll);
         if(activeApp!=null){out.putString("sony-app",activeApp.appId());out.putBundle("sony-state",activeApp.save());}
     }
-    @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);for(SonyApp app:sonyApps)app.activityResult(request,result,data);bridge.handleActivityResult(request,result,data);}
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        // Original resources load asynchronously. Keep an early result with its restoring draft.
+        if(nav==null&&dev.k770.nativeui.mms.SonyMmsApp.cameraRequest(request)){
+            if(pendingState!=null){
+                pendingState.putInt("mms-camera-request",request);
+                pendingState.putInt("mms-camera-result",result);
+                pendingState.putString("mms-camera-photo",data==null?null:data.getDataString());
+            }
+            return;
+        }
+        for(SonyApp app:sonyApps)app.activityResult(request,result,data);
+        bridge.handleActivityResult(request,result,data);
+    }
     @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] grants){super.onRequestPermissionsResult(request,permissions,grants);for(SonyApp app:sonyApps)app.permissionResult(request,permissions,grants);redraw();}
     @Override public NativeNavigation navigation(){return nav;}
     @Override public List<NativeAndroidBridge.App> apps(){return shownApps;}

@@ -29,7 +29,7 @@ Important scope findings:
 - `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.
 - FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.
 - Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.
-- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.
+- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.
 - Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.
 - MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.
 - Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.
@@ -40,7 +40,7 @@ Important scope findings:
 Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):
 
 1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/screensaver behavior.
-2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, camera and PhotoDJ save/reopen, then fill original internal commands.
+2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, Camera2 streams, microphone opt-in, MMS photo return and PhotoDJ save/reopen.
 3. Verify MusicDJ playback, VideoDJ output and each Java ME suite on Android; investigate TrackID backend and target FM capability; audit conditional service/accessory hooks individually.
 
 Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:

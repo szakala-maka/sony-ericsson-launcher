@@ -14,6 +14,10 @@ import java.util.concurrent.*;
 /** Original picture-message local workflow on shared Sony Canvas primitives. */
 public final class SonyMmsApp implements SonyApp {
     public static final int PICK_IMAGE=7770,PICK_AUDIO=7771;
+    // Keep successive captures distinct even if an old result arrives after a new launch.
+    private static final int CAMERA_BASE=0x4d00;
+    private int cameraSequence;
+    public static boolean cameraRequest(int request){return (request&~255)==CAMERA_BASE;}
     private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND}
     private final SonyUi ui;private final SonyEditor editor=new SonyEditor();private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"sony-mms-ui");t.setDaemon(true);return t;});
@@ -87,7 +91,7 @@ public final class SonyMmsApp implements SonyApp {
         stopPreview();message=null;messages.clear();drafts=false;reviewPresented=false;
         active=true;epoch++;row=slide=scroll=0;tool=-1;picture=null;
         previewOnly=templateEdit=false;templateKey=templateTitle="";revision=0;
-        deferredPicker=null;attachmentId="";attachmentSlide=-1;
+        clearAttachment();
         proposed=null;direct=target!=null;
         if(direct){choices(target,Page.SETTINGS);return true;}
         if(id.equals("Msg_Sett_MMS")){page=Page.SETTINGS;return true;}if(id.equals("Msg_Sett_MMS_Profile")){page=Page.PROFILE;return true;}
@@ -371,7 +375,7 @@ public final class SonyMmsApp implements SonyApp {
                     break;
                 case 1:page=Page.SLIDE;row=0;break;
                 case 2:soundAction();break;
-                case 3:persist(Page.COMPOSE);ui.open("Camera",null);break;
+                case 3:if(repeat==0)capture();break;
                 case -1:case 4:edit(Page.TEXT,current().text,false,MmsMessage.MAX_TEXT);break;
                 case 5:preview();break;
             }
@@ -407,6 +411,12 @@ public final class SonyMmsApp implements SonyApp {
         if(page==Page.BUSY){
             if((previous||key==RSK)&&message==null&&(previewOnly||!templateKey.isEmpty()))templates(templateKey);
             return true;
+        }
+        // Results normally precede input. If Android lost one, allow another attempt
+        // and never let a late photo target a slide the user has since changed.
+        if(!attachmentId.isEmpty()){
+            if(repeat!=0)return true;
+            clearAttachment();
         }
         if(page==Page.TEXT||page==Page.NUMBER||page==Page.SUBJECT||page==Page.DURATION||page==Page.TEMPLATE_TITLE){
             editorKey(key,unicode,repeat,previous,select);ui.invalidate();return true;
@@ -522,18 +532,51 @@ public final class SonyMmsApp implements SonyApp {
             return ()->message=next;
         },Page.COMPOSE);
     }
-    private void pick(boolean audio){if(!editable())return;attachmentId=message.id;attachmentSlide=slide;attachmentRequest=audio?PICK_AUDIO:PICK_IMAGE;Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType(audio?"audio/*":"image/*").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);try{ui.activity.startActivityForResult(i,audio?PICK_AUDIO:PICK_IMAGE);}catch(RuntimeException unavailable){attachmentId="";note("Android document picker unavailable.",Page.COMPOSE);}}
-    @Override public void activityResult(int request,int result,Intent data){if(destroyed||request!=attachmentRequest||attachmentId.isEmpty())return;
-        if(page==Page.BUSY&&message==null&&result==Activity.RESULT_OK&&data!=null){deferredPicker=data;return;}
-        String id=attachmentId;int index=attachmentSlide;attachmentId="";attachmentSlide=-1;if(result!=Activity.RESULT_OK||data==null||data.getData()==null||message==null||!id.equals(message.id)||index<0||index>=message.slides.size()||!editable())return;Uri uri=data.getData();if(!"content".equals(uri.getScheme())){note("Choose a document from Android's document picker.",Page.COMPOSE);return;}
+    private void pick(boolean audio){
+        Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType(audio?"audio/*":"image/*")
+                .addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        requestAttachment(intent,audio?PICK_AUDIO:PICK_IMAGE);
+    }
+    private void capture(){
+        Intent intent=new Intent().setClassName(ui.activity,"dev.k770.nativeui.imaging.NativeCameraActivity")
+                .putExtra("mms-photo",true);
+        requestAttachment(intent,CAMERA_BASE|(cameraSequence++&255));
+    }
+    private void requestAttachment(Intent intent,int request){
+        if(!editable()||current()==null||!attachmentId.isEmpty())return;
+        attachmentId=message.id;attachmentSlide=slide;attachmentRequest=request;
+        try{ui.activity.startActivityForResult(intent,request);}
+        catch(RuntimeException unavailable){
+            clearAttachment();
+            note(cameraRequest(request)?"Camera unavailable.":"Android document picker unavailable.",Page.COMPOSE);
+        }
+    }
+    private void clearAttachment(){
+        deferredPicker=null;attachmentId="";attachmentSlide=-1;attachmentRequest=0;
+    }
+    @Override public void activityResult(int request,int result,Intent data){
+        if(destroyed||request!=attachmentRequest||attachmentId.isEmpty()||deferredPicker!=null)return;
+        Uri uri=result==Activity.RESULT_OK&&data!=null?data.getData():null;
+        if(page==Page.BUSY&&message==null&&uri!=null){deferredPicker=new Intent().setData(uri);return;}
+        String id=attachmentId;int index=attachmentSlide;
+        clearAttachment();
+        if(uri==null||!editable()||!id.equals(message.id)||index<0||index>=message.slides.size())return;
+        boolean camera=cameraRequest(request),image=camera||request==PICK_IMAGE;
+        if(camera&&page!=Page.COMPOSE)return;
+        if(!"content".equals(uri.getScheme())||uri.getAuthority()==null||uri.getAuthority().isEmpty()){
+            note(camera?"Camera picture unavailable.":"Choose a document from Android's document picker.",Page.COMPOSE);
+            return;
+        }
         boolean draft=!templateEdit;
         MmsMessage original=message.copy();
-        int mode=request==PICK_IMAGE?scaling():0,creationMode=creation();
+        // Default camera copies to VGA, respecting the user's explicit picture scaling choice.
+        int mode=camera?MmsPicture.scaling(preferences.getInt("scaling",1)):image?scaling():0;
+        int creationMode=creation();
         int maximum=preferences.getInt("maximum",300*1024);
         job(()->{
             ContentResolver resolver=ui.activity.getContentResolver();
             String mime=resolver.getType(uri);
-            if(!MmsPdu.allowed(mime)||!mime.startsWith(request==PICK_IMAGE?"image/":"audio/"))
+            if(!MmsPdu.allowed(mime)||!mime.startsWith(image?"image/":"audio/"))
                 throw new IOException("Attachment type not supported");
             byte[] bytes;
             try(InputStream in=resolver.openInputStream(uri)){
@@ -542,7 +585,7 @@ public final class SonyMmsApp implements SonyApp {
             }
             if(bytes.length==0)throw new IOException("Attachment is empty");
             MmsPicture.Decision decision=MmsPicture.Decision.ACCEPT;
-            if(request==PICK_IMAGE){
+            if(image){
                 BitmapFactory.Options o=new BitmapFactory.Options();
                 o.inJustDecodeBounds=true;
                 BitmapFactory.decodeByteArray(bytes,0,bytes.length,o);
@@ -582,7 +625,7 @@ public final class SonyMmsApp implements SonyApp {
     @Override public void pause(){
         reviewPresented=false;
         stopPreview();
-        if(active&&!templateEdit&&page!=Page.BUSY&&editable()){
+        if(active&&!templateEdit&&page!=Page.BUSY&&!cameraRequest(attachmentRequest)&&editable()){
             if(page==Page.TEXT)current().text=editor.text;
             else if(page==Page.SUBJECT)message.subject=editor.text;
             else if(page==Page.NUMBER&&MmsMessage.recipient(editor.text))message.recipient=editor.text;
@@ -612,12 +655,17 @@ public final class SonyMmsApp implements SonyApp {
         Bundle b=new Bundle();
         b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());
         b.putInt("slide",slide);b.putInt("tool",tool);b.putInt("row",row);b.putBoolean("drafts",drafts);
+        b.putInt("cameraSequence",cameraSequence);
         if(previewOnly||templateEdit||!templateKey.isEmpty()){
             b.putString("pictureTemplate",templateKey);b.putLong("revision",revision);
             b.putBoolean("previewOnly",previewOnly);b.putBoolean("templateEdit",templateEdit);
             b.putString("title",templateTitle);
         }else{
-            b.putString("id",message==null?"":message.id);
+            // A second recreation can interrupt load() before it binds the restored draft.
+            if(page==Page.BUSY&&message==null&&cameraRequest(attachmentRequest)){
+                b.putString("id",attachmentId);
+                if(deferredPicker!=null)b.putString("cameraUri",deferredPicker.getData().toString());
+            }else b.putString("id",message==null?"":message.id);
             b.putBundle("editor",editor.save());
             b.putString("attachmentId",attachmentId);b.putInt("attachmentSlide",attachmentSlide);
             b.putInt("attachmentRequest",attachmentRequest);
@@ -626,7 +674,8 @@ public final class SonyMmsApp implements SonyApp {
     }
     @Override public void restore(Bundle b){
         if(b==null||destroyed)return;
-        stopPreview();epoch++;message=null;proposed=null;picture=null;deferredPicker=null;
+        stopPreview();epoch++;message=null;proposed=null;picture=null;clearAttachment();
+        cameraSequence=b.getInt("cameraSequence");
         templateKey=templateTitle="";previewOnly=templateEdit=false;revision=0;
         direct=b.getBoolean("direct");reviewPresented=false;active=true;
         slide=Math.max(0,Math.min(MmsMessage.MAX_SLIDES-1,b.getInt("slide")));
@@ -647,6 +696,10 @@ public final class SonyMmsApp implements SonyApp {
             restored=Page.valueOf(b.getString("page","INBOX"));
             back=Page.valueOf(b.getString("back","COMPOSE"));
         }catch(IllegalArgumentException bad){restored=Page.INBOX;}
+        if(restored==Page.BUSY&&cameraRequest(attachmentRequest)&&id.equals(attachmentId)){
+            restored=Page.COMPOSE;
+            if(b.containsKey("cameraUri"))deferredPicker=new Intent().setData(Uri.parse(b.getString("cameraUri")));
+        }
         if(restored==Page.IMPORT_CONFIRM)restored=Page.COMPOSE;
         if(restored==Page.REVIEW||restored==Page.BUSY||restored==Page.PREVIEW||restored==Page.DELETE
                 ||restored==Page.EXIT||restored==Page.NOTICE)restored=Page.READ;

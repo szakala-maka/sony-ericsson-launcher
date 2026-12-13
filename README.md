@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Camera and video
+
+![Sony camera controls on Android with a simulated viewfinder](docs/camera-0.31.0.gif)
+
+Open **Camera** and press **Allow** for preview access. Press **Up** or **Down** to switch between photos and video. **Center** captures or starts and stops a recording. **Left** and **Right** adjust brightness. Use volume or **7** and **9** to zoom. **0** shows shortcuts.
+
+Open **Settings** with the right softkey to choose lens, size, effects and more. Movie audio starts off. In a picture message, choose **Camera** and then **Use** to attach the saved photo to the current slide.
+
+See [the camera guide](docs/release-0.31.0.md) for recording limits and device requirements.
+
 ## Android alerts and recent apps
 
 ![Activity menu, Android alert counts and recent apps on the Android emulator](docs/events-0.30.0.gif)
@@ -277,7 +287,7 @@ If the theme supplies wallpaper, **Up** or **Down** switches between Android hom
 - Recovered twelve-cell menu order, initial Messaging focus, exact settled icon rectangles, linear horizontal wrap, vertical stride and numeric accelerators.
 - Original nested menus and five Settings tabs, saved navigation/focus, physical softkeys and original information text.
 - Native phone, contacts, call history and in-call UI backed by Android Telecom; native SMS folders/composer/reader backed by Android's SMS provider and modem. Default phone/SMS roles require Android consent.
-- Native music/video playback, named playlist editing/sorting, stopped queue restoration, recording, image browsing, Camera2 photo capture, PhotoDJ editing and embedded browsing. Restoring a saved queue never starts playback.
+- Native music/video playback, named playlist editing/sorting, stopped queue restoration, recording, image browsing, Camera2 photo and video capture, PhotoDJ editing and embedded browsing. Restoring a saved queue never starts playback.
 - Native notes, tasks, calendar, calculator, stopwatch, timer, alarms and encrypted Code memo.
 - [Area info](fidelity/area-native.md) with a local three-digit channel directory and saved preferences. No live cell broadcasts or changes to emergency alerts.
 - Native RSS2/Atom subscriptions, explicit refresh, cached articles and read state.

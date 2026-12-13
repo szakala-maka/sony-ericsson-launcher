@@ -26,9 +26,10 @@ Declare these non-exported activities (no intent filters):
 - `dev.k770.nativeui.imaging.NativeBrowserActivity`
 - `dev.k770.nativeui.imaging.NativePhotoActivity`
 
-Permissions: `CAMERA`, `INTERNET`, and `WRITE_EXTERNAL_STORAGE` with
-`maxSdkVersion="28"`. Declare camera hardware optional. No microphone permission
-is used by these applications. Photo enrollment uses `ACTION_OPEN_DOCUMENT`
+The manifest declares optional camera hardware, CAMERA, RECORD_AUDIO, INTERNET
+and WRITE_EXTERNAL_STORAGE through API 29. Capture asks for legacy write
+access on API 26 through 28 only. Microphone access requires an explicit
+selection in Video settings. Photo enrollment uses `ACTION_OPEN_DOCUMENT`
 with a persistable read grant, so no broad image-library permission is needed.
 An optional `uri` argument in `SonyImagingApp.open` opens that granted content
 URI in PhotoDJ. An Android photo picker is only the permission boundary, not the
@@ -45,15 +46,35 @@ maps to Sony LSK, soft-right to RSK, Back/Escape to Sony BACK;
 DPAD, Enter/center, camera key and Delete are mapped explicitly. Touch softkeys
 also work. Ordinary generated status explanations describe real engine state.
 
-Camera uses Camera2 TextureView preview, real still-capture JPEGs, autofocus
-trigger when supported, sensor-bounded digital zoom, sensor/display JPEG
-orientation, camera lifecycle cleanup, and a background save to MediaStore.
-It prefers the rear lens and caps chosen photo/preview sizes when the driver
-offers appropriate streams. Capture never starts automatically after permission
-grant. On Android 10+ each new image stays pending until the write succeeds;
-failed inserts are removed. Android 8/9 explicitly request legacy write access.
-Left/right focuses; up/down zooms; center/LSK captures. No video or microphone
-recording is implemented or requested.
+Camera uses a TextureView overlaid by a 240 by 320 Sony Canvas. A serialized
+Camera2 worker opens one lens at a time and queries its stream sizes, flash,
+exposure range, zoom range, autofocus, effects and white balance. The finder
+uses the original Sony icon bank and language packs in a portrait arrangement.
+See [camera artwork](camera-view-tests/README.md) and
+[key evidence](camera-label-tests/README.md).
+
+Up and Down switch still and video. Left and Right adjust exposure compensation.
+Volume or 7 and 9 zoom. Center, the camera key or the left softkey captures
+or starts and stops a recording. The right softkey opens Settings. Press 0
+for help. Press 1 to select a size, 2 for the timer, 3 for effects, 4 for
+focus and 5 for lens selection. Star cycles still flash and # toggles a grid.
+The available choices depend on the lens. Sizes are caps for stills when
+matching streams exist. Video lists the even camera outputs up to 1280 by
+720. The recorder can still reject a stream combination.
+
+Stills use JPEG and Movies use H.264 in MP4 with optional AAC. Microphone
+starts off and resets on pause. Permission responses never start captures.
+Pause cancels the timer and discards an unfinished recording. Stop publishes
+a validated recording through MediaStore. On Android 10 and later both
+types stay pending during the write. Recording limits are five minutes and
+192 MiB. See [recording checks](camera-movie-tests/README.md) and
+[session checks](camera-session-tests/README.md).
+
+After saving, the review offers PhotoDJ or Play and a More menu with Send
+and a new capture action. Camera album opens Android's gallery. In a picture
+message, Camera opens in photo mode at VGA by default. Use imports the saved
+photo into the chosen slide. Back leaves the message unchanged. Both paths
+retain the saved photo in Pictures.
 
 PhotoDJ decodes actual content URI images, samples oversized pictures to a
 maximum 1600-pixel side, normalizes EXIF orientation, and edits bitmaps off the
@@ -85,8 +106,7 @@ they do not simulate recognition, purchases or closed-service connectivity.
 Fonts/theme/status assets are recovered original resources and labels use the
 original language resolver where present. Titles bind the original menu symbols
 `MENU_CYBERSHOT_TXT`, `OLP_TITLE_TXT`, `DIL_PRE_PLAY_LINK_TXT`,
-`RSS_READER_MENU_TXT`, and `MENU_PICTURE_EDITOR_TXT`. Empty camera/photo views
-use the original `DESKTOP_CAMERA_ICN`/`ENTERTAINMENT_MENU_PICTUREEDITOR_ICN`.
+`RSS_READER_MENU_TXT`, and `MENU_PICTURE_EDITOR_TXT`. Camera splash and photo placeholders use original bank artwork.
 The original menu binding source is
 `native-shell/src/main/assets/sony/fs/tpa/preset/system/menu/menu.ml`.
 `research/offline-photodj-red-eye-wake/report.md` supplies the original
@@ -96,9 +116,8 @@ adaptation, not a reconstruction of that firmware algorithm.
 These application content layouts and
 Android engine behavior are adaptations; pixel-exact original Camera/PhotoDJ/
 Internet geometry and firmware algorithms have not been independently proven.
-This document does not claim complete firmware application fidelity. Camera
-video, flash/exposure menus, PhotoDJ decorative frames/stamps/text/drawing,
-full-resolution editing, dedicated RSS subscription parsing, original browser
+This document does not claim complete firmware application fidelity. PhotoDJ decorative frames/stamps/text/drawing,
+full-resolution editing, original browser
 selection mechanics, and closed Sony online services remain unimplemented.
 Recovery is best effort in application cache, which Android may evict; Undo does
 not survive activity recreation. WebView uses installed Android rendering and

@@ -107,6 +107,10 @@
       "sha256": "1a793bb537a45b760dbdc961609d90e998b46657e9f800af3aec9c027edea572"
     },
     {
+      "path": "docs/camera-0.31.0.gif",
+      "sha256": "9a801b365841ebaecb324bcbdfb3accdc278f71acd0bf61effb98d921bb95d2b"
+    },
+    {
       "path": "docs/clock-0.10.0.png",
       "sha256": "34b47be2e1230201e4fff11aacb457df005bbab562d12e0833aaf94d14313a6c"
     },
@@ -285,6 +289,10 @@
     {
       "path": "docs/release-0.30.0.md",
       "sha256": "fe35f357ba55fe51add6dd9b81b6defa1a1c30e8cd30a65c4a7836dc281c7a23"
+    },
+    {
+      "path": "docs/release-0.31.0.md",
+      "sha256": "aaa59240fe94af39798fe292219ec7f0a0dc685552c8808d5316d88d146d72ce"
     },
     {
       "path": "docs/release-0.4.0.md",
@@ -600,15 +608,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "1c69603ce937a7134d29a89e686fdeaa88455c5e7b9b32b33b719f89aa8751b7"
+      "sha256": "b2089b417858ac53ac0c4780f2050d9178def26519155bd3ced7e2e20538e2cc"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "30021a8d99d25c64b504c2af70a597328130f95af7d0df6c4468dd8c0b207964"
+      "sha256": "bd767cac9900c24db411aed0493297ca2e6e5984f50e895835d9a178dde3e1dd"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "ff33777876d3b81391a9371fab95383828af141b9b55baeffd2cfa2e37d8ce67"
+      "sha256": "5b7fe0664a933321c88dc68c705bb82b57c4536051b8294559b0a5dee2b73533"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -765,6 +773,106 @@
     {
       "path": "fidelity/call-history-view-tests/README.md",
       "sha256": "1fb1292330f11a6ab77a311c756b9b819490a8fec275c7bc84e35f0b52752025"
+    },
+    {
+      "path": "fidelity/camera-label-tests/CameraLabelsTest.java",
+      "sha256": "a4ae252023d03cb41f94791939cd23ae88cbcffbe11c72c018b0aeeb7c84a793"
+    },
+    {
+      "path": "fidelity/camera-label-tests/check.py",
+      "sha256": "cb72f9c6222223f83973440986aa723e621782fa6ceaa396d82fd75359352d3b"
+    },
+    {
+      "path": "fidelity/camera-label-tests/README.md",
+      "sha256": "d501f4ccef2b9ea186826e75318141623ef121e374098bc3e530a6ea6fad9679"
+    },
+    {
+      "path": "fidelity/camera-label-tests/SonyUi.java",
+      "sha256": "54469f91f4f136dbfc1b0ac9fb0c8959ec29bba6b248594d838929afe3c0750c"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/CameraMovieTest.java",
+      "sha256": "d6e23b67829fad8db98f7565692d6fdc4b145b3db1fb161ced40de4e68aea270"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/Bitmap.java",
+      "sha256": "304832dacb3f8ac1347fd3f4261d08ee09a02caa4a0dcad48bb09fbdea72230b"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/Build.java",
+      "sha256": "a7a4a21e52a2aca312a35ff90601b9715bcbdcbb6b5294a9e9f71a160e67fdf8"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/ContentResolver.java",
+      "sha256": "9dfc9ed0b888012d9e2398ffddcf27615498c14c817e7d5057698525108a8de7"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/ContentValues.java",
+      "sha256": "9645ecebdd04fbe6a8baa781f9cdf61ee284a9e6f5ca983a363ac0e1f8caa875"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/Context.java",
+      "sha256": "55f50174ef3ca061d20bd20f82295f300685e6fe1da01c5026d6cb5c9b59d4cb"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/MediaMetadataRetriever.java",
+      "sha256": "37492dc6807be9423c61fbf0797b8ef11fecebffd8b215a8e98a1f824cd96e48"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/MediaRecorder.java",
+      "sha256": "ca852a9fff99e3f15a61477dba86f15c8ec671926dc410237220b7ce5847ab33"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/MediaStore.java",
+      "sha256": "38f4ee97bcc1e5691129b68586f952b96320947f1d5933830f87ef2f33bf6c14"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/Surface.java",
+      "sha256": "c75f0a2ed8b356efb04b5a15d1f51e102122a0529f6bdaff432d2f0de0c6a67a"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/host/Uri.java",
+      "sha256": "efd6de9736735320f2a9e82496966d12f9dc893e263021f05c6238d03441e6af"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/README.md",
+      "sha256": "74d6279ec3886c218fade5e4e17e89e4a123c587a200a0c17a257adf450d87c1"
+    },
+    {
+      "path": "fidelity/camera-movie-tests/Test-CameraMovie.ps1",
+      "sha256": "2740f9090e91ffc922341ddf4b20f1f685e9bf8d708ea0d538daa28c16ec8ecc"
+    },
+    {
+      "path": "fidelity/camera-session-tests/CameraControlsTest.java",
+      "sha256": "9ef486f28f4aeafed3825c84ab0ea20bf7fdd3c45ab83af46afada04b1bf5fe8"
+    },
+    {
+      "path": "fidelity/camera-session-tests/host/Size.java",
+      "sha256": "756afad2cfbb76139547506146aa902b98c1b2f9831c5991acd1c61ffd36eb82"
+    },
+    {
+      "path": "fidelity/camera-session-tests/README.md",
+      "sha256": "5636886528d7c9172811cffe3498d6c4d364611572be737bb0ea347def71e1c3"
+    },
+    {
+      "path": "fidelity/camera-session-tests/Test-CameraSession.ps1",
+      "sha256": "929aa431e0e7a8d1e9a508fab4ce47bc771a238b5852eda30b590d890232ec9a"
+    },
+    {
+      "path": "fidelity/camera-view-tests/CameraViewTest.java",
+      "sha256": "2f965565b0557816298a455ac255f22e495165320a74e56fb71ad9e84039cf06"
+    },
+    {
+      "path": "fidelity/camera-view-tests/check.py",
+      "sha256": "9d851c0f08d7f0180562280e5e3019a92ce26899c07ae25c08421b5c1626c831"
+    },
+    {
+      "path": "fidelity/camera-view-tests/README.md",
+      "sha256": "028417eb24ca8511a1b93038255426463a3d3ab9c8c8e9ad46ac61d57d1a4253"
+    },
+    {
+      "path": "fidelity/camera-view-tests/SonyUi.java",
+      "sha256": "4cf8b90d710a5bb403aa6a9c86a1c2b2cca123d3b68794a6855992b783b468f3"
     },
     {
       "path": "fidelity/capture_reference.py",
@@ -1568,7 +1676,7 @@
     },
     {
       "path": "fidelity/imaging-native.md",
-      "sha256": "93cfc35c8468778d485f80ee66a5f24212723d00dadd8044d1041eda90c026f9"
+      "sha256": "c393b9da5ea4fa154bddf85d5001327fa7c9ee2bf8a117f17946cc688ae6679a"
     },
     {
       "path": "fidelity/incall-art-tests/check.py",
@@ -3028,11 +3136,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "326828e145ce0e0c67acbe9e450684b53c5d11bf69d3cedc2e96b0fc2a94d57b"
+      "sha256": "15eb51f94938f467bbaac57aca4e2a1b90e287f773b261ac18ab757b1eb54255"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "541d6f98470a5d555208740530c640ebc9310eefc2d02a8dd5038144d5e3331e"
+      "sha256": "3857f2293b6c8c871617656b625e5ee88916c33f1d1fb247f46991a4ee766d0a"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -3091,6 +3199,14 @@
       "sha256": "3072dbf1ba87d80c508ec00058b4933b6b4554e151e5bd509bf90a24d3c3e97f"
     },
     {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/imaging/CameraDeviceTest.java",
+      "sha256": "641489c7827dfebb27670148eea4076f8e2f9591d6ccdf5a818061f6fec8ca06"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/imaging/MovieEncoderChecks.java",
+      "sha256": "be7724e18d4480c5a9bb657cfa3da25195ad2bdef4f21c559e03899a83841b12"
+    },
+    {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/InCallDeviceTest.java",
       "sha256": "2ac8eb8e91658656c0d96d9ffc6d22ca01d56f7532e7e659d07cf7522e9ff088"
     },
@@ -3128,7 +3244,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/mms/PictureMessageDeviceTest.java",
-      "sha256": "c91cf8bc70694aa3aadbef066cd0b19e79d81e8d7b2c69e998bf768027be708e"
+      "sha256": "3782e8a605277f9680101dc964250bdf453772cc4b180ac284b0cb76c17abed5"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/MotionDeviceChecks.java",
@@ -12767,8 +12883,40 @@
       "sha256": "b54231c5465cb6c5153f9ec5b325566048d4d51b7096f73f588a9c04879463ec"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraConfig.java",
+      "sha256": "282b5c1b65c5c4367b052550bb1620b2a8ef7bdab5bb7c7079ad89456b52a13c"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraControls.java",
+      "sha256": "ea6b41f8a6d2436dd6dd52d860eadbc166c19b0f535f665647a50d8d1395c4b1"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraLabels.java",
+      "sha256": "621e244a010a137dd73fdb5a8331c119e11acf2b16d4559ca4d4573693b0ded4"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraMovie.java",
+      "sha256": "2048563283d144c6ad7009710ddcf92c1a95dc9fc66527bec9267809869b6963"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraOption.java",
+      "sha256": "9c9d3e1b0beaa35dfa8b8353aa0fe3c3cc24a4c246f9b2948b8518130332216c"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraPanel.java",
+      "sha256": "75c6a232f3ae1075e01f9b3c6095e4091376faa2e308539d6cee22daf9ec4afc"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraSession.java",
+      "sha256": "95c9abfc06bb723e6c43dab92b1e6ed459bd7e6013fbbc9462fa5c91c3c23a24"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/CameraView.java",
+      "sha256": "afb5e1feb43402ad1bf1d553cae278d71cb98ec64a36e8c1ad2eb822a647f55c"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingActivity.java",
-      "sha256": "abda529b6d56058123a811f8aa01fdb9e2a8f0d14eff8e824cd2e86b320853b3"
+      "sha256": "35de85043d74a7a8954613c3e19bcf5a4f2f04be9c11e2aeb7cc40bb37ba0f23"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/ImagingAlgorithms.java",
@@ -12784,7 +12932,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativeCameraActivity.java",
-      "sha256": "a812ee607c17cb2b8ff521d9cf3af8b4078f7ed5fd1ef7238e232e357860f6c0"
+      "sha256": "47d947676a603f2e26f216bd1b04a68fca0870a7b25a3a3b39f34f95735a470d"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/imaging/NativePhotoActivity.java",
@@ -13252,7 +13400,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-      "sha256": "b7d0c1b4ff575ca44571f4e4a23e6d8a46666e6e0e3284d8a6f4b8bb5a19ed51"
+      "sha256": "c4b883082ae7a5956cc216226c2fbe2b03fedb12ba02aa60757d4f0f89eb2762"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/mms/StockMms.java",
@@ -13292,7 +13440,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "4dcd6d933c3d0a2bba386c4a91485715b24dd5bdd455bb9d1b14273239251943"
+      "sha256": "4b3afa2c1df2d1837edfd05ab41902ff61d4140fe127af8bceaaf78059846316"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
@@ -13904,7 +14052,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "78f33c5ff614ebefde0abf46cbc3989ee8638be6ba6dd4244c8097d71ab62bac"
+      "sha256": "eacbceb155c087c065827c23e1ab6f2ddd3468df247a0b4baf7937ac6b08bd72"
     },
     {
       "path": "settings.gradle",

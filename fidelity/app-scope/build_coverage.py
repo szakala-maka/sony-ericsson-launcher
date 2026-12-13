@@ -127,7 +127,9 @@ def build(a):
         "push": ("push/SonyPushApp.java", ["push/PushPolicy.java", "push/PushStore.java", "push/PushReceiver.java", "push/ServiceIndication.java"]),
         "area": ("area/SonyAreaApp.java", ["area/AreaStore.java"]),
         "messages": ("messages/SonyMessagesApp.java", ["writing/WritingSession.java","writing/WritingPanel.java","writing/WordIndex.java","KeypadLetters.java","SonyEditor.java","messages/MessageRepository.java", "messages/SmsAccess.java"]),
-        "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java"]),
+        "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java",
+            "imaging/CameraSession.java", "imaging/CameraControls.java", "imaging/CameraConfig.java", "imaging/CameraMovie.java",
+            "imaging/CameraOption.java", "imaging/CameraPanel.java", "imaging/CameraLabels.java", "imaging/CameraView.java"]),
         "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
@@ -258,8 +260,8 @@ def build(a):
             "original_function_parity": "partial", "gap_kind": "unfinished_native_port",
             "evidence": [HOST, E(JAVA + "messages/MessageSettingsPolicy.java", '"' + id_ + '"'), E(JAVA + "messages/MessageSettings.java"), E(JAVA + "messages/SonyMessagesApp.java", 'drawSettings(c)'), E(JAVA + "messages/MessageDispatchPolicy.java")]}
     rule("Camera PictureEditor InternetServices", NATIVE, "imaging",
-         "Camera2 still capture/save, sampled PhotoDJ rotate/crop/brightness/contrast/red-eye/undo/save-copy, or own-activity WebView address/bookmark/history browsing, respectively.",
-         "Hardware/permission/MediaStore/network/WebView dependent. Camera video and advanced menus absent; PhotoDJ algorithms/layout are adaptations; no full-resolution/decorative editor. PictureEditor reaches imaging before media viewer. No live camera/edit-export/browser qualification here.")
+         "Camera2 stills and MP4 video, lens-dependent settings, timed shutter, review and MMS photo return, sampled PhotoDJ rotate/crop/brightness/contrast/red-eye/undo/save-copy, or own-activity WebView address/bookmark/history browsing, respectively.",
+         "Hardware/permission/MediaStore/network/WebView dependent. Live camera recording and photo publication depend on hardware and permissions. Finder geometry and PhotoDJ algorithms are adaptations. No full-resolution/decorative editor. PictureEditor reaches imaging before media viewer. No live camera/edit-export/browser qualification here.")
     rule("PlayNow", UNAVAILABLE, "imaging", "Explicit online-service-unavailable screen with optional generic address entry.",
          "No verified Sony PlayNow endpoint/account/content service; generic browsing does not implement PlayNow.", "not_implemented", "service_availability_unverified")
     rule("RSS_Reader", NATIVE, "rss", "Native subscription CRUD, explicit bounded RSS2/Atom refresh, cached article reading and read state; optional article links open own browser.",
@@ -560,7 +562,7 @@ def build(a):
          "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification."),
         ("P1", "codememo", "Menu_CodeWallet", "Qualify native keystore/filesystem/lifecycle implementation and original workflow fidelity; module is registered before Organizer.",
          "Original route, own-record create/edit/delete, persistence/recreation and credential/checkword semantics need evidence; no original security equivalence claim."),
-        ("P1", "media-and-files", "MediaPlayer MediaPlayer_Video SoundRecorder FileManager PictureEditor Camera", "Qualify real playback, focus, session equalizer, widening, recording, SAF, camera capture, export and stopped queue restoration. Finish image and camera menus.",
+        ("P1", "media-and-files", "MediaPlayer MediaPlayer_Video SoundRecorder FileManager PictureEditor Camera", "Qualify real playback, focus, session equalizer, widening, recording, SAF, camera capture, export and stopped queue restoration. Verify the Camera2 still and video streams on physical phones and extend image editing.",
          "Read/save/reopen bytes, permission/lifecycle/failure paths and own media fixtures. Prior launcher-prototype SAF smoke pass cannot qualify new SonyFilesApp."),
         ("P2", "musicdj", "MidiComposer", "Qualify original pattern loading, timeline edits, tempo, local save/open, MIDI interchange and audible playback.",
          "Compare exported events and timing to controlled examples and verify file roundtrip and real output separately."),
@@ -686,7 +688,7 @@ def readme(report):
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.",
         "- Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
-        "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
+        "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
         "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
@@ -695,7 +697,7 @@ def readme(report):
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
         "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/screensaver behavior.",
-        "2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, camera and PhotoDJ save/reopen, then fill original internal commands.",
+        "2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, Camera2 streams, microphone opt-in, MMS photo return and PhotoDJ save/reopen.",
         "3. Verify MusicDJ playback, VideoDJ output and each Java ME suite on Android; investigate TrackID backend and target FM capability; audit conditional service/accessory hooks individually.", "",
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
