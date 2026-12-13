@@ -131,7 +131,7 @@ final class FileListView {
         return 59952;
     }
 
-    private static int typeIcon(Info item){
+    static int typeIcon(Info item){
         if(item.directory)return "Ringtones".equalsIgnoreCase(item.name)||"VideoDJ".equalsIgnoreCase(item.name)
                 ||"VideoDJ\u2122".equalsIgnoreCase(item.name)?59954:59911;
         if(PictureBrowser.isPicture(item))return PICTURE;

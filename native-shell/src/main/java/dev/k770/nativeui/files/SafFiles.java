@@ -42,18 +42,24 @@ final class SafFiles implements FilesTransfer.Store {
         Uri uri=Uri.parse(value);
         try(Cursor cursor=resolver.query(uri,COLUMNS,null,null,null,cancellation)) {
             if(cursor==null||!cursor.moveToFirst())throw new FileNotFoundException("Document or provider is unavailable. Go up or choose a folder again.");
-            complete(cursor);return row(cursor,uri);
+            complete(cursor);
+            if(!DocumentsContract.getDocumentId(uri).equals(cursor.getString(0)))
+                throw new IOException("Provider returned a different document.");
+            return row(cursor,uri);
         }
     }
-    @Override public List<FilesTransfer.Info> children(String folder) throws Exception {
+    @Override public List<FilesTransfer.Info> children(String folder) throws Exception {return children(folder,null);}
+    List<FilesTransfer.Info> children(String folder,FilesTransfer.RowCheck check) throws Exception {
         Uri parent=Uri.parse(folder),children=DocumentsContract.buildChildDocumentsUriUsingTree(parent,DocumentsContract.getDocumentId(parent));
         List<FilesTransfer.Info> result=new ArrayList<>();
         try(Cursor cursor=resolver.query(children,COLUMNS,null,null,null,cancellation)) {
             if(cursor==null)throw new IOException("Provider returned no listing. Choose a folder again.");
+            if(check!=null)complete(cursor);
             while(cursor.moveToNext()) {
                 if(cancellation!=null)cancellation.throwIfCanceled();
                 if(cursor.isNull(0))throw new IOException("Provider returned an unknown document identity.");
                 result.add(row(cursor,DocumentsContract.buildDocumentUriUsingTree(parent,cursor.getString(0))));
+                if(check!=null)check.check(result);
             }
             complete(cursor);
         }

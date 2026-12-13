@@ -149,7 +149,7 @@ final class FilesSession {
             if(permission.getUri().equals(target)&&permission.isReadPermission()&&(!write||permission.isWritePermission()))return true;
         return false;
     }
-    private void requireAccess(String treeValue,boolean write) throws IOException {
+    void requireAccess(String treeValue,boolean write) throws IOException {
         if(AndroidFiles.direct(treeValue)){AndroidFiles.require(context,write);return;}
         if(treeValue==null||!grant(Uri.parse(treeValue),write))throw new IOException("Folder access is unavailable or revoked. Choose the folder again (More > Choose folder).");
     }
@@ -228,21 +228,36 @@ final class FilesSession {
             try {
                 requireAccess(chosen,false);
                 AndroidFiles store=new AndroidFiles(context,signal);metadata=store.info(here);
-                canWrite=AndroidFiles.direct(chosen)?AndroidFiles.permitted(context,true)&&metadata.writable:grant(Uri.parse(chosen),true);
+                canWrite=writableFolder(chosen,metadata);
                 if(!metadata.directory)throw new IOException("Folder is no longer available. Go up or choose a folder again.");
                 found=store.children(here);found.sort(FolderView.order(sort));
             }catch(Exception e){error=explain(e);}
             final List<FilesTransfer.Info> rows=found;final FilesTransfer.Info item=metadata;final String failure=error;final boolean write=canWrite;
             main.post(()->{
                 if(closed||version!=generation)return;loading=false;writable=write;entries.clear();
-                if(failure==null){folder=item;title=item.name;
-                    view.loaded(rows,clipboardItem!=null);
-                    message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");}
+                if(failure==null)showFolder(item,rows,write);
                 else{folder=null;title="File manager";message=failure;}
                 pictures=new PictureBrowser(entries,title);
                 notifyUi();
             });
         });
+    }
+    boolean writableFolder(String chosen,FilesTransfer.Info parent){
+        return AndroidFiles.direct(chosen)?AndroidFiles.permitted(context,true)&&parent.writable:grant(Uri.parse(chosen),true);
+    }
+    // Adopt only the complete parent listing checked by the search worker.
+    void reveal(FileTreeSearch.Hit hit,FileTreeSearch.Listing listing,boolean write){
+        clearPage();clearPreview();generation++;
+        for(FilesTransfer.Info ancestor:hit.parents)path.add(ancestor.uri);
+        listedFolder=current();view.reset(false);
+        showFolder(listing.folder,listing.rows,write);
+        pictures=new PictureBrowser(entries,title);
+        notifyUi();
+    }
+    private void showFolder(FilesTransfer.Info item,List<FilesTransfer.Info> rows,boolean write){
+        folder=item;title=item.name;writable=write;
+        view.loaded(rows,clipboardItem!=null);
+        message=(write?"":"Read-only. ")+(rows.isEmpty()?"Folder is empty.":rows.size()+" items.");
     }
     int arrange(int sort,String query,FilesTransfer.Info selected){
         clearPage();

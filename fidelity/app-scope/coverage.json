@@ -3,7 +3,7 @@
   "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
   "rules_version": 2,
   "bounds": {
-    "max_files": 456,
+    "max_files": 460,
     "max_file_bytes": 8388608,
     "max_total_bytes": 33554432,
     "menu_declarations_expected": 309,
@@ -851,6 +851,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -9163,7 +9175,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "files",
-      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, foreground folder sound playback with seek and loop, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+      "implemented_behavior": "All-files mounted storage browser with SAF fallback, current-folder filtering, recursive filename and T9 search with verified folder navigation, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, foreground folder sound playback with seek and loop, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
       "remaining_or_runtime_limits": "Requires Android storage approval or a selected SAF tree. Batch operations cover up to 32 regular files. No directory transfers or recursive deletion. Providers can fail partway through. Sharing and Open with require explicit handoff. Test provider access is temporary.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -9175,7 +9187,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 95,
+          "line": 107,
           "anchor": "\"FileManager\""
         },
         {
@@ -9246,6 +9258,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -27511,7 +27535,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 257,
+          "line": 272,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -27582,6 +27606,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -27610,7 +27646,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 489,
+          "line": 509,
           "anchor": "session.view.sort=menuSelected"
         },
         {
@@ -27681,6 +27717,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -27709,7 +27757,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 508,
+          "line": 528,
           "anchor": "memory.open(session.places"
         },
         {
@@ -27780,6 +27828,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -27808,7 +27868,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 509,
+          "line": 529,
           "anchor": "show(place.title"
         },
         {
@@ -27879,6 +27939,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -27907,7 +27979,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 257,
+          "line": 272,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -27978,6 +28050,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28006,7 +28090,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 881,
+          "line": 903,
           "anchor": "startActivity(photoIntent(item))"
         },
         {
@@ -28077,6 +28161,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28145,7 +28241,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 790,
+          "line": 812,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -28216,6 +28312,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28244,7 +28352,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 790,
+          "line": 812,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -28315,6 +28423,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28343,7 +28463,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 801,
+          "line": 823,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -28414,6 +28534,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28442,7 +28574,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 801,
+          "line": 823,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -28513,6 +28645,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28541,7 +28685,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 801,
+          "line": 823,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -28612,6 +28756,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -28640,7 +28796,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 807,
+          "line": 829,
           "anchor": "if(action.equals(\"Rename\"))"
         },
         {
@@ -28711,6 +28867,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -41604,6 +41772,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ]
     },
@@ -41723,6 +41903,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ]
     },
@@ -42011,7 +42203,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 169,
+          "line": 183,
           "anchor": "private void slideKey"
         },
         {
@@ -42082,6 +42274,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ]
     },
@@ -42210,7 +42414,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 600,
+          "line": 621,
           "anchor": "storageRows[storageTab]=selected"
         },
         {
@@ -42281,6 +42485,18 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java"
         }
       ]
     },
@@ -53671,13 +53887,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 39372,
-      "sha256": "4088e33d9fcbae221284053513cbd18e66144f56566bcf73c72a97e78660e940"
+      "bytes": 41072,
+      "sha256": "8e835ad4c0fc4ac7c051523070fbc1a1111e9cea93a51d226a05050af3503d78"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 99987,
-      "sha256": "3456205061a1eca7d36b36011f83f0cdadbad8088f4fa619db1393a2bbc06103"
+      "bytes": 100157,
+      "sha256": "f42ea37b53281be059fd447ee08a2239992bad40561f3976b07b236bbaad63e9"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -53757,7 +53973,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 6716,
-      "sha256": "483bf3a69488c1592d11924b7c0167175a93f97483295248cceb335159c5c82b"
+      "sha256": "cbc20c1cefc6f4834244aa8c1a4e252728041096badc58120c31422ba15c9e7b"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -54186,13 +54402,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
-      "bytes": 5766,
-      "sha256": "b2be383bde4f6e5fd26211b63c1ac229e64adc119ee825fe513831d7ab62c917"
+      "bytes": 5990,
+      "sha256": "d091d2e78ee108203bcf2440456bd91c66df8aa9c7b52135a7d1ae6051fdfca7"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java",
-      "bytes": 7424,
-      "sha256": "9a966bdabb86619a7782121f0113af93410048180c641ce2a5ee2352eac81748"
+      "bytes": 7416,
+      "sha256": "a3b3b593b2b7015e467357053266a60ee1b19667a58e085e6df0247a560b0958"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java",
+      "bytes": 5011,
+      "sha256": "8f8e22b9110b95c721234138f8d0f92f887e92b48e6ff7ec0f9e9ff079592523"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java",
@@ -54205,14 +54426,19 @@
       "sha256": "8d3796236754bc30d660347d0a3cc72a8b18d3f1b7b0deb5234cce48675ff5c3"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java",
+      "bytes": 12092,
+      "sha256": "6fcae00c9c76df3988b7acfa19988966777eda5bc2668cc7afe3670d93f8827c"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java",
       "bytes": 5475,
       "sha256": "c9dd471f0da28e2c7033c7c0635bb3b7d1486e35453cb3859bba94f88c2d7832"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "bytes": 32966,
-      "sha256": "a24ca75d722f066e9108a20864f6aae2f2119e2059df29977cd09f5582eb7fb1"
+      "bytes": 33679,
+      "sha256": "b36b977fb2056fa393d483e60d66bd1ac630af514d7aefd87f3f62e9624139b9"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java",
@@ -54221,8 +54447,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
-      "bytes": 11985,
-      "sha256": "761726f4bc56a9dc01162b2621a5d89c22726bfd5a76f3f75f843dc64c98f485"
+      "bytes": 12060,
+      "sha256": "1fcb3f2719c6bf14f0f66c033763232ffcb17a02b0edb3d9da5c8485ff9b4885"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java",
+      "bytes": 10700,
+      "sha256": "8752d6839ff0b2819a6c24b51686d9f43a8418ea6535678a3a2c448966f56ee1"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java",
+      "bytes": 3011,
+      "sha256": "5a18829f67c9a3c2019c1497a3d1b3eb2fc89009f1f88603c409beb519e78834"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java",
@@ -54236,8 +54472,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java",
-      "bytes": 7181,
-      "sha256": "3ba468b9836376da60c795043f50beb9bc71efb5506bba8e530ea912aff6889d"
+      "bytes": 7348,
+      "sha256": "0458164a0788db01cf5abfef70067b42797d4ab4962757347f1f8799375905d0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java",
@@ -54266,13 +54502,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
-      "bytes": 5711,
-      "sha256": "1edaaf44229856d063caa638fbe2da1f4729fb40c9249ea720f2adf2db33e1a7"
+      "bytes": 6116,
+      "sha256": "ede571b71cd07a86da67d2590fd3cc779476fc002f550acb3e2b3004996e8fd8"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "bytes": 61571,
-      "sha256": "4d6920659856b650e1f13e3c628f696393fc6e8ac6711a3de19eccaa907f57a6"
+      "bytes": 63419,
+      "sha256": "0ea05a3c1a0c14fe15b985e60d146fe12a726a18a3bd6649557a13f8a2fe889a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SoundEngine.java",

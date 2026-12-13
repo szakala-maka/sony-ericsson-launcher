@@ -73,7 +73,8 @@ final class LocalFiles implements FilesTransfer.Store, Closeable {
     @Override public Info info(String value) throws IOException {
         Path path=Paths.get(value);return describe(path,require(path,false));
     }
-    @Override public List<Info> children(String value) throws IOException {
+    @Override public List<Info> children(String value) throws IOException {return children(value,null);}
+    List<Info> children(String value,FilesTransfer.RowCheck check) throws IOException {
         Path path=Paths.get(value);Root root=require(path,false);
         List<Info> rows=new ArrayList<>();
         try(DirectoryStream<Path> stream=Files.newDirectoryStream(path)){
@@ -84,6 +85,7 @@ final class LocalFiles implements FilesTransfer.Store, Closeable {
                     rows.add(new Info(child.toString(),"blocked:"+child,child.getFileName().toString(),
                             "Unavailable",-1,-1,false,false,false,false,false));
                 }
+                if(check!=null)check.check(rows);
             }
         }
         access.check(false);

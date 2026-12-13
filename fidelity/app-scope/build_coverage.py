@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 456
+MAX_FILES = 460
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -142,7 +142,7 @@ def build(a):
         "display": ("display/SonyDisplayApp.java", ["display/ThemeStore.java","display/ThemeSkin.java","display/ThemeAnimation.java","display/WallpaperArt.java","display/SonyWallpaperService.java","NativeArtwork.java","swf/StandbyMovie.java","swf/DesktopMovie.java"]),
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
-        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/PictureMotion.java","files/FilesSession.java","files/StorageLocations.java","files/MemoryStatus.java","files/MemoryStatusScan.java","files/FolderView.java","files/FolderLayouts.java","files/FileListView.java","files/FileOptionsView.java","files/FileOptionsLabels.java","files/FilesBatch.java","files/VideoThumbnail.java","files/SoundLabels.java","files/SoundSource.java","files/SoundEngine.java","files/SoundPanel.java"]),
+        "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/PictureMotion.java","files/FilesSession.java","files/StorageLocations.java","files/MemoryStatus.java","files/MemoryStatusScan.java","files/FolderView.java","files/FolderLayouts.java","files/FileListView.java","files/FileOptionsView.java","files/FileOptionsLabels.java","files/FilesBatch.java","files/VideoThumbnail.java","files/SoundLabels.java","files/SoundSource.java","files/SoundEngine.java","files/SoundPanel.java","files/FileNameMatch.java","files/FileTreeSearch.java","files/FindLabels.java","files/FindFiles.java"]),
         "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java","activity/AlertSettings.java","activity/AppAlertService.java","activity/RecentApps.java"]),
         "keypad": ("keypad/SonyKeypadApp.java", ["keypad/KeyGuard.java","StandbyDial.java","keypad/HardwareKeys.java","keypad/KeySetup.java"]),
         "security": ("security/SonyCertificatesApp.java", []),
@@ -311,7 +311,7 @@ def build(a):
          "Local versioned store, no Calendar Provider/sync. Alarm exact access, notifications/full-screen restrictions apply; reboot wall-time fallback is an adaptation. No FM radio alarm or complete firmware parity. Android channel settings and hardware govern actual delivery.")
     rule("Menu_CodeWallet", NATIVE, "codememo", "Native passcode/checkword setup/unlock, code CRUD, passcode change, authenticated encrypted atomic persistence and lifecycle locking.",
          "Registered before Organizer. AndroidKeyStore wrapping plus PBKDF2/AES-GCM is a new native format, not recovered firmware cryptography. Four-digit entropy and live-memory limitations remain; complete original parity is unproved.")
-    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, foreground folder sound playback with seek and loop, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+    rule("FileManager", NATIVE, "files", "All-files mounted storage browser with SAF fallback, current-folder filtering, recursive filename and T9 search with verified folder navigation, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, foreground folder sound playback with seek and loop, PhotoDJ handoff, vCard review, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
          "Requires Android storage approval or a selected SAF tree. Batch operations cover up to 32 regular files. No directory transfers or recursive deletion. Providers can fail partway through. Sharing and Open with require explicit handoff. Test provider access is temporary.")
 
     rule("Settings_Status_Id", NATIVE, "status", "Sony status summary, current device readings, detail and refresh.", "Uses ringer state for profile. OEM status and battery fields vary.")

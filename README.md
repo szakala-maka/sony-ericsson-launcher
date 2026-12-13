@@ -4,9 +4,15 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Find a file
+
+Open a folder in **File manager** and press **Star** to search its subfolders. Type **2583#6666** for *Blue Moon*, then press **Centre**. Choose **Information** to inspect a match or **Go to** to highlight it in its folder. Typing directly in a folder still filters only that folder.
+
+[File search walkthrough and controls](docs/release-0.49.0.md)
+
 ## Find music on the keypad
 
-In **Music player**, start typing digits or open **Tracks > More > Find**. Type **966337385** for ?Wonderful? and press **Centre**. The player searches titles, artists and albums. Use **#** for a space or **Star** to switch to multi-tap. Press **Play** on the result you want. **Back** from Now playing returns to the selected result.
+In **Music player**, start typing digits or open **Tracks > More > Find**. Type **966337385** for *Wonderful* and press **Centre**. The player searches titles, artists and albums. Use **#** for a space or **Star** to switch to multi-tap. Press **Play** on the result you want. **Back** from Now playing returns to the selected result.
 
 [Music search controls and walkthrough](docs/release-0.48.0.md)
 

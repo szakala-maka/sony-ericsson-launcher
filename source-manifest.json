@@ -159,6 +159,10 @@
       "sha256": "8366489cb4ffcbc39872b84a667b8b859353b50758dd94c56c932cc87be35c0e"
     },
     {
+      "path": "docs/find-files-0.49.0.gif",
+      "sha256": "d5c085ec5a2343a9d1fe341342f82ed2b9c2450f498d7a482070e4405813a971"
+    },
+    {
       "path": "docs/in-call-0.24.0.gif",
       "sha256": "2db822b01c6b3bacd3761a5118512b38f1d874a0dcf9c4e06954820bbb2efe16"
     },
@@ -204,7 +208,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "8e835ad4c0fc4ac7c051523070fbc1a1111e9cea93a51d226a05050af3503d78"
+      "sha256": "8db29459fc7a1ef58ed6631cc9c21c23dddd2c6b865bb3c1cdf7dcf5dea28bfb"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -397,6 +401,10 @@
     {
       "path": "docs/release-0.48.0.md",
       "sha256": "8d750de1679f9e3a1e88563f3bf12918bd3419e6aedcf6c5c1f1ee86d9cca278"
+    },
+    {
+      "path": "docs/release-0.49.0.md",
+      "sha256": "dedd924affe3a7bb01b0c8c95fb47d25c8f87bdba4ddab34589476affb5d95ce"
     },
     {
       "path": "docs/release-0.5.0.md",
@@ -860,15 +868,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "3456205061a1eca7d36b36011f83f0cdadbad8088f4fa619db1393a2bbc06103"
+      "sha256": "f42ea37b53281be059fd447ee08a2239992bad40561f3976b07b236bbaad63e9"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "f3c5b72a3b58ce1c40fe87c07ea6df15615bc50f9aa32d2bfe8890f536eeced5"
+      "sha256": "819448f2c79cf7fc20ba5ccdb39c583d3a22e4284c1d78442ea38e533dadf723"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "aa026e81e23413b665cbd4ed61273752773532878e42021cd05d73391c37fe50"
+      "sha256": "dbddc73b996ecd141a46f7f280b39eed2d5f1c52b837b4f160604f992572e660"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -1883,6 +1891,14 @@
       "sha256": "54a38df437aa63309da732ea8824ed8d83b353f0aabf1c9d27bdfffd1f6f9c76"
     },
     {
+      "path": "fidelity/file-name-match-tests/FileNameMatchTest.java",
+      "sha256": "f9a3c7b49e61fd5bb5a36a585ca60df6714727d9fb4f279f403db18230a7914a"
+    },
+    {
+      "path": "fidelity/file-name-match-tests/README.md",
+      "sha256": "68e52a29daaa198169adbc220618b448857dbe210d12bb65e18f2b5e8bde86a7"
+    },
+    {
       "path": "fidelity/file-options-view-tests/FileOptionsTest.java",
       "sha256": "29bdf9ee681f98002dc8f1e366c5eade52b430ec3eec41eb6125f18292882ed4"
     },
@@ -1897,6 +1913,14 @@
     {
       "path": "fidelity/file-options-view-tests/verify.py",
       "sha256": "358ca6e9a9aa8bbaf26e58647242e3e7a28ff4619d994d1487ddaf3e2520829c"
+    },
+    {
+      "path": "fidelity/file-tree-search-tests/FileTreeSearchTest.java",
+      "sha256": "1f7b2d1bdf0c1d51773ba41bfaf24316e50242adfc915ab10979a19e2ea65ec0"
+    },
+    {
+      "path": "fidelity/file-tree-search-tests/Test-FileTreeSearch.ps1",
+      "sha256": "9589c5dbc7f85a6e16b0c6485614abbf0295ce3bd89412bb605719b66c826301"
     },
     {
       "path": "fidelity/file-video-thumbnail-tests/host/AndroidFiles.java",
@@ -1997,6 +2021,22 @@
     {
       "path": "fidelity/files-native.md",
       "sha256": "f03a3fedb28a5b95da702dcd673f2596400d224f9e56e6e22dee8793479c0386"
+    },
+    {
+      "path": "fidelity/find-label-tests/check.py",
+      "sha256": "7a05eca537eefbb7c6383fcf2997f896362b6307ed0dc05fd4a7f86c7c8a9909"
+    },
+    {
+      "path": "fidelity/find-label-tests/FindLabelsTest.java",
+      "sha256": "ebbbbbd3b21d7493533c8caa0750e27266e01afb91151f254d3e28602ce59d66"
+    },
+    {
+      "path": "fidelity/find-label-tests/README.md",
+      "sha256": "3ca03cf408cbdd36586f68e5eae080ce8c4045cc3514e8beabadf82e75e1ef1d"
+    },
+    {
+      "path": "fidelity/find-label-tests/SonyUi.java",
+      "sha256": "48b64787de2def7ffc529d23b38fe20767b94e8c204683601124a910a4124158"
     },
     {
       "path": "fidelity/GifFormatTest.java",
@@ -4452,11 +4492,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "483bf3a69488c1592d11924b7c0167175a93f97483295248cceb335159c5c82b"
+      "sha256": "cbc20c1cefc6f4834244aa8c1a4e252728041096badc58120c31422ba15c9e7b"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "f59424d19f5f64bd276cb21df6ba0f63a4a766bb225cfef65780019bfeb11503"
+      "sha256": "dacafa0e9d672f156251b1bae4aff8a2c3e25c70c610de4b14c54877e7f65c08"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -4517,6 +4557,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/files/FileManagerDeviceTest.java",
       "sha256": "c00627768f5146992ef75262b507c7151677487232e55d8e7db05da225a8df7c"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/files/FindFilesDeviceTest.java",
+      "sha256": "20bf114070566baab3f2c331601dfcd5456157a2ae1eb21ce5d4c213b81b17b2"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/files/PictureDeviceChecks.java",
@@ -14212,11 +14256,15 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
-      "sha256": "b2be383bde4f6e5fd26211b63c1ac229e64adc119ee825fe513831d7ab62c917"
+      "sha256": "d091d2e78ee108203bcf2440456bd91c66df8aa9c7b52135a7d1ae6051fdfca7"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java",
-      "sha256": "9a966bdabb86619a7782121f0113af93410048180c641ce2a5ee2352eac81748"
+      "sha256": "a3b3b593b2b7015e467357053266a60ee1b19667a58e085e6df0247a560b0958"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FileNameMatch.java",
+      "sha256": "8f8e22b9110b95c721234138f8d0f92f887e92b48e6ff7ec0f9e9ff079592523"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java",
@@ -14232,7 +14280,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "sha256": "a24ca75d722f066e9108a20864f6aae2f2119e2059df29977cd09f5582eb7fb1"
+      "sha256": "b36b977fb2056fa393d483e60d66bd1ac630af514d7aefd87f3f62e9624139b9"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java",
@@ -14240,7 +14288,19 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
-      "sha256": "761726f4bc56a9dc01162b2621a5d89c22726bfd5a76f3f75f843dc64c98f485"
+      "sha256": "1fcb3f2719c6bf14f0f66c033763232ffcb17a02b0edb3d9da5c8485ff9b4885"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FileTreeSearch.java",
+      "sha256": "6fcae00c9c76df3988b7acfa19988966777eda5bc2668cc7afe3670d93f8827c"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FindFiles.java",
+      "sha256": "8752d6839ff0b2819a6c24b51686d9f43a8418ea6535678a3a2c448966f56ee1"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/files/FindLabels.java",
+      "sha256": "5a18829f67c9a3c2019c1497a3d1b3eb2fc89009f1f88603c409beb519e78834"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java",
@@ -14252,7 +14312,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java",
-      "sha256": "3ba468b9836376da60c795043f50beb9bc71efb5506bba8e530ea912aff6889d"
+      "sha256": "0458164a0788db01cf5abfef70067b42797d4ab4962757347f1f8799375905d0"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java",
@@ -14276,11 +14336,11 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/SafFiles.java",
-      "sha256": "1edaaf44229856d063caa638fbe2da1f4729fb40c9249ea720f2adf2db33e1a7"
+      "sha256": "ede571b71cd07a86da67d2590fd3cc779476fc002f550acb3e2b3004996e8fd8"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "sha256": "4d6920659856b650e1f13e3c628f696393fc6e8ac6711a3de19eccaa907f57a6"
+      "sha256": "0ea05a3c1a0c14fe15b985e60d146fe12a726a18a3bd6649557a13f8a2fe889a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/SoundEngine.java",
@@ -15788,7 +15848,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "cdba3a5aab93b1d82e4e4cc2d6744f0b6472cbd91d1e5e993bca84e466653cd9"
+      "sha256": "65b42f0cfde69eeb27ee8acdc9f858d917ad5e1b16fb1d5d9a0e9c428890ce61"
     },
     {
       "path": "settings.gradle",

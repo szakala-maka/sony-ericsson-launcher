@@ -25,6 +25,18 @@ public final class SonyFilesApp implements SonyApp {
     private final MemoryStatus memory;
     private boolean chooseSend;
     SoundPanel sound;
+    private static final String FIND="find-files",FIND_TITLE="Find files";
+    private FindFiles finder;
+    private boolean awaitingFolderFrame;
+    private void findFiles(Bundle saved){
+        if(saved==null&&(!browsingFolder()||chooseSend||marking||session.busy))return;
+        if(finder==null)finder=new FindFiles(ui,session,uri->{
+            mode=BROWSE;
+            if(uri!=null){restoreSelection=uri;restoreIdentity=null;selected=0;awaitingFolderFrame=true;}
+            ui.invalidate();
+        });
+        finder.open(saved);mode=FIND;
+    }
     private static final String SOUND_INFO="sound-info";
     private dev.k770.nativeui.media.MusicLibraryView soundSheet;
     public void interruptSound(){
@@ -72,7 +84,7 @@ public final class SonyFilesApp implements SonyApp {
     private FilesTransfer.Info target;
     private int selected,menuSelected,scroll,seenResult,seenPreview,seenBoundary;
     private boolean foreground,destroyed,ticking,waitingForAccess;
-    private String restoreSelection;
+    private String restoreSelection,restoreIdentity;
     private List<String> previewLines;
     private String wrappedText;
     private String submenu="";
@@ -102,6 +114,7 @@ public final class SonyFilesApp implements SonyApp {
     }
     private String option(String english){
         if(english.isEmpty())return "";
+        if(FIND_TITLE.equals(english))return FindLabels.text(ui,english);
         String translated=fileLabels.t(english);
         return english.equals(translated)?label(english):translated;
     }
@@ -121,8 +134,9 @@ public final class SonyFilesApp implements SonyApp {
                 if(session.tree==null){
                     List<StorageLocations.Place> places=places();
                     for(int i=0;i<places.size();i++)if(restoreSelection.equals(places.get(i).path))selected=i;
-                }else for(int i=0;i<session.entries.size();i++)if(restoreSelection.equals(session.entries.get(i).uri))selected=i+(session.clipboardItem==null?0:1);
-                restoreSelection=null;
+                }else for(int i=0;i<session.entries.size();i++)if(restoreSelection.equals(session.entries.get(i).uri)
+                        &&(restoreIdentity==null||restoreIdentity.equals(session.entries.get(i).identity)))selected=i+(session.clipboardItem==null?0:1);
+                restoreSelection=null;restoreIdentity=null;
             }
         }
         if(foreground&&!session.busy) {
@@ -200,6 +214,7 @@ public final class SonyFilesApp implements SonyApp {
     @Override public void draw(Canvas canvas) throws IOException {
         ensure(null);ui.background(canvas);
         if(sound!=null){sound.draw(canvas);return;}
+        if(FIND.equals(mode)){finder.draw(canvas);return;}
         if(session.openingPreview()){
             if(viewingPicture())drawPreview(canvas);
             else if(browsingFolder())drawFolder(canvas);
@@ -297,7 +312,7 @@ public final class SonyFilesApp implements SonyApp {
         boolean picking=session.clipboardItem!=null;
         if(filtered()&&rowCount()==0){ui.message(canvas,label(SEARCH),session.view.query+"\n"+label("No matches"),0,label(SEARCH),label("Back"));return;}
         if(session.folder==null||rowCount()==0){ui.message(canvas,session.title,session.message,scroll,label("More"),label("Back"));return;}
-        if(!picking){drawFolder(canvas);return;}
+        if(!picking){drawFolder(canvas);awaitingFolderFrame=false;return;}
         List<String> rows=new ArrayList<>();
         rows.add(label("New folder"));
         for(FilesTransfer.Info entry:session.entries)rows.add((entry.directory?"> ":"")+entry.name);
@@ -444,7 +459,7 @@ public final class SonyFilesApp implements SonyApp {
             if(AndroidFiles.direct(session.tree))items.add("Memory status");
             items.add(INFO);
         }
-        if(browsingFolder()){items.add(SORT);items.add(SEARCH);}
+        if(browsingFolder()){items.add(FIND_TITLE);items.add(SORT);items.add(SEARCH);}
         return items;
     }
     private void drawPreview(Canvas canvas) throws IOException {
@@ -463,6 +478,11 @@ public final class SonyFilesApp implements SonyApp {
     }
     @Override public boolean key(int key,int unicode,int repeat) {
         ensure(null);
+        if(FIND.equals(mode)){
+            if(key==END)return false;
+            finder.key(key,unicode,repeat);ui.invalidate();return true;
+        }
+        if(awaitingFolderFrame&&BROWSE.equals(mode)&&browsingFolder()&&key!=END&&key!=BACK)return true;
         if(sound!=null){if(key==END)return false;sound.key(key,repeat);return true;}
         if(repeat>0&&!EDITOR.equals(mode)&&key!=UP&&key!=DOWN&&key!=LEFT&&key!=RIGHT)return true;
         if(repeat>0&&key==RIGHT&&session.tree!=null&&!grid()&&!PREVIEW.equals(mode)&&!EDITOR.equals(mode))return true;
@@ -581,6 +601,7 @@ public final class SonyFilesApp implements SonyApp {
         if(filtered()&&(key==BACK||rowCount()==0&&(key==RSK||key==LEFT))){
             selected=session.arrange(session.view.sort,"",selectedEntry());ui.invalidate();return true;
         }
+        if(browsingFolder()&&unicode=='*'&&!chooseSend){findFiles(null);ui.invalidate();return true;}
         if(browsingFolder()&&key>=0&&Character.isLetterOrDigit(unicode)){
             search("");editor.key(key,unicode,repeat);ui.invalidate();return true;
         }
@@ -777,6 +798,7 @@ public final class SonyFilesApp implements SonyApp {
     private void performAction(String action){
         mode=BROWSE;FilesTransfer.Info item=selectedEntry();
         if(action.equals("Memory status")){memory.open(session.places,storageTab);mode=MEMORY;return;}
+        if(action.equals(FIND_TITLE)){findFiles(null);return;}
         if(action.equals(SEARCH)){search(session.view.query);return;}
         if(action.equals(ALL)){mode=ACCESS;scroll=0;return;}
         if(action.equals("Storage locations")){selected=0;session.locations();return;}
@@ -987,13 +1009,18 @@ public final class SonyFilesApp implements SonyApp {
             if(AndroidFiles.direct(session.tree)&&!AndroidFiles.permitted(ui.activity,false)){
                 selected=0;mode=BROWSE;session.locations();
                 show("All files access was revoked. Choose a folder or allow storage access again.");
+            }else if(FIND.equals(mode)&&!session.loading&&session.ready){
+                FilesTransfer.Info item=selectedEntry();
+                restoreSelection=item==null?null:item.uri;
+                restoreIdentity=item==null?null:item.identity;
+                selected=0;session.load();
             }else if(BROWSE.equals(mode)&&!session.loading&&seenPreview==session.previewVersion){
                 FilesTransfer.Info item=selectedEntry();restoreSelection=item==null?null:item.uri;session.load();
             }
         }
         changed();
     }
-    @Override public void pause(){interruptSound();shareRequest++;memory.close();chooseSend=false;if(MEMORY.equals(mode))mode=BROWSE;foreground=false;stopSlides();main.removeCallbacks(tick);ticking=false;if(session!=null)session.clearPage();}
+    @Override public void pause(){if(finder!=null)finder.cancel();awaitingFolderFrame=false;interruptSound();shareRequest++;memory.close();chooseSend=false;if(MEMORY.equals(mode))mode=BROWSE;foreground=false;stopSlides();main.removeCallbacks(tick);ticking=false;if(session!=null)session.clearPage();}
     @Override public Bundle save() {
         ensure(null);Bundle state=session.save();state.putBoolean("slides",slideShow);state.putBoolean("slide_paused",slidePaused);state.putBoolean("icons_hidden",hidden);state.putBoolean("waiting_access",waitingForAccess);state.putString("mode",mode);state.putInt("selected",selected);state.putInt("menu_selected",menuSelected);
         state.putInt("storageTab",storageTab);state.putIntArray("storageRows",storageRows.clone());
@@ -1003,10 +1030,12 @@ public final class SonyFilesApp implements SonyApp {
         state.putString("menu_return",menuReturn);state.putInt("scroll",scroll);state.putString("editor_action",editorAction);
         state.putString("pending_name",pendingName);state.putString("pending_text",pendingText);state.putBundle("editor",editor.save());
         state.putString("result_body",resultBody);state.putInt("seen_result",seenResult);state.putInt("seen_preview",seenPreview);state.putInt("seen_boundary",seenBoundary);
+        if(FIND.equals(mode))finder.save(state);
         if(target!=null)state.putString("target_uri",target.uri);return state;
     }
     @Override public void restore(Bundle state) {
         if(state==null)return;
+        if(finder!=null)finder.cancel();awaitingFolderFrame=false;
         interruptSound();stopSlides();memory.close();chooseSend=false;
         storageTab=Math.max(0,Math.min(2,state.getInt("storageTab")));
         int[] rows=state.getIntArray("storageRows");
@@ -1024,11 +1053,12 @@ public final class SonyFilesApp implements SonyApp {
         String targetUri=state.getString("target_uri");if(targetUri!=null)for(FilesTransfer.Info entry:session.entries)if(entry.uri.equals(targetUri))target=entry;
         if((CONFIRM.equals(mode)||(EDITOR.equals(mode)&&editorAction.equals("rename")))&&target==null){mode=BROWSE;}
         if(EDITOR.equals(mode)&&"paste".equals(editorAction)&&session.clipboardItem==null)mode=BROWSE;
+        if(FIND.equals(mode))findFiles(state);
         if(PREVIEW.equals(mode)&&session.previewEntry==null)mode=BROWSE;
         if(BOUNDARY.equals(mode)&&session.boundaryEntry==null)mode=BROWSE;
         if(LOCATION_MORE.equals(mode)||LOCATION_SORT.equals(mode)||MEMORY.equals(mode))mode=BROWSE;
         if(MORE.equals(mode)&&!PREVIEW.equals(menuReturn)&&session.entries.isEmpty())mode=BROWSE;
         if(MORE.equals(mode)&&PREVIEW.equals(menuReturn)&&session.previewEntry==null){mode=BROWSE;menuReturn=BROWSE;}
     }
-    @Override public void destroy(){interruptSound();memory.close();destroyed=true;foreground=false;stopSlides();main.removeCallbacks(tick);if(session!=null)session.release(ui.activity.isChangingConfigurations());}
+    @Override public void destroy(){if(finder!=null)finder.cancel();interruptSound();memory.close();destroyed=true;foreground=false;stopSlides();main.removeCallbacks(tick);if(session!=null)session.release(ui.activity.isChangingConfigurations());}
 }

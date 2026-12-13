@@ -19,6 +19,8 @@ final class AndroidFiles implements FilesTransfer.Store, Closeable {
     private final Context context;
     private final SafFiles saf;
     private LocalFiles local;
+    private FilesTransfer.RowCheck rowCheck;
+    void limitListings(FilesTransfer.RowCheck check){rowCheck=check;}
     AndroidFiles(Context context,CancellationSignal signal){
         this.context=context;saf=new SafFiles(context.getContentResolver(),signal);
     }
@@ -83,7 +85,10 @@ final class AndroidFiles implements FilesTransfer.Store, Closeable {
         return saf;
     }
     @Override public Info info(String value) throws Exception{return store(value).info(value);}
-    @Override public List<Info> children(String folder) throws Exception{return store(folder).children(folder);}
+    @Override public List<Info> children(String folder) throws Exception{
+        FilesTransfer.Store source=store(folder);
+        return source==saf?saf.children(folder,rowCheck):local().children(folder,rowCheck);
+    }
     @Override public String create(String folder,String mime,String name) throws Exception{return store(folder).create(folder,mime,name);}
     @Override public OutputStream write(String value) throws Exception{return store(value).write(value);}
     @Override public InputStream read(String value) throws Exception{return store(value).read(value);}

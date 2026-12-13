@@ -1,5 +1,17 @@
 # Native Android validation
 
+## File search and folder navigation
+
+Use a disposable ranchu emulator with both debug APKs installed. Run this separately from the other File manager and vCard tests. They share the synthetic DocumentsProvider.
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.files.FindFilesDeviceTest
+```
+
+The runner uses a temporary read grant on its fixture tree, checks cleanup and blocks outgoing launches. It exercises the More menu, Star, keypad spelling, multi-tap, cancellation, pause and draft restoration, empty results, Information, wrapped selection, a same-name file outside the search folder, verified navigation and Back through both parent folders. Deleting a synthetic result before Go to must leave the original folder in place. The debug application writes 240 x 320 frames to `files/display-checks/find49-*.png`.
+
+Host checks in `fidelity/file-name-match-tests`, `fidelity/file-tree-search-tests` and `fidelity/find-label-tests` cover matching, traversal limits, changed identities and translations. The scan limits are 20,000 rows, 1,024 folders including the start, 24 levels, 2,097,152 metadata characters and 100 retained matches. The scan budget is eight seconds. A separate nine-second UI timeout discards late answers. A blocked provider call can still occupy one of two worker slots until Android returns. These checks cannot distinguish a replacement with identical identity and metadata.
+
 ## Music search and playback
 
 Use a disposable ranchu emulator with both APKs installed, empty music settings and no audio-library grant. Run the following separately. Disable emulator audio output and mute the media stream before the playback test.

@@ -25,6 +25,7 @@ public final class FilesTransfer {
                     &&mime.equals(other.mime)&&size==other.size&&modified==other.modified;
         }
     }
+    interface RowCheck { void check(List<Info> rows) throws IOException; }
     public interface Store {
         Info info(String uri) throws Exception;
         /** Must reject null/incomplete/loading/error listings and unknown identities/names. */
