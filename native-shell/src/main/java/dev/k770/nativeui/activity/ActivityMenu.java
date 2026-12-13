@@ -12,7 +12,7 @@ import static dev.k770.nativeui.SonyApp.*;
 
 /** A foreground panel. The existing Sony application remains mounted underneath it. */
 public final class ActivityMenu {
-    private enum Page { CLOSED, TABS, MORE, MOVE, DELETE, PICKER, ANDROID, ALERT, NOTICE }
+    private enum Page { CLOSED, TABS, MORE, MOVE, DELETE, PICKER, ANDROID, ALERT, NOTICE, ALERT_SETTINGS, RECENT }
     private static final String[] NAMES={"Bluetooth","Music player","RSS reader","TrackID™",
             "Demo tour","Calendar","Write new","Main menu"};
     private static final int[] ICONS={61016,61025,61077,61037,60111,58826,60510,61026};
@@ -27,6 +27,15 @@ public final class ActivityMenu {
     private final Paint paint=new Paint();
     private EventFeed.Snapshot events=new EventFeed.Snapshot(-1,0,-1,0);
     private final ShortcutList shortcuts;
+    private final RecentApps recent;
+    private AlertSettings settings;
+    private final AppAlertService.Listener appListener=this::appEvents;
+    private Map<String,Integer> counts=Collections.emptyMap();
+    private final List<NativeAndroidBridge.App> eventApps=new ArrayList<>();
+    private boolean listening;
+    private int appTotal;
+    private long focusTime;
+    private String panning="";
     private final Map<String,String> defaults=new HashMap<>();
     private final Map<String,NativeAndroidBridge.App> apps=new LinkedHashMap<>();
     private NativeNavigation picker;
@@ -38,16 +47,31 @@ public final class ActivityMenu {
     public ActivityMenu(SonyUi ui){
         this.ui=ui;host=(NativeLauncherActivity)ui.activity;
         feed=new EventFeed(host,this::events);
+        recent=new RecentApps(ui,()->{page=Page.TABS;ui.invalidate();},this::hide);
         shortcuts=new ShortcutList(SonyEventsApp.prefs(host));
         for(NativeNavigation.ProfileDecision d:host.navigation().profileDecisions())
             if(d.included&&Arrays.asList(ShortcutList.ORIGINAL).contains(d.entryId))
                 defaults.putIfAbsent(d.entryId,"menu:"+d.entryPath);
     }
-    public void start(){feed.start();if(visible())refresh();}
-    public void stop(){feed.stop();events=new EventFeed.Snapshot(-1,0,-1,0);}
-    public void destroy(){feed.destroy();}
+    public void start(){
+        listening=true;feed.start();
+        AppAlertService.subscribe(host,appListener);
+        if(visible())refresh();
+        if(page==Page.RECENT)recent.refresh();
+        if(settings!=null)settings.resume();
+    }
+    public void stop(){
+        listening=false;AppAlertService.unsubscribe(appListener);
+        feed.stop();events=new EventFeed.Snapshot(-1,0,-1,0);
+        eventApps.clear();counts=Collections.emptyMap();appTotal=0;
+        panning="";
+    }
+    public void destroy(){stop();recent.close();feed.destroy();}
     public boolean visible(){return page!=Page.CLOSED;}
-    public void hide(){page=Page.CLOSED;picker=null;apps.clear();ui.invalidate();}
+    public void hide(){
+        page=Page.CLOSED;picker=null;settings=null;recent.close();
+        apps.clear();panning="";ui.invalidate();
+    }
     private void refresh(){
         running=SonyPlaybackService.running()&&!"media".equals(activeId());
         boolean load=page==Page.ANDROID;
@@ -60,26 +84,71 @@ public final class ActivityMenu {
         appIndex=Math.max(0,Math.min(appIndex,apps.size()-1));
     }
     public void show(){
-        tab=2;Arrays.fill(rows,0);page=Page.TABS;refresh();feed.read();ui.invalidate();
+        settings=null;recent.close();tab=2;Arrays.fill(rows,0);page=Page.TABS;refresh();feed.read();ui.invalidate();
     }
     private void events(EventFeed.Snapshot value,boolean arrival){
         events(value,arrival,host.hasWindowFocus());
     }
     void events(EventFeed.Snapshot value,boolean arrival,boolean focused){
+        String focus=eventFocus();
         events=value;
-        if(!visible()&&arrival&&focused&&host.activeApp()==null&&host.options()==null
+        updateEvents(focus,arrival,focused,false);
+    }
+    public int texts(){return Math.max(0,events.texts);}
+    public int missed(){return Math.max(0,events.missed);}
+    public int appAlerts(){return appTotal;}
+    public int badge(String packageName){return counts.getOrDefault(packageName,0);}
+    private int groups(){return (events.texts>0?1:0)+(events.missed>0?1:0);}
+    private String eventFocus(){
+        if(tab!=0||page!=Page.TABS||rows[0]>=count())return "";
+        return eventId(rows[0]);
+    }
+    private String eventId(int row){
+        return row<groups()?(sms(row)?"#sms":"#calls"):eventApps.get(row-groups()).componentId;
+    }
+    void appEvents(Map<String,Integer> incoming,boolean arrival){
+        if(!listening)return;
+        String focus=eventFocus();
+        if(!incoming.keySet().equals(counts.keySet())){
+            eventApps.clear();
+            // The same package can expose several aliases. Use the same first
+            // launchable component and label as the Android alerts chooser.
+            Set<String> pending=new HashSet<>(incoming.keySet());
+            if(!pending.isEmpty())for(NativeAndroidBridge.App app:host.shortcutApps()){
+                if(pending.remove(app.packageName))eventApps.add(app);
+            }
+        }
+        counts=incoming;
+        appTotal=0;
+        for(NativeAndroidBridge.App app:eventApps)appTotal+=badge(app.packageName);
+        boolean interrupt=arrival&&appTotal>0&&SonyEventsApp.prefs(host).getBoolean("alert-interrupt",false);
+        updateEvents(focus,interrupt,host.hasWindowFocus(),true);
+    }
+    private void updateEvents(String focus,boolean arrival,boolean focused,boolean android){
+        if(!focus.isEmpty()){
+            int index=0;
+            while(index<count()&&!focus.equals(eventId(index)))index++;
+            // Never redirect Select to a neighbour if the highlighted event vanishes.
+            if(index<count())rows[0]=index;
+            else if(count()>0)message("Events changed");
+        }
+        if(!visible()&&arrival&&focused&&host.eventsAllowed()&&host.activeApp()==null&&host.options()==null
                 &&host.number().isEmpty()&&host.helpText().isEmpty()&&host.navigation().screen()==NativeNavigation.Screen.HOME
                 &&!host.isFinishing()){
             show();tab=0;
-            if(SonyEventsApp.popup(host))page=Page.ALERT;
+            if(android||SonyEventsApp.popup(host))page=Page.ALERT;
         }
-        if(visible()){clamp();ui.invalidate();}
+        if(visible()){
+            clamp();
+            if(page==Page.ALERT&&eventCount()==0)hide();
+        }
+        ui.invalidate();
     }
     private String activeId(){return host.activeApp()==null?"":host.activeApp().appId();}
-    private int eventCount(){return Math.max(0,events.texts)+Math.max(0,events.missed);}
+    private int eventCount(){return texts()+missed()+appTotal;}
     private int count(){
         switch(tab){
-            case 0:return (events.texts>0?1:0)+(events.missed>0?1:0);
+            case 0:return groups()+eventApps.size();
             case 1:return (host.activeApp()==null?0:1)+(running?1:0);
             case 2:return shortcuts.size()+1;
             default:return INTERNET.length;
@@ -129,7 +198,7 @@ public final class ActivityMenu {
     }
     private String rowLabel(int i){
         switch(tab){
-            case 0:return sms(i)?"Messages ("+events.texts+")":"Missed calls ("+events.missed+")";
+            case 0:return i>=groups()?eventApps.get(i-groups()).label:sms(i)?"Messages":"Missed calls";
             case 1:return i==0&&host.activeApp()!=null?activeLabel():"Music player";
             case 2:return i==shortcuts.size()?"New shortcut":shortcutLabel(shortcuts.get(i));
             default:return INTERNET[i];
@@ -153,6 +222,9 @@ public final class ActivityMenu {
             if(SonyPlaybackService.running()){
                 Bundle args=new Bundle();args.putBoolean("nowPlaying",true);host.openSonyApp("MediaPlayer",args);
             }
+        }else if(i>=groups()){
+            NativeAndroidBridge.App app=eventApps.get(i-groups());
+            if(app.launch())hide();else message("App unavailable");
         }else{
             hide();Bundle args=new Bundle();args.putBoolean("missed",true);
             host.openSonyApp(sms(i)?"Msg_Inbox":"Calls",args);
@@ -174,6 +246,10 @@ public final class ActivityMenu {
         int step=key==UP||key==LEFT?-1:1;
         switch(page){
             case CLOSED:return;
+            case RECENT:recent.key(key);break;
+            case ALERT_SETTINGS:
+                if(!settings.key(key)){settings=null;page=Page.TABS;clamp();}
+                break;
             case NOTICE:page=Page.TABS;break;
             case ALERT:
                 if(accept&&eventCount()>0)page=Page.TABS;
@@ -214,6 +290,8 @@ public final class ActivityMenu {
                 else if(key==LEFT||key==RIGHT){tab=Math.floorMod(tab+step,4);clamp();}
                 else if(vertical&&count()>0)rows[tab]=Math.floorMod(rows[tab]+step,count());
                 else if(accept)select();
+                else if(key==RSK&&tab==0){settings=new AlertSettings(ui);page=Page.ALERT_SETTINGS;}
+                else if(key==RSK&&tab==1){recent.open();page=Page.RECENT;}
                 else if(tab==2&&rows[2]<shortcuts.size()){
                     if(key==RSK){option=0;page=Page.MORE;}
                     else if(key==CLEAR)page=Page.DELETE;
@@ -225,6 +303,7 @@ public final class ActivityMenu {
     public Bundle save(){
         Bundle out=new Bundle();out.putInt("tab",tab);out.putIntArray("rows",rows.clone());
         out.putString("page",page.name());out.putInt("option",option);out.putInt("destination",destination);
+        if(page==Page.ALERT_SETTINGS)out.putBundle("alert-settings",settings.save());
         if(page==Page.PICKER)out.putString("picker",picker.saveState());
         if(page==Page.ANDROID&&!apps.isEmpty())out.putString("component",new ArrayList<>(apps.keySet()).get(appIndex));
         return out;
@@ -234,6 +313,10 @@ public final class ActivityMenu {
         if(saved!=null&&saved.length==4)System.arraycopy(saved,0,rows,0,4);
         page=Page.valueOf(state.getString("page","TABS"));
         option=state.getInt("option");destination=state.getInt("destination");
+        if(page==Page.RECENT)recent.open();
+        if(page==Page.ALERT_SETTINGS){
+            settings=new AlertSettings(ui);settings.restore(state.getBundle("alert-settings"));
+        }
         if(page==Page.PICKER){picker=host.newShortcutPicker();picker.restoreState(state.getString("picker"));}
         if(page==Page.ANDROID){loadApps();appIndex=Math.max(0,new ArrayList<>(apps.keySet()).indexOf(state.getString("component")));}
         if(page==Page.NOTICE||page==Page.ALERT||page==Page.DELETE||page==Page.MOVE||page==Page.MORE)page=Page.TABS;
@@ -271,7 +354,7 @@ public final class ActivityMenu {
         if(n==0){
             if(tab==0)line(c,71,129,118,ink);
             else ui.text(c,"No running apps",25,142,25,ink);
-            ui.softkeys(c,"","");return;
+            ui.softkeys(c,"",tab==0?"Android":"Recent");return;
         }
         boolean add=tab==2&&selected==shortcuts.size();
         int first=Math.max(0,selected-(add?2:tab==2?3:4)),x=tab==3&&!full?9:18;
@@ -284,10 +367,33 @@ public final class ActivityMenu {
             int color=focus?ui.artwork.color("Home_screen_highlight_text"):ink;
             if(last){ui.text(c,"New shortcut",46,y+24,25,color);break;}
             int activeIcon="demo".equals(activeId())?60111:"messages".equals(activeId())?60510:"media".equals(activeId())?61025:61026;
-            int id=tab==3?WEB_ICONS[i]:tab==1?(i==0&&host.activeApp()!=null?activeIcon:61025):sms(i)?60510:61067;
+            int id=tab==3?WEB_ICONS[i]:tab==1?(i==0&&host.activeApp()!=null?activeIcon:61025):i>=groups()?61026:sms(i)?60836:58866;
             c.drawBitmap(tab==2?shortcutIcon(shortcuts.get(i)):ui.artwork.icon(id),x,y+4,null);
-            int save=c.save();c.clipRect(x+27,y,217,y+32);
-            ui.text(c,rowLabel(i),x+27,y+24,25,color);c.restoreToCount(save);
+            int edge=217, size=25;
+            if(tab==0){
+                // Counts stay readable when the selected app name scrolls.
+                size=22;edge=full?211:200;
+                int value=i>=groups()?badge(eventApps.get(i-groups()).packageName):sms(i)?texts():missed();
+                String suffix="("+value+")";
+                paint.setTypeface(ui.artwork.regular);paint.setTextSize(size);
+                edge-=(int)Math.ceil(paint.measureText(suffix));
+                ui.text(c,suffix,edge,y+24,size,color);edge-=4;
+            }
+            int save=c.save();c.clipRect(x+27,y,edge,y+32);
+            String label=rowLabel(i);
+            int pan=0;
+            if(focus){
+                String token=tab+"-"+i+"-"+label;
+                long now=ui.motionTime();
+                if(!token.equals(panning)){panning=token;focusTime=now;}
+                paint.setTypeface(ui.artwork.regular);paint.setTextSize(size);
+                int extra=(int)Math.ceil(paint.measureText(label))-(edge-x-27);
+                if(extra>0&&now>=0&&focusTime>=0){
+                    long cycle=Math.max(0,now-focusTime)%(2000+extra*30);
+                    pan=Math.min(extra,(int)Math.max(0,cycle-1000)/30);
+                }
+            }
+            ui.text(c,label,x+27-pan,y+24,size,color);c.restoreToCount(save);
         }
         if(tab==3)line(c,55,227,104,ink);
         if(n>5){
@@ -296,7 +402,7 @@ public final class ActivityMenu {
             int height=Math.max(10,156*5/(n+1)),top=114+(156-height)*selected/(n-1);
             paint.setColor(ui.artwork.color("Home_screen_scrollbar_slider"));c.drawRect(218,top,225,top+height,paint);
         }
-        ui.softkeys(c,add?"Add":"Select",tab!=2?"":add?"Android":"More");
+        ui.softkeys(c,add?"Add":"Select",tab==0?"Android":tab==1?"Recent":tab!=2?"":add?"Android":"More");
     }
     private void move(Canvas c)throws IOException{
         bitmap(c,"Popup_image",13,41,214,234);
@@ -322,7 +428,14 @@ public final class ActivityMenu {
         ui.softkeys(c,"OK","");
     }
     public void draw(Canvas c)throws IOException{
-        if(page==Page.PICKER){
+        if(page==Page.RECENT||page==Page.ALERT_SETTINGS){
+            int saved=c.save();
+            try{
+                c.clipRect(0,28,240,320);
+                if(page==Page.RECENT)recent.draw(c);
+                else{ui.background(c);settings.draw(c);}
+            }finally{c.restoreToCount(saved);}
+        }else if(page==Page.PICKER){
             if(picker.screen()==NativeNavigation.Screen.MAIN){
                 host.originalView.drawShortcutDesktop(c,picker);
                 if(shortcuts.find("main")<0){

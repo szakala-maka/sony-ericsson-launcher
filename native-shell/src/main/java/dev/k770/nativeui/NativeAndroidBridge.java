@@ -136,7 +136,10 @@ public final class NativeAndroidBridge {
                         && start(new Intent(Intent.ACTION_MAIN)
                         .addCategory(Intent.CATEGORY_LAUNCHER).setComponent(component)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                                | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))) return true;
+                                | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))) {
+                    dev.k770.nativeui.activity.RecentApps.record(activity, componentId);
+                    return true;
+                }
             } catch (PackageManager.NameNotFoundException | SecurityException
                     | IllegalArgumentException ignored) {
                 // Recheck because an app may be disabled or removed after apps().

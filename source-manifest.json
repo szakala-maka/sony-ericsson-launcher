@@ -131,6 +131,10 @@
       "sha256": "f460501771324cdf07b6894c2371bbb7d2f559eb0f1a47673cbe303a99647395"
     },
     {
+      "path": "docs/events-0.30.0.gif",
+      "sha256": "407eb1cb17231258d83e68e96e5ab7802a067b67e95a4b04f33b3bd0f968200a"
+    },
+    {
       "path": "docs/files-0.16.0.gif",
       "sha256": "9ff2382c42e6b18bc257b7dbd907fc16a715df5587c11c72779a1fd3408abd95"
     },
@@ -279,6 +283,10 @@
       "sha256": "0bc6f5e88897011e298d9be52e478066dd8eb92c023e34940bac2a6e2a26cadd"
     },
     {
+      "path": "docs/release-0.30.0.md",
+      "sha256": "fe35f357ba55fe51add6dd9b81b6defa1a1c30e8cd30a65c4a7836dc281c7a23"
+    },
+    {
       "path": "docs/release-0.4.0.md",
       "sha256": "80da9d8140cda4b1bd2cb78532d4bdb7cda62c9fbc6efa1a51b37a6faf6471b0"
     },
@@ -344,7 +352,7 @@
     },
     {
       "path": "fidelity/activity-native.md",
-      "sha256": "afce977c25909dfa7f7a7d2aab64d9882da01f37c2c6f8f5d74007f976a4fdb4"
+      "sha256": "4e4eff797db82150f779071cc772b784c527d123a249e8ca8b193ccfaf6c7309"
     },
     {
       "path": "fidelity/alarm-tone-tests/AlarmToneTest.java",
@@ -369,6 +377,50 @@
     {
       "path": "fidelity/alarm-view-tests/verify.py",
       "sha256": "737901099ae950c7a392a2afb2d43c906ebdde837cfee4d70e8aac50cda5f45c"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/AlertSettingsTest.java",
+      "sha256": "e0ab8f8b02797161aeb90bb0a9692a82c08692ca6bfdd794d2e472e56f1abc97"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/android/content/Context.java",
+      "sha256": "bae73ada77613e87adde1f30a6be2eb000e90a1158dd3745642dbe5cadf977b2"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/android/content/Intent.java",
+      "sha256": "7e11bc51db40a22306d265a7460c7a3f4d8121e393296af9ab81a919b03bff0c"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/android/content/SharedPreferences.java",
+      "sha256": "80822d4707937dc5c511b8d266d3980a33203d430f57b916bb1119033ff8292c"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/android/os/Bundle.java",
+      "sha256": "e2db4029af3610c8549b1ab3537dde0500ab0e477d4e27f5a1a92636c2dbc687"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/dev/k770/nativeui/activity/AppAlertService.java",
+      "sha256": "3581079581b9999b003190f0213dc0711bf0e17dc2e1767f4078900c05b6954b"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/dev/k770/nativeui/NativeAndroidBridge.java",
+      "sha256": "3e801fcbed208705514492a5e6ac7f2c266675f285ba5ce0f280050c0af994a1"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/dev/k770/nativeui/NativeLauncherActivity.java",
+      "sha256": "783c04470a9614fae3396b0bddd876688d6d815c91736dd6a6cb68ce730333e0"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/host-stubs/dev/k770/nativeui/SonyUi.java",
+      "sha256": "b7b761957533d26d11ddabc4da5a7bc0775c7258acb16bf771c7b2d7de495d38"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/README.md",
+      "sha256": "fdc64a04c66cc9939cfddcd2bdbdf98ce41f1ab5e7654d0e659691164891d43e"
+    },
+    {
+      "path": "fidelity/alert-settings-tests/run.ps1",
+      "sha256": "8099b8ef4249f8871dce39bdc8f6004a13db6380109cc0a1c4fe1e823f1faae0"
     },
     {
       "path": "fidelity/answer-native-tests/AnswerTest.java",
@@ -443,6 +495,82 @@
       "sha256": "d821bcf34a98d95165e10e29d2f41d9d2c03c4ae6abc554496d98835f8660c6f"
     },
     {
+      "path": "fidelity/app-alert-tests/AppAlertTest.java",
+      "sha256": "43d04dad2efcf228d03cdbed390963e9c017bfe7c7e390a35b41cdb9bc657f47"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/app/Notification.java",
+      "sha256": "36aca64de3dfe2a9acd5026528a1ccbad463a937193ddcd5d9bb0fb0d2253e5d"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/app/NotificationChannel.java",
+      "sha256": "8c7e998b07f36f925092af46e3f01c5cba2de37df5ce6a650015efb2fdeb310d"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/app/NotificationManager.java",
+      "sha256": "1cbd92c1c65576c403b5b2c9c154cef2e8275e310cc0ef15df89abcb16543409"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/content/ComponentName.java",
+      "sha256": "9257c8b5cbb838ba6ab4cdd12a85a042675133886efa043137505fee7059cff4"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/content/ContentResolver.java",
+      "sha256": "3efac3641e54fb32b0a5c34b6ff866167f7271f2681eb0f804636ca033327f91"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/content/Context.java",
+      "sha256": "eb4761081da2564b153d08a379dbf4d7c3c3b35e72560bfafcae0391789e186f"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/content/res/Configuration.java",
+      "sha256": "b9d5a615f96d7efff9e7a4c2b03c28143af12a213847100cc1d53bcdc3e3af91"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/content/SharedPreferences.java",
+      "sha256": "b2417aa3a65ca7804535d8a13c94504e7b3d8998ac5d68c045d42d399bb5f253"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/os/Build.java",
+      "sha256": "56cbe29d4dc18a8a1a49c2bec4affa1ea92a5e1cc28832dcf3348193b52c717d"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/os/Looper.java",
+      "sha256": "8315e764f3efb4a84a0c8d6c179f55679ea022702659ec685c3222697e6ae692"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/os/Process.java",
+      "sha256": "16b09b1a9a706f57000c4cc4d280c31ddc161279a2fcc05bebe47d4fcdf3db23"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/os/UserHandle.java",
+      "sha256": "41aa6cf3088b220935d75ada6540b25e262c1b6ccb4c98b1d8abaaea959d8184"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/provider/Settings.java",
+      "sha256": "ecaba9b12318dbd72f2a94e277e3f85f2a50488e07dd5cb0d0bf7b74179c3adc"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/service/notification/NotificationListenerService.java",
+      "sha256": "f43a54fbcc835f4de47f414d8ca4af153355896684f7617763fccbff78b6e200"
+    },
+    {
+      "path": "fidelity/app-alert-tests/host-stubs/android/service/notification/StatusBarNotification.java",
+      "sha256": "573b44081fd3f96851415b3263d6fc77ce0ad285498b619264e29e24990660af"
+    },
+    {
+      "path": "fidelity/app-alert-tests/README.md",
+      "sha256": "7a5e2fccba3c49025f4aa86b8631c97453dd88e31fcc69e68a5ea42af4d1d210"
+    },
+    {
+      "path": "fidelity/app-alert-tests/SonyEventsApp.java",
+      "sha256": "2726839caf929aa4bec17c5790751c8ac601fc4a90f578a784852c7fda32b5f4"
+    },
+    {
+      "path": "fidelity/app-alert-tests/verify_alerts.py",
+      "sha256": "04e07b0ad8561ab3098f1157ff17daf516f4735966603af2096e95f8e712d768"
+    },
+    {
       "path": "fidelity/app-folder-tests/AppFoldersTest.java",
       "sha256": "edc727b8bee35e82235fd54ac6c0df87fcf606ccfaa36f4bf1f54f592a9bc255"
     },
@@ -472,11 +600,11 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "5dc7def2f2db15e95a3bbd5009ba0f3ae792f75c5c98b5b82c661f77b9716e64"
+      "sha256": "1c69603ce937a7134d29a89e686fdeaa88455c5e7b9b32b33b719f89aa8751b7"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "59258ab2633ab3b1a9456c8500ff73584cc79281f758100b57c978187b1367a2"
+      "sha256": "30021a8d99d25c64b504c2af70a597328130f95af7d0df6c4468dd8c0b207964"
     },
     {
       "path": "fidelity/app-scope/README.md",
@@ -1177,6 +1305,18 @@
     {
       "path": "fidelity/equalizer-view-tests/Test-EqualizerView.ps1",
       "sha256": "b674df2fe2ed69e6626ae2efab480eff4502bbe6957b271bedc0ddc3a484b8ea"
+    },
+    {
+      "path": "fidelity/event-status-tests/check_android.py",
+      "sha256": "d1546783800c10ed3d87700f12d553af0756fb50a1792dc1dabca4fbd7e6ae9b"
+    },
+    {
+      "path": "fidelity/event-status-tests/README.md",
+      "sha256": "11b0a9c0e0af4ffc2662bb0a3451d8aab60e609929dcb01932d78ebc2a6c4bfc"
+    },
+    {
+      "path": "fidelity/event-status-tests/verify_event_status.py",
+      "sha256": "f32f331d73a35fcd4c389e708ce534021390371cc231a5e0cdb00e870758881f"
     },
     {
       "path": "fidelity/file-batch-tests/FilesBatchTest.java",
@@ -2335,6 +2475,42 @@
       "sha256": "456082f4541457cd2b8422682d5177be45a9e325dde359ac473c58667dfecf97"
     },
     {
+      "path": "fidelity/recent-app-tests/host/Context.java",
+      "sha256": "430ff03bdb36b52a27e141953d09440d27edc9f264e71bb6b463e98f6c02830b"
+    },
+    {
+      "path": "fidelity/recent-app-tests/host/NativeAndroidBridge.java",
+      "sha256": "a82156ca0630193fb6eb83866b2bf20f4d3fba5565b61911677a95f423fc6189"
+    },
+    {
+      "path": "fidelity/recent-app-tests/host/NativeLauncherActivity.java",
+      "sha256": "8201746cb57826f1a317567aabd800df3b27b6d8f1770edbfca1c1e9fdb5f00c"
+    },
+    {
+      "path": "fidelity/recent-app-tests/host/SharedPreferences.java",
+      "sha256": "9e1cea7ce4af869dc5c4629ed1610dd5666292fe1538cec1311a0f2426b77a3d"
+    },
+    {
+      "path": "fidelity/recent-app-tests/host/SonyEventsApp.java",
+      "sha256": "726fa358ba50452c772937b0bcd63ce87bf51f7524923ef9e5a45c8d7c4b0d6d"
+    },
+    {
+      "path": "fidelity/recent-app-tests/host/SonyUi.java",
+      "sha256": "0eb4e6edfedb8372aaac02dcb950be9b275fb03ae738a4ce0b31b38ec2054e0c"
+    },
+    {
+      "path": "fidelity/recent-app-tests/README.md",
+      "sha256": "56afb759855a842c3cb6bee4ae1d02b19537d9ca3524fc6ded9078ca8d4312c1"
+    },
+    {
+      "path": "fidelity/recent-app-tests/RecentAppsTest.java",
+      "sha256": "7a9ddcec2e897e156f7b1635525f54011d34f3feb9d62c11771e8953f6c8b47a"
+    },
+    {
+      "path": "fidelity/recent-app-tests/run.ps1",
+      "sha256": "6d152af0a5999ff1ded87ccf237ee26901389d07dca1a2d6c317fa44d270f362"
+    },
+    {
       "path": "fidelity/resource-linker/icon_bank.py",
       "sha256": "86bc4d96049b020ea019cb00dffe491baa2c2c70dcc2babce149479a74226084"
     },
@@ -2852,11 +3028,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "e642a001fcae20151301232039e8948026c18557b47a9f3dc4674e1a5188a7aa"
+      "sha256": "326828e145ce0e0c67acbe9e450684b53c5d11bf69d3cedc2e96b0fc2a94d57b"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "58d0dc7c77e4d939a9ae92dfe551e2632ccee1c61ae542bd7be5362bf55c1665"
+      "sha256": "541d6f98470a5d555208740530c640ebc9310eefc2d02a8dd5038144d5e3331e"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -2865,6 +3041,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/activity/ActivityDeviceTest.java",
       "sha256": "2abee0fb8388e1ebe0e3af44672ac65eddc78eca5f4cfeef6b1a1278f423c788"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/activity/AppEventsDeviceTest.java",
+      "sha256": "a0d1308bc5039adfb6484d4282e43fb9374101a3b897091f7456ca4cb95ffcc0"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/AppCatalogDeviceTest.java",
@@ -3012,7 +3192,7 @@
     },
     {
       "path": "native-shell/src/main/AndroidManifest.xml",
-      "sha256": "07e7ceef1725050f5f4f5db1354c42647368e624ddeead2cd1d64b145394b31b"
+      "sha256": "562b2505528ca8efd86cfbe249a4387ec0e5b82cab6ce3667ec63856419e5c6a"
     },
     {
       "path": "native-shell/src/main/assets/sony/bank/58689.icn",
@@ -12304,11 +12484,23 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/activity/ActivityMenu.java",
-      "sha256": "89d65813e9c35f4612d84f9162441e8b5301dd21deb3c7b33a3e3670f1a30a8c"
+      "sha256": "afbfff34ef280eef2e31b70a1e4133c50fd02c820149597685ef47bb30b73105"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/activity/AlertSettings.java",
+      "sha256": "abb21a6bee94b74f481c5f489fad513a6033e95d76f6144210b0bbf5fda416c6"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/activity/AppAlertService.java",
+      "sha256": "b5465d07ebf9d955588f94e0171ea434d3ae0b25616db34e3416b7283db010d4"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/activity/EventFeed.java",
       "sha256": "047b7b4108853574031fc66f681fce63942d410ec603d809979599fb43c0e275"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/activity/RecentApps.java",
+      "sha256": "d785bf27ebb36123d107126cf2584b56943c035224398e8958189df89c06ca97"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/activity/ShortcutList.java",
@@ -12316,7 +12508,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/activity/SonyEventsApp.java",
-      "sha256": "ef169de4f4bb054ea650e8d03f39277923ffbaed7f9cf818353445c56c41e301"
+      "sha256": "ca90c25a2bf78856c46fea5946101ee9420f9e1e94f188dc337a37d4c0fae241"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/answer/CallerAnnouncer.java",
@@ -13088,7 +13280,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeAndroidBridge.java",
-      "sha256": "d07be8aafc9ee497e20741c3f74d5cd599e34c5821597e2848e5eeeae7230b16"
+      "sha256": "beef455fbb64e44fa7a4a9cb82fb4d1a5b9fa8e28ba0325933949ab63d3cb782"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
@@ -13096,15 +13288,15 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
-      "sha256": "abcd77a9cd1314b25f1905ad234c4815b088263c082361fb271da2118d2a3935"
+      "sha256": "1d6b48f4f2206ce8d0e38a22e726b54634caf6d7bbc79a35690b7d0e1e4b518a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "254606ed85131663c6e74adc150a292cb436767acb38e430efcc0b4b526b370c"
+      "sha256": "4dcd6d933c3d0a2bba386c4a91485715b24dd5bdd455bb9d1b14273239251943"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
-      "sha256": "f14d68d4f86e2fb0a743dc5fed433f6cbbff1061d9a205a114676ae096ae6d4d"
+      "sha256": "c0c27eb083ab914e3fb2ca66bf77dbc35a21ea6f7ccf0b8eb67fe8b7bcc164cc"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeNavigation.java",
@@ -13712,7 +13904,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "808c2ec3f23092021e21eeb1cf89e29f5d4700ebdf0a0288be4dacc74659e15b"
+      "sha256": "78f33c5ff614ebefde0abf46cbc3989ee8638be6ba6dd4244c8097d71ab62bac"
     },
     {
       "path": "settings.gradle",

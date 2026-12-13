@@ -31,6 +31,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private int holding=-1;
     private long heldSince;
     private boolean holdDone;
+    /** Background updates must never put an interactive panel above the keyguard. */
+    public boolean eventsAllowed(){return resumed&&!guard.locked()&&!isFinishing()&&!isDestroyed();}
     private boolean standbyPage(){
         return nav.screen()==NativeNavigation.Screen.HOME&&activeApp==null&&options==null
                 &&!keySetup.visible()&&!activityMenu.visible()&&helpText.isEmpty();
@@ -154,7 +156,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
     }
     private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help","Activity menu","Physical keys"};
-    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Add to Applications","Add to Games","Refresh","Launcher options","Folders","Grid / list view"};
+    private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Add to Applications","Add to Games","Refresh","Launcher options","App alerts","Folders","Grid / list view"};
 
     @Override public void onCreate(Bundle state){
         super.onCreate(state);prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
@@ -331,6 +333,10 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 if(!filter.isEmpty())title+=", find "+filter;
                 description=title+(shownApps.isEmpty()?", no results":", "+shownApps.get(appIndex).label+
                         ", "+(appIndex+1)+" of "+shownApps.size());
+                if(!shownApps.isEmpty()){
+                    int count=activityMenu.badge(shownApps.get(appIndex).packageName);
+                    if(count>0)description+=", "+count+(count==1?" alert":" alerts");
+                }
             }
         }
         if(!description.contentEquals(originalView.getContentDescription()))originalView.setContentDescription(description);
@@ -382,7 +388,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(menuPins.contains(false,id))names[4]="Remove from Applications";
             if(menuPins.contains(true,id))names[5]="Remove from Games";
         }
-        names[9]=appGrid()?"List view":"Grid view";
+        names[10]=appGrid()?"List view":"Grid view";
         return Arrays.asList(names);
     }
     @Override public void left(){
@@ -494,10 +500,15 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                 case 6:refreshApps();break;
                 case 7:showOptions(false);break;
                 case 8:
+                    Bundle args=new Bundle();
+                    if(app!=null)args.putString("package",app.packageName);
+                    openSonyApp("AndroidAlerts",args);
+                    break;
+                case 9:
                     folders.open(folder,app==null?"":app.componentId,app==null?"":app.label);
                     activeApp=folderPanel;
                     break;
-                case 9:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
+                case 10:prefs.edit().putBoolean("apps-grid",!appGrid()).apply();break;
             }
         }else switch(selected){
             case 0:openApps();break;

@@ -91,6 +91,10 @@ public final class NativeChrome {
         loadIcon(CHARGING_ID, 39, 24);
         loadIcon(61091,26,24);
         loadIcon(60443,26,24);
+        loadIcon(58868,26,24);
+        loadIcon(60839,26,24);
+        loadIcon(60974,26,24);
+        loadIcon(62232,26,24);
         loadIcon(RADIO_DISABLED_ID, 29, 24);
         for (int id = SIGNAL_ZERO_ID; id <= SIGNAL_ZERO_ID + 5; id++) loadIcon(id, 29, 24);
     }
@@ -148,14 +152,12 @@ public final class NativeChrome {
         if(freeze&&!frozenStatus)refreshAndroidState();
         frozenStatus=freeze;
     }
-    int watchX(boolean locked){
-        if(!airplane&&signalLevel<0)return 88;
-        return 32+(locked?26:0)+(silent?28:0);
-    }
+    static final int LOCK=1,SMS=2,MISSED=4,WATCH=8,APP_ALERT=16;
+
     public void drawStatus(Canvas canvas, boolean standby, long nowMillis) {
-        drawStatus(canvas,standby,nowMillis,false);
+        drawStatus(canvas,standby,nowMillis,0);
     }
-    void drawStatus(Canvas canvas,boolean standby,long nowMillis,boolean keypadLocked) {
+    void drawStatus(Canvas canvas,boolean standby,long nowMillis,int indicators) {
         if (canvas == null) throw new IllegalArgumentException("Canvas required");
         if(!standby)artwork.overlay(canvas,"Statusbar_image",0,0);
         clock.setColor(artwork.themedColor("Statusbar_clock",clockColor));
@@ -179,8 +181,17 @@ public final class NativeChrome {
                 canvas.drawText(networkText, 2, 20, adaptation);
                 canvas.restoreToCount(clipped);
             }
-            if(keypadLocked)canvas.drawBitmap(icons.get(60443),airplane||signalLevel>=0?32:114,2,pixels);
-            if(silent&&(airplane||signalLevel>=0))canvas.drawBitmap(icons.get(61091),keypadLocked?58:32,2,pixels);
+            // StatusRow field 1 in layout.xml has six 26px cells on a 28px pitch.
+            // Active entries compact in MAIN table order. Keep the final three
+            // free for the clock outside standby and the first two for transport text.
+            int cell=airplane||signalLevel>=0?32:88,last=standby?172:88;
+            if((indicators&MISSED)!=0){canvas.drawBitmap(icons.get(58868),cell,2,pixels);cell+=28;}
+            if(silent&&cell<=last){canvas.drawBitmap(icons.get(61091),cell,2,pixels);cell+=28;}
+            if((indicators&SMS)!=0&&cell<=last){canvas.drawBitmap(icons.get(60839),cell,2,pixels);cell+=28;}
+            if((indicators&LOCK)!=0&&cell<=last){canvas.drawBitmap(icons.get(60443),cell,2,pixels);cell+=28;}
+            if((indicators&WATCH)!=0&&cell<=last){canvas.drawBitmap(icons.get(62232),cell,2,pixels);cell+=28;}
+            // Small stacked windows represent the Android extension.
+            if((indicators&APP_ALERT)!=0&&cell<=last)canvas.drawBitmap(icons.get(60974),cell,2,pixels);
             if (batteryPercent >= 0) {
                 int step = Math.min(10, Math.max(0, (batteryPercent + 5) / 10));
                 canvas.drawBitmap(icons.get(BATTERY_IDS[step]), 200, 2, pixels);

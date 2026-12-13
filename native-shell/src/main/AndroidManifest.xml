@@ -73,6 +73,10 @@
     </queries>
     <application android:requestLegacyExternalStorage="true" android:label="K770 Native Launcher" android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar" android:enableOnBackInvokedCallback="false">
         <provider android:name=".files.FilesShareProvider" android:authorities="${applicationId}.files.share" android:exported="false" android:grantUriPermissions="true"/>
+        <service android:name=".activity.AppAlertService" android:exported="false"
+            android:label="K770 app alerts" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+        </service>
         <service android:name=".display.SonyWallpaperService" android:permission="android.permission.BIND_WALLPAPER" android:exported="true" android:label="K770 wallpaper">
             <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/sony_wallpaper"/>

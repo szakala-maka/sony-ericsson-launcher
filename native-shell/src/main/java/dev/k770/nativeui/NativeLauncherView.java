@@ -122,12 +122,19 @@ public final class NativeLauncherView extends View {
             long uptime=SystemClock.uptimeMillis();
             if(stage!=null&&frozenTime<0)stage.tickGuard(running&&hasWindowFocus(),uptime);
             boolean locked=standby&&stage!=null&&stage.guard.locked();
-            if(!fullScreenApp)chrome.drawStatus(lcd,standby||dialing,now,locked);
-            if(!fullScreenApp&&stage!=null&&stage.organizer!=null&&stage.organizer.watchInBackground())
-                lcd.drawBitmap(artwork.icon(62232),chrome.watchX(locked),2,null);
-            dev.k770.nativeui.activity.ActivityMenu panel=host instanceof NativeLauncherActivity?
-                    ((NativeLauncherActivity)host).activityMenu():null;
+            dev.k770.nativeui.activity.ActivityMenu panel=stage==null?null:stage.activityMenu();
             boolean showing=panel!=null&&panel.visible();
+            if(!fullScreenApp){
+                int indicators=locked?NativeChrome.LOCK:0;
+                if(stage!=null&&stage.organizer!=null&&stage.organizer.watchInBackground())indicators|=NativeChrome.WATCH;
+                if(panel!=null){
+                    if(panel.missed()>0)indicators|=NativeChrome.MISSED;
+                    if(panel.texts()>0)indicators|=NativeChrome.SMS;
+                    if(panel.appAlerts()>0)indicators|=NativeChrome.APP_ALERT;
+                }
+                // settings-final-01 steps 041-045 keep the clock above the Activity window.
+                chrome.drawStatus(lcd,(standby||dialing)&&!showing,now,indicators);
+            }
             boolean overlay=host.idle()!=null&&host.idle().drawOverlay(lcd,
                     !showing&&standby&&host.helpText().isEmpty()&&running&&frozenTime<0&&hasWindowFocus(),now);
             if(overlay){ /* Idle renderer owns the LCD until the next key. */ }
@@ -355,6 +362,15 @@ public final class NativeLauncherView extends View {
             icon.setBounds(x,y,x+size,y+size);icon.draw(lcd);
         }catch(RuntimeException invalid){appIcons.remove(app.componentId);}
         finally{lcd.restoreToCount(saved);}
+        if(host instanceof NativeLauncherActivity){
+            int count=((NativeLauncherActivity)host).activityMenu().badge(app.packageName);
+            if(count>0){
+                int cx=x+6,cy=y+6;
+                badge.setColor(0xffa52036);lcd.drawCircle(cx,cy,9,badge);
+                badge.setColor(Color.WHITE);badge.setTextSize(count>9?12:15);badge.setTextAlign(Paint.Align.CENTER);
+                lcd.drawText(count>9?"9+":Integer.toString(count),cx,cy+5,badge);
+            }
+        }
         if(host.favourite(app.componentId)){
             int cx=x+size-5,cy=y+size-5;
             badge.setColor(0xff35254b);lcd.drawCircle(cx,cy,8,badge);

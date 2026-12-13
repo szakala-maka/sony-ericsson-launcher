@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Android alerts and recent apps
+
+![Activity menu, Android alert counts and recent apps on the Android emulator](docs/events-0.30.0.gif)
+
+- **F3, Left, Left** opens **New events**. Select **Android** with the right softkey to choose which apps can show counts. To start from an app, highlight it in **Android apps** and choose **More > App alerts**.
+- **F3, Left** opens **Running apps**. The right softkey **Recent** offers a list of the last eight apps opened through K770 during this session.
+- Both features start off. Android grants broad notification access. K770 uses notification metadata for counts and shows no message content. App badges appear in the Android list and grid.
+
+See [the Activity menu guide](docs/release-0.30.0.md) for setup, access and privacy.
+
 ## Physical keys
 
 ![Testing a button and assigning the left softkey on the Android emulator](docs/keys-0.29.0.gif)

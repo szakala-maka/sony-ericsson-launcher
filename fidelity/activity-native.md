@@ -1,12 +1,18 @@
 # Activity menu
 
-Use F3, or hold Menu for at least 650 ms and choose Activity menu. If F3 is already assigned as a softkey it keeps that mapping. A standby direction can also be assigned in Settings > General > Shortcuts > More. A single Back closes one level. The right softkey remains separate.
+Use F3, or hold Menu for at least 650 ms and choose Activity menu. Choose Physical keys in launcher options to assign an additional Activity menu button. A standby direction can also be assigned in Settings > General > Shortcuts > More. A single Back closes one level. The right softkey remains separate.
 
 Left and Right cycle New events, Running apps, My shortcuts and Internet. The panel opens on My shortcuts. Go Up from Bluetooth for New shortcut. Select opens the Sony picker, where the right softkey assigns the highlighted target. The right softkey on New shortcut opens the installed Android app picker. More on an existing row offers Delete and Move. Deletion affects only that shortcut. If Main menu has been removed, Clear in the Sony desktop picker adds it back. The local list holds up to 32 targets. A missing app or unfinished Sony feature can still be removed.
 
-Running apps returns to the current Sony module or music playback. It does not enumerate other Android tasks. Internet offers Enter address, Search Internet and Bookmarks. Search submits to Google over HTTPS only after explicit confirmation. Restoring a page presents its address for confirmation. Service availability and the original TrackID service are outside these tests.
+Running apps returns to the current Sony module or music playback. Its Recent softkey offers an optional in-memory list of the last eight Android components opened from the launcher. Android task enumeration is never used. Internet offers Enter address, Search Internet and Bookmarks. Search submits to Google over HTTPS only after explicit confirmation. Restoring a page presents its address for confirmation. Service availability and the original TrackID service are outside these tests.
 
-Settings > General > New events saves Activity menu or Pop-up. While the launcher is resumed, it reads unread SMS and new missed call totals only where access already exists. The first successful sample is a baseline. Arrival detection compares the newest provider row IDs, so ID reuse and provider delays can affect results. A foreground standby alert requires window focus. The observer never marks anything read, requests permissions or persists message text. No Android notification listener is used.
+Settings > General > New events saves Activity menu or Pop-up. While the launcher is resumed, it reads unread SMS and new missed call totals only where access already exists. The first successful sample is a baseline. Arrival detection compares the newest provider row IDs, so ID reuse and provider delays can affect results. A foreground standby alert requires window focus. The observer never marks anything read, requests permissions or persists message text. The Android softkey opens separate, optional app alerts.
+
+AppAlertService requires both Android notification access and a local switch with an explicit package list. Immutable counts reach the UI only while the launcher is resumed. Badges are per package, including aliases. The New events tab opens the first launcher component in catalog order. Full details are in [the alert guide](../docs/release-0.30.0.md). A notification update cannot redirect the selected event to a different package. The launcher keyguard suppresses foreground prompts.
+
+Status icons use [the MAIN placement table](event-status-tests/README.md). The app alert binding for 60974 and extra right softkeys are Android adaptations. The populated list uses 60836 and 58866 from the existing message and call lists. Count alignment and scrolling are inferred.
+
+Run dev.k770.nativeui.activity.AppEventsDeviceTest on a disposable Android 16 AVD without notification access. It checks the service declaration, alert and recent settings, synthetic counts, keyguard, app catalog, notification removal while focused, and opening and returning from the isolated Zinnia fixture. Live listener binding requires separate verification.
 
 ## Original comparison
 

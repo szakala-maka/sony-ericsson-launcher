@@ -138,7 +138,7 @@ def build(a):
         "idle": ("idle/SonyIdleApp.java", ["idle/IdlePictures.java","idle/IdleStandby.java","idle/IdleLabel.java"]),
         "sounds": ("sounds/SonySoundsApp.java", ["sounds/AndroidTones.java","sounds/SoundPlayback.java","sounds/SoundCatalog.java"]),
         "files": ("files/SonyFilesApp.java", ["files/SafFiles.java", "files/FilesTransfer.java","files/LocalFiles.java","files/AndroidFiles.java","files/FilesShareProvider.java","files/PictureBrowser.java","files/PictureCanvas.java","files/PictureMotion.java","files/FilesSession.java","files/StorageLocations.java","files/MemoryStatus.java","files/MemoryStatusScan.java","files/FolderView.java","files/FolderLayouts.java","files/FileListView.java","files/FileOptionsView.java","files/FileOptionsLabels.java","files/FilesBatch.java","files/VideoThumbnail.java"]),
-        "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java"]),
+        "activity": ("activity/SonyEventsApp.java", ["activity/ActivityMenu.java","activity/ShortcutList.java","activity/EventFeed.java","activity/AlertSettings.java","activity/AppAlertService.java","activity/RecentApps.java"]),
         "keypad": ("keypad/SonyKeypadApp.java", ["keypad/KeyGuard.java","StandbyDial.java","keypad/HardwareKeys.java","keypad/KeySetup.java"]),
         "security": ("security/SonyCertificatesApp.java", []),
         "status": ("status/SonyStatusApp.java", ["status/AndroidStatus.java"]),
@@ -282,7 +282,7 @@ def build(a):
     rule("Settings_Status_Id", NATIVE, "status", "Sony status summary, current device readings, detail and refresh.", "Uses ringer state for profile. OEM status and battery fields vary.")
     rule("Settings_Battery_Id", NATIVE, "settings", "Real Android build, battery, uptime and status reads.",
          "Read-only status is the named operation for these two entries, unlike diagnostic substitutes for other commands.", "adapted_function")
-    rule("Settings_RightNow_Id", NATIVE, "activity", "Persistent Activity menu or Pop-up choice for newly observed SMS and missed calls on standby.", "Read-only provider counts with existing access. No background monitor or carrier enrollment.")
+    rule("Settings_RightNow_Id", NATIVE, "activity", "Activity menu or Pop-up for unread texts and missed calls. Optional selected Android app counts and recent launcher components.", "SMS and call counts use existing read access. App alerts require opt-in and Android notification access. Recent entries stay in process memory.")
     rule("DemoMode_Id", NATIVE, "demo", "Original bundled K770 Demo tour MP4 with explicit playback.", "Android codec and physical audio behavior require device checks.")
     rule("SetShortcuts_Id", NATIVE, "shortcuts", "Four standby directions, original menu tree and Android launcher component selection.", "Android defaults and More options are adaptations. Physical Qin dispatch remains unverified.")
     rule("Settings_Background_Id Display_SetTheme_Id", NATIVE, "display", "Sony wallpaper folders, animated picture grid, factory and imported THM preview, animated skin images, theme information, persistence and Android system wallpaper application.", "Flash animation support is bounded to recovered movies. Live wallpaper requires Android confirmation.")
