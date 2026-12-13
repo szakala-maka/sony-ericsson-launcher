@@ -1,5 +1,13 @@
 # Native Sony File manager
 
+## Sound playback
+
+The original Music list on files-final-b step 125 has Play and More on MusicDJ demo. Its All files heading uses 60012 at (77,35). MIDI rows use 59932 and the M4A uses 59930 at x4. The phone badge 59952 at x31 moves to a single 60014 in the In phone heading on files-deep-a step 230. File text moves from x58 to x31. The corresponding card header uses 60013 by inference. Step 233 shows the Information sheet. Android reports the modification date where available, so the sheet labels it Date. Duration comes from the prepared player. Before preparation the sheet shows Unknown.
+
+The file browser keeps the displayed sort and filter while the sound panel is open. It reuses the Music player body with the Sony notes artwork. The original trace establishes the file list and softkeys. Playback controls and the More actions are an Android adaptation. Play all visits the visible sound files in sequence and stops on a failed open. Loop is local to the panel. Opening Information, Send or Open with releases the player. The Android chooser still requires confirmation.
+
+SoundSource rechecks file identity and version before and after opening a read-only descriptor. Mounted paths use the existing storage policy and no-follow open. Android tree documents require a current URI grant and a seekable regular file. API 26 through 29 also require readable descriptor flags in procfs. A single playback worker serializes preparation, seeking and release. A timeout ends the wait on screen after 15 seconds. A provider call that ignores cancellation can still delay subsequent opens. Back, End, loss of foreground and a noisy audio route release the preview. Audio focus loss pauses it. No path, temporary URI or preview queue is saved to Music player.
+
 Opening a regular .vcf entry runs the existing access and version
 check, then passes a content URI to the native phonebook. The receiving
 screen shows only supported fields. A new copy requires **Save** in

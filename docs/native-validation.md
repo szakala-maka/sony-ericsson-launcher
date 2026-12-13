@@ -1,5 +1,22 @@
 # Native Android validation
 
+## File manager sounds
+
+Use a disposable ranchu emulator with speaker output disabled, music volume muted and a fresh Music player queue. Run the file tests sequentially because they share a temporary provider. With the matching test APK installed, use
+`adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.files.SoundDeviceTest`.
+
+The runner builds a temporary Sounds directory with two copies of the packaged Wonderful alarm, a text file and a corrupt audio file. It dispatches physical key events to the launcher. Android opens actual descriptors and decodes the files. The test checks elapsed time, pause, five-second seeks, track changes, Play all, loop, return selection, failure and cancellation. It verifies that the Music player service and saved queue remain untouched. It also checks a replaced document before and after the listing is updated. The test controls access to the temporary provider. It does not enroll a folder through the system picker or require access to personal storage.
+
+Host checks from the launcher source directory use Python 3, JDK 17 and Android SDK 35.
+
+```text
+python -B fidelity/sound-source-tests/test_sound_source.py
+python -B fidelity/sound-label-tests/check.py
+python -B fidelity/file-list-view-tests/check.py --api35
+```
+
+These cover file types, descriptor validation, original labels and the storage tab layouts. Physical audio routing, sound quality, OEM key handling, real removable volumes and third-party providers still require hardware testing.
+
 ## Local TrackID
 
 On an isolated emulator with the matching test APK installed, use

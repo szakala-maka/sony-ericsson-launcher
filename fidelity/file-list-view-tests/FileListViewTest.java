@@ -77,6 +77,14 @@ public final class FileListViewTest {
         session.places.add(new StorageLocations.Place(card,card.path,"Card",0));
         c=render(session,2,false,Collections.emptySet());
         has(c,"icon59917 31 130","icon58912 202 130");
+        for(int tab=1;tab<=2;tab++){
+            Canvas one=new Canvas();
+            view.draw(one,session,1,"Music","Play","More",false,null,tab);
+            has(one,"Demo tour 31 119 25 1");
+            assert !one.events.contains("icon59917 31 99")&&!one.events.contains("icon59952 31 99");
+            String prefix=tab==1?"icon60013 ":"icon60014 ";
+            assert one.events.stream().anyMatch(event->event.startsWith(prefix));
+        }
         System.out.println("PASS compact and thumbnail geometry, dates, selection, video frames and storage");
     }
 

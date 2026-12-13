@@ -8,7 +8,7 @@ import dev.k770.nativeui.SonyUi;
 import java.io.IOException;
 
 /** Original 240 x 320 player body. The caller owns the backdrop and status row. */
-final class NowPlayingView {
+public final class NowPlayingView {
     private static final int PANEL = 60695, PROGRESS = 60471;
     private static final int LOOP = 60473, SHUFFLE = 60475, LOOP_ONE = 60476;
     private static final int PAUSE = 60477, PLAY = 60478, STOP = 60485;
@@ -20,7 +20,7 @@ final class NowPlayingView {
     private final Paint paint = new Paint();
     private final Rect art = new Rect();
 
-    NowPlayingView(SonyUi ui) {
+    public NowPlayingView(SonyUi ui) {
         this.ui = ui;
         labels = new MusicLabels(ui);
         paint.setTypeface(ui.artwork.bold);
@@ -28,14 +28,14 @@ final class NowPlayingView {
         paint.setFontFeatureSettings("kern=0,liga=0");
     }
 
-    void draw(Canvas c, String title, String artist, String album, Bitmap cover,
+    public void draw(Canvas c, String title, String artist, String album, Bitmap cover,
               int index, int count, long elapsed, long duration, boolean playing, boolean preparing,
               boolean shuffle, int repeat, boolean equalized, String status) throws IOException {
         draw(c, title, artist, album, cover, index, count, elapsed, duration, playing, preparing,
                 shuffle, repeat, equalized ? BASS : NORMAL, status);
     }
 
-    void draw(Canvas c, String title, String artist, String album, Bitmap cover,
+    public void draw(Canvas c, String title, String artist, String album, Bitmap cover,
               int index, int count, long elapsed, long duration, boolean playing, boolean preparing,
               boolean shuffle, int repeat, int eqIcon, String status) throws IOException {
         boolean track = count > 0;

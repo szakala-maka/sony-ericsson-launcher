@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Locale;
 
 /** Original 240x320 music browser. The caller owns the status strip and navigation. */
-final class MusicLibraryView {
+public final class MusicLibraryView {
     // files-recovery-a 069, 077, 079, 105: globe, play, artist, notes, playlists.
     static final int[] ROOT_ICONS = {58934, 60644, 60640, 60653, 60649};
     // A sublist has one header icon and plain rows. A named playlist has neither.
@@ -22,7 +22,7 @@ final class MusicLibraryView {
     private final SonyUi ui;
     private final Paint pixels = new Paint();
 
-    MusicLibraryView(SonyUi ui) {
+    public MusicLibraryView(SonyUi ui) {
         this.ui = ui;
         pixels.setFilterBitmap(false);
     }
@@ -116,11 +116,15 @@ final class MusicLibraryView {
     }
 
     int info(Canvas c, MediaItem item, int scroll) throws IOException {
+        return sheet(c,ui.artwork.language.slot(4154),details(item),scroll);
+    }
+
+    public int sheet(Canvas c,String heading,String body,int scroll)throws IOException{
         // Step 076 returns to the navigation theme with a translucent sheet and 1px shadow.
         ui.artwork.overlay(c, "Title_small_image", 0, 28);
         int clip = c.save();
         c.clipRect(4, 28, 236, 64);
-        ui.centered(c, ui.artwork.language.slot(4154), 52, 22, ui.artwork.color("Title_text"));
+        ui.centered(c, heading, 52, 22, ui.artwork.color("Title_text"));
         c.restoreToCount(clip);
         rect(c, 231, 70, 232, 285, 0x66000000);
         rect(c, 7, 284, 231, 285, 0x66000000);
@@ -130,7 +134,7 @@ final class MusicLibraryView {
         rect(c, 230, 70, 231, 283, 0xb3000000);
         rect(c, 7, 70, 230, 283, 0xb3ffffff);
 
-        List<String> lines = ui.wrap(details(item), 22, 212);
+        List<String> lines = ui.wrap(body, 22, 212);
         int last = Math.max(0, lines.size() - INFO_ROWS);
         int first = Math.max(0, Math.min(scroll, last));
         clip = c.save();

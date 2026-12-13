@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Sound files in File manager
+
+Highlight an audio file in a chosen folder or on mounted storage. Press **Play** to listen, **Centre** to pause or resume and **Back** to return to the same file. **More > Play all** follows the current list, including any search filter.
+
+[File manager controls and walkthrough](docs/release-0.43.0.md)
+
 ## Playing Android music
 
 Open **Music player > Tracks**, highlight a song and press **Play**. To grant music access, press **Allow** on the Music player menu. Once access is granted, that softkey changes to **Refresh**. Android 10 and newer can supply cover thumbnails. If a thumbnail is unavailable, the launcher only attempts direct artwork extraction for tracks up to 8 MiB.

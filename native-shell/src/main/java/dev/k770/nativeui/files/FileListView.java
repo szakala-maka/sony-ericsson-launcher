@@ -28,7 +28,12 @@ final class FileListView {
 
     void draw(Canvas c,FilesSession session,int selected,String title,String left,String right,
               boolean thumbnails,Set<String> marks) throws IOException {
-        heading(c,title);
+        draw(c,session,selected,title,left,right,thumbnails,marks,0);
+    }
+
+    void draw(Canvas c,FilesSession session,int selected,String title,String left,String right,
+              boolean thumbnails,Set<String> marks,int tab) throws IOException {
+        heading(c,title,tab);
         int size=session.entries.size(),capacity=thumbnails?3:7,pitch=thumbnails?64:31;
         int first=Math.max(0,Math.min(selected,size-1)-capacity+1);
         int count=Math.min(capacity,size-first);
@@ -58,8 +63,8 @@ final class FileListView {
                 }
             }else{
                 c.drawBitmap(ui.artwork.icon(type),4,y+4,null);
-                if(!entry.directory)c.drawBitmap(ui.artwork.icon(memory),31,y+4,null);
-                x=entry.directory?31:58;
+                if(!entry.directory&&tab==0)c.drawBitmap(ui.artwork.icon(memory),31,y+4,null);
+                x=entry.directory||tab!=0?31:58;
             }
             if(marking)c.drawBitmap(ui.artwork.icon(marks.contains(entry.uri)?58916:58912),202,y+4,null);
             // Only the label loses a recognized suffix. Information and actions use the original Info.
@@ -81,11 +86,11 @@ final class FileListView {
         ui.softkeys(c,left,right);
     }
 
-    private void heading(Canvas c,String title) throws IOException {
+    private void heading(Canvas c,String title,int tab) throws IOException {
         ui.artwork.overlay(c,"Title_small_image",0,28);
         paint.setTextSize(22);
         int start=Math.max(3,(int)((209-paint.measureText(title))/2));
-        c.drawBitmap(ui.artwork.icon(60012),start,35,null);
+        c.drawBitmap(ui.artwork.icon(tab==2?60014:tab==1?60013:60012),start,35,null);
         line(c,title,start+31,58,237,22,ui.artwork.color("Title_text"),0);
     }
 
