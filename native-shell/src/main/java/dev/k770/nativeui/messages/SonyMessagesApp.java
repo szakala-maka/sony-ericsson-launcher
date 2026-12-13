@@ -140,6 +140,7 @@ public final class SonyMessagesApp implements SonyApp {
         tones=new MessageTonePanel(ui,settings);
         number.maximum=64;settingNumber.maximum=64;body.maximum=4000;body.sentenceCase=true;body.hashSeparators=true;preferenceListener=(preferences,key)->{if("mms.pending".equals(key))main.post(()->{rebuild();ui.invalidate();});};}
     @Override public String appId(){return "messages";}
+    @Override public boolean needsContinuousRedraw(){return writingKeys();}
     @Override public boolean open(String entry,Bundle args){
         if("Settings_Sounds_SetMessageAlert_Id".equals(entry)){
             if(args!=null&&args.getBoolean("phone-wide"))return false;

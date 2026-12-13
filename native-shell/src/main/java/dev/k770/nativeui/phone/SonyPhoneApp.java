@@ -286,6 +286,10 @@ public final class SonyPhoneApp implements SonyApp {
     @Override public boolean writingKeys(){return !callSurface()&&(page==CARD&&card.writingKeys()||page==GROUPS&&groups.writingKeys());}
     @Override public boolean drawsOverStatus(){return callSurface()&&!commands.onCall();}
     @Override public String appId(){return "phone";}
+    @Override public boolean needsContinuousRedraw(){
+        // Empty call history sits over the animated standby wallpaper.
+        return emptyCallList()||callSurface()||commands.visible()||page==USSD;
+    }
     @Override public boolean open(String id,Bundle args){
         if("Calls".equals(id)||"CallList".equals(id)){
             contactsVersion++;loading=false;restoreContact=restorePhone=-1;contact=null;

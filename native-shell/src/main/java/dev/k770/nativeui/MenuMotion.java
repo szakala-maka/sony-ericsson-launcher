@@ -4,17 +4,24 @@ package dev.k770.nativeui;
 public final class MenuMotion {
     private long now=-1, frame;
     private boolean fast;
+    private long waitMillis;
     final Grid grid=new Grid(),apps=new Grid();
     final Rows list=new Rows(), panel=new Rows();
 
     void begin(long time){
         now=time;
         fast=false;
+        // A quiet screen still samples the Android status strip once a second.
+        waitMillis=1000;
         if(time>=0)frame++;
     }
     long time(){return now;}
     boolean enabled(){return now>=0;}
     boolean animating(){return fast;}
+    long nextFrameDelay(boolean continuous){
+        return Math.min(waitMillis,continuous?50:1000);
+    }
+    private void wakeAfter(long delay){waitMillis=Math.min(waitMillis,delay);}
     void reset(){frame+=2;begin(-1);}
     private static float unit(float x){return Math.max(0,Math.min(1,x));}
     private static float ease(float x){float u=1-unit(x);return 1-u*u;}
@@ -67,7 +74,9 @@ public final class MenuMotion {
             float pulse=phase<=0||phase>=340?0:(float)Math.pow(Math.sin(Math.PI*phase/340),2);
             focusScale=1-.33f*pulse;
             iconScale=1-.17f*pulse;
-            fast=age<340||blend<1||(phase>=-40&&phase<340);
+            fast|=age<340||blend<1||(phase>=-40&&phase<340);
+            if(phase < -40)wakeAfter(-40-phase);
+            else if(phase>=340)wakeAfter(1580-phase);
         }
     }
 
@@ -120,10 +129,10 @@ public final class MenuMotion {
             int distance=(int)Math.ceil(overflow);
             long travel=distance*20L;
             long phase=(now-labelStart)%(1800+2*travel);
-            if(phase<1000)return 0;
+            if(phase<1000){wakeAfter(1000-phase);return 0;}
             phase-=1000;
             if(phase<travel){fast=true;return (int)(phase/20);}
-            if(phase<travel+800)return distance;
+            if(phase<travel+800){wakeAfter(travel+800-phase);return distance;}
             fast=true;
             return distance-(int)((phase-travel-800)/20);
         }

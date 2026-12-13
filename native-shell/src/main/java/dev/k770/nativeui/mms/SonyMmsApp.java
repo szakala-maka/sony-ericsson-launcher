@@ -173,6 +173,7 @@ public final class SonyMmsApp implements SonyApp {
         editor.sentenceCase=true;editor.hashSeparators=true;
     }
     @Override public String appId(){return "mms";}
+    @Override public boolean needsContinuousRedraw(){return page==Page.VOICE||page==Page.PREVIEW;}
     @Override public boolean open(String id,Bundle args){
         if(destroyed)return false;
         Page target=setting(id);

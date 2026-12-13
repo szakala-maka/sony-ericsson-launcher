@@ -1,5 +1,27 @@
 # Native Android validation
 
+## Screen redraws
+
+Use the isolated factory Android 16 emulator with the normal clock, animations enabled and an unlocked standby screen. Install the application and test APKs. Run the tests separately.
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.RedrawDeviceTest
+adb -s SERIAL shell am instrument -w -e continuous yes dev.k770.launcher.test/dev.k770.nativeui.TrackIdDeviceTest
+```
+
+The first test observes Android drawing passes on the live window. It lets each screen settle for 1.5 seconds and counts passes for approximately five seconds. It presses Centre, Left and Back, verifies the destination screens and opens TrackID without starting the microphone. The listener observes the whole window and does not request frames. The time to the next draw callback excludes presentation on the display.
+
+The second test freezes comparison artwork but leaves the launcher timer enabled. It decodes the bundled AAC through Android. The same test APK sources ran against each build for the [v0.46.0 comparison](release-0.46.0.md). The results describe one emulator and do not establish energy savings.
+
+For the menu timing checks, run these commands from the launcher directory with a JDK and an empty output directory.
+
+```sh
+javac --release 8 -d out native-shell/src/main/java/dev/k770/nativeui/MenuMotion.java fidelity/redraw-tests/RedrawTest.java
+java -cp out dev.k770.nativeui.RedrawTest
+```
+
+The host test checks the next requested redraw during entry, repeated pulses, D-pad motion, label scrolling, overlays and resume.
+
 ## SMS search and number review
 
 Use an isolated Android emulator without the SMS role. Leave SMS, call and contacts permissions denied. With both APKs installed, run
@@ -66,10 +88,10 @@ state changes and explicitly renders each captured frame. Add
 per transition. The test reports wall time in milliseconds for the
 initial decode and each example.
 
-On the Android 16 AVD, both examples passed with redraws on demand
+In v0.45.0 on the Android 16 AVD, both examples passed with redraws on demand
 (13.19 and 10.75 seconds). Continuous redraws exceeded the 20-second
 test deadline on the first example, including a repeat with the same APK.
-The launcher still uses its regular redraw timer.
+In v0.46.0 both examples also passed with the launcher timer enabled.
 
 The test decodes the packaged Wonderful alarm to PCM, compares offset
 excerpts, checks ambiguous and invalid inputs and exercises a temporary

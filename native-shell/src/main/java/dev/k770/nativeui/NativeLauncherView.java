@@ -53,7 +53,7 @@ public final class NativeLauncherView extends View {
     private String renderError;
     private float scale=1,left,top;
     private int firstRow;
-    private final Runnable tick=new Runnable(){@Override public void run(){if(running){invalidate();postDelayed(this,50);}}};
+    private final Runnable tick=()->{if(running)invalidate();};
 
     public NativeLauncherView(Context context,Host host)throws IOException{
         this(context,host,new NativeArtwork(context),null);
@@ -482,12 +482,34 @@ public final class NativeLauncherView extends View {
         for(int i=0;i<9&&first+i<lines.size();i++)lcd.drawText(lines.get(first+i),4,84+i*23,text);
         chrome.drawSoftkeys(lcd,null,null,original("Back"));
     }
+    // Standby owns the keyguard, clock and animated wallpaper. Other pages
+    // can sleep between input, async results and scheduled menu transitions.
+    private boolean continuousFrames(){
+        if(flashDesktop||artwork.skin()!=null&&artwork.skin().hasAnimatedImages())return true;
+        if(host instanceof NativeLauncherActivity){
+            NativeLauncherActivity stage=(NativeLauncherActivity)host;
+            if(stage.keySetup.visible()||stage.activityMenu().visible())return true;
+        }
+        SonyApp app=host.activeApp();
+        if(app!=null)return app.needsContinuousRedraw();
+        return host.navigation().screen()==NativeNavigation.Screen.HOME||!host.number().isEmpty();
+    }
     @Override protected void onDraw(Canvas canvas){
         super.onDraw(canvas);
         boolean enabled=running&&frozenAnimation<0&&android.animation.ValueAnimator.areAnimatorsEnabled();
         if(!enabled)motion.reset();
-        compose(enabled?SystemClock.uptimeMillis():-1);
-        if(motion.animating())postInvalidateOnAnimation();
+        long start=SystemClock.uptimeMillis();
+        compose(enabled?start:-1);
+        // Keep only one timer. A key, worker or lifecycle redraw can change
+        // the next deadline, including switching back to animated standby.
+        removeCallbacks(tick);
+        if(running){
+            if(motion.animating())postInvalidateOnAnimation();
+            else{
+                long delay=motion.nextFrameDelay(continuousFrames());
+                postDelayed(tick,Math.max(0,delay-(SystemClock.uptimeMillis()-start)));
+            }
+        }
         canvas.drawColor(Color.BLACK);
         scale=Math.min(getWidth()/240f,getHeight()/320f);left=(getWidth()-240*scale)/2;top=(getHeight()-320*scale)/2;
         if(scale>0)canvas.drawBitmap(frame,null,new RectF(left,top,left+240*scale,top+320*scale),pixels);

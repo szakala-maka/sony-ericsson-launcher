@@ -108,6 +108,7 @@ public final class SonyMediaApp implements SonyApp {
         playlistName.maximum=80;loadSavedMusic();
     }
     @Override public String appId(){return "media";}
+    @Override public boolean needsContinuousRedraw(){return page==Page.NOW||page==Page.RECORDER;}
     private void connect(){connect(true);}
     private void connect(boolean create){if(!bound){try{bound=ui.activity.bindService(new Intent(ui.activity,SonyPlaybackService.class),connection,create?Context.BIND_AUTO_CREATE:0);if(!bound&&create)status="Audio service unavailable";}catch(RuntimeException failure){status="Audio service unavailable";}}}
     private void loadSavedMusic(){io.execute(()->{PlaylistModel model=MediaPersistence.playlists(ui.activity);PlaybackSnapshot queue=MediaPersistence.queue(ui.activity);main.post(()->{if(destroyed)return;playlists=model;lastSavedPlaylists=model.encode();savedQueue=queue;playlistId=model.selected();stateLoaded=true;if(model.malformed||queue.malformed)status="Saved music data unavailable";else if("Loading playlists…".equals(status))status="";ui.invalidate();});});}
@@ -187,7 +188,10 @@ public final class SonyMediaApp implements SonyApp {
         if(page==Page.NOW&&playback!=null){SonyPlaybackService.State s=playback.state();String key=s.item==null?"":s.item.uri.toString();
             if(!key.equals(artKey)){artKey=key;cover=null;if(s.item!=null){MediaItem item=s.item;io.execute(()->{Bitmap value=MediaLibrary.art(ui.activity,item);main.post(()->{if(!destroyed&&key.equals(artKey)){cover=value;ui.invalidate();}else if(value!=null)value.recycle();});});}}
         }
-        ui.invalidate();main.postDelayed(this,500);
+        // Library loads and TrackID progress already invalidate on delivery.
+        // Preserve the artwork poll when a TrackID result opens Now playing.
+        if(page==Page.NOW||recording)ui.invalidate();
+        main.postDelayed(this,500);
     }};
     @Override public void draw(Canvas canvas)throws IOException{
         ui.background(canvas);

@@ -21,6 +21,7 @@ public final class ThemeSkin {
     private ThemeSkin(OriginalTheme t,WallpaperArt w,DesktopMovie d,boolean changes,String warning){
         descriptor=t;wallpaper=w;desktop=d;changesWallpaper=changes;this.warning=warning;
     }
+    public boolean hasAnimatedImages(){return !animations.isEmpty();}
     public Bitmap image(String name){return images.get(name);}
     /** UI thread, once before composing a frame. Time is absolute since playback began. */
     public void advance(long elapsedMs){

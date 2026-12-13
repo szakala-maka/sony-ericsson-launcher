@@ -12,6 +12,8 @@ public interface SonyApp {
     String appId();
     boolean open(String originalEntryId,Bundle arguments);
     void draw(Canvas canvas)throws IOException;
+    /** Opt out only if all time-sensitive changes already request a frame. */
+    default boolean needsContinuousRedraw(){return true;}
     default boolean drawsOverStatus(){return false;}
     boolean key(int key,int unicode,int repeat);
     default boolean writingKeys(){return false;}
