@@ -8,8 +8,8 @@ android {
         applicationId 'dev.k770.launcher'
         minSdk 26
         targetSdk 35
-        versionCode 48
-        versionName '0.43.0-shell'
+        versionCode 49
+        versionName '0.44.0-shell'
         testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
@@ -86,3 +86,67 @@ def verifySuites = tasks.register('verifyBundledSuites') {
     }
 }
 tasks.named('preBuild').configure { dependsOn verifySuites }
+
+// Decode once on the build host with the same bounded Sony decoders as the app.
+// These classes and the tool run on the JDK and never enter the Android source set.
+def compileArtwork = tasks.register('compileFactoryArtworkTool', JavaCompile) {
+    source 'tools/PrepareArtwork.java'
+    source fileTree('src/main/java/dev/k770/nativeui') {
+        include 'OriginalGif.java', 'OriginalPng.java', 'OriginalTheme.java'
+    }
+    classpath = files()
+    options.release.set(8)
+    options.encoding = 'UTF-8'
+    destinationDirectory.set(layout.buildDirectory.dir('factory-tool'))
+}
+
+abstract class PrepareFactory extends DefaultTask {
+    @Classpath abstract ConfigurableFileCollection getTool()
+    @InputFile abstract RegularFileProperty getTheme()
+    @InputFile abstract RegularFileProperty getBank()
+    @InputFile abstract RegularFileProperty getDescriptors()
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+    @javax.inject.Inject abstract ExecOperations getProcesses()
+
+    @TaskAction void generate() {
+        def destination = outputDir.get().asFile
+        def themeFile = theme.get().asFile
+        def classes = tool
+        processes.javaexec {
+            classpath = classes
+            mainClass.set('PrepareArtwork')
+            args themeFile.absolutePath, destination.absolutePath
+            maxHeapSize = '96m'
+        }
+
+        // Ordinary symbol pairs already live in the original binary tables.
+        def parser = new groovy.json.JsonSlurper()
+        def records = parser.parse(bank.get().asFile, 'UTF-8').records.sort { it.id }
+        def symbols = parser.parse(descriptors.get().asFile, 'UTF-8')
+        if (records.size() != 1926 || symbols.text.collisions.size() != 12 || symbols.icons.collisions)
+            throw new GradleException('Unexpected Sony lookup tables')
+        new File(destination, 'lookup.bin').withDataOutputStream { out ->
+            records.each { row ->
+                out.writeInt(row.id)
+                out.writeInt(row.bytes)
+                out.write(row.sha256.decodeHex())
+            }
+            symbols.text.collisions.each { row ->
+                out.writeInt(row.hash)
+                out.writeInt(row.id)
+                out.writeUTF(row.symbol)
+            }
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    def factory = tasks.register("prepare${variant.name.capitalize()}Factory", PrepareFactory) {
+        tool.from(compileArtwork.flatMap { it.destinationDirectory })
+        def sony = layout.projectDirectory.dir('src/main/assets/sony')
+        theme.set(sony.file('custom/Theme_Sony Ericsson_6024.1.thm'))
+        bank.set(sony.file('bank/provenance.json'))
+        descriptors.set(sony.file('linked/symbol-descriptors.json'))
+    }
+    variant.sources.assets.addGeneratedSourceDirectory(factory, { it.outputDir })
+}

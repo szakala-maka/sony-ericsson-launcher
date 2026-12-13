@@ -200,7 +200,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "d1d5e033e4d0e008a140add2555a9278e0096a024ca034f833674a1fb28e78b4"
+      "sha256": "2aa9bebd34cbcbd2c1998d58edea5d88a569dc433a02e4066ec9a666734e71cc"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -369,6 +369,10 @@
     {
       "path": "docs/release-0.43.0.md",
       "sha256": "2d7bf9557460e44d6909603c0aefcc2710497235cd8b64c45d915b6fca12035c"
+    },
+    {
+      "path": "docs/release-0.44.0.md",
+      "sha256": "75b72ef4a1dfa0117bbb812ff3c805fe5ea41a47503a3f5a6ddd69325ac5f652"
     },
     {
       "path": "docs/release-0.5.0.md",
@@ -832,7 +836,7 @@
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "880c49b095382d592e2d01a96189c8f3686c043701710e30090ef02c0c553247"
+      "sha256": "a053503b00bf76f4257b6bdbb27f9356390e5a6480cd929361d9ff59812eda61"
     },
     {
       "path": "fidelity/app-scope/README.md",
@@ -3575,6 +3579,14 @@
       "sha256": "17f8fbb2eb82b9f1bbadadd9c743d4c00b645043b8a3965f7822e39c93001353"
     },
     {
+      "path": "fidelity/startup-tests/check.py",
+      "sha256": "4694b5674d576b71badccdb1f7a4061afac370d82bc265719356ac0fd30f7c22"
+    },
+    {
+      "path": "fidelity/startup-tests/FactoryCheck.java",
+      "sha256": "26fbf872363fb11abab0e0471cfb85931340e4383fbf28bb3646f6d8cbeae3f9"
+    },
+    {
       "path": "fidelity/status-native-tests/host-stubs/android/content/Context.java",
       "sha256": "79db5ecad8412c243adc92a22e293087ac9086064b0b027a2136c660e1d755d1"
     },
@@ -4256,11 +4268,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "5444cb62f42ba51397d792a33fdeea7ec8baebe7dcb5a7cabcd7aeeeaf0cdd20"
+      "sha256": "2fb26bba9c9a3fe32052e35d29e4121a847179e0de91b8f491146a79a5ba6e1b"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "2dad62923e39680241961120383050c91c47209014e3e7b621664cdedb4c20e3"
+      "sha256": "ec6bc3f29d2d75f15115541b0814401a9fdac804b198737cc080ef9e30ad615d"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -4424,7 +4436,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/OriginalResourceDeviceTest.java",
-      "sha256": "e68398c28e37fe9a33d5c6d5db3883080f3bc294f4fe602cce558aef2013c8b6"
+      "sha256": "9049e8a749cf410dec622b856eeefcc610bffd1b3246b778f8bd38bea24efef5"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/AcceptDeviceTest.java",
@@ -4481,6 +4493,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
       "sha256": "0ea1da06fe5bfd239226921e7536259e05aeb61f3787f4b7ca73439b2e91d4ff"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/StartupDeviceTest.java",
+      "sha256": "9cbb2cd32455f129dafe7d8ec9c384bb3d65e33e9a29faaba23108034fa64cc9"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/TrackIdDeviceTest.java",
@@ -13991,6 +14007,10 @@
       "sha256": "149a9558280aeff55fbb16058fed88433edd373f7b9e5250eaa5e958770c3b98"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/FactoryArtwork.java",
+      "sha256": "968dca09aff1de61c208a5baa1a3e7b19d18583cc89bd91721d4a16ba4042c2b"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
       "sha256": "b2be383bde4f6e5fd26211b63c1ac229e64adc119ee825fe513831d7ab62c917"
     },
@@ -14756,7 +14776,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "sha256": "791faaef5ff505714d31db39add5bbb8e29ba233c3b293a5aa4c5f8bd70c52d6"
+      "sha256": "93ffa5606c44b8875354e2a6104a27cb4bbc8d212a44c149b5341c10d9b7572c"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
@@ -14888,7 +14908,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalMenu.java",
-      "sha256": "f968caa1a2aa89164fa06115bc002dc142dd6bea734829cbcfee6ce5f2f69122"
+      "sha256": "10ee485443e1b7b15b61f55ece7fa05f9b2bec3502e5650422fe20cb75ba7e9e"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalMono.java",
@@ -14900,7 +14920,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalResources.java",
-      "sha256": "fca2c6016823044495951f479496f91198a9fe82a44645493fd3b31db09ab2af"
+      "sha256": "05afc36af6f1942a12b2a0d234ac7997f4038aefb3e6663c7e2edcee882d9250"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolPalette.java",
@@ -15515,8 +15535,12 @@
       "sha256": "f72d8460903532c8a051c361174355d44c3a312de575427545230a470dbd9b36"
     },
     {
+      "path": "native-shell/tools/PrepareArtwork.java",
+      "sha256": "53bc8ecc4e4fb18dbb74044e388c0c284ad3ee2296d7c58cf80253773c4c64e3"
+    },
+    {
       "path": "README.md",
-      "sha256": "c6cb93d7e501a591fb300a06728b561e691e31ad5d92e70405fbd9e3113faf2e"
+      "sha256": "15361a8016428f0b6f8860fc8b21fcaec38654cb7f951f060c1fcea1c1c5154a"
     },
     {
       "path": "settings.gradle",

@@ -53428,8 +53428,8 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 29684,
-      "sha256": "15ddaa9d06af51f2d01e7148babab0d8961217d7687c9839e97f59476bfdcf97"
+      "bytes": 31223,
+      "sha256": "d1d5e033e4d0e008a140add2555a9278e0096a024ca034f833674a1fb28e78b4"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
@@ -53453,8 +53453,8 @@
     },
     {
       "path": "android-launcher/fidelity/files-native.md",
-      "bytes": 20923,
-      "sha256": "04888a698d4f3a76e914116274a6d6bc1d9b21f3f14a3dc581f3acdf024fec10"
+      "bytes": 22695,
+      "sha256": "f03a3fedb28a5b95da702dcd673f2596400d224f9e56e6e22dee8793479c0386"
     },
     {
       "path": "android-launcher/fidelity/imaging-native.md",
@@ -53513,8 +53513,8 @@
     },
     {
       "path": "android-launcher/native-shell/build.gradle",
-      "bytes": 3850,
-      "sha256": "5444cb62f42ba51397d792a33fdeea7ec8baebe7dcb5a7cabcd7aeeeaf0cdd20"
+      "bytes": 6716,
+      "sha256": "2fb26bba9c9a3fe32052e35d29e4121a847179e0de91b8f491146a79a5ba6e1b"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -53562,6 +53562,11 @@
       "sha256": "0a763c24e5b8c86ab614138634fab42faf556e52dd77ef0ebcef05e4950204ad"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/FactoryArtwork.java",
+      "bytes": 2811,
+      "sha256": "968dca09aff1de61c208a5baa1a3e7b19d18583cc89bd91721d4a16ba4042c2b"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/KeypadLetters.java",
       "bytes": 3110,
       "sha256": "5e6a5aa21f480cad87c4ee0cad4df113999584ef6048bff330d283c1056b2cc2"
@@ -53578,8 +53583,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeArtwork.java",
-      "bytes": 11199,
-      "sha256": "791faaef5ff505714d31db39add5bbb8e29ba233c3b293a5aa4c5f8bd70c52d6"
+      "bytes": 11439,
+      "sha256": "93ffa5606c44b8875354e2a6104a27cb4bbc8d212a44c149b5341c10d9b7572c"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeChrome.java",
@@ -53648,8 +53653,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalMenu.java",
-      "bytes": 25940,
-      "sha256": "f968caa1a2aa89164fa06115bc002dc142dd6bea734829cbcfee6ce5f2f69122"
+      "bytes": 26033,
+      "sha256": "10ee485443e1b7b15b61f55ece7fa05f9b2bec3502e5650422fe20cb75ba7e9e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalMono.java",
@@ -53663,8 +53668,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalResources.java",
-      "bytes": 7902,
-      "sha256": "fca2c6016823044495951f479496f91198a9fe82a44645493fd3b31db09ab2af"
+      "bytes": 8562,
+      "sha256": "05afc36af6f1942a12b2a0d234ac7997f4038aefb3e6663c7e2edcee882d9250"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/OriginalSymbolPalette.java",

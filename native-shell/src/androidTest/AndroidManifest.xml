@@ -52,4 +52,5 @@
     <instrumentation android:name="dev.k770.nativeui.phone.CommandDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.phone.AcceptDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.PlaybackDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.StartupDeviceTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

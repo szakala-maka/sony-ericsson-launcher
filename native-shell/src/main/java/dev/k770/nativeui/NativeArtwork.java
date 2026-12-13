@@ -48,7 +48,7 @@ public final class NativeArtwork {
     private final Bitmap desktop;
     /** Playback assumption for encoded zero delays, pending handset timing qualification. */
     public static final int ZERO_DELAY_FRAME_MS = 50;
-    private final OriginalGif standbyGif;
+    private final FactoryArtwork factory;
     private final Bitmap standbyFrame;
     private final int[] standbyPixels;
     private int standbyIndex = -1;
@@ -58,8 +58,14 @@ public final class NativeArtwork {
         AssetManager assets = context.getAssets();
         resources = new OriginalResources(assets);
         language = new PhoneLanguage(context,resources);
-        try (InputStream input = assets.open(THEME_ASSET)) {
-            theme = OriginalTheme.read(input);
+        byte[] source = new byte[748032];
+        try (java.io.DataInputStream input = new java.io.DataInputStream(assets.open(THEME_ASSET))) {
+            input.readFully(source);
+            if (input.read() != -1) throw new IOException("Unexpected factory theme size");
+        }
+        theme = OriginalTheme.read(new java.io.ByteArrayInputStream(source));
+        try (InputStream input = assets.open("factory.bin")) {
+            factory = new FactoryArtwork(input, OriginalResources.digest(source));
         }
         regular = font(assets, "Sans-Serif_Europe_Reg.ttf");
         bold = font(assets, "Sans-Serif_Europe_Bd.ttf");
@@ -72,17 +78,13 @@ public final class NativeArtwork {
         requireSource("Desktop_image", "standby.png");
         requireSource("Standby_image", "standby+AF8-animation.gif");
         requireSource("Desktop_higlight_image", "2gif+AF8-36.png");
-        requireSize(themeImage("Background_image"), WIDTH, HEIGHT, "Background_image");
-        desktop = themeImage("Desktop_image");
-        requireSize(desktop, WIDTH, HEIGHT, "Desktop_image");
-        requireSize(themeImage("Desktop_higlight_image"), 91, 69, "Desktop_higlight_image");
-        standbyGif = OriginalGif.decode(theme.image("Standby_image"));
-        if (standbyGif.width != WIDTH || standbyGif.height != HEIGHT) {
-            throw new IOException("Original Standby_image animation bounds unavailable");
-        }
+        themeImages.put("navigation.png", bitmap(factory.still(0), WIDTH, HEIGHT));
+        desktop = bitmap(factory.still(1), WIDTH, HEIGHT);
+        themeImages.put("standby.png", desktop);
+        themeImages.put("2gif+AF8-36.png", bitmap(factory.still(2), 91, 69));
         standbyFrame = bitmap(WIDTH, HEIGHT);
         standbyPixels = new int[WIDTH * HEIGHT];
-        frame(0);
+        upload(0);
         try{install(new dev.k770.nativeui.display.ThemeStore(context).restore());}
         catch(IOException|RuntimeException invalid){
             android.util.Log.w("K770Theme","Using factory theme after an unreadable saved appearance",invalid);
@@ -103,13 +105,6 @@ public final class NativeArtwork {
     private void requireSource(String property, String source) throws IOException {
         if (!source.equals(theme.unique(property).get("Source"))) {
             throw new IOException("Original VanillaGlow binding changed: " + property);
-        }
-    }
-
-    private static void requireSize(Bitmap value, int width, int height, String property)
-            throws IOException {
-        if (value.getWidth() != width || value.getHeight() != height) {
-            throw new IOException("Original image dimensions changed: " + property);
         }
     }
 
@@ -179,14 +174,19 @@ public final class NativeArtwork {
         String source = theme.unique(property).get("Source");
         if (source == null) throw new IOException("Original property has no image source: " + property);
         Bitmap value = themeImages.get(source);
+        if (value == null && "Standby_image".equals(property)) {
+            int[] first = new int[WIDTH * HEIGHT];
+            factory.frame(0, first);
+            value = bitmap(first, WIDTH, HEIGHT);
+            themeImages.put(source, value);
+        }
         if (value == null) {
             byte[] original = theme.image(property);
             if (OriginalPng.signature(original)) {
                 OriginalPng decoded = OriginalPng.decode(original);
                 value = bitmap(decoded.copyArgb(), decoded.width, decoded.height);
             } else {
-                OriginalGif gif = "Standby_image".equals(property) && standbyGif != null
-                        ? standbyGif : OriginalGif.decode(original);
+                OriginalGif gif = OriginalGif.decode(original);
                 value = bitmap(gif.copyArgb(0), gif.width, gif.height);
             }
             themeImages.put(source, value);
@@ -200,22 +200,29 @@ public final class NativeArtwork {
     }
 
     private Bitmap frame(long elapsedMs) {
-        return indexedFrame(standbyGif.frameIndex(elapsedMs, ZERO_DELAY_FRAME_MS));
+        // PrepareArtwork checks that every encoded delay is zero and the loop is infinite.
+        return indexedFrame((int) ((Math.max(0L, elapsedMs) / ZERO_DELAY_FRAME_MS) % FactoryArtwork.FRAMES));
+    }
+
+    private void upload(int index) throws IOException {
+        factory.frame(index, standbyPixels);
+        standbyFrame.setPixels(standbyPixels, 0, WIDTH, 0, 0, WIDTH, HEIGHT);
+        standbyIndex = index;
     }
 
     /** Exact composed original frame, independent of assumed playback timing. Reuses bitmap. */
     public Bitmap indexedFrame(int index) {
-        if (index < 0 || index >= standbyGif.frameCount()) throw new IndexOutOfBoundsException("GIF frame " + index);
         if (index != standbyIndex) {
-            standbyGif.copyArgb(index, standbyPixels);
-            standbyFrame.setPixels(standbyPixels, 0, WIDTH, 0, 0, WIDTH, HEIGHT);
-            standbyIndex = index;
+            try { upload(index); }
+            catch (IOException damaged) {
+                android.util.Log.w("K770Theme", "Retaining the last readable standby frame", damaged);
+            }
         }
         return standbyFrame;
     }
 
     public int standbyFrameCount() {
-        return standbyGif.frameCount();
+        return FactoryArtwork.FRAMES;
     }
 
     /**

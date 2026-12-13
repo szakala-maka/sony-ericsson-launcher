@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Faster startup
+
+You can press **Centre** while the launcher is loading. When the Sony screen is ready, the main menu opens. A local build step prepares the original theme images and a compact resource index so the phone can read them directly.
+
+[Cold-start measurements and limits](docs/release-0.44.0.md)
+
 ## Sound files in File manager
 
 Highlight an audio file in a chosen folder or on mounted storage. Press **Play** to listen, **Centre** to pause or resume and **Back** to return to the same file. **More > Play all** follows the current list, including any search filter.

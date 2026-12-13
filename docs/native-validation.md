@@ -1,5 +1,29 @@
 # Native Android validation
 
+## Startup and factory artwork
+
+Run `python fidelity/startup-tests/check.py PATH_TO_LAUNCHER_APK` from the launcher directory with Python 3 and a JDK. It compares both original symbol tables, all 1,926 icon digests, the exact collision entries and the generated index. It checks all 51 standby frames in nonsequential order, the three static images, timing boundaries and rejection of damaged data. The build host uses the same OriginalTheme, OriginalPng and OriginalGif classes as the decoder checks.
+
+With both APKs installed on a disposable Android emulator at default standby, run
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.StartupDeviceTest
+adb -s SERIAL shell am instrument -w -e early yes dev.k770.launcher.test/dev.k770.nativeui.StartupDeviceTest
+adb -s SERIAL shell am instrument -w -e profile yes dev.k770.launcher.test/dev.k770.nativeui.StartupDeviceTest
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.OriginalResourceDeviceTest
+```
+
+The startup runner starts a fresh process for each invocation. It opens the activity explicitly, checks that the launcher modules are present, dispatches Centre, checks the main menu, moves Right and returns with Back. The early variant sends Centre before the Sony view attaches. The optional profiler samples Java stacks and adds overhead. Exclude both variants from the three normal runs.
+
+The first Sony frame is timed from activity creation to a posted callback after the first drawing traversal with the native view attached. The operating system can display a blank window earlier. The measurement excludes process creation and physical screen presentation. It does not cover the optional startup picture or flight-mode prompt.
+
+| Cold start in ms on one Android 16 AVD | First Sony frame | Centre to menu |
+| --- | --- | --- |
+| v0.43.0 | 28309, 25764, 28437 | 448, 385, 313 |
+| v0.44.0 | 10872, 9300, 8530 | 369, 395, 344 |
+
+Both versions used the same test APK code. The runs used fresh processes in sequence on a running emulator with no storage-cache flush. These are small samples. The separate early Centre tests reached the main menu at 25400 and 7796 ms from activity creation respectively.
+
 ## File manager sounds
 
 Use a disposable ranchu emulator with speaker output disabled, music volume muted and a fresh Music player queue. Run the file tests sequentially because they share a temporary provider. With the matching test APK installed, use

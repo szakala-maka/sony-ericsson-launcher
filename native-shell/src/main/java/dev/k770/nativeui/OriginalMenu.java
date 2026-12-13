@@ -112,7 +112,7 @@ public final class OriginalMenu {
             this.namespaceUri = namespaceUri;
             this.value = value;
             this.path = path;
-            this.attributes = Collections.unmodifiableMap(new LinkedHashMap<String, String>(attributes));
+            this.attributes = attributes.isEmpty() ? Collections.emptyMap() : Collections.unmodifiableMap(new LinkedHashMap<String, String>(attributes));
             this.children = immutable(children);
         }
 
@@ -466,7 +466,7 @@ public final class OriginalMenu {
     }
 
     private static <T> List<T> immutable(List<T> source) {
-        return Collections.unmodifiableList(new ArrayList<T>(source));
+        return source.isEmpty() ? Collections.emptyList() : Collections.unmodifiableList(new ArrayList<T>(source));
     }
 
     private static boolean equal(Object a, Object b) { return a == null ? b == null : a.equals(b); }
