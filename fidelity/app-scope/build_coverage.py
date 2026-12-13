@@ -92,7 +92,7 @@ def build(a):
     expected_order = ["phone.SonyPhoneApp", "email.SonyEmailApp", "mms.SonyMmsApp", "area.SonyAreaApp", "push.SonyPushApp", "signature.SonySignatureApp", "messages.SonyMessagesApp",
                       "rss.SonyRssApp", "imaging.SonyImagingApp", "musicdj.SonyMusicDjApp", "videodj.SonyVideoDjApp",
                       "jme.SonyJmeApp", "media.SonyMediaApp", "codememo.SonyCodeMemoApp", "organizer.SonyOrganizerApp",
-                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "counters.SonyCountersApp", "light.SonyLightApp", "bluetooth.SonyBluetoothApp", "answer.SonyAnswerApp", "connections.SonyConnectionsApp", "settings.SonySettingsApp"]
+                      "files.SonyFilesApp", "profiles.SonyProfilesApp", "display.SonyDisplayApp", "idle.SonyIdleApp", "sounds.SonySoundsApp", "shortcuts.SonyShortcutsApp", "activity.SonyEventsApp", "demo.SonyDemoApp", "keypad.SonyKeypadApp", "security.SonyCertificatesApp", "tips.SonyTipsApp", "status.SonyStatusApp", "counters.SonyCountersApp", "light.SonyLightApp", "bluetooth.SonyBluetoothApp", "remote.SonyRemoteApp", "answer.SonyAnswerApp", "connections.SonyConnectionsApp", "settings.SonySettingsApp"]
     if order != expected_order:
         raise ValueError("Module precedence changed; review exact-ID ownership")
     for rel in sorted(a.path(JAVA).rglob("*.java")):
@@ -113,6 +113,7 @@ def build(a):
     FALLBACK = E(JAVA + "NativeLauncherActivity.java", 'This firmware application has not been implemented')
     MODULES = {
         "light": ("light/SonyLightApp.java", ["light/CameraLightBackend.java","light/LightSession.java"]),
+        "remote": ("remote/SonyRemoteApp.java", ["remote/RemotePeers.java", "remote/RemoteLink.java", "remote/AndroidRemoteLink.java", "remote/RemoteReports.java", "remote/RemoteProfile.java", "remote/RemoteLabels.java", "remote/RemoteView.java"]),
         "bluetooth": ("bluetooth/SonyBluetoothApp.java", ["bluetooth/AndroidBluetoothBackend.java"]),
         "answer": ("answer/SonyAnswerApp.java", ["answer/CallerAnnouncer.java","phone/InCallPanel.java","phone/SonyInCallService.java"]),
         "connections": ("connections/SonyConnectionsApp.java", ["connections/NetworkSnapshot.java","connections/SystemPage.java"]),
@@ -323,6 +324,8 @@ def build(a):
          "No named DST override, increasing ring, Bluetooth power policy, SMS bearer or Java/streaming profile operation.", "not_implemented", "unfinished_native_port_or_platform_limit")
     rule("Menu_FlashLight", NATIVE, "light", "One-minute, continuous and off controls for a rear Android torch.", "A compatible free flash is required. Leaving the page releases the light.")
     rule("Settings_AnswerMode_Id VoiceControl_CallerIdPlayBack_Id", NATIVE, "answer", "Normal or Any key and opt-in spoken contact names in the launcher dialer.", "No automatic pickup. Requires dialer role, contact access, an offline voice and unlocked audible conditions for announcements.")
+    rule("MenuItem_Bt_HID", NATIVE, "remote", "Desktop, Media player and Presenter legends, offline practice, fixed shortcuts and relative pointer through Android Bluetooth HID Device.",
+         "Requires a paired computer, foreground approval and Android 9+ with HID Device support. Actual link and desktop behavior unverified.")
     rule("MenuItem_Bt_MyDevices MenuItem_Bt_Connected MenuItem_Bt_Handsfree", NATIVE, "bluetooth", "Paired devices, connected audio profiles, handsfree lists and device details.", "Nearby devices permission applies. Headset and A2DP only. Pairing is delegated to Android.")
     rule("MenuItem_Bt_Visibility", REDIRECT, "bluetooth", "Visibility summary and explicit Android Bluetooth settings handoff.", "No discovery or discoverability request. Visibility unknown on Android 12 and newer.")
     rule("InternetAccount WAP_ProfileSettings", REDIRECT, "settings", "APN record count where permitted and explicit Android access point settings.", "No direct edits or Sony WAP account engine.")

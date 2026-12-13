@@ -8,8 +8,8 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 107 | 107 |
-| `original_menu_only` | 69 | 28 |
+| `native_functional_backend_implemented` | 108 | 108 |
+| `original_menu_only` | 68 | 27 |
 | `explicit_unavailable_or_unsupported` | 17 | 17 |
 | `external_android_redirect` | 41 | 41 |
 | `unverified` | 75 | 75 |
@@ -20,7 +20,7 @@ The report also preserves **406 historical firmware operation records** and **29
 
 Original internal option IDs were not published; exact observed labels and stable inventory pointers are retained instead of invented IDs. Matching Android effects do not certify original command placement, exact historical inputs or full behavior. The four original bundled JAR identities and parent routes are separately listed in `dynamic_java_app_families`, even though no inline app model exists in menu.ml.
 
-The host registers **33 modules** through direct constructor calls. Registration order is phone, email, mms, area, push, signature, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, display, idle, sounds, shortcuts, activity, demo, keypad, security, tips, status, counters, light, bluetooth, answer, connections, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
+The host registers **34 modules** through direct constructor calls. Registration order is phone, email, mms, area, push, signature, messages, rss, imaging, musicdj, videodj, jme, media, codememo, organizer, files, profiles, display, idle, sounds, shortcuts, activity, demo, keypad, security, tips, status, counters, light, bluetooth, remote, answer, connections, settings. Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.
 
 Important scope findings:
 

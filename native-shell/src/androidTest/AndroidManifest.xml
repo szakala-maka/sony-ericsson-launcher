@@ -38,6 +38,7 @@
     <instrumentation android:name="dev.k770.nativeui.KeypadDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.activity.AppEventsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.imaging.CameraDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.remote.RemoteDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.mms.MmsSettingsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.mms.VoiceMessageDeviceTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

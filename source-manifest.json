@@ -307,6 +307,10 @@
       "sha256": "67648bb5fa43ff8178b19fe8beb508ae5f9abe6324c60840df28a7a401aca027"
     },
     {
+      "path": "docs/release-0.34.0.md",
+      "sha256": "23fe388e06aafd132f53e2f3246faa956692333eab8066bb5a5d5369839ff78b"
+    },
+    {
       "path": "docs/release-0.4.0.md",
       "sha256": "80da9d8140cda4b1bd2cb78532d4bdb7cda62c9fbc6efa1a51b37a6faf6471b0"
     },
@@ -337,6 +341,10 @@
     {
       "path": "docs/release-0.9.0.md",
       "sha256": "487755eca2fa91952bb653a95adb03812b4ce2f3f859619caba0241409600279"
+    },
+    {
+      "path": "docs/remote-0.34.0.gif",
+      "sha256": "e8d80123573fc4419faecd03d1964729f2fc53f05f4c4b72e4a739808972a12a"
     },
     {
       "path": "docs/setup-0.14.0.gif",
@@ -624,15 +632,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "74e5d403f2809c0599ed68d9d85c9eac950d494a7b9100e711fda1c399e4ddd1"
+      "sha256": "fb472622d711e3777ddb78251b6932c5d30489bfb52c6afb91ff663e4c6fd460"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "a46dfa8282d9fc6facff972cf7fa99ef77042e965d7722e0735c4a07ec0e300f"
+      "sha256": "e09b6c99e9e8a1788b87aaf00e840e14f9fca1cbe6c9b3df756a05ae5559f118"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "838c3ac72e6c650280a8b2b5ec29c7bbd2504113b05dce11584fa8f2ef233645"
+      "sha256": "3371bf6696e8cc9b315643670c7521f103982cc01fedd36ffbc99c2f9b7f9dcd"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -2775,6 +2783,46 @@
       "sha256": "6d152af0a5999ff1ded87ccf237ee26901389d07dca1a2d6c317fa44d270f362"
     },
     {
+      "path": "fidelity/remote-label-tests/check.py",
+      "sha256": "0a6511e98df4e2a58775bfd5e4c5735e065d513bf8ea6f8deadb5b633484ff69"
+    },
+    {
+      "path": "fidelity/remote-label-tests/README.md",
+      "sha256": "0676e4b5a0ffc8598337c2a12b63d1a549733378d5f59cabc0e846cf6287c7c7"
+    },
+    {
+      "path": "fidelity/remote-label-tests/RemoteLabelsTest.java",
+      "sha256": "2eec9740dbe551c0a582820c50c0a02dd73ab5892dffc510bf20ce8b83bce422"
+    },
+    {
+      "path": "fidelity/remote-label-tests/SonyUi.java",
+      "sha256": "40266543481ad93ca7902f9321882e23e5e3c449ae3ba485e922afe8cd3b6744"
+    },
+    {
+      "path": "fidelity/remote-link-tests/RemoteLinkHostTest.java",
+      "sha256": "823213cfce63f18e3404d63a17c4b01dbf5c48efc978ba0f107a7c39bc94a85b"
+    },
+    {
+      "path": "fidelity/remote-link-tests/verify_remote_link.py",
+      "sha256": "d474619b12bf2ee06e535c02131d291ad817e6139038899bbc91055e66404c18"
+    },
+    {
+      "path": "fidelity/remote-native.md",
+      "sha256": "f73e1c1485a13e6ec532beaf9b9313b1828791f547bf14214c2d87f6cce0187d"
+    },
+    {
+      "path": "fidelity/remote-profile-tests/check_art.py",
+      "sha256": "99f48b60ffcc58f827d0300621177a47ddd692455a15032ffe1ef1181b0650ed"
+    },
+    {
+      "path": "fidelity/remote-profile-tests/RemoteProfileTest.java",
+      "sha256": "3f90a71bb83edf3dfa91cc340efe13e5b5da530dd5b73e2c67b4bab4f5623598"
+    },
+    {
+      "path": "fidelity/remote-profile-tests/run.py",
+      "sha256": "e40c4c65a0e13aa1e3066f0735992c8bb83defded5d3c92a184c7b5c6db23403"
+    },
+    {
       "path": "fidelity/resource-linker/icon_bank.py",
       "sha256": "86bc4d96049b020ea019cb00dffe491baa2c2c70dcc2babce149479a74226084"
     },
@@ -3372,11 +3420,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "cd6ca6056ed117596e13c75ed6fdcdf44eea4aa9a1ff114f367155b7995fa23c"
+      "sha256": "a9fc93f8bf7ee6083fa0eda6f3c41bcfae335cfc138997e9ac807d6288a3c752"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "1e8e8088513b7c89d46ac233e471a4a9883331a3ae400f17bf0e76450cbec055"
+      "sha256": "04f90fa78ca76c5c4fe8d41916dc5933578215b21a99422bed94ff9e8c791a66"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -3535,6 +3583,10 @@
       "sha256": "dc53ecc7cda2f67cea37ce88bf3646184cdf4278c071de8100d7f7f806bb42b7"
     },
     {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/remote/RemoteDeviceTest.java",
+      "sha256": "bafe0622a2beb9de874f55b35554fbab72a51be227f071fe3d343d53fcd66f91"
+    },
+    {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/settings/DirectSettingsDeviceTest.java",
       "sha256": "4fc4499785ac1933a75e2eab0eb9963c9959ca76157abb495af207a696feb07f"
     },
@@ -3548,7 +3600,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/SonyShellDeviceTest.java",
-      "sha256": "83a9b067f9eaab1ff2f0467901d96c767e29d1c82ff46a0d194b51b3bfabb6bf"
+      "sha256": "54d460f0e47741fb68a37a2635904cb88ebb855cbd64dd05309cb628efc91e46"
     },
     {
       "path": "native-shell/src/main/aidl/dev/k770/nativeui/settings/ISettingsService.aidl",
@@ -12623,6 +12675,10 @@
       "sha256": "819ab4f7a32583964f116abf23e3f84ea6c803b5d6e1b2caa23206a29d028fcf"
     },
     {
+      "path": "native-shell/src/main/assets/sony/remote-actions.png",
+      "sha256": "4be605a62dfaef6fe35fdf40d555318e344f58417789abd87103184654144f10"
+    },
+    {
       "path": "native-shell/src/main/assets/sony/sounds/buddyjoined.3gp",
       "sha256": "6b59e7833122485d1edab3673cb406fa4cb227aebc3e7b5a7544d905b41b843f"
     },
@@ -13732,7 +13788,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "2c022b3ac696e1c60bc10c0f31517b25d04ec3364decf816d072dd7077a25b76"
+      "sha256": "8e7b81046fc1af19579206827dacb4690879816f8ceee7246aa3fc9e8cc7379a"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
@@ -14029,6 +14085,38 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/push/SonyPushApp.java",
       "sha256": "2627affe2590def410756a691c979a6229bb30f664a006ec7d20722da27bf633"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/AndroidRemoteLink.java",
+      "sha256": "11bba37279334e96575cc6ec1f3d7be6e0c74474311dc939a43e9a07ecee04be"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemoteLabels.java",
+      "sha256": "5e1a1652ac032c29cc18ed20d1e02d0144991e1b0e7b4bbbf37622267b57c9ff"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemoteLink.java",
+      "sha256": "f5ad6b4af1d1a9b7e9c99e4d2916c6c034a9a231768957068e769329779c92d0"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemotePeers.java",
+      "sha256": "4c0d9bf5e21a2a7585a4b99eb35a84f630f9cd7aeda12d8ae3c3ef87960933d9"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemoteProfile.java",
+      "sha256": "d9ae6f52085d346e8eaff02ac6edf5089f57fe4197e97c5686fc6974820f680f"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemoteReports.java",
+      "sha256": "232fca70ec35213b66a1242fb38df4b638a86deda83c9ac6010e141a2cfcfc8d"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/RemoteView.java",
+      "sha256": "6213da56cfc002ba8ac4b48828f27005a07e31fed580c2f9149c6aa00cfcaddf"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/remote/SonyRemoteApp.java",
+      "sha256": "8bb4db79e62c6b7649cdabbc7a505506f16bdcdb4b16ac0bc416c71057e7a197"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/ResourceValidationActivity.java",
@@ -14344,7 +14432,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "0f37b8af84aa16f213f0cd914c33a483a6a843565637a900a41f948640674e56"
+      "sha256": "64aa4b68f1f15c2d311cb06524c553ce03d882dadc729dc23c21b860165ec3d1"
     },
     {
       "path": "settings.gradle",

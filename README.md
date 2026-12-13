@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Remote control
+
+![K770 Desktop, Media player and Presenter profiles with a simulated computer](docs/remote-0.34.0.gif)
+
+Open **Entertainment > Remote control**. Highlight a profile and press **Help**, then **Try** to practise offline. D-pad directions move the pointer. Centre clicks. The number keys send the original desktop, media or presentation shortcuts.
+
+To control a computer, select the profile, choose a paired computer and confirm its name and address. Back disconnects. Live use requires Android 9 or later and Bluetooth HID Device support. See [setup and keys](docs/release-0.34.0.md).
+
 ## Picture message settings
 
 ![MMS validity, download choices and acceptance filters](docs/mms-settings-0.33.0.gif)
