@@ -80,7 +80,7 @@ public final class PlaybackDeviceTest extends Instrumentation {
             if(player==null)ui(()->player=(SonyPlaybackService.LocalBinder)field(app,"playback"));
             if(player!=null){
                 s=player.state();
-                if(!s.error.isEmpty())throw new AssertionError(s.error);
+                if(!s.error.isEmpty()&&s.item!=null&&uri.equals(s.item.uri.toString()))throw new AssertionError(s.error);
                 if(s.item!=null&&uri.equals(s.item.uri.toString())&&!s.preparing&&s.playing==playing&&s.position>=minMs){
                     check(s.duration>0,"duration");
                     log.append("PASS ").append(s.item.title).append(playing?" playing ":" paused ").append(s.position).append(" ms\n");
@@ -105,6 +105,7 @@ public final class PlaybackDeviceTest extends Instrumentation {
             if(!loaded[0])SystemClock.sleep(35);
         }while(!loaded[0]&&SystemClock.elapsedRealtime()<wait);
         check(loaded[0],"music library");
+        if(Build.VERSION.SDK_INT>=29)storagePlay();
         keys(KEYCODE_DPAD_UP,KEYCODE_DPAD_CENTER);
         frame("tracks");
         keys(KEYCODE_DPAD_CENTER);
@@ -122,6 +123,83 @@ public final class PlaybackDeviceTest extends Instrumentation {
         wait=SystemClock.elapsedRealtime()+5000;
         while(player.state().playing&&SystemClock.elapsedRealtime()<wait)SystemClock.sleep(60);
         check(!player.state().playing,"stop");
+    }
+    private static void writeTaggedMp3(Context context,OutputStream out)throws Exception{
+        Bitmap image=Bitmap.createBitmap(1024,1024,Bitmap.Config.ARGB_8888);
+        image.eraseColor(0xff267caf);
+        android.graphics.Paint brush=new android.graphics.Paint();
+        brush.setColor(0xffffcc22);
+        new android.graphics.Canvas(image).drawCircle(512,512,300,brush);
+        java.io.ByteArrayOutputStream body=new java.io.ByteArrayOutputStream();
+        body.write(0);body.write("image/jpeg".getBytes("US-ASCII"));body.write(0);body.write(3);body.write(0);
+        if(!image.compress(Bitmap.CompressFormat.JPEG,90,body))throw new AssertionError("JPEG");
+        image.recycle();
+        java.io.DataOutputStream tag=new java.io.DataOutputStream(out);
+        tag.writeBytes("ID3");tag.writeByte(3);tag.writeShort(0);
+        for(int shift=21;shift>=0;shift-=7)tag.writeByte(((body.size()+10)>>shift)&127);
+        tag.writeBytes("APIC");tag.writeInt(body.size());tag.writeShort(0);body.writeTo(out);
+        // Keep only the audio frames from the packaged MP3, replacing its ID3v2 tag.
+        try(java.io.DataInputStream in=new java.io.DataInputStream(context.getAssets().open("sony/sounds/STARTUP_SOUND_SEMC.mp3"))){
+            byte[] header=new byte[10];in.readFully(header);
+            if(header[0]!='I'||header[1]!='D'||header[2]!='3')throw new AssertionError("MP3 tag");
+            int length=0;
+            for(int i=6;i<10;i++)length=length*128+(header[i]&127);
+            in.readFully(new byte[length]);
+            java.io.ByteArrayOutputStream audioFrames=new java.io.ByteArrayOutputStream();
+            byte[] buffer=new byte[8192];
+            for(int n;(n=in.read(buffer))!=-1;)audioFrames.write(buffer,0,n);
+            for(int i=0;i<5;i++)audioFrames.writeTo(out);
+        }
+    }
+    private void storagePlay()throws Exception{
+        Context c=getTargetContext();
+        ContentValues metadata=new ContentValues();
+        metadata.put(MediaStore.Audio.Media.DISPLAY_NAME,"k770-"+java.util.UUID.randomUUID()+".mp3");
+        metadata.put(MediaStore.Audio.Media.MIME_TYPE,"audio/mpeg");
+        metadata.put(MediaStore.Audio.Media.IS_PENDING,1);
+        Uri own=c.getContentResolver().insert(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,metadata);
+        check(own!=null,"pending MP3");
+        try{
+            try(OutputStream out=c.getContentResolver().openOutputStream(own)){writeTaggedMp3(c,out);}
+            String tag=String.join("",Collections.nCopies(3000,"Song"));
+            MediaItem row=new MediaItem(own,tag,tag,tag,0,0);
+            check(row.title.length()==512&&row.artist.length()==512&&row.album.length()==512,"bounded tags");
+            // Insert our own pending row into the UI list without broad library permission.
+            // The real service must resolve the MediaStore identity and open it again.
+            ui(()->{
+                check(field(app,"playback")==null,"cold service");
+                try{
+                    Field audioRows=SonyMediaApp.class.getDeclaredField("audio");
+                    audioRows.setAccessible(true);audioRows.set(app,Collections.singletonList(row));
+                }catch(Exception e){throw new AssertionError(e);}
+            });
+            keys(KEYCODE_DPAD_DOWN,KEYCODE_DPAD_DOWN,KEYCODE_DPAD_CENTER);
+            frame("storage-tracks");
+            keys(KEYCODE_SOFT_LEFT);
+            await(own.toString(),true,500);
+            long deadline=SystemClock.elapsedRealtime()+8000;
+            boolean[] covered={false};
+            do{
+                ui(()->{
+                    Bitmap cover=(Bitmap)field(app,"cover");
+                    covered[0]=cover!=null&&cover.getWidth()<=320&&cover.getHeight()<=320
+                        &&android.graphics.Color.red(cover.getPixel(cover.getWidth()/2,cover.getHeight()/2))>220;
+                });
+                if(!covered[0])SystemClock.sleep(80);
+            }while(!covered[0]&&SystemClock.elapsedRealtime()<deadline);
+            check(covered[0],"embedded MP3 cover");
+            frame("storage-playing");
+            keys(KEYCODE_DPAD_CENTER);await(own.toString(),false,100);
+            keys(KEYCODE_BACK);
+            log.append("PASS Tracks > Play, cold service, MediaStore MP3 with 1024px APIC, pause\n");
+        }finally{check(c.getContentResolver().delete(own,null,null)==1,"delete pending MP3");}
+        keys(KEYCODE_DPAD_DOWN,KEYCODE_DPAD_DOWN,KEYCODE_DPAD_CENTER,KEYCODE_SOFT_LEFT);
+        long limit=SystemClock.elapsedRealtime()+8000;
+        while(player.state().error.isEmpty()&&SystemClock.elapsedRealtime()<limit)SystemClock.sleep(60);
+        check(player.state().error.contains("missing")&&!player.state().playing,"deleted track fails safely");
+        frame("storage-deleted");
+        keys(KEYCODE_BACK);
+        log.append("PASS removed MediaStore file returns a playback error\n");
     }
     private void pendingTrack()throws Exception{
         Context c=getTargetContext();

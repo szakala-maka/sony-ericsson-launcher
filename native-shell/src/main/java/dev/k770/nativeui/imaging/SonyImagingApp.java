@@ -13,7 +13,7 @@ public final class SonyImagingApp implements SonyApp {
     public SonyImagingApp(SonyUi ui){this.ui=ui;}
     @Override public String appId(){return "imaging";}
     @Override public boolean open(String id,Bundle args){
-        if(!("Camera".equals(id)||"InternetServices".equals(id)||"PlayNow".equals(id)||"RSS_Reader".equals(id)||"PhotoDJ".equals(id)||"PictureEditor".equals(id)||"MusicRecognition".equals(id)||"TrackID".equals(id)))return false;
+        if(!("Camera".equals(id)||"InternetServices".equals(id)||"PlayNow".equals(id)||"RSS_Reader".equals(id)||"PhotoDJ".equals(id)||"PictureEditor".equals(id)))return false;
         entry=id;launch(args);return true;
     }
     private void launch(Bundle args){

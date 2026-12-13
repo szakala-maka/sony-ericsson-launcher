@@ -310,7 +310,7 @@ public final class SonyShellDeviceTest extends Instrumentation {
             {"Calls", "phone", "phone"}, {"Phonebook", "phone"}, {"Dial", "phone"},
             {"Msg_Inbox", "messages", "messages"}, {"Msg_Drafts", "messages"}, {"Msg_Outbox", "messages"},
             {"Msg_SentItems", "messages"}, {"Msg_SavedItems", "messages"}, {"Msg_Templates", "messages"}, {"Msg_VoiceMail", "messages"},
-            {"Camera", "imaging"}, {"InternetServices", "imaging"}, {"PlayNow", "imaging"}, {"RSS_Reader", "rss"}, {"PictureEditor", "imaging"}, {"MusicRecognition", "imaging"},
+            {"Camera", "imaging"}, {"InternetServices", "imaging"}, {"PlayNow", "imaging"}, {"RSS_Reader", "rss"}, {"PictureEditor", "imaging"}, {"MusicRecognition", "media"},
             {"MediaPlayer", "media", "music"}, {"MediaPlayer_Video", "media"}, {"FMRadio", "media"}, {"SoundRecorder", "media"}, {"LatestPicture", "media"},
             {"Menu_ViewNotes", "organizer", "tools"}, {"Menu_ViewAllToDos", "organizer"}, {"Application_Calculator_Id", "organizer"},
             {"Menu_CalendarMain", "organizer"}, {"Menu_StopWatch", "organizer"}, {"Menu_Timer", "organizer"},

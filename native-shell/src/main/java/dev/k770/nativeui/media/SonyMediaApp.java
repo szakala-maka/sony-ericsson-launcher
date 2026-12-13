@@ -18,11 +18,12 @@ import java.util.concurrent.Executors;
 /** Original-resource Canvas media surfaces with local Android media engines. */
 public final class SonyMediaApp implements SonyApp {
     public static final int PERMISSION_AUDIO=7730,PERMISSION_IMAGES=7731,PERMISSION_VIDEO=7732,PERMISSION_RECORD=7733,PERMISSION_NOTICES=7734;
-    private enum Page{MUSIC,TRACKS,ARTISTS,ALBUMS,GROUP,STOCK,NOW,DETAILS,PLAY_MODE,STEREO,EQUALIZER,APPEND,PLAYLISTS,PLAYLIST,PLAYLIST_ADD,PLAYLIST_NAME,PLAYLIST_DELETE,PLAYLIST_REMOVE,PLAYLIST_SORT,RECORDER,RECORDINGS,IMAGES,IMAGE,VIDEOS,RADIO}
+    private enum Page{MUSIC,TRACKS,ARTISTS,ALBUMS,GROUP,STOCK,NOW,DETAILS,PLAY_MODE,STEREO,EQUALIZER,APPEND,PLAYLISTS,PLAYLIST,PLAYLIST_ADD,PLAYLIST_NAME,PLAYLIST_DELETE,PLAYLIST_REMOVE,PLAYLIST_SORT,RECORDER,RECORDINGS,IMAGES,IMAGE,VIDEOS,RADIO,TRACK_ID}
     private final SonyUi ui;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService io=Executors.newSingleThreadExecutor(r->new Thread(r,"Sony media IO"));
     private final NativeRecorder recorder;
+    private final TrackIdPanel trackId;
     private Page page=Page.MUSIC;
     private List<MediaItem> audio=Collections.emptyList(),images=Collections.emptyList(),videos=Collections.emptyList(),shown=Collections.emptyList(),recordings=Collections.emptyList();
     private List<String> groups=Collections.emptyList();
@@ -91,7 +92,16 @@ public final class SonyMediaApp implements SonyApp {
             status="Audio service disconnected. Press Play to reconnect.";ui.invalidate();
         }
     };
-    public SonyMediaApp(SonyUi ui){
+    public SonyMediaApp(SonyUi ui){this(ui,new SongLibrary(ui.activity),new SongMic(ui.activity));}
+    SonyMediaApp(SonyUi ui,SongLibrary songs,SongMic mic){
+        trackId=new TrackIdPanel(ui,new TrackIdPanel.Host(){
+            public void play(MediaItem item){
+                entry="MediaPlayer";page=Page.TRACKS;selected=0;
+                shown=Collections.singletonList(item);status="";
+                start(shown,0);ui.invalidate();
+            }
+            public void exit(){leave();}
+        },songs,mic);
         this.ui=ui;recorder=new NativeRecorder(ui.activity);pixels.setFilterBitmap(false);
         library=new MusicLibraryView(ui);playerView=new NowPlayingView(ui);musicLabels=new MusicLabels(ui);
         options=new MusicOptions(ui);equalizer=new EqualizerView(ui);sound=MusicSound.read(ui.activity);
@@ -103,6 +113,7 @@ public final class SonyMediaApp implements SonyApp {
     private void loadSavedMusic(){io.execute(()->{PlaylistModel model=MediaPersistence.playlists(ui.activity);PlaybackSnapshot queue=MediaPersistence.queue(ui.activity);main.post(()->{if(destroyed)return;playlists=model;lastSavedPlaylists=model.encode();savedQueue=queue;playlistId=model.selected();stateLoaded=true;if(model.malformed||queue.malformed)status="Saved music data unavailable";else if("Loading playlists…".equals(status))status="";ui.invalidate();});});}
     @Override public boolean open(String originalEntryId,Bundle arguments){
         switch(originalEntryId){
+            case "MusicRecognition":case "TrackID":page=Page.TRACK_ID;break;
             case "MediaPlayer":page=arguments!=null&&arguments.getBoolean("nowPlaying")&&SonyPlaybackService.running()?Page.NOW:Page.MUSIC;break;
             case "MediaPlayer_Video":page=Page.VIDEOS;break;
             case "SoundRecorder":page=Page.RECORDER;break;
@@ -110,6 +121,7 @@ public final class SonyMediaApp implements SonyApp {
             case "PictureEditor":case "LatestPicture":page=Page.IMAGES;break;
             default:return false;
         }
+        if(page==Page.TRACK_ID)trackId.open();else trackId.close();
         if(recording)stopRecording();
         generation++;bitmapGeneration++;entry=originalEntryId;previewIndex=0;selected=page==Page.MUSIC?1:0;scroll=0;
         pendingRows=null;pendingAction=null;options.close();append=details=null;marked.clear();
@@ -157,7 +169,12 @@ public final class SonyMediaApp implements SonyApp {
             }catch(RuntimeException unavailable){main.post(()->{if(destroyed||token!=generation)return;loading=false;status="Media unavailable. Use Allow to grant access, or refresh.";ui.invalidate();});}
         });
     }
+    public void interruptTrackId(){if(page==Page.TRACK_ID)trackId.interrupt();}
+    @Override public void activityResult(int request,int result,Intent data){
+        if(page==Page.TRACK_ID)trackId.picked(request,result,data);
+    }
     @Override public void permissionResult(int request,String[] permissions,int[] grants){
+        if(page==Page.TRACK_ID){trackId.permission(request);return;}
         if(request==PERMISSION_AUDIO||request==PERMISSION_IMAGES||request==PERMISSION_VIDEO){
             int kind=request==PERMISSION_AUDIO?MediaLibrary.AUDIO:request==PERMISSION_IMAGES?MediaLibrary.IMAGES:MediaLibrary.VIDEO;
             if(kind==MediaLibrary.AUDIO&&page!=Page.MUSIC)return;
@@ -174,6 +191,7 @@ public final class SonyMediaApp implements SonyApp {
     }};
     @Override public void draw(Canvas canvas)throws IOException{
         ui.background(canvas);
+        if(page==Page.TRACK_ID){trackId.draw(canvas);return;}
         switch(page){
             case MUSIC:
                 library.draw(canvas,t("Music player"),translated(MUSIC),MusicLibraryView.ROOT_ICONS,selected,t("Open"),
@@ -475,6 +493,7 @@ public final class SonyMediaApp implements SonyApp {
         }
     }
     @Override public boolean key(int key,int unicode,int repeat){
+        if(page==Page.TRACK_ID){trackId.key(key,unicode,repeat);return true;}
         if(repeat!=0&&key!=UP&&key!=DOWN&&key!=LEFT&&key!=RIGHT&&page!=Page.PLAYLIST_NAME)return true;
         if(key==END){leave();return true;}
         if(options.visible()){
@@ -725,13 +744,13 @@ public final class SonyMediaApp implements SonyApp {
             case PLAY_MODE:case STEREO:now();break;
             case NOW:
                 if("SoundRecorder".equals(entry)){page=Page.RECORDINGS;selected=0;}
-                else root(1);
+                else{root(1);if(audio.size()==1&&allowed(permission(MediaLibrary.AUDIO)))load(MediaLibrary.AUDIO);}
                 break;
             case STOCK:root(0);break;
             case ARTISTS:root(2);break;
             case ALBUMS:page=Page.ARTISTS;selected=artistIndex;break;
             case GROUP:page=Page.ALBUMS;selected=albumIndex;break;
-            case TRACKS:root(3);break;
+            case TRACKS:root(3);if(audio.size()==1&&allowed(permission(MediaLibrary.AUDIO)))load(MediaLibrary.AUDIO);break;
             case IMAGE:bitmapGeneration++;picture=null;page=Page.IMAGES;if("LatestPicture".equals(entry)){leave();return;}break;
             case RECORDINGS:page=Page.RECORDER;selected=0;break;
             default:root(1);break;
@@ -741,16 +760,17 @@ public final class SonyMediaApp implements SonyApp {
     private void leave(){visible=false;pendingRows=null;pendingAction=null;generation++;bitmapGeneration++;if(recording)stopRecording();main.removeCallbacks(refresh);ui.exit();}
     @Override public void resume(){
         visible=true;
+        if(page==Page.TRACK_ID)trackId.resume();
         if("MediaPlayer".equals(entry)&&!allowed(permission(MediaLibrary.AUDIO))&&audio.size()>1){
             options.close();root(1);audio=Collections.singletonList(MediaLibrary.stock(0));
             shown=artistRows=Collections.emptyList();artists=groups=Collections.emptyList();
         }
         if(SonyPlaybackService.running())connect(false);main.removeCallbacks(refresh);main.post(refresh);}
-    @Override public void pause(){visible=false;pendingRows=null;pendingAction=null;main.removeCallbacks(refresh);if(recording)stopRecording();}
+    @Override public void pause(){if(page==Page.TRACK_ID)trackId.pause();visible=false;pendingRows=null;pendingAction=null;main.removeCallbacks(refresh);if(recording)stopRecording();}
     @Override public Bundle save(){Bundle b=new Bundle();b.putString("entry",entry);b.putString("page",page.name());b.putInt("selected",selected);return b;}
     @Override public void restore(Bundle state){if(state==null)return;open(state.getString("entry","MediaPlayer"),null);if("MediaPlayer".equals(entry)){String saved=state.getString("page","");if("NOW".equals(saved))page=Page.NOW;else if(saved.startsWith("PLAYLIST")){page=Page.PLAYLISTS;selected=0;}}/* Passive restore never connects a stopped audio service or resumes recording. */}
     @Override public void destroy(){
-        destroyed=true;visible=false;generation++;bitmapGeneration++;main.removeCallbacks(refresh);
+        trackId.destroy();destroyed=true;visible=false;generation++;bitmapGeneration++;main.removeCallbacks(refresh);
         // Serial cleanup also handles a start operation that is still in flight.
         io.execute(()->{try{recorder.stop();}catch(IOException ignored){}});io.shutdown();
         if(bound){ui.activity.unbindService(connection);bound=false;}playback=null;

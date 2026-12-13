@@ -69,7 +69,7 @@ public final class SonyPlaybackService extends Service {
             if(copy.size()>MediaStateCodec.MAX_TRACKS)throw new IllegalArgumentException("Queue limit reached");
             for(MediaItem item:copy)MediaPersistence.ref(item);
             startPlaybackService(QUEUE);
-            worker.post(()->{queue=copy;order.reset(copy.size(),index);bookmarkPosition=0;restoredStopped=false;persistQueue();loadCurrent();});
+            worker.post(()->{queue=copy;order.reset(copy.size(),index);bookmarkPosition=0;restoredStopped=false;loadCurrent();});
         }
         public void command(String action){startPlaybackService(action);}
         public void seek(int delta){worker.post(()->seekInternal((long)state.position+delta));}
@@ -275,11 +275,22 @@ public final class SonyPlaybackService extends Service {
         int playback=!error.isEmpty()?PlaybackState.STATE_ERROR:preparing?PlaybackState.STATE_BUFFERING:playing?PlaybackState.STATE_PLAYING:item==null?PlaybackState.STATE_NONE:PlaybackState.STATE_PAUSED;
         PlaybackState.Builder builder=new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_STOP)
             .setState(playback,position,playing?1f:0f,SystemClock.elapsedRealtime());
-        if(!error.isEmpty())builder.setErrorMessage(error);session.setPlaybackState(builder.build());
+        if(!error.isEmpty())builder.setErrorMessage(error);
+        // Keep optional system updates independent of the player and its error
+        // handler. Retrying a failed notification via failed() can kill the worker.
+        try{session.setPlaybackState(builder.build());}
+        catch(RuntimeException unavailable){android.util.Log.w("SonyPlayback","Session state unavailable");}
         if(playing&&SystemClock.elapsedRealtime()-lastBookmark>=5000)persistQueue();
         if(notify){
-            if(item!=null)session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE,item.title).putString(MediaMetadata.METADATA_KEY_ARTIST,item.artist).putString(MediaMetadata.METADATA_KEY_ALBUM,item.album).putLong(MediaMetadata.METADATA_KEY_DURATION,duration>0?duration:item.duration).build());
-            getSystemService(NotificationManager.class).notify(NOTICE,notification());
+            if(item!=null)try{
+                session.setMetadata(new MediaMetadata.Builder()
+                    .putString(MediaMetadata.METADATA_KEY_TITLE,item.title)
+                    .putString(MediaMetadata.METADATA_KEY_ARTIST,item.artist)
+                    .putString(MediaMetadata.METADATA_KEY_ALBUM,item.album)
+                    .putLong(MediaMetadata.METADATA_KEY_DURATION,duration>0?duration:item.duration).build());
+            }catch(RuntimeException unavailable){android.util.Log.w("SonyPlayback","Session metadata unavailable");}
+            try{getSystemService(NotificationManager.class).notify(NOTICE,notification());}
+            catch(RuntimeException unavailable){android.util.Log.w("SonyPlayback","Notification update unavailable");}
         }
     }
     private boolean handleButton(KeyEvent key){

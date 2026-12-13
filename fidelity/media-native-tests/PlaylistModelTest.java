@@ -63,6 +63,17 @@ public final class PlaylistModelTest {
         for(int i=0;i<listBytes.length;i++){PlaylistModel broken=PlaylistModel.decode(Base64.getEncoder().encodeToString(Arrays.copyOf(listBytes,i)));if(i>0)check(broken.malformed);equal(0,broken.playlists().size());}
         for(int i=0;i<queueBytes.length;i++){PlaybackSnapshot broken=PlaybackSnapshot.decode(Base64.getEncoder().encodeToString(Arrays.copyOf(queueBytes,i)));if(i>0)check(broken.malformed);check(!broken.shouldAutoPlay());equal(-1,broken.index);}
         check(PlaylistModel.decode(Base64.getEncoder().encodeToString(Arrays.copyOf(listBytes,listBytes.length+1))).malformed);check(PlaybackSnapshot.decode(Base64.getEncoder().encodeToString(Arrays.copyOf(queueBytes,queueBytes.length+1))).malformed);
+        String tag=String.join("",java.util.Collections.nCopies(512,"\u754c"));
+        List<TrackRef> heavy=new ArrayList<>();
+        for(int i=1;i<=2000;i++)heavy.add(new TrackRef("content://media/external/audio/media/"+i,tag,tag,tag,i));
+        String encoded=new PlaybackSnapshot(heavy,1999,500,true,0).encode();
+        check(encoded.length()<3*1024*1024);
+        PlaybackSnapshot compact=PlaybackSnapshot.decode(encoded);
+        check(!compact.malformed);equal(1999,compact.index);equal(500,compact.position);
+        for(int i=0;i<2000;i++){
+            equal(heavy.get(i).uri,compact.tracks.get(i).uri);
+            check(!compact.tracks.get(i).title.isEmpty()&&tag.startsWith(compact.tracks.get(i).title));
+        }
         // Removed library items stay in named playlists for explicit removal, while a resolved queue drops them.
         equal(4,PlaylistModel.decode(model.encode()).get(evening).tracks.size());equal(3,resolved.tracks.size());
         Random random=new Random(770);List<String> expected=new ArrayList<>();PlaylistModel many=new PlaylistModel();String id=many.create("Order stress");for(int i=0;i<100;i++){TrackRef t=track(100+i,"T"+i);many.add(id,t);expected.add(t.uri);}

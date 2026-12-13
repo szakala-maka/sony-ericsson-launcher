@@ -20,5 +20,10 @@ public final class MediaItem {
         this.uri=uri;this.title=clean(title,"Untitled");this.artist=clean(artist,"Unknown artist");
         this.album=clean(album,"Unknown album");this.duration=Math.max(0,duration);this.orientation=orientation;
     }
-    private static String clean(String value,String absent){return value==null||value.isEmpty()||"<unknown>".equals(value)?absent:value;}
+    // Bound provider tags before the list, Now playing, MediaSession or notification sees them.
+    private static String clean(String value,String absent){
+        if(value==null||value.isEmpty()||"<unknown>".equals(value))return absent;
+        if(value.length()<=512)return value;
+        return value.substring(0,Character.isHighSurrogate(value.charAt(511))?511:512);
+    }
 }

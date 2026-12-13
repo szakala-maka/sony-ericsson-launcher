@@ -1,5 +1,24 @@
 # Native Android validation
 
+## Local TrackID
+
+On an isolated emulator with the matching test APK installed, use
+`adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.TrackIdDeviceTest`.
+The test decodes the packaged Wonderful alarm to PCM, compares offset
+excerpts, checks ambiguous and invalid inputs and exercises a temporary
+private index. The UI fixture substitutes MediaStore rows, microphone
+callbacks, permission results, the document picker and the playback binding.
+It covers T9 filtering, indexing, focus loss, an unusable sample, result
+history, a stale track and both erase actions. No real microphone, external
+music file or loudspeaker is used.
+
+From the launcher root, run `python -B fidelity/song-print-tests/run.py`
+and `python -B fidelity/song-decoder-tests/run.py`. Use `check.py` in
+`song-index-tests`, `track-id-label-tests` and `track-id-view-tests`
+under `fidelity`. On Windows run
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File fidelity/song-mic-tests/Test-SongMic.ps1`
+for recorder cancellation, deadlines and microphone guards.
+
 ## Contacts options
 
 With the matching test APK installed, run
@@ -67,7 +86,11 @@ The **PlaybackDeviceTest** instrumentation runner starts Android's real playback
 2. Run `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.PlaybackDeviceTest` with that emulator's serial.
 3. Check for `PASS` lines confirming elapsed time, pause, resume, next, natural completion, previous and stop. Read the Android crash buffer if instrumentation stops before reporting a result.
 
-The runner requires a ranchu emulator and checks music volume before playback. It temporarily marks the notification prompt as already shown and uses only the supplied Sony audio. On Android 10 and newer it also creates a pending, unpublished MediaStore row from one of those assets, starts playback from the content URI and deletes its own row. It removes the test queue and restores the prompt flag in cleanup. A process crash can prevent cleanup, which is why the test requires a disposable fixture.
+The runner requires a ranchu emulator and checks music volume before playback. It temporarily marks the notification prompt as already shown and uses only the supplied Sony audio. On Android 10 and newer it creates two pending, unpublished MediaStore files. The first is a Sony MP3 with a generated 1024-pixel JPEG cover. The runner inserts the pending row into the Tracks list without requesting broad storage access, presses the Play softkey with the service stopped, checks the clock and cover, pauses and deletes the file. It retries the missing track before starting bundled music. The second file tests a direct service request for a MediaStore AAC track. Only the test's own rows are deleted. It removes the test queue and restores the prompt flag in cleanup. A process crash can prevent cleanup, which is why the test requires a disposable fixture.
+
+Run `python -B fidelity/media-native-tests/check_art.py` from the launcher root with Android SDK 35. This host test compiles the production artwork code against the SDK, then substitutes framework classes that simulate thumbnail, source, decode and cleanup errors. It checks the byte limit before extraction, cleanup and a successful thumbnail retry. No actual memory exhaustion is needed.
+
+On Android 16, v0.42.0 passed 64 playback checks. The cold start via Tracks showed the expected cover, advanced the playback clock and paused. Retrying the removed file displayed an error and playing the next bundled song succeeded. Audio output was muted. The test does not identify the original handset exception or measure audible playback.
 
 On an Android 9 emulator, pressing Centre on the first bundled song in v0.36.0 terminated the Sony audio thread with an `IllegalStateException` in `MediaPlayer.native_enableDeviceCallback`. The same test passed 37 checks on v0.37.0 after moving routing registration into the prepared callback. On Android 16 both builds passed all 41 checks, including playback from a pending MediaStore row.
 

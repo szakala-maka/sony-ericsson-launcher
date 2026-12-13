@@ -51,7 +51,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
         });
         web.setDownloadListener((url,userAgent,disposition,mime,length)->{status="Download unavailable";refresh();});
         setEngine(web);
-        page=("PlayNow".equals(entry)||"TrackID".equals(entry)||"MusicRecognition".equals(entry))?Page.SERVICE:Page.HOME;
+        page="PlayNow".equals(entry)?Page.SERVICE:Page.HOME;
         if(state==null&&"InternetServices".equals(entry)){
             String section=getIntent().getStringExtra("section");
             if("address".equals(section)||"search".equals(section)){
@@ -74,7 +74,7 @@ public final class NativeBrowserActivity extends ImagingActivity {
         else {String url=getIntent().getStringExtra("url");if(url!=null&&ImagingAlgorithms.webUrl(url)!=null)navigate(url);}
         refresh();
     }
-    private String title(){if("PlayNow".equals(entry))return symbol("DIL_PRE_PLAY_LINK_TXT","PlayNow");if("TrackID".equals(entry)||"MusicRecognition".equals(entry))return "TrackID";if("RSS_Reader".equals(entry))return symbol("RSS_READER_MENU_TXT","RSS reader");return symbol("OLP_TITLE_TXT","Internet");}
+    private String title(){if("PlayNow".equals(entry))return symbol("DIL_PRE_PLAY_LINK_TXT","PlayNow");if("RSS_Reader".equals(entry))return symbol("RSS_READER_MENU_TXT","RSS reader");return symbol("OLP_TITLE_TXT","Internet");}
     @Override void drawLcd(Canvas c)throws IOException{
         showEngine=page==Page.WEB;
         switch(page){

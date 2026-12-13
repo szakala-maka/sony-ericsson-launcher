@@ -345,6 +345,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             ((dev.k770.nativeui.phone.SonyPhoneApp)activeApp).interruptForeground();
         if(activeApp instanceof dev.k770.nativeui.messages.SonyMessagesApp)
             ((dev.k770.nativeui.messages.SonyMessagesApp)activeApp).stopTonePreview();
+        if(activeApp instanceof dev.k770.nativeui.media.SonyMediaApp)
+            ((dev.k770.nativeui.media.SonyMediaApp)activeApp).interruptTrackId();
         if(activeApp instanceof dev.k770.nativeui.remote.SonyRemoteApp)
             ((dev.k770.nativeui.remote.SonyRemoteApp)activeApp).interrupt();
         if(activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp)

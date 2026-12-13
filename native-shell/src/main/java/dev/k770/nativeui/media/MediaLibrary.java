@@ -88,14 +88,38 @@ final class MediaLibrary {
         value.setDensity(Bitmap.DENSITY_NONE);return value;
     }
     static Bitmap art(android.content.Context context,MediaItem item){
-        MediaMetadataRetriever metadata=new MediaMetadataRetriever();
+        // Artwork is optional. A provider thumbnail avoids copying an entire APIC
+        // frame into this process, especially for large audio files.
         try{
-            metadata.setDataSource(context,item.uri);byte[] bytes=metadata.getEmbeddedPicture();
+            if(android.os.Build.VERSION.SDK_INT>=29&&"content".equals(item.uri.getScheme())){
+                try{
+                    Bitmap thumb=context.getContentResolver().loadThumbnail(item.uri,new android.util.Size(160,160),null);
+                    if(thumb!=null){thumb.setDensity(Bitmap.DENSITY_NONE);return thumb;}
+                }catch(IOException|RuntimeException unavailable){/* Small local files can still use embedded art. */}
+            }
+            return embeddedArt(context,item);
+        }catch(IOException|RuntimeException|OutOfMemoryError unavailable){return null;}
+    }
+    private static Bitmap embeddedArt(Context context,MediaItem item)throws IOException{
+        // getEmbeddedPicture allocates before it returns. Check the actual descriptor
+        // first, including its APK offset and length for a bundled track.
+        try(AssetFileDescriptor file=context.getContentResolver().openAssetFileDescriptor(item.uri,"r")){
+            if(file==null)return null;
+            long length=file.getLength();
+            if(length<=0||length>8*1024*1024)return null;
+            MediaMetadataRetriever metadata=new MediaMetadataRetriever();
+            try{
+                metadata.setDataSource(file.getFileDescriptor(),file.getStartOffset(),length);
+                return decodeArt(metadata.getEmbeddedPicture());
+            }finally{metadata.release();}
+        }
+    }
+    private static Bitmap decodeArt(byte[] bytes){
             if(bytes==null||bytes.length>8*1024*1024)return null;
             BitmapFactory.Options options=new BitmapFactory.Options();options.inJustDecodeBounds=true;
             BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);options.inSampleSize=sample(options.outWidth,options.outHeight,160);options.inJustDecodeBounds=false;
             Bitmap value=BitmapFactory.decodeByteArray(bytes,0,bytes.length,options);if(value!=null)value.setDensity(Bitmap.DENSITY_NONE);return value;
-        }catch(RuntimeException unavailable){return null;}finally{try{metadata.release();}catch(IOException|RuntimeException ignored){}}
+
     }
     private MediaLibrary(){}
 }

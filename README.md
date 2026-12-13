@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Playing Android music
+
+Open **Music player > Tracks**, highlight a song and press **Play**. To grant music access, press **Allow** on the Music player menu. Once access is granted, that softkey changes to **Refresh**. Android 10 and newer can supply cover thumbnails. If a thumbnail is unavailable, the launcher only attempts direct artwork extraction for tracks up to 8 MiB.
+
+## Local TrackID
+
+Open **Entertainment > TrackID**. Press **Down** and select **Try example** for an offline demonstration. Choose **Music library** to mark songs, then **Save** and confirm. Use **Start** to identify music through the microphone or **Identify file** to compare a local clip. Recognition is limited to the music you select.
+
+[Keypad controls, walkthrough and privacy](docs/release-0.42.0.md)
+
 ## Contacts options
 
 In **Contacts**, highlight **New contact** and press the right softkey for **Options**. Edit and share **My business card**, browse read-only **SIM contacts** on Android 12 or later, or check **Special numbers**. In **Advanced** choose the starting list, check counts, review a SIM copy or change name order.

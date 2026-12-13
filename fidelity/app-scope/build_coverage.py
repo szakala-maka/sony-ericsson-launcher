@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 432
+MAX_FILES = 448
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -133,7 +133,7 @@ def build(a):
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java",
             "imaging/CameraSession.java", "imaging/CameraControls.java", "imaging/CameraConfig.java", "imaging/CameraMovie.java",
             "imaging/CameraOption.java", "imaging/CameraPanel.java", "imaging/CameraLabels.java", "imaging/CameraView.java"]),
-        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java"]),
+        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java", "media/TrackIdPanel.java", "media/TrackIdView.java", "media/TrackIdLabels.java", "media/SongLibrary.java", "media/SongMic.java", "media/SongDecoder.java", "media/SongPrint.java", "media/SongIndex.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
             "organizer/AlarmPanel.java","organizer/AlarmView.java","organizer/AlarmFace.java","organizer/AlarmActivity.java",
@@ -289,8 +289,11 @@ def build(a):
          "No verified Sony PlayNow endpoint/account/content service; generic browsing does not implement PlayNow.", "not_implemented", "service_availability_unverified")
     rule("RSS_Reader", NATIVE, "rss", "Native subscription CRUD, explicit bounded RSS2/Atom refresh, cached article reading and read state; optional article links open own browser.",
          "Ten subscriptions/30 items per feed, bounded plain-text rendering; no background scheduling, enclosures, authentication or original-layout fidelity claim. Android parser/network/persistence require separate device qualification.")
-    rule("MusicRecognition", UNAVAILABLE, "imaging", "Exact original TrackID ID reaches a native service-status page.",
-         "No recognition recording/fingerprint/upload/backend is implemented or verified. Service endpoint availability is separate and unknown.", "not_implemented", "service_backend_unimplemented")
+    rule("MusicRecognition", NATIVE, "media", "TrackID recognizes excerpts of user-selected local songs from microphone or file, with private history and playback.",
+         "Local comparisons only. Up to 128 tracks, first 180 seconds each. Hardware accuracy and codec availability vary. No Sony online service.")
+    rules["MusicRecognition"]["evidence"].extend([E(JAVA+"media/TrackIdPanel.java", "SongPrint.match(fingerprint,prints)"),
+            E(JAVA+"media/SongLibrary.java", "SongDecoder.read(context,uri,seconds)"),
+            E(JAVA+"media/SongMic.java","new AudioRecord(")])
     rule("MediaPlayer MediaPlayer_Video SoundRecorder LatestPicture", NATIVE, "media",
          "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
          "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
@@ -599,8 +602,8 @@ def build(a):
          "Compare controlled picture, text and video fixtures with decoded output frames and timing."),
         ("P2", "java-apps-and-games", "Applications Games", "Qualify the prepared DEX loader and MIDP adapters with Photo Mate, FaceWarp, Solitaire 4 Pack, FotoQuest Fishing.",
          "Original JAR identities/resources are cataloged. Photo Mate has only three installed guide modules; six absent module payloads require separate content availability. Verify Android startup, rendering, input, RMS persistence and progression per suite."),
-        ("P2", "trackid", "MusicRecognition", "Recover native recording/fingerprint/recognition flow only with a real supported backend.",
-         "Original MusicRecognition now reaches a service-status page. Generic address entry cannot be counted; remote endpoint availability is unverified independently of the missing native flow."),
+        ("P2", "trackid", "MusicRecognition", "Measure local music identification on real microphones with known and absent tracks.",
+         "Verify true and false matches in different rooms, interruptions and permission loss. Local matching cannot identify music outside the chosen library."),
         ("P2", "fm", "FMRadio", "Investigate actual target tuner/vendor API; implement native station/tuning/audio controls only if supported.",
          "No public Android tuner API. Unsupported screen is honest but not functional FM; do not simulate reception."),
         ("P2", "remaining-settings-and-organizer", "Menu_ViewNotes Menu_ViewAllToDos Menu_CalendarMain MenuItem_SetTemporaryAlarm Settings_Background_Id Display_SetTheme_Id", "Audit every internal option below; check planner layouts and alert delivery, alarms, wallpaper/theme/shortcut behavior.",
@@ -679,7 +682,7 @@ def build(a):
             "codememo_candidate_files": codememo_files,
             "codememo_qualification": "Native code, registration precedence and successful host tests reviewed. Classification describes a functional subset; device evidence and complete original parity are separate. Later source changes require regeneration and review."},
         "critical_route_findings": [
-            {"original_id": "MusicRecognition", "native_alias": "TrackID", "finding": "Exact original ID reaches the service-status page; recognition backend remains absent.", "evidence": [E(JAVA + "imaging/SonyImagingApp.java", '"MusicRecognition".equals(id)')]},
+            {"original_id": "MusicRecognition", "native_alias": "TrackID", "finding": "Exact original ID reaches offline fingerprint matching against a user-selected music library.", "evidence": [E(JAVA + "media/SonyMediaApp.java", 'case "MusicRecognition":')]},
             {"original_id": "PictureEditor", "finding": "Imaging registered before media; real native photo editor wins over media's older picture viewer. media-native.md alone understates current route.", "evidence": [E(JAVA + "NativeLauncherActivity.java", "new dev.k770.nativeui.imaging.SonyImagingApp(sonyUi)"), E(JAVA + "imaging/SonyImagingApp.java", '"PictureEditor".equals(id)')]},
             {"original_id": "RSS_Reader", "finding": "Dedicated native RSS module precedes the legacy imaging fallback.", "evidence": [E(JAVA + "rss/SonyRssApp.java", '"RSS_Reader".equals(originalEntryId)')]},
             {"original_id": "Menu_CodeWallet", "finding": "Code memo precedes Organizer's obsolete deferred handler.", "evidence": [E(JAVA + "codememo/SonyCodeMemoApp.java", '"Menu_CodeWallet".equals(originalEntryId)')]}],
@@ -713,7 +716,7 @@ def readme(report):
         f"The host registers **{len(report['modules'])} modules** through direct constructor calls. Registration order is " + ", ".join(m["module"] for m in report["modules"]) + ". Separate runtime evidence is in native-validation.md; this census does not independently replay it. The shell surface runner blocks real calls, sends, recording, playback, writes and imaging activities; a surface test cannot close those workflows.", "",
         "Important scope findings:", "",
         "- `PictureEditor` reaches imaging before media, so the native PhotoDJ editing subset exists despite older media documentation describing only a viewer.",
-        "- Firmware TrackID `MusicRecognition` now reaches its native service-status page. Recognition/fingerprint/backend remain unimplemented; endpoint availability is a separate unknown.",
+        "- TrackID uses a local fingerprint index of selected songs. Online catalog access and real acoustic accuracy remain unverified.",
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.",
         "- Phonebook has a five-tab editor, local groups, keypad search and selective vCard transfer. File manager opens .vcf files in the new contact flow. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
@@ -727,11 +730,11 @@ def readme(report):
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",
         "1. Qualify native phone/contacts/Telecom, SMS/provider/delivery/drafts, and real settings readback with isolated authorized fixtures; implement original message settings and missing native language/profile/screensaver behavior.",
         "2. Qualify MMS and email storage and transport, then extend contact and call settings; qualify and extend RSS/Code memo. Qualify media, SAF, Camera2 streams, microphone opt-in, MMS photo return and PhotoDJ save/reopen.",
-        "3. Verify MusicDJ playback, VideoDJ output and each Java ME suite on Android; investigate TrackID backend and target FM capability; audit conditional service/accessory hooks individually.", "",
+        "3. Verify MusicDJ playback, VideoDJ output and each Java ME suite on Android; measure TrackID microphone accuracy and investigate target FM capability; audit conditional service/accessory hooks individually.", "",
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
-        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 432 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        f"The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: {MAX_FILES} input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
         "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
     return "\n".join(lines)
 

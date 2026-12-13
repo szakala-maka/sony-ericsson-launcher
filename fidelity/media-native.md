@@ -2,9 +2,31 @@
 
 `dev.k770.nativeui.media.SonyMediaApp(SonyUi)` implements `SonyApp`, with app ID
 `media`. It handles the original `menu.ml` entry IDs `MediaPlayer`,
-`MediaPlayer_Video`, `SoundRecorder`, `FMRadio`, `PictureEditor`, and the hidden
+`MediaPlayer_Video`, `SoundRecorder`, `MusicRecognition`, `FMRadio`, `PictureEditor`, and the hidden
 `LatestPicture`. These entries stay inside the launcher/native video activity;
 there is no Android music/gallery/recorder player redirect.
+
+## Local TrackID
+
+The original MusicRecognition menu entry and TrackID alias route to
+the media module. The K770 contributes the title, prompts and artwork.
+The intro, sampling arrangement and result page are reconstructions.
+Song selection, file recognition and history are Android adaptations.
+See [firmware evidence](track-id-label-tests/README.md).
+
+The worker decodes local files to signed mono PCM at 8 kHz. A fingerprint
+keeps spectral peaks from overlapping frames. Matching compares offsets,
+rejects poor scores and close competitors and rechecks the winning media
+identity. A metadata check can miss replacements that preserve the ID,
+size, modification time and all compared tags. Clear the library and
+index again if a track was replaced in place. The microphone uses a
+six-second deadline. Samples stay in memory. Catalog scans depend on
+Android codecs and provider response times. A provider call can outlast
+cancellation, in which case a stale callback cannot reopen the panel.
+
+The example uses a shifted excerpt of the bundled Wonderful alarm.
+Recognition does not use a remote song catalog. See [controls and limits](../docs/release-0.42.0.md)
+and [matcher checks](song-print-tests/README.md).
 
 ## Implemented behavior
 
@@ -17,6 +39,17 @@ Artists leads to albums and then tracks. All includes every item at that level.
 
 The stopped player shows a title, elapsed time, track number, progress and
 mode icons. It uses the original background even when embedded art is absent.
+Provider titles, artists and albums are limited to 512 UTF-16 units. Large
+queue bookmarks shorten the display hints further to fit a 1.5 MiB budget
+for their modified UTF-8 bytes. The exact URI stays intact. The player
+refreshes tags when it opens a track. The service handles failures from
+optional notification and media-session updates independently of playback.
+
+On API 29+ the artwork worker requests a 160-pixel Android thumbnail for
+MediaStore content. The fallback reads embedded art only from descriptors
+of known length up to 8 MiB. It samples before decoding the final bitmap.
+Unavailable artwork leaves the player usable.
+
 The service owns the queue. Leaving the app keeps active playback running.
 Previous restarts a track after three seconds and otherwise selects the previous
 item. With shuffle enabled each traversal avoids duplicates. Explicit Next
