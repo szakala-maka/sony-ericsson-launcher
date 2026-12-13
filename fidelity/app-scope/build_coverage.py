@@ -119,7 +119,7 @@ def build(a):
         "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java", "phone/ContactPanel.java", "phone/ContactCard.java", "phone/ContactCardView.java", "phone/ContactLabels.java", "phone/ContactFieldView.java", "phone/ContactMedia.java", "phone/ContactCardStore.java", "phone/ContactGroups.java", "phone/GroupStore.java", "phone/ContactFinder.java"]),
         "counters": ("counters/SonyCountersApp.java", ["counters/AndroidCounters.java", "counters/CounterTotals.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
-        "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java",
+        "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsPolicy.java", "mms/MmsNetwork.java", "mms/MmsSettingsLabels.java", "mms/MmsSettingsView.java", "mms/MmsStatusReceiver.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java",
             "mms/VoicePanel.java", "mms/VoiceView.java", "mms/VoiceLabels.java", "mms/VoiceCapture.java",
             "mms/VoiceRecorder.java", "mms/VoiceClip.java", "messages/MmsRecipientPicker.java", "messages/MessageContacts.java"]),
         "musicdj": ("musicdj/SonyMusicDjApp.java", ["musicdj/MusicComposition.java", "musicdj/MusicMidi.java", "musicdj/OriginalMusicPatterns.java", "musicdj/MusicStore.java"]),
@@ -184,6 +184,9 @@ def build(a):
          "Requires default SMS role and Android delivery. Bounded SI subset only. No link execution or live carrier qualification.")
     rule("Msg_Sett_Unified_Signature", NATIVE, "signature", "Create, select, edit, preview and remove one local text signature. Explicit insertion in SMS Templates.",
          "Static preview. No implicit modification of outgoing data.")
+    rule("Msg_Sett_Unified_ValidityPeriod Msg_Sett_Unified_Filter Msg_Sett_Unified_AutoDownload", NATIVE, "mms",
+         "MMS validity, ad and anonymous filters, manual retrieval or approved automatic carrier downloads.",
+         "No SMS expiry override. Filtered items stay private for review. Automatic downloads require explicit server and SIM approval and a known cellular state. No live carrier verification.")
     rule("Msg_Sett_Unified_Layout Msg_Sett_Unified_ResizeMode Msg_Sett_Unified_CreationMode", NATIVE, "mms",
          "Local MMS text position, import picture scaling and compatibility limits.", "Native image policy, carrier and firmware limits unverified.")
     rule("Msg_Sett_CB Msg_Sett_CB_Subscriptions", NATIVE, "area", "Local channel directory with add, lookup, edit, mark, information and confirmed removal.",
@@ -212,7 +215,7 @@ def build(a):
     rule("Msg_Email_AutoConfig", UNAVAILABLE, "email", "Manual setup guidance only.", "No automatic provider discovery.", "not_implemented")
     rule("Msg_Email_Debug", UNAVAILABLE, "email", "Displays local account and message counts.", "No diagnostic connection or verified Sony debug semantics.", "unverified")
     rule("Msg_Sett_MMS", NATIVE, "mms", "Local layout and message-size preferences, access to private drafts and inbox.",
-         "Manual downloads only. Carrier provisioning, supported parts and role restrictions apply.")
+         "Manual downloads by default. Carrier provisioning, supported parts and role restrictions apply.")
     rule("Msg_Sett_MMS_Profile", UNAVAILABLE, "mms", "SIM status and optional Android APN settings handoff.",
          "No native MMS profile editor. Carrier provisioning is external.", "not_implemented")
     rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
@@ -249,7 +252,7 @@ def build(a):
         row = rules[id_]
         row["implemented_behavior"] += (" Picture message opens a slide composer with photo capture, file import and recording. Voice message opens an AMR recorder with replay, retake, draft save and contact lookup. Email opens its composer." if id_ == "Msg_WriteNew"
                                         else " Separate MMS row opens private " + ("drafts." if id_ == "Msg_Drafts" else "non-draft records including outgoing results."))
-        row["remaining_or_runtime_limits"] += " MMS uses bounded PDUs and SmsManager send/manual download. Real microphone input, audible playback and carrier transactions require device verification."
+        row["remaining_or_runtime_limits"] += " MMS uses bounded PDUs and SmsManager send and manual or approved automatic download. Real microphone input, audible playback and carrier transactions require device verification."
         row["evidence"] += [E(JAVA + "messages/SonyMessagesApp.java", f'ui.open("{target}"'),
                             E(JAVA + "mms/SonyMmsApp.java", f'"{target}"'),
                             E(JAVA + "mms/MmsBackend.java", "sms.sendMultimediaMessage"),
@@ -554,7 +557,7 @@ def build(a):
          "Original IDs/text assets bind actual persisted/effective native behavior; no timeout/locale/ringer diagnostic substitute. Qualify existing settings readback/public access and optional Shizuku separately on supported devices."),
         ("P0", "messages-settings", "Msg_Sett_MessageAlert Msg_Sett_SMS Msg_Sett_MMS Msg_Sett_VoiceMail Msg_Sett_SMS_ServiceCentre", "Qualify app-local SMS settings and extend missing tone/MMS/carrier settings; distinguish SMSC/carrier capability from the implemented app-local overrides.",
          "Exact original occurrence routes incl. unified/legacy variants; writes/readback and runtime denials are explicit. Do not mark status-only controls implemented."),
-        ("P1", "mms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Sett_MMS Msg_Sett_MMS_Profile", "Qualify live voice recording, contact lookup, slide composition, attachment selection, private folders, PDU decoding, manual download and send.",
+        ("P1", "mms", "Msg_WriteNew Msg_Inbox Msg_Drafts Msg_Sett_MMS Msg_Sett_MMS_Profile", "Qualify live voice recording, contact lookup, slide composition, attachment selection, private folders, PDU decoding, manual and approved automatic downloads and send.",
          "Exercise URI grants, role denial, callbacks and draft recovery. Verify content and delivery on authorized isolated service; keep carrier availability separate."),
         ("P1", "email", "Msg_Email_WriteNew Msg_Email_Inbox Msg_Email_Drafts Msg_Email_Outbox Msg_Email_SentItems Msg_Email_SavedItems Msg_Email_AutoConfig Msg_Email_Settings Msg_Email_Debug", "Qualify account storage, folders, drafts, TLS retrieval and confirmed submission. Audit AutoConfig and Debug separately.",
          "Verify draft recovery, Keystore persistence and test account outcomes. Distinguish SMTP acceptance from recipient delivery."),
@@ -690,7 +693,7 @@ def readme(report):
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.",
         "- Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
-        "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, AMR voice recordings, contact lookup, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
+        "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, AMR voice recordings, contact lookup, private drafts, a separate non-draft list, bounded PDUs and carrier downloads. Manual is the default. Automatic retrieval requires a confirmed server and SIM. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
         "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",

@@ -1,14 +1,29 @@
 # Private picture-message composer
 
-The three internal entries in the bundled Sony menu open in `SonyMmsApp` (app ID `mms`). Read `page` and zero-based `row` from its saved bundle. A direct selection saves and exits to the caller. Back exits without saving. Inside `Msg_Sett_MMS`, selection or Back returns to `SETTINGS` on the same row.
+The six internal entries in the bundled Sony menu open in `SonyMmsApp` (app ID `mms`). Read `page` and zero-based `row` from its saved bundle. A direct radio selection saves and exits to the caller, with separate approval for automatic retrieval. Back exits without saving. Inside `Msg_Sett_MMS`, selection or Back returns to `SETTINGS` on the same row.
 
 | Route | Page | Settings row | Choices in order | Fresh default |
 |---|---|---:|---|---|
+| `Msg_Sett_Unified_ValidityPeriod` | `VALIDITY` | 9 | 1 hour, 12 hours, 1 day, 1 week, Network maximum | Network maximum |
+| `Msg_Sett_Unified_AutoDownload` | `DOWNLOAD` | 1 | Always, Ask in roaming, Not in roaming, Always ask, Off | Always ask |
+| `Msg_Sett_Unified_Filter` | `FILTER` | 8 | Advertisements, Anonymous | Both marked |
 | `Msg_Sett_Unified_ResizeMode` | `RESIZE` | 6 | Off, 640 x 480, 320 x 240, 160 x 120 | Off |
 | `Msg_Sett_Unified_Layout` | `LAYOUT` | 2 | Bottom, Top | Bottom |
 | `Msg_Sett_Unified_CreationMode` | `CREATION` | 7 | Unlimited, Alert, Limited | Alert |
 
 Use the saved selection when testing an existing profile. Move the cursor, cancel and reopen to check the original mark. Select a different row, reopen to check persistence, then restore the original value. Creation mode's right softkey opens `NOTICE` for Info.
+
+## MMS settings in v0.33
+
+Use Centre or the left softkey to change a filter mark and the right softkey to save both. Back cancels. See [labels](mms-settings-label-tests/README.md) and [picker measurements](mms-settings-view-tests/README.md).
+
+Validity applies to the next outgoing MMS. Network maximum omits the expiry header. See [wire checks](mms-header-tests/MmsHeaderTest.java). SMS validity remains carrier controlled.
+
+Unmarked classes get a quiet Filtered MMS entry in the private list and are available for explicit inspection. Filtering depends on the notification headers. Off suppresses download alerts. Not in roaming suppresses them on known roaming. Always ask and Ask in roaming use the regular incoming alert and manual Download whenever approval is needed.
+
+After a successful retrieval, the settings screen can offer its SIM and origin for approval. Selecting an automatic mode requires reading the charge notice and confirming with the left softkey. The approved origin never follows a later change automatically. Manual modes clear the approval. The protected receiver indexes a new notification before possible dispatch, checks size, class, expiry, server, SIM, [cellular state](mms-network-tests/README.md) and a one-minute throttle. Duplicate records never dispatch again while retained. Unknown results do not retry. The original delivery archive remains private. Android determines routing and carrier behavior.
+
+Run `dev.k770.nativeui.mms.MmsSettingsDeviceTest` against the instrumentation APK. It uses isolated preferences, local WAP records and a fake transport. Real network switching, server behavior, billing and device roles remain unverified.
 
 ## Voice recording and lookup in v0.32
 
@@ -59,7 +74,7 @@ private fixture files. Actual sound output and carrier delivery need a device.
 
 ## Evidence and scope
 
-The pim-followup-01 captures at steps 219–233 show the creation and scaling choices and their checked values after reopening. Steps 235–249 cover unrelated reception settings. Downloads remain manual. Steps 429–433 show Layout → Text position in a template editor. Steps 435–445 cover other editor actions. The native composer opens Text position directly from More → Layout. Background editing and the small position illustrations are absent.
+The pim-followup-01 captures at steps 219–233 show the creation and scaling choices and their checked values after reopening. Steps 235–249 show the reception settings. Downloads start in manual mode. Steps 429–433 show Layout → Text position in a template editor. Steps 435–445 cover other editor actions. The native composer opens Text position directly from More → Layout. Background editing and the small position illustrations are absent.
 
 The global position applies to new slides, including the first slide of a new message. Existing slides retain their own position in the draft, preview and outgoing SMIL. Changing More → Layout affects the active slide only. The captures do not establish firmware persistence for that edit.
 

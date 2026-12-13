@@ -8,8 +8,8 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 104 | 104 |
-| `original_menu_only` | 72 | 31 |
+| `native_functional_backend_implemented` | 107 | 107 |
+| `original_menu_only` | 69 | 28 |
 | `explicit_unavailable_or_unsupported` | 17 | 17 |
 | `external_android_redirect` | 41 | 41 |
 | `unverified` | 75 | 75 |
@@ -29,7 +29,7 @@ Important scope findings:
 - `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.
 - FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.
 - Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.
-- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, AMR voice recordings, contact lookup, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.
+- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, confirmed camera photos, AMR voice recordings, contact lookup, private drafts, a separate non-draft list, bounded PDUs and carrier downloads. Manual is the default. Automatic retrieval requires a confirmed server and SIM. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.
 - Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.
 - MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.
 - Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites and folders. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.

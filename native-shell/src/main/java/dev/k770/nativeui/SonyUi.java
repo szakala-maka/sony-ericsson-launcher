@@ -315,8 +315,13 @@ public final class SonyUi {
         for(int i=first;i<labels.length&&i<first+7;i++){
             int y=64+31*(i-first),save=beginRow(c,fx,i-first,y);
             if(icons!=null&&icons[i]!=0)c.drawBitmap(artwork.icon(icons[i]),4,y+4,pixels);
-            c.clipRect(3,y,231,y+32);
-            text(c,labels[i],icons==null||icons[i]==0?4:31,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
+            int x=icons==null||icons[i]==0?4:31;
+            font.setTextSize(25);
+            // The animated selection ends at the small bar's edge. Static lists use all available width.
+            int rightEdge=fx!=null&&i==selected?215:231;
+            int pan=fx!=null&&i==selected&&labels[i]!=null?fx.pan(i,labels[i],font.measureText(labels[i])-(rightEdge-x)):0;
+            c.clipRect(pan>0?x:3,y,rightEdge,y+32);
+            text(c,labels[i],x-pan,y+24,25,artwork.color(i==selected?"Highlight_text":"Text"));
             c.restoreToCount(save);
         }
         int end=80+labels.length*31;

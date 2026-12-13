@@ -350,7 +350,7 @@ Messages request IDs are 7710 (SMS role) and 7711 (runtime permissions).
 
 Permissions: READ_SMS, RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH;
 POST_NOTIFICATIONS for API33+ notification visibility. READ_PHONE_STATE is
-optional for voicemail number lookup. MMS download uses Android telephony after an explicit user action.
+optional for voicemail number lookup. MMS uses Android telephony. Automatic retrieval needs phone-state access and separate approval for the SIM and server.
 The Activity is exported and needs a SENDTO filter for sms/smsto/mms/mmsto with
 DEFAULT and BROWSABLE categories. SENDTO always enters the native composer.
 
@@ -442,7 +442,7 @@ Raw `data` and optional WAP `header` are preserved as private files under
 Inbox and Drafts always include a Multimedia messages row. Both open
 MmsInbox with a drafts flag. Drafts lists private drafts and Inbox lists all
 other private MMS records, including outgoing results. The WAP receiver indexes
-notifications locally. Download requires a separate selection and enrollment.
+notifications locally. Downloads require enrollment. Manual is the default. See [MMS settings](mms-native.md) for automatic retrieval.
 MMS uses the Android carrier profile. Carrier interoperability and device UI
 are outside these host checks.
 

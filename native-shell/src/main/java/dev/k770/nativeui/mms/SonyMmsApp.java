@@ -19,7 +19,7 @@ public final class SonyMmsApp implements SonyApp {
     private static final int CAMERA_BASE=0x4d00;
     private int cameraSequence;
     public static boolean cameraRequest(int request){return (request&~255)==CAMERA_BASE;}
-    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND,VOICE,ADDRESS,CONTACTS,VOICE_COPY}
+    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND,VOICE,ADDRESS,CONTACTS,VOICE_COPY,VALIDITY,DOWNLOAD,FILTER,APPROVE}
     private final SonyUi ui;private final SonyEditor editor=new SonyEditor();private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"sony-mms-ui");t.setDaemon(true);return t;});
     private final Paint paint=new Paint();private final SharedPreferences preferences;
@@ -41,8 +41,71 @@ public final class SonyMmsApp implements SonyApp {
     private boolean newVoice;
     private MmsMessage proposed;
     private boolean direct;
+    private final MmsSettingsView settingsView;
+    private int acceptMask,serverSim;
+    private String server;
+    private boolean approvalDrawn;
+    private String label(String s){return MmsSettingsLabels.text(ui,s);}
+    private static boolean policyPage(Page p){return p==Page.VALIDITY||p==Page.DOWNLOAD||p==Page.FILTER;}
+    private String[] options(){
+        return page==Page.FILTER?MmsPolicy.FILTERS:page==Page.DOWNLOAD?MmsPolicy.MODES:MmsPolicy.PERIODS;
+    }
+    private void drawPolicy(Canvas c)throws IOException{
+        if(page==Page.APPROVE){
+            String warning=server.isEmpty()?"First download an MMS manually from your carrier. Then return to approve its server.":
+                    "Allow automatic MMS "+(row==MmsPolicy.ALWAYS?"even when roaming":"on your home network")
+                    +"? Data charges may apply.\nSIM "+serverSim+"\n"+server;
+            boolean ready=!server.isEmpty()&&scroll>=ui.wrap(warning,20,230).size()-9;
+            ui.message(c,label("Auto download"),warning,scroll,ready?label("Yes"):server.isEmpty()?label("OK"):"",label("Cancel"));
+            approvalDrawn=ready&&active;
+            return;
+        }
+        String[] names=options().clone();
+        for(int i=0;i<names.length;i++)names[i]=label(names[i]);
+        boolean multi=page==Page.FILTER;
+        settingsView.draw(c,label(multi?"Accept messages":page==Page.DOWNLOAD?"Auto download":"Validity period"),
+                names,row,multi?acceptMask:checked(page),multi,
+                label(multi?((acceptMask&(1<<row))==0?"Mark":"Unmark"):"Select"),multi?label("Save"):"");
+    }
+    private void policyKey(int key,int repeat,boolean previous,boolean select){
+        if(repeat!=0&&key!=UP&&key!=DOWN)return;
+        if(page==Page.APPROVE){
+            if(previous||key==RSK||server.isEmpty()&&select){page=Page.DOWNLOAD;scroll=0;}
+            else if(key==DOWN||key==UP){scroll=Math.max(0,scroll+(key==DOWN?1:-1));approvalDrawn=false;}
+            else if(key==LSK&&approvalDrawn){
+                preferences.edit().putInt("download",row).putInt("approvedSim",serverSim)
+                        .putString("approvedServer",server).apply();
+                page=Page.DOWNLOAD;closeChoices();
+            }
+            return;
+        }
+        if(previous){closeChoices();return;}
+        if(key==UP||key==DOWN){
+            int count=options().length;
+            row=(row+count+(key==DOWN?1:-1))%count;
+        }else if(page==Page.FILTER){
+            if(select)acceptMask^=1<<row;
+            else if(key==RSK){preferences.edit().putInt("accept",acceptMask).apply();closeChoices();}
+        }else if(select){
+            if(page==Page.VALIDITY)preferences.edit().putInt("validity",row).apply();
+            else if(row>=MmsPolicy.ASK){
+                preferences.edit().putInt("download",row).remove("approvedServer").remove("approvedSim").apply();
+            }else{
+                java.util.Map<String,?> snapshot=preferences.getAll();
+                server=snapshot.get("lastServer") instanceof String?(String)snapshot.get("lastServer"):"";
+                serverSim=snapshot.get("lastSim") instanceof Integer?(Integer)snapshot.get("lastSim"):-1;
+                if(serverSim<0)server="";
+                page=Page.APPROVE;approvalDrawn=false;scroll=0;
+                return;
+            }
+            closeChoices();
+        }
+    }
     private static Page setting(String id){
         switch(id){
+            case "Msg_Sett_Unified_ValidityPeriod":return Page.VALIDITY;
+            case "Msg_Sett_Unified_AutoDownload":return Page.DOWNLOAD;
+            case "Msg_Sett_Unified_Filter":return Page.FILTER;
             case "Msg_Sett_Unified_ResizeMode":return Page.RESIZE;
             case "Msg_Sett_Unified_Layout":return Page.LAYOUT;
             case "Msg_Sett_Unified_CreationMode":return Page.CREATION;
@@ -52,14 +115,17 @@ public final class SonyMmsApp implements SonyApp {
     private int scaling(){return MmsPicture.scaling(preferences.getInt("scaling",0));}
     private int creation(){return MmsPicture.creation(preferences.getInt("creation",1));}
     private int checked(Page target){
+        if(target==Page.VALIDITY)return MmsPolicy.validity(preferences);
+        if(target==Page.DOWNLOAD)return MmsPolicy.mode(preferences);
+        if(target==Page.FILTER)return 0;
         if(target==Page.RESIZE)return scaling();
         if(target==Page.CREATION)return creation();
         return (back==Page.COMPOSE&&current()!=null?current().textTop:preferences.getBoolean("textTop",false))?1:0;
     }
-    private void choices(Page target,Page from){page=target;back=from;row=checked(target);}
+    private void choices(Page target,Page from){page=target;back=from;row=checked(target);acceptMask=MmsPolicy.accepted(preferences);}
     private void closeChoices(){
         if(direct){active=false;ui.exit();return;}
-        row=page==Page.RESIZE?6:page==Page.CREATION?7:2;
+        row=page==Page.DOWNLOAD?1:page==Page.FILTER?8:page==Page.VALIDITY?9:page==Page.RESIZE?6:page==Page.CREATION?7:2;
         page=back;
     }
     private void drawChoices(Canvas c)throws IOException{
@@ -102,7 +168,8 @@ public final class SonyMmsApp implements SonyApp {
         composerView=new MmsComposerView(ui);
         previewView=new MmsPreview(ui,mutePlayback);
         library=new PictureTemplates(ui.activity);
-        preferences=ui.activity.getSharedPreferences("sony-mms-ui",Context.MODE_PRIVATE);
+        preferences=MmsPolicy.prefs(ui.activity);
+        settingsView=new MmsSettingsView(ui);
         editor.sentenceCase=true;editor.hashSeparators=true;
     }
     @Override public String appId(){return "mms";}
@@ -299,10 +366,13 @@ public final class SonyMmsApp implements SonyApp {
             case SUBJECT:ui.smallEditor(c,t("Subject"),"",editor,t("OK"),t("Cancel"));break;
             case DURATION:ui.smallEditor(c,t("Slide timing"),t("Duration (sec.):"),editor,t("OK"),t("Cancel"),60314);break;
             case REVIEW:ui.messageReview(c,message==null?"":message.recipient,t("Send"),t("Back"));ui.text(c,"MMS · "+encodedSize()+" KB",21,232,18,ui.artwork.color("Input_text"));reviewPresented=active;break;
-            case INBOX:{List<String> rows=new ArrayList<>();for(MmsMessage m:messages)rows.add((m.incoming?m.sender:m.recipient).isEmpty()?m.subject.isEmpty()?t("(no recipient)"):m.subject:(m.incoming?m.sender:m.recipient));if(rows.isEmpty())ui.message(c,t(drafts?"Drafts":"Inbox"),t("No messages"),0,t("Write new"),t("Back"));else ui.list(c,t(drafts?"Drafts":"Inbox"),rows,Math.min(row,rows.size()-1),t("View"),t("Back"));break;}
+            case INBOX:{List<String> rows=new ArrayList<>();for(MmsMessage m:messages)rows.add(MmsPolicy.FILTERED.equals(m.error)?MmsPolicy.FILTERED:(m.incoming?m.sender:m.recipient).isEmpty()?m.subject.isEmpty()?t("(no recipient)"):m.subject:(m.incoming?m.sender:m.recipient));if(rows.isEmpty())ui.message(c,t(drafts?"Drafts":"Inbox"),t("No messages"),0,t("Write new"),t("Back"));else ui.list(c,t(drafts?"Drafts":"Inbox"),rows,Math.min(row,rows.size()-1),t("View"),t("Back"));break;}
             case READ:ui.message(c,message!=null&&message.voice?v("Voice message"):t("Picture msg"),readText(),scroll,t(message!=null&&message.status.equals("Download available")?"Download":message!=null&&message.status.equals("Draft")?"Edit":"View"),t("More"));break;
             case READ_MORE:ui.list(c,t("More"),tr("View","Copy to draft","Delete message","Close pending result"),Math.min(row,3),t("Select"),t("Back"));break;
-            case SETTINGS:ui.list(c,t("Picture message"),tr("MMS profile","Auto-download","Text layout","Message size","Drafts","Inbox","Picture scaling","Creation mode"),Math.min(row,7),t("Select"),t("Back"));break;
+            case VALIDITY:case DOWNLOAD:case FILTER:case APPROVE:drawPolicy(c);break;
+            case SETTINGS:ui.list(c,t("Picture message"),Arrays.asList(label("MMS profile"),label("Auto download"),t("Text layout"),
+                    t("Message size"),t("Drafts"),t("Inbox"),label("Picture scaling"),label("Creation mode"),
+                    label("Accept messages"),label("Validity period")),Math.min(row,9),t("Select"),t("Back"));break;
             case PROFILE:ui.message(c,t("MMS profile"),"Android carrier profile\nSIM: "+SubscriptionManager.getDefaultSmsSubscriptionId()+"\nUses the selected SIM's carrier MMS provisioning.\nNo local MMS server is configured.\nSelect to open Android APN settings.",0,t("Select"),t("Back"));break;
             case LAYOUT:case RESIZE:case CREATION:drawChoices(c);break;
             case IMPORT_CONFIRM:ui.message(c,t("Creation mode"),"Picture exceeds 640 x 480. Some phones may not display it. Add anyway?",0,t("Yes"),t("No"));break;
@@ -506,6 +576,9 @@ public final class SonyMmsApp implements SonyApp {
     @Override public boolean key(int key,int unicode,int repeat){
         if(destroyed||!active)return false;
         boolean select=key==SELECT||key==LSK,previous=key==BACK||key==END;
+        if(policyPage(page)||page==Page.APPROVE){
+            policyKey(key,repeat,previous,select);ui.invalidate();return true;
+        }
         if(page==Page.BUSY){
             if((previous||key==RSK)&&message==null&&(previewOnly||!templateKey.isEmpty()))templates(templateKey);
             return true;
@@ -571,7 +644,7 @@ public final class SonyMmsApp implements SonyApp {
         }
         if(page==Page.READ&&key==RSK){page=Page.READ_MORE;row=0;ui.invalidate();return true;}
         if(previous||key==RSK){switch(page){case READ:refresh();break;case READ_MORE:page=Page.READ;break;case IMAGE_EDIT:page=Page.PICTURE;row=0;break;case MORE:case PICTURE:case SOUND:case SLIDE:case REVIEW:case EXIT:page=editable()?Page.COMPOSE:Page.READ;break;case DELETE:page=Page.READ;break;case RESIZE:case CREATION:case LAYOUT:closeChoices();break;case SIZE:page=back;break;case PROFILE:page=Page.SETTINGS;break;default:active=false;ui.exit();}ui.invalidate();return true;}
-        int max=page==Page.MORE?(templateEdit?TEMPLATE_MORE:MORE).length-1:page==Page.SOUND?soundRows().size()-1:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?7:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
+        int max=page==Page.MORE?(templateEdit?TEMPLATE_MORE:MORE).length-1:page==Page.SOUND?soundRows().size()-1:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?9:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
         if(key==UP||key==DOWN){if(page==Page.READ)scroll=Math.max(0,scroll+(key==DOWN?1:-1));else row=Math.max(0,Math.min(max,row+(key==DOWN?1:-1)));ui.invalidate();return true;}
         if(key==CLEAR&&page==Page.READ){page=Page.DELETE;ui.invalidate();return true;}
         if(!select)return false;
@@ -594,8 +667,8 @@ public final class SonyMmsApp implements SonyApp {
                 else if(row==1)transform(false);
                 else{MmsPicture.removePicture(current());tool=-1;persist(Page.COMPOSE);}
                 break;
-            case REVIEW:if(templateEdit||key!=LSK||repeat!=0||!reviewPresented||!editable())break;if(!enrollment())break;if(message.payloadBytes()>preferences.getInt("maximum",300*1024)){note("Message exceeds selected message-size limit.",Page.COMPOSE);break;}final String sendId=message.id;job(()->{new MmsOperations(MmsBackend.store(ui.activity),new MmsBackend(ui.activity)).send(sendId);return loaded(sendId);},Page.READ);break;
-            case SETTINGS:switch(row){case 0:page=Page.PROFILE;break;case 1:note("Off\nDownloads are always manual. Select Download on a received notification to use carrier data.",Page.SETTINGS);break;case 2:choices(Page.LAYOUT,Page.SETTINGS);break;case 6:choices(Page.RESIZE,Page.SETTINGS);break;case 7:choices(Page.CREATION,Page.SETTINGS);break;case 3:back=Page.SETTINGS;page=Page.SIZE;row=1;break;case 4:drafts=true;row=0;refresh();break;case 5:drafts=false;row=0;refresh();break;default:break;}break;
+            case REVIEW:if(templateEdit||key!=LSK||repeat!=0||!reviewPresented||!editable())break;if(!enrollment())break;if(message.payloadBytes()>preferences.getInt("maximum",300*1024)){note("Message exceeds selected message-size limit.",Page.COMPOSE);break;}final String sendId=message.id;final long validity=MmsPolicy.seconds(preferences);job(()->{new MmsOperations(MmsBackend.store(ui.activity),new MmsBackend(ui.activity)).send(sendId,validity);return loaded(sendId);},Page.READ);break;
+            case SETTINGS:switch(row){case 0:page=Page.PROFILE;break;case 1:choices(Page.DOWNLOAD,Page.SETTINGS);break;case 8:choices(Page.FILTER,Page.SETTINGS);break;case 9:choices(Page.VALIDITY,Page.SETTINGS);break;case 2:choices(Page.LAYOUT,Page.SETTINGS);break;case 6:choices(Page.RESIZE,Page.SETTINGS);break;case 7:choices(Page.CREATION,Page.SETTINGS);break;case 3:back=Page.SETTINGS;page=Page.SIZE;row=1;break;case 4:drafts=true;row=0;refresh();break;case 5:drafts=false;row=0;refresh();break;default:break;}break;
             case PROFILE:try{ui.activity.startActivity(new Intent(android.provider.Settings.ACTION_APN_SETTINGS));}catch(RuntimeException unavailable){note("Android carrier APN settings unavailable.",Page.PROFILE);}break;
             case RESIZE:preferences.edit().putInt("scaling",row).apply();closeChoices();break;
             case CREATION:preferences.edit().putInt("creation",row).apply();closeChoices();break;
@@ -753,7 +826,7 @@ public final class SonyMmsApp implements SonyApp {
     @Override public void pause(){
         reviewPresented=false;
         stopPreview();
-        voice.interrupt();contacts.pause();
+        approvalDrawn=false;voice.interrupt();contacts.pause();
         if(active&&!newVoice&&!templateEdit&&page!=Page.VOICE&&page!=Page.BUSY&&!cameraRequest(attachmentRequest)&&editable()){
             if(page==Page.TEXT)current().text=editor.text;
             else if(page==Page.SUBJECT)message.subject=editor.text;
@@ -783,7 +856,7 @@ public final class SonyMmsApp implements SonyApp {
     }
     @Override public Bundle save(){
         Bundle b=new Bundle();
-        b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());
+        b.putInt("acceptMask",acceptMask);b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());
         b.putInt("slide",slide);b.putInt("tool",tool);b.putInt("row",row);b.putBoolean("drafts",drafts);
         b.putInt("cameraSequence",cameraSequence);
         if(newVoice&&page!=Page.BUSY){
@@ -835,6 +908,13 @@ public final class SonyMmsApp implements SonyApp {
             restored=Page.valueOf(b.getString("page","INBOX"));
             back=Page.valueOf(b.getString("back","COMPOSE"));
         }catch(IllegalArgumentException bad){restored=Page.INBOX;}
+        if(restored==Page.APPROVE)restored=Page.DOWNLOAD;
+        if(policyPage(restored)){
+            choices(restored,Page.SETTINGS);
+            row=Math.max(0,Math.min(options().length-1,b.getInt("row")));
+            acceptMask=b.getInt("acceptMask",acceptMask)&3;
+            return;
+        }
         if(restored==Page.BUSY&&cameraRequest(attachmentRequest)&&id.equals(attachmentId)){
             restored=Page.COMPOSE;
             if(b.containsKey("cameraUri"))deferredPicker=new Intent().setData(Uri.parse(b.getString("cameraUri")));

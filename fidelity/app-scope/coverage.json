@@ -31,15 +31,15 @@
     "internal_leaves": 268,
     "inline_containers": 41,
     "menu_classifications": {
-      "native_functional_backend_implemented": 104,
-      "original_menu_only": 72,
+      "native_functional_backend_implemented": 107,
+      "original_menu_only": 69,
       "explicit_unavailable_or_unsupported": 17,
       "external_android_redirect": 41,
       "unverified": 75
     },
     "leaf_classifications": {
-      "native_functional_backend_implemented": 104,
-      "original_menu_only": 31,
+      "native_functional_backend_implemented": 107,
+      "original_menu_only": 28,
       "explicit_unavailable_or_unsupported": 17,
       "external_android_redirect": 41,
       "unverified": 75
@@ -206,6 +206,21 @@
       "backends": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -4034,7 +4049,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "messages",
       "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Picture message opens a slide composer with photo capture, file import and recording. Voice message opens an AMR recorder with replay, retake, draft save and contact lookup. Email opens its composer.",
-      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send/manual download. Real microphone input, audible playback and carrier transactions require device verification.",
+      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send and manual or approved automatic download. Real microphone input, audible playback and carrier transactions require device verification.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -4076,7 +4091,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 112,
+          "line": 179,
           "anchor": "\"MmsCompose\""
         },
         {
@@ -4150,7 +4165,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "messages",
       "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. Direction icons and selection by conversation and message identity. Separate MMS row opens private non-draft records including outgoing results.",
-      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send/manual download. Real microphone input, audible playback and carrier transactions require device verification.",
+      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send and manual or approved automatic download. Real microphone input, audible playback and carrier transactions require device verification.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -4204,7 +4219,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 112,
+          "line": 179,
           "anchor": "\"MmsInbox\""
         },
         {
@@ -5182,7 +5197,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "messages",
       "implemented_behavior": "Original four-type chooser and body-first single-recipient SMS flow through Send to, number and explicit Send review; native folders/read/reply/forward/delete, drafts, saved references/templates, first symbol page and three-choice exit; voicemail prefills native Dial without calling. View, details, marked deletion and template copies. Separate MMS row opens private drafts.",
-      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send/manual download. Real microphone input, audible playback and carrier transactions require device verification.",
+      "remaining_or_runtime_limits": "SMS role, permission and subscription/carrier required for actual send/receive. Snapshot limited to latest 1000 SMS; picture/voice and email use separate modules. Voicemail number requires phone permission. No real send/delivery established. MMS uses bounded PDUs and SmsManager send and manual or approved automatic download. Real microphone input, audible playback and carrier transactions require device verification.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -5236,7 +5251,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 112,
+          "line": 179,
           "anchor": "\"MmsInbox\""
         },
         {
@@ -6271,20 +6286,83 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "mms",
+      "implemented_behavior": "MMS validity, ad and anonymous filters, manual retrieval or approved automatic carrier downloads.",
+      "remaining_or_runtime_limits": "No SMS expiry override. Filtered items stay private for review. Automatic downloads require explicit server and SIM approval and a known cellular state. No live carrier verification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 603,
-          "anchor": "This firmware application has not been implemented"
+          "line": 593,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
+          "line": 106,
+          "anchor": "\"Msg_Sett_Unified_ValidityPeriod\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPdu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsTransferProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoicePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceCapture.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceClip.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsRecipientPicker.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageContacts.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -6505,11 +6583,26 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 48,
+          "line": 111,
           "anchor": "\"Msg_Sett_Unified_CreationMode\""
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -6619,11 +6712,26 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 46,
+          "line": 109,
           "anchor": "\"Msg_Sett_Unified_ResizeMode\""
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -6726,11 +6834,26 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 47,
+          "line": 110,
           "anchor": "\"Msg_Sett_Unified_Layout\""
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -6826,20 +6949,83 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "mms",
+      "implemented_behavior": "MMS validity, ad and anonymous filters, manual retrieval or approved automatic carrier downloads.",
+      "remaining_or_runtime_limits": "No SMS expiry override. Filtered items stay private for review. Automatic downloads require explicit server and SIM approval and a known cellular state. No live carrier verification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 603,
-          "anchor": "This firmware application has not been implemented"
+          "line": 593,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
+          "line": 107,
+          "anchor": "\"Msg_Sett_Unified_AutoDownload\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPdu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsTransferProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoicePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceCapture.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceClip.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsRecipientPicker.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageContacts.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -6892,20 +7078,83 @@
       "device_function_verified": false,
       "device_verification": "not_established_for_current_native_module",
       "fidelity_verified": false,
-      "classification": "original_menu_only",
-      "module": null,
-      "implemented_behavior": "Original named declaration; no exact-ID native SonyApp handler identified; host shows generic unimplemented notice if activated.",
-      "original_function_parity": "not_implemented",
+      "classification": "native_functional_backend_implemented",
+      "module": "mms",
+      "implemented_behavior": "MMS validity, ad and anonymous filters, manual retrieval or approved automatic carrier downloads.",
+      "remaining_or_runtime_limits": "No SMS expiry override. Filtered items stay private for review. Automatic downloads require explicit server and SIM approval and a known cellular state. No live carrier verification.",
+      "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-          "line": 603,
-          "anchor": "This firmware application has not been implemented"
+          "line": 593,
+          "anchor": "for(SonyApp app:sonyApps)if(app.open("
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
+          "line": 108,
+          "anchor": "\"Msg_Sett_Unified_Filter\""
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPdu.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsTransferProvider.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoicePanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceCapture.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/VoiceClip.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsRecipientPicker.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageContacts.java"
         }
       ],
-      "native_function_backend_implemented": false,
-      "implementation_evidence_level": "named_function_not_established",
+      "native_function_backend_implemented": true,
+      "implementation_evidence_level": "reviewed_handler_and_backend_source",
       "alternate_backend_implemented": false
     },
     {
@@ -7864,7 +8113,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "mms",
       "implemented_behavior": "Local layout and message-size preferences, access to private drafts and inbox.",
-      "remaining_or_runtime_limits": "Manual downloads only. Carrier provisioning, supported parts and role restrictions apply.",
+      "remaining_or_runtime_limits": "Manual downloads by default. Carrier provisioning, supported parts and role restrictions apply.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7875,11 +8124,26 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 112,
+          "line": 179,
           "anchor": "\"Msg_Sett_MMS\""
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -21784,11 +22048,26 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-          "line": 112,
+          "line": 179,
           "anchor": "\"Msg_Sett_MMS_Profile\""
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java"
@@ -51358,7 +51637,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[6]/menu[1]/element[19]/menu[1]/element[3]",
         "/mml[1]/menu[1]/element[1]/menu[1]/element[14]/menu[1]/element[5]/menu[1]/element[9]/menu[1]/element[2]"
       ],
-      "task": "Qualify live voice recording, contact lookup, slide composition, attachment selection, private folders, PDU decoding, manual download and send.",
+      "task": "Qualify live voice recording, contact lookup, slide composition, attachment selection, private folders, PDU decoding, manual and approved automatic downloads and send.",
       "acceptance_evidence_needed": "Exercise URI grants, role denial, callbacks and draft recovery. Verify content and delivery on authorized isolated service; keep carrier availability separate.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -51610,8 +51889,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 93668,
-      "sha256": "d31411a02a5d68eada3a83a91dce02c2bfffa82c51815bc6d4e2ac7c64413e68"
+      "bytes": 94348,
+      "sha256": "74e5d403f2809c0599ed68d9d85c9eac950d494a7b9100e711fda1c399e4ddd1"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -51650,8 +51929,8 @@
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
-      "bytes": 34520,
-      "sha256": "b7cc8700c63c7fadcfae18b14e327872dc032b79563de66f1202dbf1bf0d18e3"
+      "bytes": 34629,
+      "sha256": "22eb5feea43db5987cc57bec05db83d4e70e838c2e91142cd451e1a4b0078e0c"
     },
     {
       "path": "android-launcher/fidelity/mms-native-tests/README.md",
@@ -51691,7 +51970,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "46b2864db13162bd2dda2b8218793f8c57b270ee35088f9f57388ab2bf304c8c"
+      "sha256": "cd6ca6056ed117596e13c75ed6fdcdf44eea4aa9a1ff114f367155b7995fa23c"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -51870,8 +52149,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 48126,
-      "sha256": "bcf364127c8bcab70f5c1087ce514688ed766f70f743dbe85255310521c045af"
+      "bytes": 48486,
+      "sha256": "964c3f63060eea76442a3f5c29960d4f4db00a0a316066fabd0b8d5746fbc1c1"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -52750,8 +53029,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsDeliverReceiver.java",
-      "bytes": 3466,
-      "sha256": "680a44889c5015d2978fc46b993dd29c36b795573fc4d29d945d6b9401fa1639"
+      "bytes": 3510,
+      "sha256": "08797f4d2f733c61e56914f67f80132660a085164c6b18a50a544b253a3f5463"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MmsRecipientPicker.java",
@@ -52795,8 +53074,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackend.java",
-      "bytes": 4062,
-      "sha256": "2143e0227fd88a314b8305dcd5a7897cb5380693312cc572d155ca95bab36c16"
+      "bytes": 5486,
+      "sha256": "2eb87aee16e17aa6af0a49c70a8bdf1f9e9afc130d8049cb7b25f631b6795b7e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsBackendLock.java",
@@ -52819,14 +53098,19 @@
       "sha256": "7783fc17ec451879b92717abc37b8cab9da5baba52a9dbb3a1b09dd7927bd5dc"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsNetwork.java",
+      "bytes": 6093,
+      "sha256": "73cadd4b287e08b0b51d6ac60e0f83f39cf752d4d3220d56a141bd516d87abdc"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsOperations.java",
-      "bytes": 3452,
-      "sha256": "dcc85563b5b5d7596b063b84d5de7b494bd8111573bc840e1c879ccb0a1950b3"
+      "bytes": 3548,
+      "sha256": "eb343d64a9bb6d371ca3bf438aa424e7e911b6f854dabdda594c4833b9e988e1"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPdu.java",
-      "bytes": 18693,
-      "sha256": "33a8444b1199ec1812de5fc05cc459c44ce53992ff3e9243780e380459c84b5a"
+      "bytes": 22965,
+      "sha256": "f5ad91c075e9074b52842a5828e1450f6bb6184c9b21ca783324a0ffb62e964f"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPicture.java",
@@ -52834,14 +53118,29 @@
       "sha256": "0ce78dab0ffb4d824d5a43eaa852c7bf1e032a02e9f6bb5932550f6450832532"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPolicy.java",
+      "bytes": 3666,
+      "sha256": "2e535ddd17d99eb56fc0b12d4f7687adc0f5489475e5eabce0db3c2ef8041373"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsPreview.java",
       "bytes": 3913,
       "sha256": "76d69bc20c202ee1783636c345d6dbfa2b876ce5771ca8fe0ec2902edd759ddc"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsLabels.java",
+      "bytes": 3604,
+      "sha256": "cba742b31764055305e96cb2ecf957dcf97ea39240a9da5d9bc9ae61e409bd37"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsSettingsView.java",
+      "bytes": 1014,
+      "sha256": "8407f21e76001e2e7bbec3763c128e3845093002d59a188e509826b62aee1bc3"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStatusReceiver.java",
-      "bytes": 2155,
-      "sha256": "dfbe33ebca46e8fad36cfbee55cfb8637cc225eb0d66ae675858904fc5b22bc4"
+      "bytes": 2255,
+      "sha256": "d90cbcd706341e33ef38fda16a015a36a6dec663500b4afae94c381d0b24654e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/MmsStore.java",
@@ -52860,8 +53159,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/SonyMmsApp.java",
-      "bytes": 53491,
-      "sha256": "8d03fafbe30021ad601101b3cd7189da7f5d55d3702f3a04645d8531e1dd1062"
+      "bytes": 58332,
+      "sha256": "18b26b121e6b99b849360ff09086fb59a9d6df0ecd903a640035a39d5f5143f4"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/mms/StockMms.java",

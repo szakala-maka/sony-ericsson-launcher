@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Picture message settings
+
+![MMS validity, download choices and acceptance filters](docs/mms-settings-0.33.0.gif)
+
+Open **Messaging > Settings** to choose how long the carrier should retain outgoing picture and voice messages. Use **Accept messages** to silence advertisements or anonymous senders. Press Centre to toggle a mark and the right softkey to save.
+
+Downloads start in **Always ask**. Automatic retrieval can incur data charges. It requires a successful manual download followed by approval of the SIM and server. See [MMS settings](docs/release-0.33.0.md) for roaming and carrier limits.
+
 ## Voice messages and contact lookup
 
 ![Voice message recording and recipient lookup with generated sound and sample contacts](docs/voice-0.32.0.gif)

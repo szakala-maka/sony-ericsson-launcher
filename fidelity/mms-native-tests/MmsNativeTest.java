@@ -47,7 +47,7 @@ public final class MmsNativeTest {
                 &&replacement.slides.get(0).mime.equals("image/jpeg"),"staged replacement preserves draft and layout");
         // Literal OMA header vectors, independent of encoder: notification, send-confirm,
         // retrieve-conf with one WSP part: text/plain (0x83), Content-Location t.txt.
-        byte[] notification=wire("8c 82 98 54 31 00 8d 92 89 03 80 61 00 8e 02 04 00 88 02 81 01 83","http://mmsc.carrier.invalid/message/1");
+        byte[] notification=wire("8c 82 98 54 31 00 8d 92 89 03 80 61 00 8e 02 04 00 88 03 81 01 01 83","http://mmsc.carrier.invalid/message/1");
         MmsPdu.Decoded n=MmsPdu.decode(notification);ok(n.type==130&&n.size==1024&&n.from.equals("a")&&n.transaction.equals("T1"),"golden notification fields");
         ok(n.location.equals("http://mmsc.carrier.invalid/message/1"),"golden notification location");
         byte[] conf=hex("8c 81 98 54 31 00 8d 92 92 80 8b 4d 31 00");ok(MmsPdu.decode(conf).response==128,"golden successful send-confirm");

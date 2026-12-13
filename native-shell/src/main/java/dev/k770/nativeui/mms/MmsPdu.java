@@ -14,6 +14,10 @@ public final class MmsPdu {
     public static final class Part {public String mime="",id="",name="";public byte[] data=new byte[0];}
     public static final class Decoded {
         public int type, response=-1, retrieve=-1; public long size; public String transaction="",from="",to="",subject="",location="",contentType="";
+        /** Seconds from receipt if relative, otherwise Unix seconds. -1 means absent. */
+        public long expirySeconds=-1;
+        public boolean relativeExpiry;
+        public String messageClass="";
         public final List<Part> parts=new ArrayList<>();
     }
     private MmsPdu(){}
@@ -28,11 +32,57 @@ public final class MmsPdu {
         Cursor slice(int n)throws IOException{if(n<0||n>remaining())throw bad();Cursor c=new Cursor(b,p,p+n);p+=n;return c;}
         byte[] bytes(int n)throws IOException{Cursor c=slice(n);return Arrays.copyOfRange(b,c.p,c.end);}
         String text()throws IOException{if(peek()==127)p++;int start=p;while(octet()!=0){if(p-start>MAX_STRING)throw bad();}return new String(b,start,p-start-1,StandardCharsets.ISO_8859_1);}
-        long integer()throws IOException{int n=octet();if(n>=128)return n&127;if(n<1||n>8)throw bad();long v=0;for(int i=0;i<n;i++){int x=octet();if(v>(Long.MAX_VALUE-x)/256)throw bad();v=v*256+x;}return v;}
+        long integer()throws IOException{return peek()>=128?octet()&127:longInteger();}
+        long longInteger()throws IOException{
+            int n=octet();
+            if(n<1||n>8||(n>1&&peek()==0))throw bad();
+            long v=0;
+            for(int i=0;i<n;i++){
+                int x=octet();
+                if(v>(Long.MAX_VALUE-x)/256)throw bad();
+                v=v*256+x;
+            }
+            return v;
+        }
         String encoded()throws IOException{if(peek()>31)return utf8(text().getBytes(StandardCharsets.ISO_8859_1));Cursor c=slice(length());long charset=c.integer();byte[] value=c.text().getBytes(StandardCharsets.ISO_8859_1);if(c.remaining()!=0)throw bad();if(charset==106)return utf8(value);if(charset==3||charset==4)return new String(value,charset==3?StandardCharsets.US_ASCII:StandardCharsets.ISO_8859_1);if(charset==1000){try{return StandardCharsets.UTF_16.newDecoder().onMalformedInput(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(value)).toString();}catch(CharacterCodingException ex){throw bad();}}throw bad();}
         void skip()throws IOException{int n=peek();if(n<=31)slice(length());else if(n>=128)octet();else text();}
     }
     private static final int MAX_STRING=16384;
+    private static final String[] CLASSES={"personal","advertisement","informational","auto"};
+    private static String classToken(String token)throws IOException{
+        // WSP Token-text excludes controls, non-ASCII and HTTP separators.
+        if(token==null||token.isEmpty()||token.length()>MAX_STRING)throw bad();
+        for(int i=0;i<token.length();i++){
+            char ch=token.charAt(i);
+            if(ch<=32||ch>=127||"()<>@,;:\\\"/[]?={}".indexOf(ch)>=0)throw bad();
+        }
+        return token.toLowerCase(Locale.ROOT);
+    }
+    private static String messageClass(Cursor c)throws IOException{
+        if(c.peek()<127)return classToken(c.text());
+        int index=c.octet()-128;
+        if(index<0||index>=CLASSES.length)throw bad();
+        return CLASSES[index];
+    }
+    private static void expiry(Cursor c,Decoded d)throws IOException{
+        // A token and an Integer-value fitting a Java long always fit a Short-length.
+        int length=c.octet();
+        if(length<2||length>10)throw bad();
+        Cursor value=c.slice(length);
+        int token=value.octet();
+        if(token!=0x80&&token!=0x81)throw bad();
+        boolean relative=token==0x81;
+        // Date-value requires Long-integer. Delta-seconds also permits Short-integer.
+        long seconds=relative?value.integer():value.longInteger();
+        if(value.remaining()!=0)throw bad();
+        if(d.expirySeconds!=-1&&(d.expirySeconds!=seconds||d.relativeExpiry!=relative))throw bad();
+        d.expirySeconds=seconds;
+        d.relativeExpiry=relative;
+    }
+    private static String single(String previous,String value,boolean duplicate)throws IOException{
+        if(duplicate&&!previous.equals(value))throw bad();
+        return value;
+    }
     private static String utf8(byte[] value)throws IOException{try{return StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(value)).toString();}catch(CharacterCodingException ex){throw bad();}}
     private static String media(Cursor c)throws IOException{
         int n=c.peek();if(n<128)return c.text().toLowerCase(Locale.ROOT);n=c.octet()&127;
@@ -42,17 +92,27 @@ public final class MmsPdu {
         if(c.peek()>31)return media(c);Cursor value=c.slice(c.length());String type=media(value);while(value.remaining()>0){int param=value.peek();if(param>=128){value.octet();value.skip();}else{value.text();value.skip();}}return type;
     }
     public static Decoded decode(byte[] bytes)throws IOException{
-        if(bytes==null||bytes.length==0||bytes.length>MmsMessage.MAX_BYTES)throw bad();Cursor c=new Cursor(bytes);Decoded d=new Decoded();int headers=0;boolean body=false,version=false;
+        if(bytes==null||bytes.length==0||bytes.length>MmsMessage.MAX_BYTES)throw bad();Cursor c=new Cursor(bytes);Decoded d=new Decoded();int headers=0,version=-1;boolean body=false;
+        boolean[] seen=new boolean[128];
         while(c.remaining()>0){if(++headers>128)throw bad();int h=c.octet();if(h<128)throw bad();
+            boolean duplicate=seen[h-128];
+            seen[h-128]=true;
             switch(h){
-                case 0x8c:if(d.type!=0)throw bad();d.type=c.octet();break;
-                case 0x98:d.transaction=c.text();break;
-                case 0x8d:if((c.octet()&0xf0)!=0x90)throw bad();version=true;break;
-                case 0x89:{Cursor f=c.slice(c.length());int token=f.octet();if(token==128)d.from=f.encoded();else if(token!=129)throw bad();if(f.remaining()!=0)throw bad();break;}
+                case 0x8c:if(duplicate)throw bad();d.type=c.octet();break;
+                case 0x98:d.transaction=single(d.transaction,c.text(),duplicate);break;
+                case 0x8d:{int v=c.octet();if((v&0xf0)!=0x90||(duplicate&&v!=version))throw bad();version=v;break;}
+                case 0x89:{
+                    Cursor f=c.slice(c.length());int token=f.octet();
+                    if(token!=128&&token!=129)throw bad();
+                    d.from=single(d.from,token==128?f.encoded():"",duplicate);
+                    if(f.remaining()!=0)throw bad();break;
+                }
                 case 0x97:d.to=c.encoded();break;
-                case 0x96:d.subject=c.encoded();break;
-                case 0x83:d.location=c.text();break;
-                case 0x8e:d.size=c.integer();break;
+                case 0x96:d.subject=single(d.subject,c.encoded(),duplicate);break;
+                case 0x83:d.location=single(d.location,c.text(),duplicate);break;
+                case 0x8e:{long size=c.integer();if(duplicate&&d.size!=size)throw bad();d.size=size;break;}
+                case 0x88:expiry(c,d);break;
+                case 0x8a:d.messageClass=single(d.messageClass,messageClass(c),duplicate);break;
                 case 0x92:d.response=c.octet();break;
                 case 0x99:d.retrieve=c.octet();break;
                 case 0x84:d.contentType=content(c);body=true;break;
@@ -60,8 +120,8 @@ public final class MmsPdu {
             }
             if(body)break;
         }
-        if(!version||d.type==0)throw bad();
-        if(d.type==NOTIFICATION&&(d.location.isEmpty()||d.transaction.isEmpty()||d.size<=0))throw bad();
+        if(version<0||d.type==0)throw bad();
+        if(d.type==NOTIFICATION&&(body||d.location.isEmpty()||d.transaction.isEmpty()||d.size<=0))throw bad();
         if(d.type==SEND_CONF&&(d.response<128||d.transaction.isEmpty()))throw bad();
         if(body){
             if(d.contentType.equals("application/vnd.wap.multipart.related")||d.contentType.equals("application/vnd.wap.multipart.mixed")){
@@ -77,6 +137,29 @@ public final class MmsPdu {
     }
     private static void uint(ByteArrayOutputStream o,int v){int shift=0;while((v>>>shift)>127)shift+=7;for(;shift>0;shift-=7)o.write(((v>>>shift)&127)|128);o.write(v&127);}
     private static void len(ByteArrayOutputStream o,int n){if(n<31)o.write(n);else{o.write(31);uint(o,n);}}
+    private static void writeExpiry(ByteArrayOutputStream o,long seconds,boolean relative)throws IOException{
+        if(seconds<0)throw new IOException("Negative MMS expiry");
+        if(relative&&seconds==0)return;
+        o.write(0x88);
+        if(relative&&seconds<=127){
+            len(o,2);o.write(0x81);o.write(0x80|(int)seconds);
+            return;
+        }
+        int bytes=1;
+        for(long n=seconds;n>255;n>>>=8)bytes++;
+        len(o,bytes+2);
+        o.write(relative?0x81:0x80);
+        o.write(bytes);
+        for(int shift=(bytes-1)*8;shift>=0;shift-=8)o.write((int)(seconds>>>shift));
+    }
+    private static void writeMessageClass(ByteArrayOutputStream o,String value)throws IOException{
+        String token=classToken(value);
+        o.write(0x8a);
+        for(int i=0;i<CLASSES.length;i++){
+            if(token.equals(CLASSES[i])){o.write(128+i);return;}
+        }
+        text(o,token);
+    }
     private static void text(ByteArrayOutputStream o,String s)throws IOException{byte[] b=s.getBytes(StandardCharsets.UTF_8);if(b.length>MAX_STRING||s.indexOf(0)>=0)throw bad();if(b.length>0&&(b[0]&255)>=128)o.write(127);o.write(b);o.write(0);}
     private static void encoded(ByteArrayOutputStream o,String s)throws IOException{ByteArrayOutputStream v=new ByteArrayOutputStream();v.write(0xea);text(v,s);len(o,v.size());o.write(v.toByteArray());}
     private static String color(int value){return String.format(Locale.ROOT,"#%06x",value&0xffffff);}
@@ -93,6 +176,14 @@ public final class MmsPdu {
         }else smil.append("<audio src=\"").append(p.name).append("\"/>");
     }
     public static byte[] send(MmsMessage m,String transaction)throws IOException{
+        return send(m,transaction,0);
+    }
+    /** Relative expiry in seconds, or zero to leave expiry to the MMSC. */
+    public static byte[] send(MmsMessage m,String transaction,long expirySeconds)throws IOException{
+        return send(m,transaction,expirySeconds,true,"personal");
+    }
+    /** Absolute expiry uses Unix seconds. Only a zero relative expiry omits the header. */
+    public static byte[] send(MmsMessage m,String transaction,long expirySeconds,boolean relativeExpiry,String messageClass)throws IOException{
         if(!MmsMessage.recipient(m.recipient)||m.slides.isEmpty())throw new IOException("MMS requires a phone number and bounded message content");
         m.validateSlides();
         int sharedBackground=m.slides.get(0).background;
@@ -121,7 +212,10 @@ public final class MmsPdu {
             smil.append("</par>");
         }
         smil.append("</body></smil>");Part root=new Part();root.id=root.name="presentation.smil";root.mime="application/smil";root.data=smil.toString().getBytes(StandardCharsets.UTF_8);parts.add(0,root);
-        ByteArrayOutputStream o=new ByteArrayOutputStream();o.write(0x8c);o.write(SEND_REQ);o.write(0x98);text(o,transaction);o.write(0x8d);o.write(0x92);o.write(0x89);o.write(1);o.write(0x81);o.write(0x97);encoded(o,m.recipient+"/TYPE=PLMN");if(!m.subject.isEmpty()){o.write(0x96);encoded(o,m.subject);}o.write(0x8a);o.write(0x80);o.write(0x86);o.write(0x81);o.write(0x90);o.write(0x81);o.write(0x84);
+        ByteArrayOutputStream o=new ByteArrayOutputStream();o.write(0x8c);o.write(SEND_REQ);o.write(0x98);text(o,transaction);o.write(0x8d);o.write(0x92);o.write(0x89);o.write(1);o.write(0x81);o.write(0x97);encoded(o,m.recipient+"/TYPE=PLMN");if(!m.subject.isEmpty()){o.write(0x96);encoded(o,m.subject);}
+        writeMessageClass(o,messageClass);
+        writeExpiry(o,expirySeconds,relativeExpiry);
+        o.write(0x86);o.write(0x81);o.write(0x90);o.write(0x81);o.write(0x84);
         ByteArrayOutputStream ct=new ByteArrayOutputStream();ct.write(0xb3);ct.write(0x8a);text(ct,"<presentation.smil>");ct.write(0x89);text(ct,"application/smil");len(o,ct.size());o.write(ct.toByteArray());uint(o,parts.size());
         for(Part p:parts){ByteArrayOutputStream h=new ByteArrayOutputStream();if(p.mime.equals("text/plain")){h.write(3);h.write(0x83);h.write(0x81);h.write(0xea);}else text(h,p.mime);h.write(0xc0);h.write(34);text(h,"<"+p.id+">");h.write(0x8e);text(h,p.name);uint(o,h.size());uint(o,p.data.length);o.write(h.toByteArray());o.write(p.data);}
         if(o.size()>MmsMessage.MAX_BYTES)throw new IOException("Encoded MMS exceeds 600 KB safety limit");return o.toByteArray();

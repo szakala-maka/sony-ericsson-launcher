@@ -15,7 +15,8 @@ public final class MmsStatusReceiver extends BroadcastReceiver {
             boolean success=result==Activity.RESULT_OK;
             if(m.incoming&&success){long until=android.os.SystemClock.elapsedRealtime()+3000;while(!MmsTransferProvider.file(c,token,"ready").exists()&&!MmsTransferProvider.file(c,token,"error").exists()&&android.os.SystemClock.elapsedRealtime()<until){try{Thread.sleep(20);}catch(InterruptedException stopped){Thread.currentThread().interrupt();break;}}
                 if(!MmsTransferProvider.file(c,token,"ready").exists())success=false;else try(InputStream in=new FileInputStream(MmsTransferProvider.file(c,token,"response"))){payload=MmsStore.bounded(in,MmsMessage.MAX_BYTES);}}
-            new MmsOperations(store,new MmsBackend(c)).complete(id,token,success,payload,result);
+            if(new MmsOperations(store,new MmsBackend(c)).complete(id,token,success,payload,result)
+                    &&m.incoming&&success)MmsPolicy.remember(MmsPolicy.prefs(c),store.load(id));
         }catch(IOException|RuntimeException failed){/* Durable pending state remains unknown, never retried. */}finally{try{MmsTransferProvider.revoke(c,token);}finally{pending.finish();}}});
     }
 }
