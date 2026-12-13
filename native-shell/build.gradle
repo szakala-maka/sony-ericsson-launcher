@@ -8,8 +8,8 @@ android {
         applicationId 'dev.k770.launcher'
         minSdk 26
         targetSdk 35
-        versionCode 40
-        versionName '0.35.0-shell'
+        versionCode 41
+        versionName '0.36.0-shell'
         testInstrumentationRunner 'dev.k770.nativeui.OriginalResourceDeviceTest'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
@@ -23,6 +23,8 @@ android {
         androidTest {
             java.srcDir '../fidelity/videodj-native-tests'
             java.include 'VideoDjDeviceTest.java'
+            java.srcDir '../fidelity/voice-print-tests'
+            java.include 'VoicePrintTest.java'
             java.srcDir '../app/src/androidTest/java'
             java.include 'dev/k770/nativeui/**', 'dev/k770/launcher/FilesProviderSmokeTest.java', 'dev/k770/launcher/FixtureDocumentsProvider.java'
         }

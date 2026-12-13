@@ -33,6 +33,8 @@ final class ContactPanel {
         boolean writable();
         void done(boolean saved);
         void dial(String value,boolean call);
+        void voice(String value);
+        boolean recorded(String value);
     }
     private enum Page { LOADING, MISSING, FORM, FIELD, TYPE, DATE, CLEAR_FIELD, CONFIRM, SAVING, READER, MORE, ANDROID }
     private static final String[] ADDRESS={"Street:","City:","State:","Zip code:","Country:"};
@@ -140,6 +142,7 @@ final class ContactPanel {
     private void phones(){
         for(ContactCard.Tel n:card.numbers)add(KIND[kind(n.type)],n.value,ICONS[kind(n.type)]);
     }
+    void refreshVoice(){if(page==Page.FORM&&tab==2)form();}
     private void form(){
         begin(Page.FORM);
         switch(tab){
@@ -148,7 +151,7 @@ final class ContactPanel {
             case 2:
                 add("Picture",media!=null&&media.thumbnail!=null?t("Picture"):"",0);
                 add("Ringtone",media==null?"":media.ringtone,0);
-                for(ContactCard.Tel n:card.numbers)add("Voice command",t("not recorded"),ICONS[kind(n.type)]);
+                for(ContactCard.Tel n:card.numbers)add("Voice command",CommandLabels.text(ui,host.recorded(n.value)?"recorded":"not recorded"),ICONS[kind(n.type)]);
                 break;
             case 3:
                 add("Title:",card.title,60305);add("Company:",card.company,60305);
@@ -180,7 +183,10 @@ final class ContactPanel {
     }
     private void field(){
         if(tab==2){
-            if(row>=2)alert("Voice tags are unavailable on Android.");
+            if(row>=2){
+                if(who==null||card.changed())alert("Save the contact first, then reopen it.");
+                else host.voice(card.numbers.get(row-2).value);
+            }
             else androidPrompt();
             return;
         }
@@ -366,7 +372,7 @@ final class ContactPanel {
     private void drawForm(Canvas c)throws IOException{
         ArrayList<String> translated=new ArrayList<>(fields.size());
         for(String field:fields)translated.add(t(field));
-        String action=tab==2?(row>=2?"":"Android"):t(values.get(row).isEmpty()?"Add":"Edit");
+        String action=tab==2?(row>=2?t("Edit"):"Android"):t(values.get(row).isEmpty()?"Add":"Edit");
         view.form(c,name(),tab,translated,values,imageIds,row,action,t("Save"));
         if(tab==2&&media!=null&&media.thumbnail!=null&&(values.size()<=3||row<=1)){
             int side=Math.min(media.thumbnail.getWidth(),media.thumbnail.getHeight());

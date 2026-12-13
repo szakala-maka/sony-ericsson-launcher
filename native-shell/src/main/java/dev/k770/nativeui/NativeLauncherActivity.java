@@ -41,7 +41,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         guard.update(visible&&standbyPage()&&number.isEmpty(),keypad.automatic(),now);
     }
     private void interruptStandby(){
-        guard.interrupt();holding=-1;hashOwner=null;
+        guard.interrupt();holding=-1;hashOwner=null;volumePress=null;
         if(standbyDial!=null)standbyDial.close();
     }
     boolean touchGuard(boolean right){
@@ -50,6 +50,32 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         long now=android.os.SystemClock.uptimeMillis();
         guard.press(!right||!guard.prompt(now),right,now);
         redraw();return true;
+    }
+    private KeyEvent volumePress;
+    // Only the opt-in standby shortcut defers Volume Up. Replay a short tap to Android.
+    private boolean voiceShortcutEnabled(){
+        for(SonyApp app:sonyApps)if(app instanceof dev.k770.nativeui.phone.SonyPhoneApp)
+            return ((dev.k770.nativeui.phone.SonyPhoneApp)app).voiceShortcut();
+        return false;
+    }
+    private boolean voiceKey(KeyEvent event,int code){
+        if(code!=KeyEvent.KEYCODE_VOLUME_UP){
+            if(event.getAction()==KeyEvent.ACTION_DOWN)volumePress=null;
+            return false;
+        }
+        boolean standby=standbyPage()&&number.isEmpty()&&!standbyDial.visible()&&eventsAllowed()&&hasWindowFocus();
+        if(event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0){
+            volumePress=standby&&voiceShortcutEnabled()?new KeyEvent(event):null;
+        }
+        if(volumePress==null)return false;
+        if(event.getAction()==KeyEvent.ACTION_UP){
+            KeyEvent down=volumePress;volumePress=null;
+            if(standby&&!event.isCanceled()){
+                if(event.getEventTime()-down.getEventTime()>=850)openSonyApp("VoiceShortcut",new Bundle());
+                else {super.dispatchKeyEvent(down);super.dispatchKeyEvent(event);}
+            }
+        }
+        return true;
     }
     private boolean standbyKey(KeyEvent event,int code){
         boolean down=event.getAction()==KeyEvent.ACTION_DOWN,first=down&&event.getRepeatCount()==0;
@@ -297,7 +323,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
     private void interruptForeground(){
         if(activeApp instanceof dev.k770.nativeui.phone.SonyPhoneApp)
-            ((dev.k770.nativeui.phone.SonyPhoneApp)activeApp).interruptVideo();
+            ((dev.k770.nativeui.phone.SonyPhoneApp)activeApp).interruptForeground();
         if(activeApp instanceof dev.k770.nativeui.remote.SonyRemoteApp)
             ((dev.k770.nativeui.remote.SonyRemoteApp)activeApp).interrupt();
         if(activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp)
@@ -701,7 +727,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         event=HardwareKeys.normalize(prefs,event);
         code=event.getKeyCode();
         if(idle!=null&&idle.consumeKey(event)){clearPress();return true;}
-        if(standbyKey(event,code)){clearPress();return true;}
+        if(voiceKey(event,code)||standbyKey(event,code)){clearPress();return true;}
         if(activeApp instanceof dev.k770.nativeui.remote.SonyRemoteApp&&options==null&&!activityMenu.visible()
                 &&((dev.k770.nativeui.remote.SonyRemoteApp)activeApp).hardware(event))return true;
         if(writingHash(event,code))return true;

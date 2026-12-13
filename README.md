@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Voice control
+
+![Voice name training, number review and headset answering using synthetic input](docs/voice-control-0.36.0.gif)
+
+Open **Settings > General > Voice control > Voice dialling**. Pick a contact or type a number. Record a short name twice and save it. **Start** listens on request. Check the matched number before calling.
+
+Enable **Volume +** to open the prompt by holding Volume Up on standby. **Magic word** adds a spoken phrase before the name. **Voice answer** offers Answer and Busy with confirmation on an unlocked incoming headset call. [Setup, privacy and limitations](docs/release-0.36.0.md)
+
 ## Video call
 
 ![Video number review, contact lookup and video shortcuts with simulated apps](docs/video-calls-0.35.0.gif)

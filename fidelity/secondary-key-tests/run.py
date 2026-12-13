@@ -60,7 +60,13 @@ with tempfile.TemporaryDirectory(dir=here) as folder:
     out = Path(folder)
     javac = ["javac", "--release", "8", "-encoding", "UTF-8"]
     path = os.pathsep.join(map(str, (main, here.parents[1] / "app/src/main/java")))
-    subprocess.run([*javac, "-cp", android, "-sourcepath", path, "-d", out / "api", *sources], check=True)
+    # The video app picker now reaches the launcher bridge. The keys suite has
+    # no recent-app history or launcher Activity (and thus no Shizuku binder).
+    recent = out / "api-source" / "RecentApps.java"
+    recent.parent.mkdir()
+    recent.write_text("package dev.k770.nativeui.activity; public final class RecentApps { "
+                      "public static void record(android.app.Activity activity,String id) { throw new AssertionError(); }}")
+    subprocess.run([*javac, "-cp", android, "-sourcepath", path, "-d", out / "api", recent, *sources], check=True)
     api = subprocess.check_output(["javap", "-constants", "-classpath", android, "android.view.KeyEvent"], text=True)
     constants = re.findall(r"public static final int \w+ = -?\d+;", api)
     event = (here.parent / "hardware-keys-tests/KeyEvent.java.in").read_text()

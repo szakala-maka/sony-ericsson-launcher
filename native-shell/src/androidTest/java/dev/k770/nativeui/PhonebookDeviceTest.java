@@ -133,7 +133,11 @@ public final class PhonebookDeviceTest extends Instrumentation {
         keys(OK,YES);check(fake.edits==1,"explicit editor handoff");
         phone.pause();phone.resume();state("FORM");
         check((int)field(field(phone,"card"),"tab")==2,"media tab restored");
-        keys(RIGHT,RIGHT,DOWN,OK);state("DATE");keys(YES,BACK);state("READER");check(fake.saves==2,"yearless birthday remained unchanged");
+        keys(DOWN,DOWN,OK);
+        check(field(field(phone,"commands"),"key").equals("5550100"),"voice command for first number");
+        keys(BACK,DOWN,OK);
+        check(field(field(phone,"commands"),"key").equals("5550101"),"voice command for second number");
+        keys(BACK,RIGHT,RIGHT,DOWN,OK);state("DATE");keys(YES,BACK);state("READER");check(fake.saves==2,"yearless birthday remained unchanged");
         phone.pause();fixture.allowed=false;phone.resume();
         check(phone.save().getInt("page")==1&&field(field(phone,"card"),"card")==null,"drop revoked contact");
         fixture.allowed=true;fake.limited=true;contacts();keys(DOWN,OK);state("READER");

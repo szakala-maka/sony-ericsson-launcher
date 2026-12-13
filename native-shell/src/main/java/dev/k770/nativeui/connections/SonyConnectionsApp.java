@@ -84,7 +84,7 @@ public final class SonyConnectionsApp implements SonyApp {
                 "UILocks_Cardlock_Id", "SEC_SIM_LOCK_MENU_TXT");
         add("Start Android voice control. Your voice service may use the microphone and the network.",
                 new SystemPage[]{VOICE},
-                "VoiceControl_VoiceDial_Id", "VC_VAD_TXT");
+                "AndroidVoice", "VC_VAD_TXT");
         add("Open the Android SIM toolkit when provided by your SIM and phone. Network services may incur charges.",
                 new SystemPage[]{TOOLKIT, STATUS},
                 "SimApplicationToolkit", "MENU_SAT_DEFAULT_MAIN_MENU_HEADER_TXT");

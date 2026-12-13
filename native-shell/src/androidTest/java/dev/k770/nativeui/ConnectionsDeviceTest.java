@@ -150,7 +150,7 @@ public final class ConnectionsDeviceTest extends Instrumentation {
         verify("Settings_DeviceManagement",SystemPage.ADMIN);
         verify("Fota_Discovery_Id",SystemPage.UPDATE);
         verify("UILocks_Cardlock_Id",SystemPage.SECURITY);
-        verify("VoiceControl_VoiceDial_Id",SystemPage.VOICE);
+        verify("AndroidVoice",SystemPage.VOICE);
         verify("SimApplicationToolkit",SystemPage.TOOLKIT);
         verify("TechMode",SystemPage.STATUS);
         verify("UINW_NET_SYSTEM_MODE_SWITCH",SystemPage.STATUS);

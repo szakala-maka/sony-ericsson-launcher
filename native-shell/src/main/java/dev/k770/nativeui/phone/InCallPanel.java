@@ -38,6 +38,16 @@ final class InCallPanel {
         labels=new InCallLabels(ui);paint.setTypeface(ui.artwork.regular);
     }
     boolean visible(){return shown!=null;}
+    VoiceCall forCommand(){
+        return live()&&shown.ringing()&&shown.headset&&shown.second.isEmpty()
+                &&actions.isEmpty()&&error.isEmpty()?shown:null;
+    }
+    boolean current(VoiceCall expected){
+        return expected!=null&&expected.sameControls(forCommand())&&expected.sameControls(calls.read());
+    }
+    void respond(VoiceCall expected,boolean answer){
+        if(current(expected))perform(answer?ANSWER:VoiceCall.Action.END,'\0');
+    }
     boolean live(){return shown!=null&&!ended;}
     private String t(String key){return labels.t(key);}
     void reset(){

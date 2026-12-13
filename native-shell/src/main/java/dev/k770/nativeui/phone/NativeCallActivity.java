@@ -76,7 +76,7 @@ public final class NativeCallActivity extends Activity {
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);PhoneCallActionReceiver.consumeActivityAction(intent);openIntent(intent);updateLockscreen();}
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();}
+    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else if(phone!=null)phone.interruptForeground();}
     @Override protected void onResume(){super.onResume();resumed=true;immersive();if(phone!=null)phone.resume();updateLockscreen();}
     @Override protected void onPause(){resumed=false;if(phone!=null)phone.pause();super.onPause();}
     @Override protected void onDestroy(){closed=true;if(phone!=null)phone.destroy();super.onDestroy();}
