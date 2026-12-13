@@ -91,6 +91,24 @@ public final class MessageReaderTest {
         draw(true, digits(169), 2, 1);
         draw(true, digits(40000)+"x", Integer.MAX_VALUE, 1993);
         check(lcd.lines.get(7).equals("x") && Paint.longest <= 128);
+        reader.links(digits(195));
+        draw(true, digits(195), 0, 0);
+        check(lcd.events.contains("ff000000 1 120 221 121"));
+        check(reader.step(1) && reader.number() == null);
+        draw(true, digits(195), 0, 0);
+        check(reader.focused() && reader.number() == null);
+        check(lcd.events.contains("ff000000 1 97 221 121"));
+        String links = "Call 555-0123 or 555-0199.";
+        reader.links(links);
+        draw(true, links, 0, 0);
+        check(reader.step(1) && reader.number() == null);
+        draw(true, links, 0, 0);
+        check("5550123".equals(reader.number()));
+        check(reader.step(1) && reader.number() == null);
+        draw(true, links, 0, 0);
+        check("5550199".equals(reader.number()));
+        reader.links(null);
+        check(!reader.focused());
         System.out.println("PASS reader geometry, width reflow, wrap, Unicode, cache and clamped scrolling");
     }
 }

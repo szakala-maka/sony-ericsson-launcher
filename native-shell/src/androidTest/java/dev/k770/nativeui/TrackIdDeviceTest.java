@@ -24,6 +24,7 @@ public final class TrackIdDeviceTest extends Instrumentation {
     private Fixture fixture;
     private SonyMediaApp app;
     private int checks,exits;
+    private boolean continuous;
 
     private void check(boolean value,String what){
         if(!value)throw new AssertionError(what);
@@ -93,20 +94,34 @@ public final class TrackIdDeviceTest extends Instrumentation {
     }
     private String current(){return String.valueOf(field(panel,"page"));}
     private void state(String name){check(name.equals(current()),"expected "+name+" got "+current()+" "+field(panel,"message"));}
+    // Wait for redraw requests instead of waking the UI thread throughout a decode.
+    private final java.util.concurrent.Semaphore redraws=new java.util.concurrent.Semaphore(0);
     private void await(String name){
         long end=SystemClock.uptimeMillis()+20000;
         boolean[] ready={false};
         do{
+            redraws.drainPermits();
             ui(()->ready[0]=!current().equals("BUSY"));
             if(ready[0])break;
-            SystemClock.sleep(40);
+            try{
+                if(!redraws.tryAcquire(Math.max(0,end-SystemClock.uptimeMillis()),
+                        java.util.concurrent.TimeUnit.MILLISECONDS))break;
+            }catch(InterruptedException stopped){
+                Thread.currentThread().interrupt();
+                throw new AssertionError(stopped);
+            }
         }while(SystemClock.uptimeMillis()<end);
         ui(()->state(name));
     }
     private void setup(){
         stage.home();view=stage.originalView;view.freezeComparison(1748868000000L,0);
+        // The LCD clock and animations are frozen. Avoid uploading the identical
+        // frame 20 times/sec while the software codec is running. Every state
+        // change still invalidates the view and all frame assertions still draw.
+        if(!continuous)view.stop();
+        fake.timings.append("continuous=").append(continuous).append(" ");
         fixture=new Fixture(stage);
-        SonyUi ui=new SonyUi(fixture,view.artwork,view.chrome,view::invalidate,()->exits++,
+        SonyUi ui=new SonyUi(fixture,view.artwork,view.chrome,()->{view.invalidate();redraws.release();},()->exits++,
             (id,b)->{throw new AssertionError("unexpected route "+id);});
         ui.motion=view.motion;
         app=fake.create(ui);panel=field(app,"trackId");
@@ -243,11 +258,14 @@ public final class TrackIdDeviceTest extends Instrumentation {
             });
         }
     }
-    @Override public void onCreate(Bundle b){super.onCreate(b);start();}
+    @Override public void onCreate(Bundle b){super.onCreate(b);
+        continuous=b!=null&&"yes".equals(b.getString("continuous"));
+        start();}
     @Override public void onStart(){
         Bundle result=new Bundle();int code=0;
         try{run();result.putString("stream","PASS "+checks+" local TrackID checks\n");}
         catch(Throwable e){code=1;result.putString("stream","FAIL "+android.util.Log.getStackTraceString(e));}
+        result.putString("stream",result.getString("stream")+"TrackID "+fake.timings+"\n");
         finish(code,result);
     }
 }

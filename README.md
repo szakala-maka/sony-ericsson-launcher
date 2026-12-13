@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Search text messages
+
+Open a folder in **Messaging** and type digits or choose **More > Find**. Enter **6338** to find "meet", press **Star** for multi-tap or **#** for a space. Press **Centre** to search. In a text, use **Down** to highlight a number or **More > Use number** for a list. Check the number before opening the dial editor, a message draft or a new contact.
+
+[Search controls and reader walkthrough](docs/release-0.45.0.md)
+
 ## Faster startup
 
 You can press **Centre** while the launcher is loading. When the Sony screen is ready, the main menu opens. A local build step prepares the original theme images and a compact resource index so the phone can read them directly.

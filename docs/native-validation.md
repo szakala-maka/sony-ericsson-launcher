@@ -1,5 +1,19 @@
 # Native Android validation
 
+## SMS search and number review
+
+Use an isolated Android emulator without the SMS role. Leave SMS, call and contacts permissions denied. With both APKs installed, run
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.MailActionDeviceTest
+```
+
+The test dispatches physical keys through the launcher using private drafts, synthetic conversations and intercepted routes. It checks scope, focus, multi-tap, editing, search cancellation, changed messages, underlined numbers, a disabled overlong number, review, app pause and recreation. It checks the recipient and empty composer body, then opens the real launcher dial and new contact editors with the same test numbers. It verifies the prefilled state and returns Home without calling, sending or saving.
+
+Use `fidelity/mail-number-tests/check.py`, `fidelity/mail-action-label-tests/check.py`, the Java test under `fidelity/mail-search-tests`, `fidelity/message-reader-tests/check.py --api35` and `fidelity/messages-native/verify_messages.py` for the host checks. The additional LCD evidence scripts use the emulator research checkout.
+
+On Android 16, 320 checks passed across 43 captured screens. Three synthetic 192-digit draft views were compared with the K770 before selection, on selection and after scrolling to the last line. All 24 line spans matched, starting at x=1 with vertical positions from y=120 to 288 at 24-pixel intervals. The final line covers 132 pixels and the others cover 220. Over the full reader body (y=96 through 289), mean absolute RGB differences per channel were 3.96, 3.65 and 3.47 out of 255 respectively. The glyphs still differ.
+
 ## Startup and factory artwork
 
 Run `python fidelity/startup-tests/check.py PATH_TO_LAUNCHER_APK` from the launcher directory with Python 3 and a JDK. It compares both original symbol tables, all 1,926 icon digests, the exact collision entries and the generated index. It checks all 51 standby frames in nonsequential order, the three static images, timing boundaries and rejection of damaged data. The build host uses the same OriginalTheme, OriginalPng and OriginalGif classes as the decoder checks.
@@ -45,6 +59,18 @@ These cover file types, descriptor validation, original labels and the storage t
 
 On an isolated emulator with the matching test APK installed, use
 `adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.TrackIdDeviceTest`.
+The fixture freezes the clock and animation phase. By default it redraws on
+state changes and explicitly renders each captured frame. Add
+`-e continuous yes` before the component name to keep the launcher's
+50 ms redraw timer running. Both modes use the same 20-second limit
+per transition. The test reports wall time in milliseconds for the
+initial decode and each example.
+
+On the Android 16 AVD, both examples passed with redraws on demand
+(13.19 and 10.75 seconds). Continuous redraws exceeded the 20-second
+test deadline on the first example, including a repeat with the same APK.
+The launcher still uses its regular redraw timer.
+
 The test decodes the packaged Wonderful alarm to PCM, compares offset
 excerpts, checks ambiguous and invalid inputs and exercises a temporary
 private index. The UI fixture substitutes MediaStore rows, microphone

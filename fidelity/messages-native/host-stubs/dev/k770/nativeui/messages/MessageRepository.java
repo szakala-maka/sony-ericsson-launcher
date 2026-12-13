@@ -40,7 +40,7 @@ final class MessageRepository {
     void saveTemplate(String body){}
     void deleteTemplate(int index){new TemplateStore(preferences).delete(index);}
     void markRead(long id){}
-    void delete(long id){}
+    void deleteReviewed(Message m){}
     void deleteLocal(long id){}
     void saveItem(long id,boolean yes){}
     long saveDraft(String address,String body,long id){draftSaves++;return id>0?id:73;}

@@ -55,7 +55,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=here) as out:
         javac = ["javac", "-encoding", "UTF-8", "-d", out]
-        subprocess.run([*javac, "--release", "8", "-Xlint:all", reader, here / "MessageReaderTest.java",
+        subprocess.run([*javac, "--release", "8", "-Xlint:all", reader, reader.with_name("MailNumbers.java"), here / "MessageReaderTest.java",
                         *sorted((here / "host").glob("*.java"))], check=True)
         subprocess.run(["java", "-Djava.awt.headless=true", "-cp", out,
                         "dev.k770.nativeui.messages.MessageReaderTest", font], check=True)

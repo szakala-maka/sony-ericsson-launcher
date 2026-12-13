@@ -179,6 +179,10 @@
       "sha256": "2f65cc4f3d652152cc42e5d387154b30500bb78d69b7120e60c0dc6e41989ddf"
     },
     {
+      "path": "docs/mail-0.45.0.gif",
+      "sha256": "593b2485ee51d477d2f4a5935dba97da1172bd31eeb2108ae9bc475002d69a30"
+    },
+    {
       "path": "docs/message-alerts-0.39.0.gif",
       "sha256": "cfd15897e0f143a22676e0d3309d826c09fa238818658536da14643d42dd8d17"
     },
@@ -200,7 +204,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "2aa9bebd34cbcbd2c1998d58edea5d88a569dc433a02e4066ec9a666734e71cc"
+      "sha256": "ef2bae353e9214c9c87f5951b3af37a00fa7a394ca8b6bcaab8a14b413c9b5a9"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -373,6 +377,10 @@
     {
       "path": "docs/release-0.44.0.md",
       "sha256": "75b72ef4a1dfa0117bbb812ff3c805fe5ea41a47503a3f5a6ddd69325ac5f652"
+    },
+    {
+      "path": "docs/release-0.45.0.md",
+      "sha256": "c001774bc2f6e6f804a9630c959bd2b9286c671a59dba99e84f91b3655d597ef"
     },
     {
       "path": "docs/release-0.5.0.md",
@@ -832,15 +840,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "a5afcab2719ef4ae90472b8344fdf10edfb23b0ee5c5e3294c564f3ceecd2ade"
+      "sha256": "0ad644312842dd22d21fbe9db536dc6eea7433ce8d301db61df1e9a5088e839a"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "a053503b00bf76f4257b6bdbb27f9356390e5a6480cd929361d9ff59812eda61"
+      "sha256": "c4686aba667260594ed78c3287f77ce5b71e058c91dd69ea3f5f2b36d175c217"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "cf6f1190577bded952168ecc3cd5691ea7f200c37a5895546670b466ebe0fddc"
+      "sha256": "9034b03db335d3f2e7cb15191dd39ada76cc20d3d32ef78cf494e8fa89092136"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -2219,6 +2227,38 @@
       "sha256": "9726634f8140f448f808fb5a9a0814faca1a4aaa5bf2c2aa6ff2d58460db0561"
     },
     {
+      "path": "fidelity/mail-action-label-tests/check.py",
+      "sha256": "74623da891b4a1efed4172258fed83c2b8386e7d4a49f9e7afcba693804dea20"
+    },
+    {
+      "path": "fidelity/mail-action-label-tests/evidence.py",
+      "sha256": "382dd211138724738f6dc84f868cfc068d9eed30dc06a6d2674d4bb0b42a3dbe"
+    },
+    {
+      "path": "fidelity/mail-action-label-tests/MailActionLabelsTest.java",
+      "sha256": "6219eeea3b4ebf667cb38a9304c2281000cd334299fee2058f228a3fa8a78d54"
+    },
+    {
+      "path": "fidelity/mail-action-label-tests/README.md",
+      "sha256": "5cff4453bba59b7a213edfac3b44f41700d6cf88728b6e97e1f1a4b0aea8473f"
+    },
+    {
+      "path": "fidelity/mail-number-tests/check.py",
+      "sha256": "c618c2c0e2682902b8f6272ae08482b7a8f30d684aaca05986247622875d3f80"
+    },
+    {
+      "path": "fidelity/mail-number-tests/MailNumbersTest.java",
+      "sha256": "363a125dedbc36c0e070bc4d9f5d05b413e23a7ad9245ee0052f2a2bdecb7ebd"
+    },
+    {
+      "path": "fidelity/mail-search-tests/MailSearchTest.java",
+      "sha256": "53fb7b915f27413a9619b89dae01ac223202c44055bd4a2788bef2f0b7ea8c6a"
+    },
+    {
+      "path": "fidelity/mail-search-tests/README.md",
+      "sha256": "3870853666b0d1ebe957987ffd53ed5745e118fa0342154de370335170a0e539"
+    },
+    {
       "path": "fidelity/media-native-tests/check_art.py",
       "sha256": "3aeed4edcb4996a6b21418c9c6e45b0d7b8636167c7f10d5b6a021341341b098"
     },
@@ -2284,7 +2324,7 @@
     },
     {
       "path": "fidelity/message-reader-tests/check.py",
-      "sha256": "a555ce55323ec01604b4779381572d649d6f477ea730c306f817a91f51940280"
+      "sha256": "9e737e58e3e7342b920d94980a5a31b2bb25a1fb5759ce4821dc4c317b08ba8c"
     },
     {
       "path": "fidelity/message-reader-tests/host/Canvas.java",
@@ -2296,7 +2336,7 @@
     },
     {
       "path": "fidelity/message-reader-tests/host/Paint.java",
-      "sha256": "0cc8a2618f640a80c8579050fb1dbbe693d58769c8cc8c9bc2be956b4ba6b072"
+      "sha256": "ab60ea9b3d9e4e17dcc9113339eea8b31d0744fc6d1d6b33aba5ef54f15e19cf"
     },
     {
       "path": "fidelity/message-reader-tests/host/SonyUi.java",
@@ -2304,7 +2344,7 @@
     },
     {
       "path": "fidelity/message-reader-tests/MessageReaderTest.java",
-      "sha256": "f599d2a0a174122c90425874bd2ab1d2983b4b841e047e9924401d4d12191595"
+      "sha256": "cdcc41849597d3be1b153e997c198321b0476b517b47515a901fee7fdb2d134e"
     },
     {
       "path": "fidelity/message-reader-tests/README.md",
@@ -2368,11 +2408,11 @@
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageReader.java",
-      "sha256": "2f539b04ab2b4ff8a84ba1c63657f7aba0d7387c25deffc87b33eef6b38651ff"
+      "sha256": "059abb17861d3ed9c7bc002ccdb89ec90203d7dd92cba4caee4b09f67d39d975"
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageRepository.java",
-      "sha256": "7a5eaea401bee50375573cea0d8d961bc9ae7422683d9e41a8d6e571d71c098f"
+      "sha256": "5d17bcd45297ecc91b8db4282dd7aeba86fc9003be5a5db09878558ade2179cc"
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/messages/MessageToneDevice.java",
@@ -2396,7 +2436,7 @@
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/SonyUi.java",
-      "sha256": "8927dd3a039b2783037a26c361bf6ea690312c36d8b5d42bdcb99dfac195ad69"
+      "sha256": "a9af9d9b05588e89ed7770ae30f1885e101ea5555157d061d9b4b0d257d63025"
     },
     {
       "path": "fidelity/messages-native/host-stubs/dev/k770/nativeui/writing/WritingSession.java",
@@ -2460,7 +2500,7 @@
     },
     {
       "path": "fidelity/messages-native.md",
-      "sha256": "512b202ef09c40df8df37180b98272438dca1f160bced70119ba37a1f5580a45"
+      "sha256": "9d7a4f4a1b0c8e17b1c3c1d79203df6eb59e777fa0bb07cfd01e685c09e2da61"
     },
     {
       "path": "fidelity/mms-composer-tests/check.py",
@@ -4268,11 +4308,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "2fb26bba9c9a3fe32052e35d29e4121a847179e0de91b8f491146a79a5ba6e1b"
+      "sha256": "37e3b914cbc6df45a1dd5533f09f553648affe0e7cf28bbc947f30e95ec681f9"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "ec6bc3f29d2d75f15115541b0814401a9fdac804b198737cc080ef9e30ad615d"
+      "sha256": "624eee2b435a6d1c2d839640978a1e562fbda2e5b093c49be747b97187726a71"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -4375,6 +4415,10 @@
       "sha256": "b33b6fb53a8f4ea4c622b352f0c10bb6944766633dbe35283888f5352688444f"
     },
     {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/MailActionDeviceTest.java",
+      "sha256": "4af330fab2b2ffde2488015dbe25c05f3441d190fa2a6068ed77d3c3a46c7c6f"
+    },
+    {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/MailboxDeviceTest.java",
       "sha256": "9561c5f3cb33b88375fdd1bc3fc597e0a6c165ddeb4af54a1652c51af036bf55"
     },
@@ -4384,11 +4428,11 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/media/TrackIdFixture.java",
-      "sha256": "21f588060bd3efe2767fdcf6a281d06b2c0b32a632e0c79c61d65b4eb35df6d6"
+      "sha256": "b472bef8fb0bd4ca1f70fbad7306a88ba8ce5d339a941e795454641afbff03e0"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/MailboxFixture.java",
-      "sha256": "a9c4770684d599ad709f5e840f1b92b502e2669e74c1e666d5b18ae370e16fae"
+      "sha256": "2de3f14f9d02405dfa1dc70368fe59c5954e2c726b1d49106d4cb9501da24c98"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/messages/MessageToneDecode.java",
@@ -4500,7 +4544,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/TrackIdDeviceTest.java",
-      "sha256": "0f56a57d31780a6ab3b586717344a0337cca5b6d70d9480fdc58b1a01bf9c09f"
+      "sha256": "2b4d3834418f1b0a3a08447c50c765db3a03f3c0774037fb884df05829e549c1"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/VCardDeviceTest.java",
@@ -14551,6 +14595,22 @@
       "sha256": "136e3d5ae819f324ba433cc80a835dbbe6956b848d03aad9104fc0417b9198b8"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MailActionLabels.java",
+      "sha256": "a5c177fcc5b4fff3f04da2ecf25c49d3845d988f36419f8e534ea3bc98cccdd4"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MailFinder.java",
+      "sha256": "33686392fa3051ee01e73d43b7f65b17210a5113fa501e31133479ecbf4612bd"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MailNumbers.java",
+      "sha256": "2f18177646f7c40683c94ab02da7904bc4abc0f63f7b55b059749ca99efcc853"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MailSearch.java",
+      "sha256": "7bbf16017871ecd490ef3bdb9896a29fad6b5df723f1e56d3f8e622f00e2cfbe"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageChannels.java",
       "sha256": "644c23b04101498114a9430e8b902bbc03d27e69a00666b2e764b3593251be57"
     },
@@ -14572,11 +14632,11 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageReader.java",
-      "sha256": "ff7d12c1c554417443595e3a53279b360a81bdc365211d048d9e96030e852fc9"
+      "sha256": "6eb62e22da2d301e2d42250ba1cfccd96dfc07188779002f6eac0492abb6cace"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRepository.java",
-      "sha256": "96d9fcf6b0d3bdf8a876525ebc7301cad66e84efb435fcdd969ff33660da99f8"
+      "sha256": "6306ef64da433599a9cc0e163952bd4ed335914e70a5d5bf96982e10ee2f54f5"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/MessageRules.java",
@@ -14640,7 +14700,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/SonyMessagesApp.java",
-      "sha256": "45f7889bf371475f4e72b2c544f1de8b46d8273b13e0c176e820bb9b726ad2b9"
+      "sha256": "b0147852c3fffd6ae0b8ff20a58c7801b862611e01a4c43d4e6b676a7fec92de"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/messages/TemplatePanel.java",
@@ -15540,7 +15600,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "15361a8016428f0b6f8860fc8b21fcaec38654cb7f951f060c1fcea1c1c5154a"
+      "sha256": "56a094ecc21914e1903b7faf4f33605743e5f9085a400620c2a865c0869b354e"
     },
     {
       "path": "settings.gradle",

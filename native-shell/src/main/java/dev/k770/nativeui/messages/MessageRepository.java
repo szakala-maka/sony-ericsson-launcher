@@ -69,7 +69,11 @@ final class MessageRepository {
             }
             return;
         }
+        deleteReviewed(row);
+    }
+    void deleteReviewed(Message row){
         requireDefault();
+        if(row.id<0)throw new IllegalArgumentException("Expected provider row");
         List<String> args=new ArrayList<>();
         args.add(Integer.toString(row.type));args.add(Long.toString(row.date));
         String where="type=? AND date=?";
@@ -77,11 +81,11 @@ final class MessageRepository {
         if(row.address==null)where+=" AND address IS NULL";else{where+=" AND address=?";args.add(row.address);}
         int n=context.getContentResolver().delete(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,row.id),
                 where,args.toArray(new String[0]));
-        if(n!=1)throw new IllegalStateException("Draft changed. Refresh and try again.");
+        if(n!=1)throw new IllegalStateException("Message changed. Refresh and try again.");
         saveItem(row.id,false);
+        if(row.type!=Telephony.Sms.MESSAGE_TYPE_DRAFT)MessageNotifications.cancel(context,row.id);
     }
     void markRead(long id){requireDefault();ContentValues v=new ContentValues();v.put("read",1);v.put("seen",1);context.getContentResolver().update(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),v,null,null);MessageNotifications.cancel(context,id);}
-    void delete(long id){if(id<-1){deleteLocal(id);return;}requireDefault();context.getContentResolver().delete(ContentUris.withAppendedId(Telephony.Sms.CONTENT_URI,id),null,null);saveItem(id,false);MessageNotifications.cancel(context,id);}
     void saveItem(long id,boolean yes){Set<String> values=new HashSet<>(preferences.getStringSet("saved",new HashSet<>()));if(yes)values.add(Long.toString(id));else values.remove(Long.toString(id));preferences.edit().putStringSet("saved",values).apply();}
     synchronized void journal(String address,String body,long draftId){
         // Lifecycle snapshots, cursor motion and rejected inputs must not re-date a draft.

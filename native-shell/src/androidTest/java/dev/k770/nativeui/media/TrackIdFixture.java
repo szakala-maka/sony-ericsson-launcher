@@ -9,6 +9,7 @@ import java.util.List;
 
 /** Synthetic MediaStore IDs, real local AAC decode and injected capture. */
 public final class TrackIdFixture {
+    public final StringBuffer timings=new StringBuffer();
     public boolean changed;
     public volatile int loads;
     public int starts,cancels;
@@ -18,7 +19,9 @@ public final class TrackIdFixture {
     private static final String PREFIX="content://media/external/audio/media/";
 
     public void prepare(Context context)throws IOException{
+        long start=android.os.SystemClock.elapsedRealtime();
         audio=SongDecoder.read(context,MediaLibrary.stock(0).uri,17);
+        timings.append("prepareMs=").append(android.os.SystemClock.elapsedRealtime()-start).append(" ");
     }
     public SonyMediaApp create(SonyUi ui){
         SongLibrary songs=new SongLibrary(ui.activity){
@@ -31,9 +34,18 @@ public final class TrackIdFixture {
                 for(Track song:songs())if(song.id().equals(uri))return song;
                 throw new IOException();
             }
+            @Override MediaItem example()throws IOException{
+                long start=android.os.SystemClock.elapsedRealtime();
+                try{return super.example();}
+                finally{timings.append("exampleMs=").append(android.os.SystemClock.elapsedRealtime()-start).append(" ");}
+            }
             @Override short[] decode(Uri uri,int seconds)throws IOException{
                 loads++;
-                if(uri.equals(MediaLibrary.stock(0).uri))return super.decode(uri,seconds);
+                if(uri.equals(MediaLibrary.stock(0).uri)){
+                    long start=android.os.SystemClock.elapsedRealtime();
+                    try{return super.decode(uri,seconds);}
+                    finally{timings.append("decodeMs=").append(android.os.SystemClock.elapsedRealtime()-start).append(" ");}
+                }
                 if(uri.toString().equals(PREFIX+"2"))return audio.clone();
                 if(uri.toString().equals("content://fixture/sample"))return clip();
                 throw new IOException();

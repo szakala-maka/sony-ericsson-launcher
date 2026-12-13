@@ -21,6 +21,67 @@ final class MessageReader {
     private String previous, recipient, date;
     private int top;
 
+    // Offsets are relative to the SMS body, excluding the sender, date and delivery status.
+    private final List<Integer> starts = new ArrayList<>();
+    private List<MailNumbers.Span> numbers = java.util.Collections.emptyList();
+    private String linkedBody;
+    private int firstLink = -1, lastLink = -1, focused = -1;
+    private boolean presented;
+    private int bodyStart;
+
+    void links(String body) {
+        if (java.util.Objects.equals(linkedBody, body)) return;
+        clearFocus();
+        linkedBody = body;
+        numbers = MailNumbers.spans(body);
+        previous = null;
+    }
+
+    void clearFocus() {
+        firstLink = lastLink = focused = -1;
+        presented = false;
+    }
+
+    boolean focused() { return focused >= 0; }
+    String number() { return presented && focused() ? numbers.get(focused).number : null; }
+
+    boolean step(int delta) {
+        if (firstLink < 0) return false;
+        int next = focused() ? focused + delta : delta > 0 ? firstLink : -1;
+        if (next < firstLink) {
+            if (!focused()) return false;
+            focused = -1;
+        } else if (next > lastLink) return false;
+        else focused = next;
+        presented = false;
+        return true;
+    }
+
+    private void linksOnLine(Canvas c, int line, int y) {
+        String text = lines.get(line);
+        int start = starts.get(line) - bodyStart;
+        for (int i = 0; i < numbers.size(); i++) {
+            MailNumbers.Span span = numbers.get(i);
+            if (span.end <= start || span.start >= start + text.length()) continue;
+            int a = Math.max(0, span.start - start), b = Math.min(text.length(), span.end - start);
+            if (a >= b) continue;
+            int x = 1 + Math.round(font.measureText(text, 0, a));
+            int right = 1 + Math.round(font.measureText(text, 0, b));
+            pixels.setColor(Color.BLACK);
+            if (y >= top + 8 && y < BOTTOM) {
+                if (firstLink < 0) firstLink = i;
+                lastLink = i;
+            }
+            if (focused == i) {
+                c.drawRect(x, y - 18, right, y + 6, pixels);
+                int save = c.save();
+                c.clipRect(x, y - 18, right, y + 6);
+                ui.text(c, text, 1, y, FONT, Color.WHITE);
+                c.restoreToCount(save);
+            } else c.drawRect(x, y + 5, right, y + 6, pixels);
+        }
+    }
+
     MessageReader(SonyUi ui) {
         this.ui = ui;
         font.setTypeface(ui.artwork.regular);
@@ -67,14 +128,18 @@ final class MessageReader {
         try {
             c.clipRect(0, top, rightEdge, BOTTOM);
             c.drawColor(Color.WHITE);
+            firstLink = lastLink = -1;
             int i = offset / PITCH;
             int y = top + 19 - offset % PITCH;
             for (; i < lines.size() && y - 19 < top + height; i++, y += PITCH) {
                 ui.text(c, lines.get(i), 1, y, FONT, Color.BLACK);
+                if (bodyStart >= 0 && !numbers.isEmpty()) linksOnLine(c, i, y);
             }
         } finally {
             c.restoreToCount(saved);
         }
+        if (focused < firstLink || focused > lastLink) focused = -1;
+        presented = focused();
         if (last > 0) scrollbar(c, height, offset);
         ui.softkeys(c, left, right);
         return first;
@@ -92,6 +157,16 @@ final class MessageReader {
                 value = value.substring(b + 1);
             }
         }
+        bodyStart = -1;
+        if (draft && linkedBody != null && !numbers.isEmpty()) {
+            String body = linkedBody.replace("\r\n", "\n").replace('\r', '\n').replace('\u0085', '\n')
+                    .replace('\u2028', '\n').replace('\u2029', '\n');
+            // Mixed direction text remains accessible from More, without guessing visual offsets.
+            if (value.endsWith(body) && !java.text.Bidi.requiresBidi(body.toCharArray(), 0, body.length())) {
+                bodyStart = value.length() - body.length();
+                numbers = MailNumbers.spans(body);
+            }
+        }
         BreakIterator chars = BreakIterator.getCharacterInstance(Locale.ROOT);
         chars.setText(value);
         // Full-width drafts fit 21 digits. Reflow at 20 only when the bar appears.
@@ -101,11 +176,12 @@ final class MessageReader {
 
     private void wrap(String value, BreakIterator chars, int width, int limit) {
         lines.clear();
+        starts.clear();
         int start = 0;
         while (true) {
             int end = value.indexOf('\n', start);
             if (end < 0) end = value.length();
-            if (start == end) lines.add("");
+            if (start == end) { starts.add(start); lines.add(""); }
             while (start < end) {
                 int next = fit(value, chars, start, end, width);
                 int after = next;
@@ -118,6 +194,7 @@ final class MessageReader {
                         }
                     }
                 }
+                starts.add(start);
                 lines.add(value.substring(start, next));
                 start = after;
                 if (lines.size() > limit) return;

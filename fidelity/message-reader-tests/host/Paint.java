@@ -15,6 +15,11 @@ public final class Paint {
     public void setFontFeatureSettings(String value) {}
     public void setTextSize(float size) { font = font.deriveFont(size); }
     public void setColor(int value) { color = value; }
+    public float measureText(String text, int start, int end) {
+        float total = 0;
+        for (int i = start; i < end; i++) total += Math.round(font.getStringBounds(text, i, i+1, CONTEXT).getWidth());
+        return total;
+    }
     public void setAlpha(int alpha) { color = color & 0xffffff | alpha << 24; }
 
     // Round original TTF advances to whole pixels. Force awkward UTF-16 cut points too.

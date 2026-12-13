@@ -11,6 +11,14 @@ It also handles `Msg_Sett_SMS`, `Msg_Sett_SMS_ServiceCentre`,
 the generic Settings module, so these exact IDs need no new host dispatch or
 manifest wiring. Original menu declarations and duplicate IDs remain untouched.
 
+## Local text search and number review
+
+MailFinder searches snapshots on a worker. Cancellation interrupts scanning and stale callbacks cannot replace results. The query stays in the activity state. The finder builds no disk index. Input limits are 64 query characters, 256 for the address and 16,000 for the body, measured in UTF-16 units. The first 1,000 loaded rows in scope are eligible. Incoming rows are searched individually before conversation grouping. Sent replies join the results inside a thread. Local drafts can take up part of the loaded snapshot.
+
+MailNumbers checks the sender or recipient and scans the first 16,384 UTF-16 units of the body for up to 16 ordinary numbers. Matching is heuristic. The reader draws underlines on supported text. Mixed direction bodies can use the number list without relying on inline positioning. A long numeric draft can display a disabled Call label. More and the Call key open the picker. Dial and NewContact receive a number to edit. The text composer starts with a blank body. Changed rows invalidate a pending number review. Deletion now compares the reviewed message type, date, address and body with the provider row.
+
+See [reader evidence](mail-action-label-tests/README.md) for the original draft LCDs. The folder search and action chooser are launcher additions.
+
 ## Native UI and original evidence
 
 The source menu is `src/main/assets/sony/fs/tpa/preset/system/menu/menu.ml`,

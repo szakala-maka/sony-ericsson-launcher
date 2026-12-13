@@ -261,6 +261,11 @@ def build(a):
     rules["Msg_Templates"]["implemented_behavior"] += " Named text and picture templates, preview, edit, use, deletion and two protected stock presentations."
     rules["Msg_Templates"]["evidence"] += [E(JAVA+"mms/"+name+".java") for name in
                                            ("PictureTemplates","StockMms","MmsComposerView","MmsPreview")]
+    for id_ in "Msg_Inbox Msg_SentItems Msg_Drafts Msg_Outbox Msg_SavedItems".split():
+        rules[id_]["implemented_behavior"] += " Find SMS by text, number or keypad digits. Review sender, recipient and body numbers to prefill the dial editor, SMS composer or new contact."
+        rules[id_]["remaining_or_runtime_limits"] += " Search covers the first 1000 loaded SMS in scope. Number extraction is heuristic. No automatic call, send or contact write."
+        rules[id_]["evidence"] += [E(JAVA+"messages/"+name+".java") for name in
+                                     ("MailFinder","MailSearch","MailNumbers","MailActionLabels")]
     rules["Msg_Drafts"]["implemented_behavior"] += " View, details, marked deletion and template copies."
     rules["Msg_Inbox"]["implemented_behavior"] += " Direction icons and selection by conversation and message identity."
     for id_, target in [("Msg_WriteNew", "MmsCompose"), ("Msg_Inbox", "MmsInbox"), ("Msg_Drafts", "MmsInbox")]:
@@ -725,6 +730,7 @@ def readme(report):
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
         "- Games lists FotoQuestFishing and Solitaire 4 Pack. Applications lists FaceWarp and Photo Mate. Both keep their built-in Java ME suites, use a dedicated loader for prepared DEX assets and accept Android app shortcuts. Applications also has an Android apps extension with keypad search, favourites, folders and current-user app shortcuts. Reading shortcuts requires Android Home access. The four inventory digests match preparation declarations. The inventory alone does not establish Java ME runtime compatibility. Photo Mate has three local modules, inferred installer defaults and six missing payloads.",
         "- Diagnostics for Bluetooth/carrier/APN/Java/streaming operations do not implement those operations. Screen timeout, lock delay and Android app locale remain separate from Sony screensaver, keypad and LNG menu controls. Profiles now preserve seven original names with local edit/rename/reset and explicit Android Apply; initial/reset values are the labeled captured Android baseline.",
+        "- Messaging supports local text, phone number and physical keypad search within loaded SMS folders and conversations. Use number in the reader opens a reviewed editor handoff. No background index or automatic call, send or contact write.",
         "- SMS settings now include app-local delivery-report policy, service-centre/voicemail overrides and an incoming-alert gate. The message alert chooser includes Click, six numbered alerts and Drops message. Android notification settings apply. These choices do not provision the SIM/carrier. Music includes the recovered library, Now playing, local playlists, shuffle, loop, five-band equalizer and stereo widening settings. Cold restore stays silent. Live audio effects depend on the Android device and output route.",
         "- Code memo is registered before Organizer and implements native encrypted storage, setup/unlock/checkword, CRUD, passcode change and lifecycle locking. Its cryptography is a new format; original security equivalence is not claimed.", "",
         "Prioritized next steps (full acceptance criteria and exact ID/path lists are in `prioritized_candidate_work`):", "",

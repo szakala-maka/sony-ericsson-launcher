@@ -8,6 +8,17 @@ import java.util.List;
 /** Controller spy only; this does not verify Android rendering, permissions, or telephony. */
 public final class SonyUi {
     public final FakeActivity activity;
+    public final Artwork artwork=new Artwork();
+    public static final class Artwork {
+        public final Artwork language=this;
+        public String slot(int id)throws IOException{return "";}
+        public int color(String key){return 0;}
+    }
+    public void softkeys(Canvas c,String left,String right){this.left=left;this.right=right;}
+    public void title(Canvas c,String label){heading=label;}
+    public void text(Canvas c,String value,float x,float y,int size,int ink){}
+    public void centered(Canvas c,String value,float y,int size,int ink){body=value;}
+    public void smallEditor(Canvas c,String title,String field,SonyEditor value,String left,String right){smallEditor(c,title,field,value,left,right,0);}
     public String signature="";
     public String selectedSignature(){return signature;}
     public String heading="",body="",editor="",opened="",left="",right="",profile="";

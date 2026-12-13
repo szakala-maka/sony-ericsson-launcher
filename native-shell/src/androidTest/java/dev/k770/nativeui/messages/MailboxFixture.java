@@ -38,6 +38,37 @@ public final class MailboxFixture {
         records.add(row(10,10,Sms.MESSAGE_TYPE_INBOX));
         app.acceptRows(records);
     }
+    public void savedRows(boolean removed){
+        ArrayList<MessageRepository.Message> records=new ArrayList<>();
+        MessageRepository.Message first=actionRow(30,30,"Meet at the station.");
+        MessageRepository.Message second=actionRow(23,20,"Meet you there!");
+        first.saved=!removed;
+        second.saved=true;
+        records.add(first);
+        records.add(second);
+        app.acceptRows(records);
+    }
+    public void longDigits(){
+        MessageRepository.Message draft=row(-42,0,Sms.MESSAGE_TYPE_DRAFT);
+        draft.address="";
+        draft.body=new String(new char[192]).replace((char)0,'2');
+        app.acceptRows(java.util.Collections.singletonList(draft));
+    }
+    public void actionHistory(boolean changed){
+        ArrayList<MessageRepository.Message> records=new ArrayList<>(repo.localDrafts());
+        records.add(actionRow(30,30,"Meet at the station."));
+        records.add(actionRow(23,20,"Meet you there!"));
+        records.add(actionRow(22,20,(changed?"Cancelled.":"Meet at cafe.")+" Call 555-0177 or 555 0188."));
+        records.add(actionRow(21,20,"Meet before lunch."));
+        records.add(actionRow(10,10,"Call 555-0177."));
+        app.acceptRows(records);
+    }
+    private MessageRepository.Message actionRow(int id,int thread,String body){
+        MessageRepository.Message m=row(id,thread,id==23?Sms.MESSAGE_TYPE_SENT:Sms.MESSAGE_TYPE_INBOX);
+        if(thread==20)m.address="555-0120";
+        m.body=body;
+        return m;
+    }
     private MessageRepository.Message row(int id,int thread,int type){
         MessageRepository.Message m=new MessageRepository.Message();
         m.id=id;m.thread=thread;m.type=type;m.date=1796348300000L+id*60000L;
