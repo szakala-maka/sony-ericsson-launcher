@@ -1,5 +1,24 @@
 # Native Android validation
 
+## Contacts options
+
+With the matching test APK installed, run
+`adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.BookOptionsDeviceTest`
+on an isolated API 31+ emulator. The Android 16 run passed 148 checks and
+saved 29 frames under `files/display-checks/book41-*.png`. The test uses
+temporary private card storage and preferences, an injected contact source,
+two simulated SIM slots and sample service and emergency numbers. It checks
+the menu order, private card persistence, cancellation, number validation,
+rapid keypresses before rendering the copy and save prompts, field selection
+without Contacts access, delete confirmation, SIM details, a reviewed copy
+into the fake provider, counts and preferences. Android call settings,
+physical SIM data, provider sorting and hardware keys need separate verification.
+
+From the launcher root, run `python -B fidelity/sim-book-tests/check.py`.
+Repeat with `my-card-store-tests`, `emergency-number-tests` and
+`book-option-label-tests` for storage recovery, passive number lookup
+and the original language packs.
+
 ## Business card checks
 
 On an isolated emulator with the matching debug and test packages use

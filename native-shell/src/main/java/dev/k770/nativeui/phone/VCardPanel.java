@@ -21,7 +21,7 @@ import static dev.k770.nativeui.SonyApp.*;
 final class VCardPanel {
     interface Host {
         void finish(boolean files);
-        void draft();
+        void draft(ContactCard mine);
         void edit(ContactCard draft);
     }
 
@@ -40,6 +40,7 @@ final class VCardPanel {
     private final List<String> names=new ArrayList<>();
     private VCardFields fields;
     private PhoneData.Contact who;
+    private ContactCard mine;
     private long preferred;
     private byte[] pending;
 
@@ -52,7 +53,7 @@ final class VCardPanel {
     }
     private void notice(String message,Page back){body=message;after=back;show(Page.NOTICE);}
     void close(){
-        epoch++;page=Page.CLOSED;cards=null;names.clear();fields=null;pending=null;who=null;
+        epoch++;page=Page.CLOSED;cards=null;names.clear();fields=null;pending=null;who=null;mine=null;
         presented=importing=files=false;request=method=person=row=scroll=0;body="";
     }
     private void leave(){
@@ -60,7 +61,7 @@ final class VCardPanel {
     }
     void interrupt(){presented=false;}
     boolean permitted(){
-        return importing||ui.activity.checkSelfPermission(Manifest.permission.READ_CONTACTS)==PackageManager.PERMISSION_GRANTED;
+        return mine!=null||importing||ui.activity.checkSelfPermission(Manifest.permission.READ_CONTACTS)==PackageManager.PERMISSION_GRANTED;
     }
     void resume(){
         if(page!=Page.CLOSED&&!permitted())leave();
@@ -70,7 +71,11 @@ final class VCardPanel {
         if(!permitted()){leave();return;}
         show(Page.SEND);
     }
+    void sendMine(ContactCard card){
+        close();mine=card.copy();preferred=-1;show(Page.SEND);
+    }
     private void load(){
+        if(mine!=null){select(mine);return;}
         int token=++epoch;
         body="Opening contact...";show(Page.BUSY);
         book.load(who,(source,error)->{
@@ -226,7 +231,7 @@ final class VCardPanel {
         if(!presented)return;
         boolean ok=key==LSK||key==SELECT;
         if(page==Page.SEND&&ok){
-            if(method==0){close();host.draft();}else load();
+            if(method==0){ContactCard personal=mine;close();host.draft(personal);}else load();
         }else if(page==Page.CHOOSE&&ok)select(cards.get(person));
         else if(page==Page.FIELDS){
             if(ok){fields.toggle(row);presented=false;ui.invalidate();}

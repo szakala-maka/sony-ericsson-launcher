@@ -4,11 +4,17 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Contacts options
+
+In **Contacts**, highlight **New contact** and press the right softkey for **Options**. Edit and share **My business card**, browse read-only **SIM contacts** on Android 12 or later, or check **Special numbers**. In **Advanced** choose the starting list, check counts, review a SIM copy or change name order.
+
+[Keypad controls and Android walkthrough](docs/release-0.41.0.md)
+
 ## Business cards
 
 Highlight a contact and press **More > Send contact**. Choose **As text message**, **Share vCard** or **Save to file**. Only the name and preferred number start checked for a vCard. Press Centre to mark fields, then Right to review.
 
-Open a .vcf file in **File manager** or select **New contact > Options > Import vCard**. Review the fields and edit the contact before Save.
+Open a .vcf file in **File manager** or select **New contact > Options > Advanced > Import vCard**. Review the fields and edit the contact before Save.
 
 [Business card walkthrough and format limits](docs/release-0.40.0.md)
 

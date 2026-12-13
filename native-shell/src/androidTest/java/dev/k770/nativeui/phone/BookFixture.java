@@ -11,6 +11,21 @@ public final class BookFixture implements ContactPanel.Source {
     public int saves,edits;
     private ContactCard saved;
     private PhoneData.Result<Boolean> pending;
+    @Override public BookOptions.Radio radio(){
+        return new BookOptions.Radio(){
+            public List<SimBook.Entry> entries(boolean service){
+                if(service)return Arrays.asList(new SimBook.Entry(1,"Help","5550180"));
+                return Arrays.asList(new SimBook.Entry(1,"Mia","5550141"),
+                        new SimBook.Entry(2,"Leo","5550142"),new SimBook.Entry(2,"No number",""));
+            }
+            public List<String> emergency(){return Arrays.asList("5550190","5550191");}
+        };
+    }
+    public boolean copiedSim(){
+        return saved!=null&&saved.source()==null&&"Mia".equals(saved.name)&&saved.numbers.size()==1
+                &&"5550141".equals(saved.numbers.get(0).value)&&saved.numbers.get(0).type==2
+                &&saved.numbers.get(0).rowId()==0;
+    }
     public SonyPhoneApp create(SonyUi ui){
         VoiceCall.Source calls=new VoiceCall.Source(){
             public VoiceCall read(){return null;}

@@ -90,7 +90,7 @@ This port requires another deliberate Call to place the call. Holding
 the first Call does not repeat it. No assignment changes Contacts. A
 held digit is a separate phonebook shortcut on the original phone.
 From New contact in the list, Options offers Speed dial, following
-Tips 079. This is a reduced Options menu. Back from that grid returns
+Tips 079. Back from that grid returns
 to Contacts. Direct entry through Settings still exits to Settings.
 
 ## Contacts, call history and keys
@@ -135,7 +135,7 @@ remains available from a dialled number and call history.
 
 Highlight New contact and use Options > Groups for private lists of
 contact references. Group changes stay local to this launcher. A missing
-member can be removed. Group messaging is disabled. Options > Search
+member can be removed. Group messaging is disabled. Options > Advanced > Search
 accepts one digit per letter, initials and number fragments. Selecting
 a match returns to the corresponding Contacts row.
 
@@ -216,6 +216,31 @@ is a launcher adaptation.
 
 See [business card formats and controls](../docs/release-0.40.0.md)
 and [evidence](vcard-label-tests/README.md).
+
+## Contacts options in 0.41.0
+
+Options has the six rows captured in pim-followup-01 step 1012. The
+Android 16 Options, Groups and Advanced selections were compared with
+that frame and pim-deep-01 steps 017 and 023. The six row bounds in
+each pair were within one pixel using light or dark foreground masks.
+The divider spans x=57..174 at y=266 in all three pairs. Status icons,
+font edges and highlight blending differ.
+
+The Memory status border matches step 021 at x=6..231 and y=69..283.
+The five lines start within one pixel of the reference. The panel fill
+is opaque on Android. Counts come from the provider and SIM records,
+with no fixed capacities. The sample handset limits have no equivalent
+in Android Contacts.
+
+The [menu tables and help references](book-option-label-tests/README.md)
+supply the saved personal card and Special numbers order. View is an
+extra action. The editor skips media and voice fields for private cards.
+My numbers displays locally entered numbers. Advanced retains Default
+contacts, Memory status, Copy from SIM and Sort order. Search and Import
+vCard are launcher additions. Use * and # from Options for direct access.
+SIM writes, bulk changes and Memory Stick backup are absent. One SIM
+record can be copied into an editable new contact. See the
+[walkthrough](../docs/release-0.41.0.md).
 
 Only explicit selection stores a private Android preference keyed by contact
 ID with the phone-data ID as value. No phone text is copied, no provider

@@ -177,7 +177,7 @@ public final class VCardDeviceTest extends Instrumentation {
     }
     private void picker(Uri uri){
         frame("saved");keys(OK);
-        contacts();keys(MORE,DOWN,DOWN,DOWN);frame("options");keys(OK);step("PICK");
+        contacts();keys(MORE);frame("options");keys(KEYCODE_POUND);step("PICK");
         check(Intent.ACTION_OPEN_DOCUMENT.equals(fixture.launched.getAction()),"import document");
         phone.activityResult(fixture.code,-1,new Intent().setData(uri));
     }

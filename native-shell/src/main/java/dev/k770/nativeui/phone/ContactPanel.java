@@ -22,6 +22,7 @@ import static dev.k770.nativeui.SonyApp.*;
 /** One in-memory editor. Only Save submits a copy, and callbacks belong to one open card. */
 final class ContactPanel {
     interface Source {
+        default BookOptions.Radio radio(){return null;}
         void contacts(PhoneData.Result<List<PhoneData.Contact>> result);
         void load(PhoneData.Contact who,PhoneData.Result<ContactCard> result);
         void media(PhoneData.Contact who,PhoneData.Result<ContactMedia> result);
@@ -31,6 +32,7 @@ final class ContactPanel {
     interface Host {
         boolean readable();
         boolean writable();
+        void saveMine(ContactCard draft,PhoneData.Result<Boolean> result);
         void done(boolean saved);
         void send(PhoneData.Contact who);
         void dial(String value,boolean call);
@@ -55,12 +57,12 @@ final class ContactPanel {
     private final List<Integer> icons=new ArrayList<>();
     private int[] imageIds;
     private PhoneData.Contact who;
-    private ContactCard card;
+    private ContactCard card,personalBefore;
     private ContactMedia media;
     private Page page,previous;
     private String notice="",pending="",digits="",reloadName="";
     private int tab,row,type,option,scroll,epoch,digit;
-    private boolean limited,returnReader,reload;
+    private boolean limited,returnReader,reload,copyDraft,reviewed;
     private long initialPhone;
     ContactPanel(SonyUi ui,Host host,Source source){
         this.ui=ui;this.host=host;this.source=source;
@@ -72,12 +74,14 @@ final class ContactPanel {
     boolean saving(){return page==Page.SAVING;}
     boolean existing(){return who!=null;}
     void close(){
-        epoch++;card=null;who=null;media=null;page=null;notice=pending=digits=reloadName="";
+        epoch++;copyDraft=reviewed=false;card=personalBefore=null;who=null;media=null;page=null;notice=pending=digits=reloadName="";
         fields.clear();values.clear();icons.clear();editor.set("");reload=false;
     }
+    void personal(ContactCard draft){imported(draft);copyDraft=false;personalBefore=draft.copy();}
+    private boolean changed(){return personalBefore==null?card.changed():!card.sameFields(personalBefore);}
     void imported(ContactCard draft){
         close();limited=returnReader=false;tab=row=0;initialPhone=-1;
-        card=draft;form();
+        card=draft;copyDraft=true;form();
     }
     void open(PhoneData.Contact contact,boolean edit,long phone){
         load(contact,edit,phone,0,0,false,false);
@@ -136,6 +140,7 @@ final class ContactPanel {
         }
     }
     private String name(){
+        if(personalBefore!=null)return BookOptionLabels.text(ui,"My business card");
         if(who==null)return t("New contact");
         return reloadName.isEmpty()?who.name:reloadName;
     }
@@ -149,6 +154,7 @@ final class ContactPanel {
     }
     void refreshVoice(){if(page==Page.FORM&&tab==2)form();}
     private void form(){
+        reviewed=false;
         begin(Page.FORM);
         switch(tab){
             case 0:add("Name:",card.name,60269);phones();add("New number:","",0);break;
@@ -232,6 +238,9 @@ final class ContactPanel {
         if(value.isEmpty()&&!values.get(row).isEmpty()){page=Page.CLEAR_FIELD;return;}
         if(numberField()){
             if(value.isEmpty())return;
+            if(personalBefore!=null&&PhoneLogic.historyNumber(value).isEmpty()){
+                alert("Use a regular telephone number without service codes, pauses or waits.");return;
+            }
             if(!PhoneLogic.hasNumber(PhoneLogic.dialable(value))){alert("Enter a telephone number.");return;}
             pending=value;type=row<=card.numbers.size()?kind(card.numbers.get(row-1).type):0;
             page=Page.TYPE;return;
@@ -243,20 +252,26 @@ final class ContactPanel {
         apply(value);
     }
     private void save(){
+        // A SIM or vCard copy can arrive fully populated. A queued softkey
+        // must never save it before the user sees the form or confirmation.
+        if(copyDraft&&!reviewed)return;
         page=Page.FORM;
-        if(!card.changed()){leave();return;}
+        if(!changed()){leave();return;}
         if(card.empty()){
-            if(who==null)host.done(false);
+            if(personalBefore!=null)alert("Keep at least one field. Use Delete my card to remove it.");
+            else if(who==null)host.done(false);
             else alert("Keep at least one field. Use Delete contact to remove this contact.");
             return;
         }
-        if(!host.writable())return;
+        if(personalBefore==null&&!host.writable())return;
         page=Page.SAVING;int token=epoch;
-        source.save(card.copy(),(ok,error)->{
+        PhoneData.Result<Boolean> completed=(ok,error)->{
             if(token!=epoch)return;
             if(error==null&&Boolean.TRUE.equals(ok))host.done(true);
-            else{page=Page.FORM;alert("Unable to save. The contact may have changed or be read-only. Reopen it before trying again.");}
-        });
+            else{page=Page.FORM;alert(personalBefore!=null?"Cannot save this card. Reopen My business card and try again.":
+                    "Unable to save. The contact may have changed or be read-only. Reopen it before trying again.");}
+        };
+        if(personalBefore!=null)host.saveMine(card.copy(),completed);else source.save(card.copy(),completed);
     }
     private void leave(){
         if(returnReader){returnReader=false;reader();}
@@ -322,7 +337,7 @@ final class ContactPanel {
             case READER:readKey(key,ok);break;
             case MORE:optionKey(key,ok);break;
             case CONFIRM:
-                if(key==BACK)page=Page.FORM;
+                if(key==BACK){reviewed=false;page=Page.FORM;}
                 else if(key==RSK)host.done(false);
                 else if(ok)save();
                 break;
@@ -363,9 +378,12 @@ final class ContactPanel {
                 }
                 break;
             case FORM:
-                if(key==BACK){if(card.changed())page=Page.CONFIRM;else leave();}
+                if(key==BACK){if(changed()){reviewed=false;page=Page.CONFIRM;}else leave();}
                 else if(key==RSK)save();
-                else if(key==LEFT||key==RIGHT){tab=Math.floorMod(tab+(key==LEFT?-1:1),5);row=0;form();}
+                else if(key==LEFT||key==RIGHT){int delta=key==LEFT?-1:1;
+                    tab=Math.floorMod(tab+delta,5);
+                    if(tab==2&&personalBefore!=null)tab+=delta;
+                    row=0;form();}
                 else if(key==UP||key==DOWN)row=Math.floorMod(row+(key==UP?-1:1),fields.size());
                 else if(ok)field();
                 else if(key==CLEAR&&repeat==0&&tab!=2&&!values.get(row).isEmpty())page=Page.CLEAR_FIELD;
@@ -421,14 +439,14 @@ final class ContactPanel {
                 for(int i=0;i<Math.min(4,lines.size());i++)
                     ui.centered(c,lines.get(i),136+i*29,23,ui.artwork.color("Popup_text"));
                 ui.centered(c,t("Save before exit?"),255,23,ui.artwork.color("Popup_text"));
-                ui.softkeys(c,t("Yes"),t("No"));break;
+                ui.softkeys(c,t("Yes"),t("No"));reviewed=true;break;
             case ANDROID:
                 ui.message(c,t("Contacts"),"Open this contact in Android Contacts? Picture and ringtone options depend on the phone.",0,t("Yes"),t("No"));break;
             case READER:case MORE:
                 view.reader(c,name(),values,imageIds,row,phoneRow()?t("Call"):email()?t("Send to"):t("Open"),t("More"));
                 if(page==Page.MORE){ui.dimMessages(c);ui.messageMore(c,more(),option,t("Select"),t("Back"),1<<(phoneRow()?2:1));}
                 break;
-            case FORM:drawForm(c);break;
+            case FORM:drawForm(c);reviewed=true;break;
         }
     }
 }

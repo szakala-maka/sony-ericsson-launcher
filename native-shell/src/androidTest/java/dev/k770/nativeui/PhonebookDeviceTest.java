@@ -147,11 +147,11 @@ public final class PhonebookDeviceTest extends Instrumentation {
         check(phone.save().getInt("page")==1,"ignore stale completion");
     }
     private void groups(){
-        contacts();keys(MORE);frame("book-options");keys(DOWN,OK);frame("groups");
+        contacts();keys(MORE);frame("book-options");keys(DOWN,DOWN,OK);frame("groups");
         keys(OK,KEYCODE_2,YES,OK);frame("choose");keys(OK,MORE,DOWN);frame("group");
         keys(OK,DOWN);frame("members");keys(OK);state("READER");keys(BACK,KEYCODE_DEL);
         frame("remove");keys(YES,MORE,BACK);
-        contacts();keys(MORE,DOWN,DOWN,OK);digits("382");
+        contacts();keys(MORE,KEYCODE_STAR);digits("382");
     }
     private void search(){
         Object finder=field(phone,"finder");
@@ -159,7 +159,7 @@ public final class PhonebookDeviceTest extends Instrumentation {
         check("[Eva]".equals(field(finder,"names").toString()),"keypad name");
         frame("search");keys(OK);
         check(phone.save().getLong("selectedRowId")==92,"found Eva");
-        contacts();keys(MORE,DOWN,DOWN,OK);digits("0101");
+        contacts();keys(MORE,KEYCODE_STAR);digits("0101");
     }
     private void waitSearch(){
         long end=SystemClock.uptimeMillis()+6000;

@@ -200,7 +200,7 @@
     },
     {
       "path": "docs/native-validation.md",
-      "sha256": "172e16d192eb9049c292fc5573ae0bc34c95e048464e0f60f3c9d6a0bc794fde"
+      "sha256": "291e9e0c64ca7c11b0bfc435d198bd664e2642df6e9f8e31b8ee578181c98ab8"
     },
     {
       "path": "docs/organizer-0.18.0.gif",
@@ -209,6 +209,10 @@
     {
       "path": "docs/phonebook-0.26.0.gif",
       "sha256": "b14835708146033024ab7f330a79fc2a5a3c58eedd67cf1c9a4de5df3f6be3dc"
+    },
+    {
+      "path": "docs/phonebook-0.41.0.gif",
+      "sha256": "4fc7aab392f53d5eff14a23f546505a768b5c888c4200c6eaf14ee8ee7bf5995"
     },
     {
       "path": "docs/picture-messages-0.24.0.gif",
@@ -353,6 +357,10 @@
     {
       "path": "docs/release-0.40.0.md",
       "sha256": "6cb5caee7eff49693eddb01518404981188742b5f220c35e974f13bfe3b2142c"
+    },
+    {
+      "path": "docs/release-0.41.0.md",
+      "sha256": "0a483e4aa12746d6f53ca2249bdb754dbd56604016f40ca462977ccc53a5eafa"
     },
     {
       "path": "docs/release-0.5.0.md",
@@ -804,11 +812,11 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "28138401beea5e41e6cd7f70aa47c4b1786cccdd0ff2f60ace2f7986c377c200"
+      "sha256": "bd2a61bf84d77339b6166da5462008f31a960bdee2ad7dbf19801279e1398c3b"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "43da70f1ff442621f6c6b78efbdf06c2f6900fba90007e1ce220c448f9a4ddeb"
+      "sha256": "953a3fdb6e9af6e63cc3e62cc27b3a37a27da1efd073f181f3a4ccc6501f46f5"
     },
     {
       "path": "fidelity/app-scope/README.md",
@@ -849,6 +857,18 @@
     {
       "path": "fidelity/bluetooth-native-tests/verify_bluetooth.py",
       "sha256": "6d7187abeab0306fa3e91528d4088f8f1a1b95ffc56ed5772ee188340613c628"
+    },
+    {
+      "path": "fidelity/book-option-label-tests/BookOptionLabelsTest.java",
+      "sha256": "83c26bf3b35bf41334ba7d72a249dde719b3da1bea6ad061408eede5f40eb18d"
+    },
+    {
+      "path": "fidelity/book-option-label-tests/check.py",
+      "sha256": "c1bddb3ce8b247b6e563c9358e8302647fded1e069c7cc77af43882d7d272ca3"
+    },
+    {
+      "path": "fidelity/book-option-label-tests/README.md",
+      "sha256": "08a4aa11076ec143e4ee4c88ea6096c9b8766bbc04ec8c14706c697349cea447"
     },
     {
       "path": "fidelity/build_bank_pack.py",
@@ -1681,6 +1701,34 @@
     {
       "path": "fidelity/email-native.md",
       "sha256": "46aef17f9f5a1fcab471c8dd40f3d83ab8bd5926106a030136018888465b0104"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/check.py",
+      "sha256": "947d7cc6699f19fbdd364274caa509d124f99f4c90ce85ef17edbdeb58d2d3cd"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/EmergencyNumbersTest.java",
+      "sha256": "dd52cf52b4a8de8e6ded9781c04732367f4cf3385f735b2941a7ed066de09b6f"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/host/Build.java",
+      "sha256": "a3963b4d49c5073b12c4cf401f8762b45aee41648695de08c896c01f3a8a4337"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/host/Context.java",
+      "sha256": "ccb13f73539669fa7b58903ce81ffe7206fa41d12e9ed1171593a1ed9e3293d0"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/host/EmergencyNumber.java",
+      "sha256": "254e11f051057c7d52712be61cd25b5044a4d66a0adf3c3981ab1bee785e3ee6"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/host/TelephonyManager.java",
+      "sha256": "f7ec70c05a05f04fba820636c1b83e68d9253f254c24ba3978fcc4d747c0dc82"
+    },
+    {
+      "path": "fidelity/emergency-number-tests/README.md",
+      "sha256": "b485cb980af318907e912732f926f1087fec3ac9987dd0407ca5e60707c64b1c"
     },
     {
       "path": "fidelity/equalizer-view-tests/EqualizerViewTest.java",
@@ -2683,6 +2731,18 @@
       "sha256": "d4d283b9a600a390d07077e276ccd8acc001a032920c817ed8cdbcef62bbdd3e"
     },
     {
+      "path": "fidelity/my-card-store-tests/check.py",
+      "sha256": "ef2ffe726b1b3d3fc6daa9918fb90205a0a9334f3676413bc8667128eb6e713c"
+    },
+    {
+      "path": "fidelity/my-card-store-tests/host/Context.java",
+      "sha256": "125c6b5fd94b60e3a353e593e231067b1515b103d7f90be176eef4dda442640d"
+    },
+    {
+      "path": "fidelity/my-card-store-tests/MyCardStoreTest.java",
+      "sha256": "d3d13bed505cd91652924e33db600b45f543e473d2758fe8519553c7ee0e8ee2"
+    },
+    {
       "path": "fidelity/native-artwork.md",
       "sha256": "61b31dfe32100ee51bd84620930201c181a8a5840d75fb583e4bb380e522ccf7"
     },
@@ -2972,7 +3032,7 @@
     },
     {
       "path": "fidelity/phone-native.md",
-      "sha256": "6b2b807ae2075171ac1ea942f0c25da7f2673431ec0afd53a725c8739dc45838"
+      "sha256": "6462646aa642081e5cc179cd3356989c7c7fe83aa87f52d814a235434bf9c327"
     },
     {
       "path": "fidelity/picture-motion-tests/compare_device.py",
@@ -3309,6 +3369,42 @@
     {
       "path": "fidelity/signature-native.md",
       "sha256": "af874229522746021536e460297658cd0283f8e2844ea76651b262753fc7616e"
+    },
+    {
+      "path": "fidelity/sim-book-tests/check.py",
+      "sha256": "1aa7adb92f090505329e598ff8f0550d949837874a29bfe38fb7122cd8a45494"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/Build.java",
+      "sha256": "b121cf2c798ad9230cb5202a75f8f537b7f9300cacbb64e53591d72f69825373"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/CancellationSignal.java",
+      "sha256": "f840a2270e4b7b63c4adb97b6046bc26fdd7e88f12a0d97064eb102bd6c34129"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/ContentResolver.java",
+      "sha256": "3e32ca83a7995643ab5de4370f269efda72435d535a09e08a15b969ad5f78f81"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/Context.java",
+      "sha256": "936970845289bd988d21d38455a9d4f7ba1b6af20f4c21d48f39e177377a26d3"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/Cursor.java",
+      "sha256": "cafcb72ca4e85b5a3fd33ae4e57f18ad8c3c30767c144c6ed4ba4eab1f0fb458"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/SimPhonebookContract.java",
+      "sha256": "cc41bc6ce0d1ca8ccee1a1ea50c2477d97d790b299864ba19168992fa3d75b42"
+    },
+    {
+      "path": "fidelity/sim-book-tests/host/Uri.java",
+      "sha256": "5a875645471eb88db866e6f7872a8fd332227965fcdd3f572f38949715911497"
+    },
+    {
+      "path": "fidelity/sim-book-tests/SimBookTest.java",
+      "sha256": "d73a888b503bbadda73ae0c2f672635c6f4ae295a305c5fa2e116771a7a001f1"
     },
     {
       "path": "fidelity/sounds-native-tests/firmware_sounds.py",
@@ -3980,11 +4076,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "6210ecf557054abe5f518f0284346ab134cc9649310b09d96f15624edcc39dd4"
+      "sha256": "39ca1347bcc3f41647b26ea25f7378af5fe8c6dce42ea8b21a087f1934b42bec"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "f6d765034edf75ef354c5875d6a7e87acf4bfad6d5df58f15bd34076a11ccaa5"
+      "sha256": "200aa64566ec16ceb11f17d7a6dac94d97f10b767be97cb198f53813a7174d80"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -4009,6 +4105,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/area/AreaChecks.java",
       "sha256": "7e200adb6ae97f65e866db73c4f532d8ba7c0e320c312f3a5f24e2aac4e22ee2"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/BookOptionsDeviceTest.java",
+      "sha256": "cbcac93576d878c7c4b1d6e34c5d88b96422e7cf520ae6d4f32d471a224d6aa5"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/CallsDeviceTest.java",
@@ -4140,7 +4240,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/BookFixture.java",
-      "sha256": "7e7f9867dd4e22dc28532f874f8f3008a4118211c96d070471a2ed14e916cc5f"
+      "sha256": "caa9dfd2bc7ba24f93a2b4ce37d2337fd0ef190e287061f41224976c6a36a7ba"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/CommandDeviceTest.java",
@@ -4160,7 +4260,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/PhonebookDeviceTest.java",
-      "sha256": "73c700838e7292c27d18c0a53a87b29d31915877f6312df67830c37700b0dc5d"
+      "sha256": "b8dab1473f30eda777170f90e52033f41b584d5c0db7d9b4882a9f748eb85481"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/PlaybackDeviceTest.java",
@@ -4192,7 +4292,7 @@
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/VCardDeviceTest.java",
-      "sha256": "6882076a376c59a026f66e3a51b7362e5ccd95085b8fc5a12d747a21946ea456"
+      "sha256": "258a98230cbd473096286d3236ffe0866ec5af06c1aeb2061eac5374d11622d3"
     },
     {
       "path": "native-shell/src/androidTest/res/values/zinnia_shortcuts.xml",
@@ -14587,6 +14687,14 @@
       "sha256": "b3687d85709ff8da4e62eb22b02c994ae0413e48fdbc0a3066ede4177ed2f7bb"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/BookOptionLabels.java",
+      "sha256": "ff1ea6794e3843106952d5f8ee9de9db6d38acab552fb0d2b00e44b93b1f7e0a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/BookOptions.java",
+      "sha256": "3d15b6b924eb7cbb6706cb17aaee70fd93ed8f2f060a2dc79adc4b1b54735c1a"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/CallActionTokens.java",
       "sha256": "9526147567f21e5173519c741395c099f684312de1829bcf95f3a01380afd8d1"
     },
@@ -14656,7 +14764,11 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java",
-      "sha256": "10380cd789e1314f0bcd0ad27ac414f1704cee55cbbc60a1e9a6e7ef226d6795"
+      "sha256": "f72769270c9eaebeca1971a371d95785fb80edc577c53ee8d506cfa794a2c2e9"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/EmergencyNumbers.java",
+      "sha256": "eb61701732a697aa0afc9818948410aa15be2669d154204122f2984b26991735"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java",
@@ -14671,6 +14783,10 @@
       "sha256": "9fd2a93016fe0cd72ce9c9eb4d6e459d03050f4807ea60fabf2a485ce06189ba"
     },
     {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/MyCardStore.java",
+      "sha256": "d7a68101a420a74dc19864d9452a69a353730566e8beb975a6f38a8f63f57494"
+    },
+    {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/NativeCallActivity.java",
       "sha256": "c4025a5ada259769ef3c0547edfff363d8ea16651d4f374ee0f8e44807a8fd71"
     },
@@ -14680,11 +14796,15 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
-      "sha256": "a40d20e6dffcab929361e4cab7a8c3cb055a1c6d3ea50690bae56d25c5c88b19"
+      "sha256": "e1563eb0e2b622682c6ef560fc3335f5c137ba5ac9cdf61899d2bde9bbd9ebbc"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/PhoneLogic.java",
       "sha256": "f8b6c403a8c05aeda411f32ece6762348d0451bbe0d34206713129485f1d896a"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SimBook.java",
+      "sha256": "005aabaaf0a77c3b5b80264a143e784b7a0fe53ddd71711febc6e09b1085b9c6"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SonyInCallService.java",
@@ -14692,7 +14812,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "sha256": "0f30283d5dd8923e18718c57b32c14c6ae2c8efacc79a7b33c738c6148390a3f"
+      "sha256": "719c6dcd29be345390d5754d5473366eebfd596dba5eaa3a4ed131d0d4d8176b"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java",
@@ -14724,7 +14844,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VCardPanel.java",
-      "sha256": "aa2235515b76b739ab1b868cd4546d913c662357f7324356cc3ad6f2d48c7e6e"
+      "sha256": "994e27887fbf44fa66f421c656c0a166e8059b586449081270d7f48a54b652dd"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VCardProvider.java",
@@ -15152,7 +15272,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9ad2361a3c2391d9dbb1e478063e6182e19a03cab519c7678320b2e44e235432"
+      "sha256": "c060c95682b9b70ab120f6d26b6714833928f66f22d7fc35a2c3458e61b7eb06"
     },
     {
       "path": "settings.gradle",

@@ -231,12 +231,14 @@ def build(a):
          "Only the explicit external system dialer receives a number. Video depends on the dialer and network. No native video streams. Video apps open without recipient data.")
     rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
          "Contacts permission for the picker. Saved numbers do not track provider edits. An additional explicit Call is required.")
-    rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups, selective vCard import and export, and confirmed deletion.",
-         "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization. Voice commands use local templates. Provider mutations unverified on hardware.")
+    rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups, personal business card, selective vCard import and export, read-only SIM lists, sort preferences and confirmed deletion.",
+         "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. SIM browsing requires Android 12 and provider support. Copies require explicit Save. Voice commands use local templates. Provider mutations unverified on hardware.")
     rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/ContactPanel.java", "source.save(card.copy()"),
                                           E(JAVA + "phone/ContactCardStore.java", "resolver.applyBatch"),
                                           E(JAVA + "phone/VCardPanel.java", "VCardCodec.encode(fields.selected())"),
                                           E(JAVA + "phone/VCardPanel.java", "VCardCodec.read(input)"),
+                                          E(JAVA + "phone/BookOptions.java", "store().save(before,draft)"),
+                                          E(JAVA + "phone/SimBook.java", "SimRecords.getContentUri"),
                                           E(JAVA + "phone/ContactFinder.java", "new AppSearch("),
                                           E(JAVA + "phone/SonyPhoneApp.java", "groups.open(contacts)"),
                                           E(JAVA + "phone/PhoneData.java", "resolver.applyBatch"),

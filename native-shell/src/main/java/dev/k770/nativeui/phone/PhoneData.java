@@ -99,9 +99,10 @@ final class PhoneData {
             catch(Exception ex){error="Phone storage is unavailable or this contact is read-only.";}
             final T answer=value;final String failure=error;main.post(()->{if(!closed)result.done(answer,failure);});});
     }
-    void contacts(Result<List<Contact>> result){submit(()->{
+    void contacts(Result<List<Contact>> result){contacts(false,result);}
+    void contacts(boolean lastName,Result<List<Contact>> result){submit(()->{
         Map<Long,Contact> rows=new LinkedHashMap<>();
-        try(Cursor c=resolver.query(ContactsContract.Contacts.CONTENT_URI,new String[]{"_id","display_name","lookup"},null,null,"sort_key COLLATE LOCALIZED ASC")){
+        try(Cursor c=resolver.query(ContactsContract.Contacts.CONTENT_URI,new String[]{"_id",lastName?"display_name_alt":"display_name","lookup"},null,null,(lastName?"sort_key_alt":"sort_key")+" COLLATE LOCALIZED ASC")){
             if(c==null)throw new IllegalStateException("No contacts provider");
             while(c.moveToNext())rows.put(c.getLong(0),new Contact(c.getLong(0),c.getString(1),c.getString(2)));
         }
