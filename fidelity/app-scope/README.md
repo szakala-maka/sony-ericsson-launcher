@@ -8,8 +8,8 @@ There are **41 inline containers / 268 internal leaves**, and **297 unique IDs**
 
 | Classification | All declarations | Internal leaves |
 | --- | ---: | ---: |
-| `native_functional_backend_implemented` | 108 | 108 |
-| `original_menu_only` | 68 | 27 |
+| `native_functional_backend_implemented` | 109 | 109 |
+| `original_menu_only` | 67 | 26 |
 | `explicit_unavailable_or_unsupported` | 17 | 17 |
 | `external_android_redirect` | 41 | 41 |
 | `unverified` | 75 | 75 |

@@ -117,7 +117,7 @@ def build(a):
         "bluetooth": ("bluetooth/SonyBluetoothApp.java", ["bluetooth/AndroidBluetoothBackend.java"]),
         "answer": ("answer/SonyAnswerApp.java", ["answer/CallerAnnouncer.java","phone/InCallPanel.java","phone/SonyInCallService.java"]),
         "connections": ("connections/SonyConnectionsApp.java", ["connections/NetworkSnapshot.java","connections/SystemPage.java"]),
-        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java", "phone/ContactPanel.java", "phone/ContactCard.java", "phone/ContactCardView.java", "phone/ContactLabels.java", "phone/ContactFieldView.java", "phone/ContactMedia.java", "phone/ContactCardStore.java", "phone/ContactGroups.java", "phone/GroupStore.java", "phone/ContactFinder.java"]),
+        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java", "phone/ContactPanel.java", "phone/ContactCard.java", "phone/ContactCardView.java", "phone/ContactLabels.java", "phone/ContactFieldView.java", "phone/ContactMedia.java", "phone/ContactCardStore.java", "phone/ContactGroups.java", "phone/GroupStore.java", "phone/ContactFinder.java", "phone/VideoPanel.java", "phone/VideoCallLabels.java", "phone/VideoCallView.java", "phone/VideoDialer.java"]),
         "counters": ("counters/SonyCountersApp.java", ["counters/AndroidCounters.java", "counters/CounterTotals.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
         "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsPolicy.java", "mms/MmsNetwork.java", "mms/MmsSettingsLabels.java", "mms/MmsSettingsView.java", "mms/MmsStatusReceiver.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java",
@@ -219,6 +219,8 @@ def build(a):
          "Manual downloads by default. Carrier provisioning, supported parts and role restrictions apply.")
     rule("Msg_Sett_MMS_Profile", UNAVAILABLE, "mms", "SIM status and optional Android APN settings handoff.",
          "No native MMS profile editor. Carrier provisioning is external.", "not_implemented")
+    rule("MultimediaTelephony", NATIVE, "phone", "Sony video call number entry, contact search, dialer review and local video app shortcuts.",
+         "Only the explicit external system dialer receives a number. Video depends on the dialer and network. No native video streams. Video apps open without recipient data.")
     rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
          "Contacts permission for the picker. Saved numbers do not track provider edits. An additional explicit Call is required.")
     rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups and confirmed deletion.",

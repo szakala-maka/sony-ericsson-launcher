@@ -41,4 +41,5 @@
     <instrumentation android:name="dev.k770.nativeui.remote.RemoteDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.mms.MmsSettingsDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.mms.VoiceMessageDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.phone.VideoCallDeviceTest" android:targetPackage="dev.k770.launcher"/>
 </manifest>

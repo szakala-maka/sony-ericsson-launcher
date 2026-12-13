@@ -311,6 +311,10 @@
       "sha256": "23fe388e06aafd132f53e2f3246faa956692333eab8066bb5a5d5369839ff78b"
     },
     {
+      "path": "docs/release-0.35.0.md",
+      "sha256": "720c8642e0692fdc4949365f59fd01e3683c5aaa10358218b8d1ed8f2db60b84"
+    },
+    {
       "path": "docs/release-0.4.0.md",
       "sha256": "80da9d8140cda4b1bd2cb78532d4bdb7cda62c9fbc6efa1a51b37a6faf6471b0"
     },
@@ -369,6 +373,10 @@
     {
       "path": "docs/validation.md",
       "sha256": "37bc4e3ab590f967105a878c994d08a330d7dcf1f418cb9ef68b602eb6ada517"
+    },
+    {
+      "path": "docs/video-calls-0.35.0.gif",
+      "sha256": "588a5fefab29de63fd90cdf50d27b103a0a4846ea12b03c780e4899ccd1385fc"
     },
     {
       "path": "docs/viewer-0.16.0.png",
@@ -632,15 +640,15 @@
     },
     {
       "path": "fidelity/app-scope/build_coverage.py",
-      "sha256": "fb472622d711e3777ddb78251b6932c5d30489bfb52c6afb91ff663e4c6fd460"
+      "sha256": "5d5dedb4d153322debaa01d3fd64ca7d1d0966c66ecdb09b1d9a2b75daaf1bd9"
     },
     {
       "path": "fidelity/app-scope/coverage.json",
-      "sha256": "e09b6c99e9e8a1788b87aaf00e840e14f9fca1cbe6c9b3df756a05ae5559f118"
+      "sha256": "46a8bbf60ebdfba75d56d72b0347f995576eb0f697365a9f4f66c4d6a9c08cce"
     },
     {
       "path": "fidelity/app-scope/README.md",
-      "sha256": "3371bf6696e8cc9b315643670c7521f103982cc01fedd36ffbc99c2f9b7f9dcd"
+      "sha256": "791165afb8820f924f4b22e5104c0b97c9ddd1ee50f9bf9831cc18c5528899ca"
     },
     {
       "path": "fidelity/app-search-tests/AppSearchTest.java",
@@ -3291,6 +3299,114 @@
       "sha256": "6198a95119a4a0fd0a740fddb470962e12e5e12774d9efecf85d97dd016b631c"
     },
     {
+      "path": "fidelity/video-call-label-tests/check.py",
+      "sha256": "15aa68b7e52db69c7676ebca08867f834a438253b223c28afd023de781b46c2e"
+    },
+    {
+      "path": "fidelity/video-call-label-tests/README.md",
+      "sha256": "1e760c7bebf33d7daf639950043e70e7955ea488f7b1dd3ee7255d3d6313a336"
+    },
+    {
+      "path": "fidelity/video-call-label-tests/SonyUi.java",
+      "sha256": "7a49e70c61d1a30d3416d5f9e5f6ceb299914eb42cee158b34f8c6fdef85521a"
+    },
+    {
+      "path": "fidelity/video-call-label-tests/VideoCallLabelsTest.java",
+      "sha256": "88b8844aa995b691b4ce58747c541a61a26fa249f0b3e6c0ca157dab22cecaf5"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/Canvas.java",
+      "sha256": "298d6ea6a15c40e6a99fc205845fc9bc49ddfb97f4287870bae1a33c527f5139"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/check.py",
+      "sha256": "5a5723e2c52f3a8fd09e2385d39ad2971e941dbb2130a5f78e6a1df6975b9ea7"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/Paint.java",
+      "sha256": "34910b2d927ba9f35ce2b285ed5fec71ff85648183225aa74a17ae94df90e905"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/README.md",
+      "sha256": "166b3f63438fb756eb74bbd843db9180a62c07af811f94fac3f34f54613337aa"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/SonyUi.java",
+      "sha256": "c31294d6f3faa26f45e88d7c49307bf8883ec57ff0463dc96e62ae6f4d292d9b"
+    },
+    {
+      "path": "fidelity/video-call-view-tests/VideoCallViewTest.java",
+      "sha256": "19b55c8853c64a21a45101c7e3a5befa65c5cdfc0a4db7573d18c7c49f668790"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/check.py",
+      "sha256": "10430c271ac81f28cf1d645052b41edeb026b067619cc34e76d22585dc2cfcda"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/Activity.java",
+      "sha256": "2dba2d4f09c408d98988d78b4b6ab1d135c72d4adec484c0946343620030cfab"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/ActivityInfo.java",
+      "sha256": "17900b261aea6efc0c53305b5c41d0722fe8ba88fdd471a594429576bb0437ec"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/ApplicationInfo.java",
+      "sha256": "2963badc3f0ff74cf554516c04a06d23101995460406bc236f1f81a6c7a5addd"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/Build.java",
+      "sha256": "f1b12100a8958bb1fe0a24fd172a1d00e7a4cafff370c5bbfa23d9bba286f298"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/ComponentName.java",
+      "sha256": "def587e19180a3ec12bd58b16577f56384a89cde52678c252ca2acc95619c39f"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/Intent.java",
+      "sha256": "d1331e46ed663bd51dcd807cf09b322b79e6400ee64dd9a260c1540223de2572"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/PackageManager.java",
+      "sha256": "021b4321b4503d647311d0392edce26fde24665182cf07424b5e1abddf5f79df"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/PhoneAccount.java",
+      "sha256": "1173113906a6f80164f48536634dd0dd031813215cc1c36fd658882f484e111e"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/PhoneAccountHandle.java",
+      "sha256": "91dda79bd0becffe08e1e38bfe46a5663b337022ba86e2e230fa7314d901119a"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/PhoneNumberUtils.java",
+      "sha256": "3a59b79b59f30287dece17c1623515a40d2b1b7f71eb9e207344097e6d2431a1"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/ResolveInfo.java",
+      "sha256": "c72dbad0241c4164d31db7d3fe63b71672758ae12cba7bfe2e00fee951808a74"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/TelecomManager.java",
+      "sha256": "c46dbe7e815639526cad8206466935525eed2066d21c77989fb40e77aabf58c6"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/TelephonyManager.java",
+      "sha256": "2d125b3905dc303ee07e5d325a3ea72eb059ed2e3f8ca12298acfc16b6e46161"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/host/Uri.java",
+      "sha256": "d77038e9d0676a3d9f881f8a3ab8c8627d887406afc108c9479298a94a29e55b"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/README.md",
+      "sha256": "0582276c20f2cf0797d2c1a891ed5271e28b07d7fa93abd46838d097673aeeb9"
+    },
+    {
+      "path": "fidelity/video-dialer-tests/VideoDialerTest.java",
+      "sha256": "aabe1d7078a02c2ac890cf91b4c0f61b05407ba539e49d2a0a8146b9628b36ff"
+    },
+    {
       "path": "fidelity/videodj-native-tests/verify_videodj.py",
       "sha256": "29c94cf93068b1ef63558dcedd68d0e9a92e1798e0ad9d032c1d09b980be8967"
     },
@@ -3420,11 +3536,11 @@
     },
     {
       "path": "native-shell/build.gradle",
-      "sha256": "a9fc93f8bf7ee6083fa0eda6f3c41bcfae335cfc138997e9ac807d6288a3c752"
+      "sha256": "0655fd91bb8ae7e84ba6a735a26304c74307db0a4463d6077d756c40b62fd6bb"
     },
     {
       "path": "native-shell/src/androidTest/AndroidManifest.xml",
-      "sha256": "04f90fa78ca76c5c4fe8d41916dc5933578215b21a99422bed94ff9e8c791a66"
+      "sha256": "708ed0c87164ab9a8a62a45f412c9ac3c8a6f884beb59d6c53d0883035ace995"
     },
     {
       "path": "native-shell/src/androidTest/assets/original-expectations.json",
@@ -3569,6 +3685,10 @@
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/HistoryFixture.java",
       "sha256": "906d8d6d687107c50e9f184c331798cb618b95b0ae6f448c054dfcf1d1731939"
+    },
+    {
+      "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/VideoCallDeviceTest.java",
+      "sha256": "4616e92bada2942ea2ddff176aca34a10108af7a119aa149427464534d36be78"
     },
     {
       "path": "native-shell/src/androidTest/java/dev/k770/nativeui/phone/VoiceFixture.java",
@@ -13788,7 +13908,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherActivity.java",
-      "sha256": "8e7b81046fc1af19579206827dacb4690879816f8ceee7246aa3fc9e8cc7379a"
+      "sha256": "e470e8f8f5121bcb1f62b23f0bb86de38e9bd7361db2efc8baa60e8ec1a53bf7"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/NativeLauncherView.java",
@@ -14020,7 +14140,7 @@
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "sha256": "4b621b646861934d7e24f8fe43957b8d9bd582623dd9d0d38dcda2f84af1f3b9"
+      "sha256": "466d60af747d50b4f4c10ccf24150bb71ef52237d41d0fe542433055f98f65dc"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java",
@@ -14037,6 +14157,22 @@
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/UssdPanel.java",
       "sha256": "d848a743415d62accf1675702784db7823c68e5a242230cf3bc168e09cfe78ea"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallLabels.java",
+      "sha256": "e9584a6641e369172efbb70f7fd0761a3e40865797b3407d730c2e7289496007"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VideoCallView.java",
+      "sha256": "818c39d3af189ca134b18cea1fc53e1132c916e8927ee74d267358db3fe8f618"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VideoDialer.java",
+      "sha256": "a9d19133906bd603fffd7de1c6236f600f4c86aa2ac37095da76d49b2e7a266e"
+    },
+    {
+      "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VideoPanel.java",
+      "sha256": "f6171968c979f0f5b098339a2ddc7a45799846064ad49826d284588ede421ca5"
     },
     {
       "path": "native-shell/src/main/java/dev/k770/nativeui/phone/VoiceCall.java",
@@ -14432,7 +14568,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "64aa4b68f1f15c2d311cb06524c553ce03d882dadc729dc23c21b860165ec3d1"
+      "sha256": "4d2db410d2885b2eca6a018070eb50aedfb6512dd0689702e1f0692996a3192f"
     },
     {
       "path": "settings.gradle",

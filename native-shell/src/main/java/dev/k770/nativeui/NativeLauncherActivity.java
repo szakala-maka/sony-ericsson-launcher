@@ -296,6 +296,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override protected void onPause(){if(keySetup!=null)keySetup.close();interruptStandby();clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
     private void interruptForeground(){
+        if(activeApp instanceof dev.k770.nativeui.phone.SonyPhoneApp)
+            ((dev.k770.nativeui.phone.SonyPhoneApp)activeApp).interruptVideo();
         if(activeApp instanceof dev.k770.nativeui.remote.SonyRemoteApp)
             ((dev.k770.nativeui.remote.SonyRemoteApp)activeApp).interrupt();
         if(activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp)

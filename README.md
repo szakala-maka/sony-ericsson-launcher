@@ -4,6 +4,14 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Video call
+
+![Video number review, contact lookup and video shortcuts with simulated apps](docs/video-calls-0.35.0.gif)
+
+Open **Organizer > Video call** to enter a number or search Contacts with the keypad. **Open** hands the reviewed number to the system dialer. Confirm video there if the dialer and carrier support it. The Sony in-call screen handles audio only.
+
+**Video apps** lets you save up to six app shortcuts. Filter by typing the digits for an app name, confirm the app and press Centre to open it. Shortcuts never receive the number. See [keys and Android limits](docs/release-0.35.0.md).
+
 ## Remote control
 
 ![K770 Desktop, Media player and Presenter profiles with a simulated computer](docs/remote-0.34.0.gif)
