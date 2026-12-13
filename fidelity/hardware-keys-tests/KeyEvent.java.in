@@ -1,0 +1,39 @@
+package android.view;
+
+public final class KeyEvent {
+    // SDK constants
+    private final long down, time;
+    private final int action, code, repeat, meta, device, scan, flags, source;
+
+    public KeyEvent(long down, long time, int action, int code, int repeat, int meta,
+                    int device, int scan, int flags, int source) {
+        this.down = down; this.time = time; this.action = action; this.code = code;
+        this.repeat = repeat; this.meta = meta; this.device = device;
+        this.scan = scan; this.flags = flags; this.source = source;
+    }
+
+    public long getDownTime() { return down; }
+    public long getEventTime() { return time; }
+    public int getAction() { return action; }
+    public int getKeyCode() { return code; }
+    public int getRepeatCount() { return repeat; }
+    public int getMetaState() { return meta; }
+    public int getDeviceId() { return device; }
+    public int getScanCode() { return scan; }
+    public int getFlags() { return flags; }
+    public int getSource() { return source; }
+    public boolean isCanceled() { return (flags & FLAG_CANCELED) != 0; }
+    public boolean hasNoModifiers() {
+        return (meta & (META_SHIFT_MASK | META_CTRL_MASK | META_ALT_MASK |
+                META_META_MASK | META_SYM_ON | META_FUNCTION_ON)) == 0;
+    }
+    public boolean isSystem() { return code == KEYCODE_CAMERA; }
+    public static int getMaxKeyCode() { return 318; }
+    public static boolean isGamepadButton(int key) {
+        return key >= KEYCODE_BUTTON_A && key <= KEYCODE_BUTTON_MODE
+                || key >= KEYCODE_BUTTON_1 && key <= KEYCODE_BUTTON_16;
+    }
+    public static String keyCodeToString(int key) {
+        return key == KEYCODE_F4 ? "KEYCODE_F4" : "KEYCODE_" + key;
+    }
+}

@@ -131,6 +131,11 @@ public final class NativeLauncherView extends View {
             boolean overlay=host.idle()!=null&&host.idle().drawOverlay(lcd,
                     !showing&&standby&&host.helpText().isEmpty()&&running&&frozenTime<0&&hasWindowFocus(),now);
             if(overlay){ /* Idle renderer owns the LCD until the next key. */ }
+            else if(stage!=null&&stage.keySetup.visible()){
+                int clip=lcd.save();
+                try{lcd.clipRect(0,28,240,320);stage.keySetup.draw(lcd);}
+                finally{lcd.restoreToCount(clip);}
+            }
             else if(host.options()!=null)drawOptions();
             else if(host.activeApp()!=null){
                 if(emptyCalls){
@@ -464,6 +469,7 @@ public final class NativeLauncherView extends View {
     }
     @Override public boolean onTouchEvent(MotionEvent event){
         if(event.getAction()!=MotionEvent.ACTION_UP)return true;
+        if(host instanceof NativeLauncherActivity&&((NativeLauncherActivity)host).keySetup.visible())return true;
         if(host.idle()!=null&&host.idle().dismiss())return true;
         if(scale<=0)return true;float x=(event.getX()-left)/scale,y=(event.getY()-top)/scale;
         if(x<0||x>=240||y<0||y>=320)return true;

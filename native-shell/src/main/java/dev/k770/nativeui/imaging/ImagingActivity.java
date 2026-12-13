@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.*;
 import android.widget.FrameLayout;
 import dev.k770.nativeui.*;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.IOException;
 
 /** Original LCD chrome around native rendering surfaces. No Android action bar/widgets. */
@@ -73,7 +74,8 @@ abstract class ImagingActivity extends Activity {
     abstract void drawLcd(Canvas c)throws IOException;
     abstract boolean key(int key,int unicode,int repeat);
     void touch(float x,float y){key(SonyApp.SELECT,0,0);}
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
         int code=event.getKeyCode(),mapped=0;
         switch(code){
             case KeyEvent.KEYCODE_DPAD_UP:mapped=SonyApp.UP;break;case KeyEvent.KEYCODE_DPAD_DOWN:mapped=SonyApp.DOWN;break;
@@ -85,8 +87,14 @@ abstract class ImagingActivity extends Activity {
             case KeyEvent.KEYCODE_DEL:mapped=SonyApp.CLEAR;break;
             case KeyEvent.KEYCODE_ENDCALL:mapped=SonyApp.END;break;
         }
-        if(event.getAction()==KeyEvent.ACTION_UP&&code!=KeyEvent.KEYCODE_BACK)return true;
-        if(mapped!=0||event.getUnicodeChar()!=0){boolean used=key(mapped,event.getUnicodeChar(),event.getRepeatCount());refresh();return used;}
+        int unicode=code==KeyEvent.KEYCODE_STAR?'*':code==KeyEvent.KEYCODE_POUND?'#':
+                code==KeyEvent.KEYCODE_PLUS?'+':event.getUnicodeChar();
+        if(mapped!=0||unicode!=0){
+            if(event.getAction()!=KeyEvent.ACTION_DOWN||event.isCanceled())return true;
+            if(event.getRepeatCount()!=0&&(mapped==SonyApp.SELECT||mapped==SonyApp.LSK||
+                    mapped==SonyApp.RSK||mapped==SonyApp.BACK||mapped==SonyApp.END))return true;
+            boolean used=key(mapped,unicode,event.getRepeatCount());refresh();return used;
+        }
         return super.dispatchKeyEvent(event);
     }
     @Override public void onBackPressed(){key(SonyApp.BACK,0,0);refresh();}

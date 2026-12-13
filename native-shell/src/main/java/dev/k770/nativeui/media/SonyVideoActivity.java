@@ -12,6 +12,7 @@ import dev.k770.nativeui.NativeArtwork;
 import dev.k770.nativeui.NativeChrome;
 import dev.k770.nativeui.SonyApp;
 import dev.k770.nativeui.SonyUi;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -103,7 +104,8 @@ public final class SonyVideoActivity extends Activity {
         if(layout!=null)layout.invalidate();
     }
     @Override public void onBackPressed(){logicalKey(SonyApp.BACK);}
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
         int key;
         switch(event.getKeyCode()){
             case KeyEvent.KEYCODE_ESCAPE:key=SonyApp.BACK;break;
@@ -112,7 +114,9 @@ public final class SonyVideoActivity extends Activity {
             case KeyEvent.KEYCODE_DPAD_LEFT:key=SonyApp.LEFT;break;case KeyEvent.KEYCODE_DPAD_RIGHT:key=SonyApp.RIGHT;break;
             default:return super.dispatchKeyEvent(event);
         }
-        if(event.getAction()==KeyEvent.ACTION_DOWN)logicalKey(key);return true;
+        if(event.getAction()==KeyEvent.ACTION_DOWN&&!event.isCanceled()&&
+                (event.getRepeatCount()==0||key==SonyApp.LEFT||key==SonyApp.RIGHT))logicalKey(key);
+        return true;
     }
     private static String time(int millis){int seconds=Math.max(0,millis)/1000;return String.format(java.util.Locale.ROOT,"%d:%02d",seconds/60,seconds%60);}
     @Override protected void onPause(){resumed=false;wantPlay=false;if(video!=null&&prepared){savedPosition=video.getCurrentPosition();video.pause();}main.removeCallbacks(tick);super.onPause();}

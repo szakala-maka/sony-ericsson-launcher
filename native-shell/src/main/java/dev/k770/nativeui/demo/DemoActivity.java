@@ -1,7 +1,6 @@
 package dev.k770.nativeui.demo;
 
 import android.app.Activity;
-import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -22,6 +21,7 @@ import android.view.ViewGroup;
 import dev.k770.nativeui.NativeArtwork;
 import dev.k770.nativeui.NativeChrome;
 import dev.k770.nativeui.SonyUi;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -32,7 +32,6 @@ public final class DemoActivity extends Activity implements SurfaceHolder.Callba
     private final AudioAttributes attributes = new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MOVIE).build();
     private DemoSession session;
-    private SharedPreferences keys;
     private AudioManager audio;
     private AudioFocusRequest focus;
     private TourView screen;
@@ -47,7 +46,6 @@ public final class DemoActivity extends Activity implements SurfaceHolder.Callba
         session = new DemoSession(getIntent().getStringExtra(DemoSession.EXTRA_PLAY),
                 state != null, state == null ? 0 : state.getInt("position"));
         audio = getSystemService(AudioManager.class);
-        keys = getSharedPreferences("native-launcher", MODE_PRIVATE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         new Thread(() -> {
             try {
@@ -240,23 +238,18 @@ public final class DemoActivity extends Activity implements SurfaceHolder.Callba
         else play();
     }
 
-    @Override public boolean dispatchKeyEvent(KeyEvent event) {
-        int code = event.getKeyCode();
-        boolean press = event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0;
-        if (code == KeyEvent.KEYCODE_SOFT_LEFT || code == keys.getInt("left-key", KeyEvent.KEYCODE_F1)) {
-            if (press) toggle();
-            return true;
-        }
-        if (code == KeyEvent.KEYCODE_SOFT_RIGHT || code == keys.getInt("right-key", KeyEvent.KEYCODE_F2)) {
-            if (press) finish();
-            return true;
-        }
-        switch (code) {
+    @Override public boolean dispatchKeyEvent(KeyEvent raw) {
+        KeyEvent event = HardwareKeys.normalize(this, raw);
+        boolean press = event.getAction() == KeyEvent.ACTION_DOWN && !event.isCanceled()
+                && event.getRepeatCount() == 0;
+        switch (event.getKeyCode()) {
+            case KeyEvent.KEYCODE_SOFT_RIGHT:
             case KeyEvent.KEYCODE_ESCAPE:
             case KeyEvent.KEYCODE_ENDCALL:
             case KeyEvent.KEYCODE_MEDIA_STOP:
                 if (press) finish();
                 break;
+            case KeyEvent.KEYCODE_SOFT_LEFT:
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:

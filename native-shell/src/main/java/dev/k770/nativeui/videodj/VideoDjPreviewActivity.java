@@ -5,6 +5,7 @@ import android.graphics.*;
 import android.os.*;
 import android.view.*;
 import dev.k770.nativeui.*;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.*;
 import java.util.concurrent.*;
 
@@ -42,11 +43,13 @@ public final class VideoDjPreviewActivity extends Activity {
         worker.execute(()->{try{Bitmap result=renderer.frame(timeline,target).copy(Bitmap.Config.ARGB_8888,false);main.post(()->{decoding=false;if(closed||version!=generation){result.recycle();return;}if(frame!=null)frame.recycle();frame=result;view.invalidate();});}
             catch(IOException|RuntimeException failure){main.post(()->{decoding=false;if(closed||version!=generation)return;playing=false;main.removeCallbacks(tick);error="Preview failed: "+failure.getMessage();view.invalidate();});}});
     }
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
         int key=event.getKeyCode();
-        if(key==KeyEvent.KEYCODE_ESCAPE||key==KeyEvent.KEYCODE_SOFT_RIGHT){if(event.getAction()==KeyEvent.ACTION_UP)finish();return true;}
-        if(key==KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_MENU||key==KeyEvent.KEYCODE_SOFT_LEFT||key==KeyEvent.KEYCODE_SPACE){if(event.getAction()==KeyEvent.ACTION_UP)toggle();return true;}
-        if(key==KeyEvent.KEYCODE_DPAD_LEFT||key==KeyEvent.KEYCODE_DPAD_RIGHT){if(event.getAction()==KeyEvent.ACTION_UP&&ui!=null&&!decoding){playing=false;position=Math.max(0,Math.min(timeline.frames()-1,position+(key==KeyEvent.KEYCODE_DPAD_RIGHT?15:-15)));requestFrame();}return true;}
+        boolean release=event.getAction()==KeyEvent.ACTION_UP&&!event.isCanceled()&&event.getRepeatCount()==0;
+        if(key==KeyEvent.KEYCODE_ESCAPE||key==KeyEvent.KEYCODE_SOFT_RIGHT){if(release)finish();return true;}
+        if(key==KeyEvent.KEYCODE_DPAD_CENTER||key==KeyEvent.KEYCODE_ENTER||key==KeyEvent.KEYCODE_MENU||key==KeyEvent.KEYCODE_SOFT_LEFT||key==KeyEvent.KEYCODE_SPACE){if(release)toggle();return true;}
+        if(key==KeyEvent.KEYCODE_DPAD_LEFT||key==KeyEvent.KEYCODE_DPAD_RIGHT){if(release&&ui!=null&&!decoding){playing=false;position=Math.max(0,Math.min(timeline.frames()-1,position+(key==KeyEvent.KEYCODE_DPAD_RIGHT?15:-15)));requestFrame();}return true;}
         return super.dispatchKeyEvent(event);
     }
     @Override protected void onPause(){playing=false;main.removeCallbacks(tick);super.onPause();}

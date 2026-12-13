@@ -18,6 +18,7 @@ import dev.k770.nativeui.NativeArtwork;
 import dev.k770.nativeui.NativeChrome;
 import dev.k770.nativeui.SonyApp;
 import dev.k770.nativeui.SonyUi;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.IOException;
 
 /** Independent Telecom call surface: works even if the home launcher is stopped. */
@@ -83,10 +84,18 @@ public final class NativeCallActivity extends Activity {
     @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){super.onRequestPermissionsResult(code,permissions,grants);if(phone!=null)phone.permissionResult(code,permissions,grants);}
     @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(phone!=null)phone.activityResult(request,result,data);}
     @Override public void onBackPressed(){if(phone!=null)phone.key(SonyApp.BACK,0,0);else finish();}
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
-        if(event.getKeyCode()==KeyEvent.KEYCODE_BACK)return super.dispatchKeyEvent(event);
-        int logical=logical(event.getKeyCode());int unicode=event.getUnicodeChar();
-        if(event.getKeyCode()==KeyEvent.KEYCODE_STAR)unicode='*';if(event.getKeyCode()==KeyEvent.KEYCODE_POUND)unicode='#';
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
+        int code=event.getKeyCode();
+        if(code==KeyEvent.KEYCODE_BACK)return super.dispatchKeyEvent(event);
+        if(event.isCanceled())return true;
+        if(code==KeyEvent.KEYCODE_VOLUME_UP||code==KeyEvent.KEYCODE_VOLUME_DOWN){
+            if(phone!=null&&event.getAction()==KeyEvent.ACTION_DOWN&&phone.ringerKey(code,event.getRepeatCount()))return true;
+            return super.dispatchKeyEvent(event);
+        }
+        int logical=logical(code);
+        int unicode=code==KeyEvent.KEYCODE_STAR?'*':code==KeyEvent.KEYCODE_POUND?'#':
+                code==KeyEvent.KEYCODE_PLUS?'+':event.getUnicodeChar();
         if(phone==null&&event.getAction()==KeyEvent.ACTION_DOWN&&SonyInCallService.hasCalls()){
             // Hardware call controls must remain responsive while original fonts decode.
             if(event.getRepeatCount()==0){
@@ -99,9 +108,6 @@ public final class NativeCallActivity extends Activity {
             }
             if(logical!=0||unicode>=32)return true;
         }
-        if(phone!=null&&event.getAction()==KeyEvent.ACTION_DOWN&&
-                (event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_UP||event.getKeyCode()==KeyEvent.KEYCODE_VOLUME_DOWN)
-                &&phone.ringerKey(event.getKeyCode(),event.getRepeatCount()))return true;
         if(event.getAction()==KeyEvent.ACTION_DOWN&&phone!=null&&phone.key(logical,unicode,event.getRepeatCount()))return true;
         if(event.getAction()==KeyEvent.ACTION_UP&&(logical!=0||unicode>=32))return true;
         return super.dispatchKeyEvent(event);
@@ -111,8 +117,8 @@ public final class NativeCallActivity extends Activity {
         case KeyEvent.KEYCODE_DPAD_UP:return SonyApp.UP;case KeyEvent.KEYCODE_DPAD_DOWN:return SonyApp.DOWN;
         case KeyEvent.KEYCODE_DPAD_LEFT:return SonyApp.LEFT;case KeyEvent.KEYCODE_DPAD_RIGHT:return SonyApp.RIGHT;
         case KeyEvent.KEYCODE_DPAD_CENTER:case KeyEvent.KEYCODE_ENTER:case KeyEvent.KEYCODE_NUMPAD_ENTER:return SonyApp.SELECT;
-        case KeyEvent.KEYCODE_MENU:case KeyEvent.KEYCODE_SOFT_LEFT:case KeyEvent.KEYCODE_F1:return SonyApp.LSK;
-        case KeyEvent.KEYCODE_SOFT_RIGHT:case KeyEvent.KEYCODE_F2:return SonyApp.RSK;
+        case KeyEvent.KEYCODE_MENU:case KeyEvent.KEYCODE_SOFT_LEFT:return SonyApp.LSK;
+        case KeyEvent.KEYCODE_SOFT_RIGHT:return SonyApp.RSK;
         case KeyEvent.KEYCODE_ENDCALL:return SonyApp.END;case KeyEvent.KEYCODE_CALL:return SonyApp.CALL;
         case KeyEvent.KEYCODE_CLEAR:case KeyEvent.KEYCODE_DEL:return SonyApp.CLEAR;default:return 0;
     }}

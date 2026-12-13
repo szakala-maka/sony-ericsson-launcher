@@ -1,13 +1,14 @@
 package dev.k770.nativeui.jme;
 import android.app.Activity;
 import android.app.ActivityManager;
-import android.content.SharedPreferences;
 import android.graphics.*;
 import android.os.*;
+import android.util.SparseIntArray;
 import android.view.*;
 import android.widget.Toast;
 import dalvik.system.DexClassLoader;
 import dev.k770.nativeui.jme.midp.midlet.MIDlet;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.*;
 import java.util.Properties;
 import java.util.jar.JarFile;
@@ -21,7 +22,8 @@ public final class JmeActivity extends Activity implements JmeRuntime.Host {
     private JmeRuntime runtime;
     private MIDlet midlet;
     private Lcd lcd;
-    private int left,right;
+    private static final int EXIT_KEY=-9; // Host control, never sent to MIDP.
+    private final SparseIntArray pressed=new SparseIntArray();
     private boolean started;
 
     @Override protected void onCreate(Bundle state){
@@ -30,9 +32,6 @@ public final class JmeActivity extends Activity implements JmeRuntime.Host {
         if(app==null||!app.matches("solitaire|fotoquest|photomate|facewarp")){finish();return;}
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN|WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         lcd=new Lcd();setContentView(lcd);
-        SharedPreferences prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
-        left=prefs.getInt("left-key",KeyEvent.KEYCODE_F1);
-        right=prefs.getInt("right-key",KeyEvent.KEYCODE_F2);
         runtime=new JmeRuntime(app,new File(getFilesDir(),"jme/"+app),this);
         events.start();queue=new Handler(events.getLooper());
         queue.post(()->{
@@ -105,8 +104,8 @@ public final class JmeActivity extends Activity implements JmeRuntime.Host {
     }
     private int translate(KeyEvent event){
         int code=event.getKeyCode();
-        if(code==left||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_MENU)return -6;
-        if(code==right||code==KeyEvent.KEYCODE_SOFT_RIGHT)return -7;
+        if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_MENU)return -6;
+        if(code==KeyEvent.KEYCODE_SOFT_RIGHT)return -7;
         switch(code){
             case KeyEvent.KEYCODE_DPAD_UP:return -1;
             case KeyEvent.KEYCODE_DPAD_DOWN:return -2;
@@ -114,21 +113,47 @@ public final class JmeActivity extends Activity implements JmeRuntime.Host {
             case KeyEvent.KEYCODE_DPAD_RIGHT:return -4;
             case KeyEvent.KEYCODE_DPAD_CENTER:case KeyEvent.KEYCODE_ENTER:case KeyEvent.KEYCODE_NUMPAD_ENTER:return -5;
             case KeyEvent.KEYCODE_CLEAR:case KeyEvent.KEYCODE_DEL:return -8;
+            case KeyEvent.KEYCODE_PLUS:return '+';
             case KeyEvent.KEYCODE_STAR:return '*';
             case KeyEvent.KEYCODE_POUND:return '#';
             default:return event.getUnicodeChar();
         }
     }
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
         int code=event.getKeyCode();
         if(code==KeyEvent.KEYCODE_BACK)return super.dispatchKeyEvent(event);
-        if(code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_ENDCALL){
-            if(event.getAction()==KeyEvent.ACTION_UP)ended();
+        if(event.getAction()!=KeyEvent.ACTION_DOWN&&event.getAction()!=KeyEvent.ACTION_UP)
+            return super.dispatchKeyEvent(event);
+        // Pair releases with the MIDP key originally pressed, even if modifiers change.
+        int source=raw.getKeyCode()==KeyEvent.KEYCODE_UNKNOWN?-raw.getScanCode():raw.getKeyCode();
+        int held=pressed.get(source);
+        boolean first=event.getAction()==KeyEvent.ACTION_DOWN&&event.getRepeatCount()==0;
+        boolean exit=code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_ENDCALL;
+        int key=!first&&held!=0?held:exit?EXIT_KEY:translate(event);
+        if(key==EXIT_KEY){
+            if(first&&!event.isCanceled())pressed.put(source,EXIT_KEY);
+            if(event.getAction()==KeyEvent.ACTION_UP){
+                pressed.delete(source);
+                if(held==EXIT_KEY&&exit&&!event.isCanceled()&&event.getRepeatCount()==0)ended();
+            }
             return true;
         }
-        int key=translate(event);
         if(key==0||queue==null)return super.dispatchKeyEvent(event);
-        int action=event.getAction()==KeyEvent.ACTION_UP?1:event.getRepeatCount()>0?2:0;
+        int action;
+        if(event.getAction()==KeyEvent.ACTION_UP){
+            // A canceled UP still releases a held Canvas key. Never invent a press.
+            if(held==0)return true;
+            pressed.delete(source);
+            action=1;
+        }else if(event.isCanceled())return true;
+        else if(event.getRepeatCount()>0){
+            if(held==0)return true;
+            action=2;
+        }else{
+            pressed.put(source,key);
+            action=0;
+        }
         queue.post(()->runtime.key(key,action));return true;
     }
     private final class Lcd extends View {

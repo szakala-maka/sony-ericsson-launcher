@@ -4,6 +4,17 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Physical keys
+
+![Testing a button and assigning the left softkey on the Android emulator](docs/keys-0.29.0.gif)
+
+- From standby, press **Up** and choose **Physical keys**. With the default shortcuts, **Up, Up, Centre** takes you straight there. Holding **Menu** also opens launcher options.
+- Open **Test keys** and press a button to see its Android code, scan code, action and repeats. Press **Back** to finish.
+- Pick an action, choose **Change**, then press and release a spare button. Use **Up** and **Centre** to confirm. **Remove** clears one assignment. **Restore defaults** clears all custom key assignments.
+- An external number pad works for dialing and entering text. Multiply types `*` and Add types `+`. The controls stay within the launcher and its built-in activities.
+
+See [physical key setup](docs/release-0.29.0.md) for supported buttons and Android restrictions.
+
 ## File manager views and marking
 
 ![Changing File manager views and marking files on Android](docs/files-0.28.0.gif)
@@ -285,7 +296,7 @@ The full shell remains **incomplete**. Original commands, font rasterization, co
 | Qin F22 | Menu operates the left softkey. Hold Menu for options. Back or Escape navigates back. F2 or the mapped right softkey opens the displayed action. |
 | Anywhere | End: hang up/standby; F1/F2 or Soft Left/Right: softkeys |
 
-Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Short softkeys act on release, so holding Menu cannot first activate Send or Call. Press Back once to navigate. It never doubles as the right softkey. Options can map vendor-specific softkeys and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
+Standby Right opens Android apps; Left opens native Messages; Down opens native Contacts; Up opens launcher options. These shortcut assignments are Android adaptations. Menu acts on release, so holding it cannot first activate Send or Call. Press Back once to navigate. It never doubles as the right softkey. Options can map additional physical buttons and open Android's default Home selection. Android may consume Home, End, call or vendor keys before the launcher receives them; verify the actual Qin handset.
 
 Bottom labels and menu entries also accept touch. Original phone screens retain their LCD geometry instead of reflowing into Android widgets.
 

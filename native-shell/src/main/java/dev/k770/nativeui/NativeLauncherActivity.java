@@ -1,6 +1,8 @@
 package dev.k770.nativeui;
 
 import android.app.Activity;
+import dev.k770.nativeui.keypad.HardwareKeys;
+import dev.k770.nativeui.keypad.KeySetup;
 import android.content.*;
 import android.net.Uri;
 import android.os.Bundle;
@@ -31,7 +33,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private boolean holdDone;
     private boolean standbyPage(){
         return nav.screen()==NativeNavigation.Screen.HOME&&activeApp==null&&options==null
-                &&captureSoftkey==0&&!activityMenu.visible()&&helpText.isEmpty();
+                &&!keySetup.visible()&&!activityMenu.visible()&&helpText.isEmpty();
     }
     void tickGuard(boolean visible,long now){
         guard.update(visible&&standbyPage()&&number.isEmpty(),keypad.automatic(),now);
@@ -50,7 +52,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private boolean standbyKey(KeyEvent event,int code){
         boolean down=event.getAction()==KeyEvent.ACTION_DOWN,first=down&&event.getRepeatCount()==0;
         if(first){holding=-1;guard.resetTimer();}
-        boolean right=code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2);
+        boolean right=code==KeyEvent.KEYCODE_SOFT_RIGHT;
         if(guard.locked()&&standbyPage()){
             if(code==KeyEvent.KEYCODE_VOLUME_UP||code==KeyEvent.KEYCODE_VOLUME_DOWN
                     ||code==KeyEvent.KEYCODE_POWER||code==KeyEvent.KEYCODE_HOME)return false;
@@ -92,7 +94,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                     code==KeyEvent.KEYCODE_DPAD_RIGHT?SonyApp.RIGHT:code==KeyEvent.KEYCODE_DPAD_LEFT?SonyApp.LEFT:
                     code==KeyEvent.KEYCODE_ESCAPE||right?SonyApp.BACK:
                     code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER
-                    ||code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)?SonyApp.SELECT:0;
+                    ||code==KeyEvent.KEYCODE_SOFT_LEFT?SonyApp.SELECT:0;
             if(key!=0)standbyDial.key(key);
         }
         return true;
@@ -136,7 +138,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     private List<String> options;
     private SharedPreferences prefs;
     private boolean favouritesOnly;
-    private int captureSoftkey;
+    KeySetup keySetup;
     private final Set<String> favourites=new HashSet<>();
     private Bundle pendingState;
     private boolean homeWhileLoading;
@@ -151,7 +153,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             artwork=new NativeArtwork(context);chrome=new NativeChrome(context,artwork);
         }
     }
-    private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help","Activity menu"};
+    private static final String[] MAIN_OPTIONS={"Android apps","Choose Home launcher","System access","Map left softkey","Map right softkey","Key help","Activity menu","Physical keys"};
     private static final String[] APP_OPTIONS={"Open","Add/remove favourite","App information","Favourites/all apps","Add to Applications","Add to Games","Refresh","Launcher options","Folders","Grid / list view"};
 
     @Override public void onCreate(Bundle state){
@@ -187,6 +189,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             }
             NativeLauncherView view=new NativeLauncherView(this,this,ready.artwork,ready.chrome);tabs=new NativeTabs(original,view.artwork,view.chrome);tabs.enter(nav);setContentView(view);view.requestFocus();originalView=view;
             sonyUi=new SonyUi(this,view.artwork,view.chrome,this::redraw,this::closeSonyApp,this::openSonyApp,view::drawOriginalMenu);
+            keySetup=new KeySetup(sonyUi,prefs,this::redraw);
             sonyUi.motion=view.motion;
             folders=new AppFolders(sonyUi,prefs);
             menuPins=new AppMenuPins(prefs);
@@ -282,7 +285,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     }
     private void immersive(){getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);}
     @Override protected void onResume(){super.onResume();resumed=true;if(activityMenu!=null)activityMenu.start();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
-    @Override protected void onPause(){interruptStandby();clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
+    @Override protected void onPause(){if(keySetup!=null)keySetup.close();interruptStandby();clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
     @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else{interruptStandby();clearPress();if(idle!=null)idle.resetStandby();}}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(nav==null){pendingApplicationIntent=intent;return;}if(!handleApplicationIntent(intent)&&Intent.ACTION_MAIN.equals(intent.getAction()))home();}
@@ -333,7 +336,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(!description.contentEquals(originalView.getContentDescription()))originalView.setContentDescription(description);
         originalView.invalidate();
     }
-    public void home(){interruptStandby();if(activityMenu!=null)activityMenu.hide();if(idle!=null)idle.resetStandby();closeSonyApp();options=null;optionMode="";captureSoftkey=0;number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();resetApps();redraw();}
+    public void home(){interruptStandby();if(activityMenu!=null)activityMenu.hide();if(idle!=null)idle.resetStandby();closeSonyApp();options=null;optionMode="";if(keySetup!=null)keySetup.close();number="";helpText="";if(nav==null){homeWhileLoading=true;pendingKeys.clear();return;}nav.home();resetApps();redraw();}
     private void resetApps(){
         folder="";filter="";appIndex=0;fromApplications=false;favouritesOnly=false;
         allApps=shownApps=Collections.emptyList();
@@ -421,7 +424,6 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(options!=null){activateOption();return;}
         if(activeApp!=null){featureKey(SonyApp.SELECT,0,0);return;}
         if(!helpText.isEmpty()){back();return;}
-        if(captureSoftkey!=0)return;
         if(!number.isEmpty()){callFromStandby();return;}
         if(nav.screen()==NativeNavigation.Screen.APPS){
             if(!shownApps.isEmpty()&&!shownApps.get(appIndex).launch())refreshApps();
@@ -436,12 +438,12 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         redraw();
     }
     @Override public void back(){
+        if(keySetup!=null&&keySetup.visible()){keySetup.back();redraw();return;}
         if(standbyDial!=null&&standbyDial.visible()){standbyDial.key(SonyApp.BACK);return;}
         if(activityMenu!=null&&activityMenu.visible()){activityMenu.key(SonyApp.BACK,0);return;}
         if(options!=null){options=null;optionMode="";redraw();return;}
         if(activeApp!=null){if(!featureKey(SonyApp.BACK,0,0))closeSonyApp();return;}
-        if(captureSoftkey!=0){captureSoftkey=0;toast("Key mapping cancelled");}
-        else if(!helpText.isEmpty())helpText="";
+        if(!helpText.isEmpty())helpText="";
         else if(!number.isEmpty())number="";
         else if(nav.screen()==NativeNavigation.Screen.APPS){
             if(!filter.isEmpty()){filter="";filterApps(selectedId());}
@@ -501,7 +503,12 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             case 0:openApps();break;
             case 1:startAndroid(new Intent(Settings.ACTION_HOME_SETTINGS));break;
             case 2:openSonyApp("ShellSetup",new Bundle());break;
-            case 3:case 4:captureSoftkey=selected-2;toast("Press the physical "+(captureSoftkey==1?"left":"right")+" softkey. Back cancels.");break;
+            case 3:case 4:case 7:
+                // Keep the option selected behind the panel so Back returns to it.
+                options=Arrays.asList(MAIN_OPTIONS);optionMode="launcher";
+                interruptStandby();clearPress();
+                keySetup.open(selected==3?KeyEvent.KEYCODE_SOFT_LEFT:selected==4?KeyEvent.KEYCODE_SOFT_RIGHT:0);
+                break;
             case 6:activityMenu.show();break;
             case 5:toast("Menu = left softkey. Back or Escape goes back. Use F2 or your mapped right softkey for More. Hold Menu for launcher options. D-pad/centre select; Call/End control calls. Number keys dial or select main icons.");break;
         }
@@ -618,9 +625,9 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(code==pressedCode)clearPress();
             return;
         }
-        if(event.getAction()!=KeyEvent.ACTION_DOWN||event.getRepeatCount()!=0||captureSoftkey!=0)return;
-        int side=code==KeyEvent.KEYCODE_MENU||code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)?-1:
-                code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)?1:0;
+        if(event.getAction()!=KeyEvent.ACTION_DOWN||event.getRepeatCount()!=0)return;
+        int side=code==KeyEvent.KEYCODE_MENU||code==KeyEvent.KEYCODE_SOFT_LEFT?-1:
+                code==KeyEvent.KEYCODE_SOFT_RIGHT?1:0;
         if(side!=0){pressedCode=code;originalView.chrome.pressed(side);originalView.invalidate();}
     }
     private SonyApp hashOwner;
@@ -650,6 +657,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override public boolean dispatchKeyEvent(KeyEvent event){
         int code=event.getKeyCode();
         if(nav==null){if(code==KeyEvent.KEYCODE_ENDCALL){home();return true;}if(pendingKeys.size()<16)pendingKeys.add(new KeyEvent(event));return true;}
+        // The tester needs the raw scan code. No captured event may reach a pending
+        // editor, standby dial buffer, menu shortcut or call action underneath it.
+        if(keySetup.dispatch(event)){redraw();return true;}
+        event=HardwareKeys.normalize(prefs,event);
+        code=event.getKeyCode();
         if(idle!=null&&idle.consumeKey(event)){clearPress();return true;}
         if(standbyKey(event,code)){clearPress();return true;}
         if(writingHash(event,code))return true;
@@ -660,7 +672,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             return true;
         }
         // Defer Menu so a long press cannot activate the left softkey first.
-        if(captureSoftkey==0&&code==KeyEvent.KEYCODE_MENU){
+        if(code==KeyEvent.KEYCODE_MENU){
             if(event.getAction()==KeyEvent.ACTION_UP){boolean held=event.getEventTime()-event.getDownTime()>=650;
                 if(!event.isCanceled()){if(held&&!activityMenu.visible()&&activeApp!=folderPanel)showOptions(nav.screen()==NativeNavigation.Screen.APPS);else if(!held)left();}
             }return true;
@@ -669,14 +681,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             if(handled(code,event))return true;return super.dispatchKeyEvent(event);
         }
         if(event.getAction()!=KeyEvent.ACTION_DOWN)return super.dispatchKeyEvent(event);
-        if(captureSoftkey!=0){
-            if(reserved(code)){toast("That key is reserved for navigation/input");return true;}
-            int other=prefs.getInt(captureSoftkey==1?"right-key":"left-key",captureSoftkey==1?KeyEvent.KEYCODE_F2:KeyEvent.KEYCODE_F1);
-            if(code==other){toast("That key is already assigned to the other softkey");return true;}
-            prefs.edit().putInt(captureSoftkey==1?"left-key":"right-key",code).apply();captureSoftkey=0;toast("Physical softkey saved");return true;
-        }
-        if(code==KeyEvent.KEYCODE_F3&&code!=prefs.getInt("left-key",KeyEvent.KEYCODE_F1)
-                &&code!=prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){
+        if(code==KeyEvent.KEYCODE_F3){
             if(event.getRepeatCount()==0){if(activityMenu.visible())activityMenu.hide();else{options=null;optionMode="";activityMenu.show();}}
             return true;
         }
@@ -688,8 +693,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
                     code==KeyEvent.KEYCODE_DPAD_LEFT?SonyApp.LEFT:code==KeyEvent.KEYCODE_DPAD_RIGHT?SonyApp.RIGHT:
                     code==KeyEvent.KEYCODE_ESCAPE?SonyApp.BACK:code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_DEL?SonyApp.CLEAR:
                     code==KeyEvent.KEYCODE_DPAD_CENTER||code==KeyEvent.KEYCODE_ENTER||code==KeyEvent.KEYCODE_NUMPAD_ENTER?SonyApp.SELECT:
-                    code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)?SonyApp.LSK:
-                    code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)?SonyApp.RSK:0;
+                    code==KeyEvent.KEYCODE_SOFT_LEFT?SonyApp.LSK:
+                    code==KeyEvent.KEYCODE_SOFT_RIGHT?SonyApp.RSK:0;
             int unicode=code==KeyEvent.KEYCODE_STAR?'*':code==KeyEvent.KEYCODE_POUND?'#':event.getUnicodeChar();
             if(logical!=0||unicode>=32)activityMenu.key(logical,unicode);
             return true;
@@ -698,8 +703,8 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         if(code==KeyEvent.KEYCODE_ENDCALL){if(!featureKey(SonyApp.END,0,event.getRepeatCount()))home();return true;}
         if(options!=null&&(code==KeyEvent.KEYCODE_CALL||code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR))return true;
         if(code==KeyEvent.KEYCODE_CALL){if(event.getRepeatCount()==0&&!featureKey(SonyApp.CALL,0,0))callFromStandby();return true;}
-        if(code==KeyEvent.KEYCODE_SOFT_LEFT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)){if(event.getRepeatCount()==0)left();return true;}
-        if(code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)){if(event.getRepeatCount()==0)right();return true;}
+        if(code==KeyEvent.KEYCODE_SOFT_LEFT){if(event.getRepeatCount()==0)left();return true;}
+        if(code==KeyEvent.KEYCODE_SOFT_RIGHT){if(event.getRepeatCount()==0)right();return true;}
         if(code==KeyEvent.KEYCODE_DEL||code==KeyEvent.KEYCODE_CLEAR){
             if(activeApp instanceof dev.k770.nativeui.phone.SonyPhoneApp)featureKey(SonyApp.CLEAR,0,event.getRepeatCount());
             else clear();
@@ -728,7 +733,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
             }return true;
         }
         char ch=(char)event.getUnicodeChar();
-        if(code==KeyEvent.KEYCODE_STAR)ch='*';else if(code==KeyEvent.KEYCODE_POUND)ch='#';
+        if(code==KeyEvent.KEYCODE_STAR)ch='*';else if(code==KeyEvent.KEYCODE_POUND)ch='#';else if(code==KeyEvent.KEYCODE_PLUS)ch='+';
         if(activeApp!=null&&options==null){if(ch>=32)featureKey(code,ch,event.getRepeatCount());return true;}
         if(options==null&&nav.screen()==NativeNavigation.Screen.MAIN&&("123456789*0#".indexOf(ch)>=0&&ch!=0)){
             int index=ch>='1'&&ch<='9'?ch-'1':ch=='*'?9:ch=='0'?10:11;nav.selectIndex(index);if(event.getRepeatCount()==0)activate();redraw();return true;
@@ -756,7 +761,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         return super.dispatchKeyEvent(event);
     }
-    private boolean handled(int code,KeyEvent event){return reserved(code)||code==KeyEvent.KEYCODE_F3||code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_SOFT_RIGHT||code==prefs.getInt("left-key",KeyEvent.KEYCODE_F1)||code==prefs.getInt("right-key",KeyEvent.KEYCODE_F2)||code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_NUMPAD_ENTER||nav.screen()==NativeNavigation.Screen.APPS&&event.getUnicodeChar()>=32;}
+    private boolean handled(int code,KeyEvent event){return reserved(code)||code==KeyEvent.KEYCODE_F3||code==KeyEvent.KEYCODE_PLUS||code==KeyEvent.KEYCODE_ESCAPE||code==KeyEvent.KEYCODE_SOFT_LEFT||code==KeyEvent.KEYCODE_SOFT_RIGHT||code==KeyEvent.KEYCODE_CLEAR||code==KeyEvent.KEYCODE_NUMPAD_ENTER||nav.screen()==NativeNavigation.Screen.APPS&&event.getUnicodeChar()>=32;}
     public void touchTab(int index){if(!tabs.isTabPage(nav))return;nav.back();if(index>=0&&index<nav.entries().size())nav.selectIndex(index);tabs.enter(nav);redraw();}
     @Override public void onBackPressed(){if(idle!=null&&idle.dismiss())return;if(nav!=null&&(!guard.locked()||!standbyPage()))back();}
 }

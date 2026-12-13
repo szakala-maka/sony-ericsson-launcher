@@ -6,6 +6,7 @@ import android.graphics.*;
 import android.os.Bundle;
 import android.view.*;
 import dev.k770.nativeui.*;
+import dev.k770.nativeui.keypad.HardwareKeys;
 import java.io.IOException;
 
 /** Original-font Canvas alarm display; notification owns audio until dismiss/snooze. */
@@ -84,12 +85,13 @@ public final class AlarmActivity extends Activity {
         if(key==KeyEvent.KEYCODE_SOFT_RIGHT||key==right)return SonyApp.RSK;
         return 0;
     }
-    @Override public boolean onKeyDown(int key,KeyEvent e){
-        if(e.getRepeatCount()!=0)return true;
-        android.content.SharedPreferences prefs=getSharedPreferences("native-launcher",MODE_PRIVATE);
-        int action=alertKey(key,prefs.getInt("left-key",KeyEvent.KEYCODE_F1),
-                prefs.getInt("right-key",KeyEvent.KEYCODE_F2),id==OrganizerData.TIMER_ID);
-        if(action==0)return super.onKeyDown(key,e);
-        finishAlarm(action==SonyApp.LSK);return true;
+    @Override public boolean dispatchKeyEvent(KeyEvent raw){
+        KeyEvent event=HardwareKeys.normalize(this,raw);
+        int action=alertKey(event.getKeyCode(),KeyEvent.KEYCODE_SOFT_LEFT,KeyEvent.KEYCODE_SOFT_RIGHT,
+                id==OrganizerData.TIMER_ID);
+        if(action==0)return super.dispatchKeyEvent(event);
+        if(event.getAction()==KeyEvent.ACTION_DOWN&&!event.isCanceled()&&event.getRepeatCount()==0)
+            finishAlarm(action==SonyApp.LSK);
+        return true;
     }
 }
