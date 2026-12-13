@@ -53,6 +53,20 @@ public final class MmsStore {
         if(m.raw==null||m.raw.length>MmsMessage.MAX_BYTES)throw new IOException("MMS bounds exceeded");
         field(m.recipient,256);field(m.sender,256);field(m.subject,1024);field(m.location,2048);field(m.transaction,1024);field(m.status,100);field(m.token,100);field(m.error,1000);
         File[] records=directory.listFiles((d,n)->n.endsWith(".mms"));if(records==null)throw new IOException("Private MMS storage unavailable");long total=0;for(File r:records)total+=r.length();if((!file.exists()&&records.length>=MAX_MESSAGES)||total-file.length()>32L*1024*1024)throw new IOException("MMS archive full; delete old local messages");
+        atomic(file,record(m));
+    }
+    /** A take can outlive the slide being recorded. Compare before committing it. */
+    boolean replaceAudio(MmsMessage original,MmsMessage next)throws IOException{
+        synchronized(MmsBackendLock.LOCK){
+            if(!original.id.equals(next.id)||!path(original.id).isFile())return false;
+            MmsMessage existing=load(original.id);
+            if(existing.pending||existing.incoming||!"Draft".equals(existing.status)
+                    ||!Arrays.equals(record(existing),record(original)))return false;
+            saveDraft(next,false);
+            return true;
+        }
+    }
+    private static byte[] record(MmsMessage m)throws IOException{
         ByteArrayOutputStream bytes=new ByteArrayOutputStream();try(DataOutputStream out=new DataOutputStream(bytes)){out.writeInt(MAGIC);out.writeUTF(m.recipient);out.writeUTF(m.sender);out.writeUTF(m.subject);out.writeUTF(m.location);out.writeUTF(m.transaction);out.writeUTF(m.status);out.writeUTF(m.token);out.writeUTF(m.error);out.writeLong(m.created);out.writeLong(m.declaredSize);out.writeInt(m.subscription);out.writeBoolean(m.incoming);out.writeBoolean(m.pending);out.writeBoolean(m.voice);writeBlob(out,m.raw);out.writeInt(m.slides.size());
             for(MmsMessage.Slide s:m.slides){
                 out.writeUTF(s.text);out.writeUTF(s.mime);out.writeUTF(s.name);
@@ -61,7 +75,7 @@ public final class MmsStore {
                 out.writeUTF(s.audioMime);out.writeUTF(s.audioName);writeBlob(out,s.audio);
             }
         }
-        if(bytes.size()>MAX_RECORD)throw new IOException("MMS record bounds exceeded");atomic(file,bytes.toByteArray());
+        if(bytes.size()>MAX_RECORD)throw new IOException("MMS record bounds exceeded");return bytes.toByteArray();
     }
     public synchronized void delete(String id)throws IOException{MmsMessage m=load(id);if(m.pending)throw new IOException("Transport result is pending; this message cannot be deleted yet");Files.delete(path(id).toPath());}
     public static void atomic(File file,byte[] bytes)throws IOException{File temp=new File(file.getParentFile(),file.getName()+".new");try(FileOutputStream out=new FileOutputStream(temp)){out.write(bytes);out.getFD().sync();}try{Files.move(temp.toPath(),file.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException unsupported){Files.move(temp.toPath(),file.toPath(),StandardCopyOption.REPLACE_EXISTING);}}

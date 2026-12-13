@@ -60,7 +60,8 @@ final class MmsPreview {
         if(old!=null)old.release();
     }
 
-    void play(byte[] data,Runnable failed){
+    void play(byte[] data,Runnable failed){play(data,failed,()->{});}
+    void play(byte[] data,Runnable failed,Runnable completed){
         stop();
         if(mute||data.length==0)return;
         try{
@@ -81,7 +82,7 @@ final class MmsPreview {
                 if(player!=p)return;
                 try{p.start();}catch(RuntimeException unavailable){failed.run();}
             });
-            player.setOnCompletionListener(p->{if(player==p)stop();});
+            player.setOnCompletionListener(p->{if(player==p){stop();completed.run();}});
             player.setOnErrorListener((p,what,extra)->{if(player==p)failed.run();return true;});
             player.prepareAsync();
         }catch(RuntimeException unavailable){failed.run();}

@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.*;
 import android.telephony.SubscriptionManager;
 import dev.k770.nativeui.*;
+import dev.k770.nativeui.messages.MmsRecipientPicker;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -18,7 +19,7 @@ public final class SonyMmsApp implements SonyApp {
     private static final int CAMERA_BASE=0x4d00;
     private int cameraSequence;
     public static boolean cameraRequest(int request){return (request&~255)==CAMERA_BASE;}
-    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND}
+    private enum Page {COMPOSE,MORE,SLIDE,PICTURE,IMAGE_EDIT,TEXT,NUMBER,SUBJECT,DURATION,REVIEW,INBOX,READ,READ_MORE,SETTINGS,PROFILE,LAYOUT,RESIZE,CREATION,IMPORT_CONFIRM,SIZE,NOTICE,DELETE,BUSY,PREVIEW,EXIT,TEMPLATE_TITLE,TEMPLATES,SOUND,VOICE,ADDRESS,CONTACTS,VOICE_COPY}
     private final SonyUi ui;private final SonyEditor editor=new SonyEditor();private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"sony-mms-ui");t.setDaemon(true);return t;});
     private final Paint paint=new Paint();private final SharedPreferences preferences;
@@ -34,6 +35,10 @@ public final class SonyMmsApp implements SonyApp {
     private static final String[] MORE={"Send","Add picture","Add sound","Edit text","Slide","Layout",
             "Subject","Save message","Preview","Delete message","Save as template"};
     private static final String[] TEMPLATE_MORE={"Save","Add picture","Add sound","Edit text","Slide","Layout","Preview"};
+    private final VoicePanel voice;
+    private final VoiceLabels voiceLabels;
+    private final MmsRecipientPicker contacts;
+    private boolean newVoice;
     private MmsMessage proposed;
     private boolean direct;
     private static Page setting(String id){
@@ -76,7 +81,24 @@ public final class SonyMmsApp implements SonyApp {
     private final Runnable tick=this::advance;
     public SonyMmsApp(SonyUi ui){this(ui,false);}
     SonyMmsApp(SonyUi ui,boolean mutePlayback){
+        this(ui,mutePlayback,new VoiceRecorder(ui.activity),VoicePanel.microphone(ui),null);
+    }
+    SonyMmsApp(SonyUi ui,boolean mutePlayback,VoiceCapture recorder,VoicePanel.Access access,
+               MmsRecipientPicker.Source source){
         this.ui=ui;
+        voiceLabels=new VoiceLabels(ui);
+        voice=new VoicePanel(ui,recorder,access,mutePlayback,new VoicePanel.Host(){
+            public void use(byte[] clip,boolean saveOnly){attachVoice(clip,saveOnly);}
+            public void leave(){
+                if(newVoice){message=null;newVoice=false;active=false;ui.exit();}
+                else{page=Page.SOUND;row=0;}
+            }
+        });
+        MmsRecipientPicker.Host recipientHost=new MmsRecipientPicker.Host(){
+            public void cancel(){finishLookup(null);}
+            public void selected(String number){finishLookup(number);}
+        };
+        contacts=source==null?new MmsRecipientPicker(ui,recipientHost):new MmsRecipientPicker(ui,recipientHost,source);
         composerView=new MmsComposerView(ui);
         previewView=new MmsPreview(ui,mutePlayback);
         library=new PictureTemplates(ui.activity);
@@ -88,6 +110,7 @@ public final class SonyMmsApp implements SonyApp {
         if(destroyed)return false;
         Page target=setting(id);
         if(target==null&&!Arrays.asList("Msg_Sett_MMS","Msg_Sett_MMS_Profile","MmsCompose","MmsInbox","MmsRead").contains(id))return false;
+        voice.reset();contacts.close();newVoice=false;
         stopPreview();message=null;messages.clear();drafts=false;reviewPresented=false;
         active=true;epoch++;row=slide=scroll=0;tool=-1;picture=null;
         previewOnly=templateEdit=false;templateKey=templateTitle="";revision=0;
@@ -109,7 +132,10 @@ public final class SonyMmsApp implements SonyApp {
             s.textTop=preferences.getBoolean("textTop",false);
             String body=args==null?"":args.getString("body","");
             if(!message.voice&&body.length()<=MmsMessage.MAX_TEXT)s.text=body;
-            message.slides.add(s);persist(Page.COMPOSE,true);return true;
+            message.slides.add(s);
+            if(message.voice){newVoice=true;beginVoice();}
+            else persist(Page.COMPOSE,true);
+            return true;
         }
         if(id.equals("MmsRead")){load(args==null?"":args.getString("id",""),Page.READ);return true;}
         drafts=args!=null&&args.getBoolean("drafts");refresh();return true;
@@ -260,17 +286,21 @@ public final class SonyMmsApp implements SonyApp {
             case PREVIEW:previewView.draw(c,current(),picture(),t(playing?"Stop":"Play"),t("Back"));break;
             case MORE:composer(c);ui.dimMessages(c);ui.messageMore(c,tr(templateEdit?TEMPLATE_MORE:MORE),row,t("Select"),t("Back"));break;
             case TEMPLATE_TITLE:ui.smallEditor(c,t("Save as template"),t("Title:"),editor,t("Save"),t("Cancel"));break;
-            case SOUND:ui.list(c,t("Sound"),tr("Replace","Remove"),row,t("Select"),t("Back"));break;
+            case SOUND:ui.list(c,v("Sound"),soundRows(),Math.min(row,soundRows().size()-1),v("Select"),v("Back"));break;
+            case VOICE:voice.draw(c);break;
+            case VOICE_COPY:ui.message(c,v("Voice message"),"Draft changed. Save this recording and the original slides as a new draft?",0,v("Yes"),v("No"));break;
+            case ADDRESS:ui.list(c,v("Send to"),Arrays.asList(v("Contacts look-up"),v("Enter phone no.")),row,v("Select"),v("Back"));break;
+            case CONTACTS:contacts.draw(c);break;
             case SLIDE:ui.list(c,t("Slide"),tr("Add before","Add after","Delete slide","Slide timing"),Math.min(row,3),t("Select"),t("Back"));break;
             case PICTURE:ui.list(c,t("Picture options"),tr("Replace","Timing","Rotate","Resize","Edit","Information"),Math.min(row,5),t("Select"),t("Back"));break;
             case IMAGE_EDIT:ui.list(c,t("Edit"),tr("Rotate","Resize","Remove"),Math.min(row,2),t("Select"),t("Back"));break;
             case TEXT:ui.messageEditor(c,editor,t("OK"),t("Cancel"));break;
-            case NUMBER:ui.smallEditor(c,t("Phone number"),t("Number:"),editor,t("OK"),t("Cancel"),60185);break;
+            case NUMBER:ui.smallEditor(c,t("Phone number"),t("Number:"),editor,t("OK"),t("Contacts"),60185);break;
             case SUBJECT:ui.smallEditor(c,t("Subject"),"",editor,t("OK"),t("Cancel"));break;
             case DURATION:ui.smallEditor(c,t("Slide timing"),t("Duration (sec.):"),editor,t("OK"),t("Cancel"),60314);break;
             case REVIEW:ui.messageReview(c,message==null?"":message.recipient,t("Send"),t("Back"));ui.text(c,"MMS · "+encodedSize()+" KB",21,232,18,ui.artwork.color("Input_text"));reviewPresented=active;break;
             case INBOX:{List<String> rows=new ArrayList<>();for(MmsMessage m:messages)rows.add((m.incoming?m.sender:m.recipient).isEmpty()?m.subject.isEmpty()?t("(no recipient)"):m.subject:(m.incoming?m.sender:m.recipient));if(rows.isEmpty())ui.message(c,t(drafts?"Drafts":"Inbox"),t("No messages"),0,t("Write new"),t("Back"));else ui.list(c,t(drafts?"Drafts":"Inbox"),rows,Math.min(row,rows.size()-1),t("View"),t("Back"));break;}
-            case READ:ui.message(c,t("Picture msg"),readText(),scroll,t(message!=null&&message.status.equals("Download available")?"Download":message!=null&&message.status.equals("Draft")?"Edit":"View"),t("More"));break;
+            case READ:ui.message(c,message!=null&&message.voice?v("Voice message"):t("Picture msg"),readText(),scroll,t(message!=null&&message.status.equals("Download available")?"Download":message!=null&&message.status.equals("Draft")?"Edit":"View"),t("More"));break;
             case READ_MORE:ui.list(c,t("More"),tr("View","Copy to draft","Delete message","Close pending result"),Math.min(row,3),t("Select"),t("Back"));break;
             case SETTINGS:ui.list(c,t("Picture message"),tr("MMS profile","Auto-download","Text layout","Message size","Drafts","Inbox","Picture scaling","Creation mode"),Math.min(row,7),t("Select"),t("Back"));break;
             case PROFILE:ui.message(c,t("MMS profile"),"Android carrier profile\nSIM: "+SubscriptionManager.getDefaultSmsSubscriptionId()+"\nUses the selected SIM's carrier MMS provisioning.\nNo local MMS server is configured.\nSelect to open Android APN settings.",0,t("Select"),t("Back"));break;
@@ -325,7 +355,7 @@ public final class SonyMmsApp implements SonyApp {
     }
     private void advance(){
         if(!playing||!active||destroyed||page!=Page.PREVIEW)return;
-        if(slide+1<message.slides.size()){slide++;startSlide();}
+        if(previewBack!=Page.SOUND&&slide+1<message.slides.size()){slide++;startSlide();}
         else stopPreview();
         ui.invalidate();
     }
@@ -336,17 +366,85 @@ public final class SonyMmsApp implements SonyApp {
             if(previewOnly)templates(templateKey);
             else page=previewBack;
         }else if(key==LEFT||key==RIGHT){
+            if(previewBack==Page.SOUND)return;
             int count=message.slides.size();
             slide=(slide+count+(key==RIGHT?1:-1))%count;
             startSlide();
         }else if(key==LSK||key==SELECT){
-            slide=0;startSlide();
+            if(previewBack!=Page.SOUND)slide=0;
+            startSlide();
         }
     }
-    private void soundAction(){
-        if(MmsPicture.sound(current()).length==0)pick(true);
-        else{page=Page.SOUND;row=0;}
+    private String v(String key){return voiceLabels.text(key);}
+    private List<String> soundRows(){
+        List<String> rows=new ArrayList<>(Arrays.asList(v("From recorder"),v("From file")));
+        if(current()!=null&&MmsPicture.sound(current()).length!=0){
+            rows.add(v("Play"));rows.add(v("Remove"));
+        }
+        return rows;
     }
+    private void soundAction(){page=Page.SOUND;row=0;}
+    private int maximum(){return preferences.getInt("maximum",300*1024);}
+    private void beginVoice(){
+        if(!editable()||current()==null)return;
+        try{
+            int bytes=VoiceClip.capacity(message,slide,maximum());
+            page=Page.VOICE;voice.open(newVoice,bytes);
+        }catch(IOException invalid){note(invalid.getMessage(),Page.COMPOSE);}
+    }
+    private void attachVoice(byte[] clip,boolean saveOnly){
+        if(!editable()||page!=Page.VOICE||current()==null)return;
+        final boolean first=newVoice;
+        final MmsMessage original=message;
+        final MmsMessage next;
+        try{next=VoiceClip.attach(message,slide,clip,maximum());}
+        catch(IOException invalid){note(invalid.getMessage(),Page.VOICE);return;}
+        if(templateEdit){voice.reset();message=next;picture=null;page=Page.COMPOSE;return;}
+        // Keep the previous slide and the reviewed take until the private write succeeds.
+        int token=++epoch;
+        page=Page.BUSY;reviewPresented=false;
+        worker.execute(()->{
+            try{
+                MmsStore store=MmsBackend.store(ui.activity);
+                if(first)store.saveDraft(next,true);
+                else if(!store.replaceAudio(original,next)){
+                    main.post(()->{
+                        if(token!=epoch||destroyed)return;
+                        voice.reset();proposed=next;message=null;page=Page.VOICE_COPY;ui.invalidate();
+                    });
+                    return;
+                }
+                main.post(()->{
+                    if(token!=epoch||destroyed)return;
+                    voice.reset();message=next;newVoice=false;picture=null;page=Page.COMPOSE;
+                    if(first){
+                        if(saveOnly){drafts=true;refresh();return;}
+                        if(message.recipient.isEmpty()){row=0;page=Page.ADDRESS;}
+                        else edit(Page.NUMBER,message.recipient,true,21);
+                    }
+                    ui.invalidate();
+                });
+            }catch(IOException|RuntimeException problem){
+                main.post(()->{
+                    if(token==epoch&&!destroyed)note("Cannot save this recording. Check draft storage.",Page.VOICE);
+                });
+            }
+        });
+    }
+    private void lookup(){
+        page=Page.CONTACTS;contacts.open();
+    }
+    private void finishLookup(String number){
+        if(!active||page!=Page.CONTACTS)return;
+        contacts.close();page=Page.NUMBER;
+        if(number!=null){
+            if(MmsMessage.recipient(number))editor.set(number);
+            else note("Choose a phone number with up to 20 digits.",Page.NUMBER);
+        }
+        ui.invalidate();
+    }
+    /** Focus changes and overlays can hide the recorder without pausing the Activity. */
+    public void interruptVoice(){voice.interrupt();}
     private void composeKey(int key,int unicode,int repeat,boolean previous){
         if(!editable()){page=Page.READ;return;}
         if(previous){page=Page.EXIT;row=0;}
@@ -418,6 +516,33 @@ public final class SonyMmsApp implements SonyApp {
             if(repeat!=0)return true;
             clearAttachment();
         }
+        if(page==Page.VOICE_COPY){
+            if(repeat!=0)return true;
+            if(key==LSK&&proposed!=null){
+                message=proposed;proposed=null;
+                message.id=UUID.randomUUID().toString();message.created=System.currentTimeMillis();
+                persist(Page.COMPOSE,true);
+            }else if(previous||key==RSK||key==SELECT){
+                proposed=null;drafts=true;refresh();
+            }
+            ui.invalidate();return true;
+        }
+        if(page==Page.VOICE){voice.key(key,repeat);return true;}
+        if(page==Page.CONTACTS){contacts.key(key,unicode,repeat);return true;}
+        if(page==Page.ADDRESS){
+            if(previous||key==RSK)page=Page.COMPOSE;
+            else if(key==UP||key==DOWN)row=1-row;
+            else if(select&&repeat==0){
+                int method=row;
+                edit(Page.NUMBER,message.recipient,true,21);
+                if(method==0)lookup();
+            }
+            ui.invalidate();return true;
+        }
+        if(page==Page.NUMBER&&key==RSK){
+            if(repeat==0)lookup();
+            ui.invalidate();return true;
+        }
         if(page==Page.TEXT||page==Page.NUMBER||page==Page.SUBJECT||page==Page.DURATION||page==Page.TEMPLATE_TITLE){
             editorKey(key,unicode,repeat,previous,select);ui.invalidate();return true;
         }
@@ -446,7 +571,7 @@ public final class SonyMmsApp implements SonyApp {
         }
         if(page==Page.READ&&key==RSK){page=Page.READ_MORE;row=0;ui.invalidate();return true;}
         if(previous||key==RSK){switch(page){case READ:refresh();break;case READ_MORE:page=Page.READ;break;case IMAGE_EDIT:page=Page.PICTURE;row=0;break;case MORE:case PICTURE:case SOUND:case SLIDE:case REVIEW:case EXIT:page=editable()?Page.COMPOSE:Page.READ;break;case DELETE:page=Page.READ;break;case RESIZE:case CREATION:case LAYOUT:closeChoices();break;case SIZE:page=back;break;case PROFILE:page=Page.SETTINGS;break;default:active=false;ui.exit();}ui.invalidate();return true;}
-        int max=page==Page.MORE?(templateEdit?TEMPLATE_MORE:MORE).length-1:page==Page.SOUND?1:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?7:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
+        int max=page==Page.MORE?(templateEdit?TEMPLATE_MORE:MORE).length-1:page==Page.SOUND?soundRows().size()-1:page==Page.SLIDE||page==Page.READ_MORE?3:page==Page.PICTURE?5:page==Page.SETTINGS?7:page==Page.RESIZE?3:page==Page.CREATION?2:page==Page.LAYOUT?1:page==Page.SIZE||page==Page.EXIT||page==Page.IMAGE_EDIT?2:page==Page.INBOX?Math.max(0,messages.size()-1):0;
         if(key==UP||key==DOWN){if(page==Page.READ)scroll=Math.max(0,scroll+(key==DOWN?1:-1));else row=Math.max(0,Math.min(max,row+(key==DOWN?1:-1)));ui.invalidate();return true;}
         if(key==CLEAR&&page==Page.READ){page=Page.DELETE;ui.invalidate();return true;}
         if(!select)return false;
@@ -458,8 +583,11 @@ public final class SonyMmsApp implements SonyApp {
             case SLIDE:slideAction();break;
             case PICTURE:pictureAction();break;
             case SOUND:
-                if(row==0)pick(true);
-                else{MmsPicture.removeSound(current());persist(Page.COMPOSE);}
+                if(repeat!=0||!editable()||current()==null)break;
+                if(row==0)beginVoice();
+                else if(row==1){page=Page.COMPOSE;pick(true);}
+                else if(row==2){previewBack=Page.SOUND;page=Page.PREVIEW;startSlide();}
+                else{MmsPicture.removeSound(current());message.voice=false;persist(Page.COMPOSE);}
                 break;
             case IMAGE_EDIT:
                 if(row==0)transform(true);
@@ -625,7 +753,8 @@ public final class SonyMmsApp implements SonyApp {
     @Override public void pause(){
         reviewPresented=false;
         stopPreview();
-        if(active&&!templateEdit&&page!=Page.BUSY&&!cameraRequest(attachmentRequest)&&editable()){
+        voice.interrupt();contacts.pause();
+        if(active&&!newVoice&&!templateEdit&&page!=Page.VOICE&&page!=Page.BUSY&&!cameraRequest(attachmentRequest)&&editable()){
             if(page==Page.TEXT)current().text=editor.text;
             else if(page==Page.SUBJECT)message.subject=editor.text;
             else if(page==Page.NUMBER&&MmsMessage.recipient(editor.text))message.recipient=editor.text;
@@ -640,13 +769,14 @@ public final class SonyMmsApp implements SonyApp {
     @Override public void resume(){
         if(destroyed)return;
         active=true;
+        if(page==Page.CONTACTS)contacts.resume();
         if(page==Page.TEMPLATES){templates(templateKey);return;}
         if(page==Page.PREVIEW&&!previewOnly){stopPreview();page=previewBack;}
         if(page==Page.READ&&message!=null&&message.pending)load(message.id,Page.READ);
         ui.invalidate();
     }
     @Override public void destroy(){
-        pause();destroyed=true;epoch++;
+        pause();destroyed=true;epoch++;voice.destroy();contacts.destroy();
         worker.shutdown();main.removeCallbacksAndMessages(null);
         if(picture!=null)picture.recycle();
         picture=null;
@@ -656,6 +786,10 @@ public final class SonyMmsApp implements SonyApp {
         b.putBoolean("direct",direct);b.putString("page",page.name());b.putString("back",back.name());
         b.putInt("slide",slide);b.putInt("tool",tool);b.putInt("row",row);b.putBoolean("drafts",drafts);
         b.putInt("cameraSequence",cameraSequence);
+        if(newVoice&&page!=Page.BUSY){
+            b.putBoolean("newVoice",true);b.putString("recipient",message.recipient);
+            return b;
+        }
         if(previewOnly||templateEdit||!templateKey.isEmpty()){
             b.putString("pictureTemplate",templateKey);b.putLong("revision",revision);
             b.putBoolean("previewOnly",previewOnly);b.putBoolean("templateEdit",templateEdit);
@@ -674,6 +808,11 @@ public final class SonyMmsApp implements SonyApp {
     }
     @Override public void restore(Bundle b){
         if(b==null||destroyed)return;
+        voice.reset();contacts.close();newVoice=false;
+        if(b.getBoolean("newVoice")){
+            Bundle args=new Bundle();args.putBoolean("voice",true);
+            args.putString("recipient",b.getString("recipient",""));open("MmsCompose",args);return;
+        }
         stopPreview();epoch++;message=null;proposed=null;picture=null;clearAttachment();
         cameraSequence=b.getInt("cameraSequence");
         templateKey=templateTitle="";previewOnly=templateEdit=false;revision=0;
@@ -700,7 +839,10 @@ public final class SonyMmsApp implements SonyApp {
             restored=Page.COMPOSE;
             if(b.containsKey("cameraUri"))deferredPicker=new Intent().setData(Uri.parse(b.getString("cameraUri")));
         }
-        if(restored==Page.IMPORT_CONFIRM)restored=Page.COMPOSE;
+        if(restored==Page.IMPORT_CONFIRM||restored==Page.VOICE)restored=Page.COMPOSE;
+        if(restored==Page.CONTACTS)restored=Page.NUMBER;
+        if(restored==Page.VOICE_COPY){drafts=true;restored=Page.INBOX;}
+        if(back==Page.VOICE||back==Page.CONTACTS)back=Page.COMPOSE;
         if(restored==Page.REVIEW||restored==Page.BUSY||restored==Page.PREVIEW||restored==Page.DELETE
                 ||restored==Page.EXIT||restored==Page.NOTICE)restored=Page.READ;
         if(restored==Page.INBOX)refresh();

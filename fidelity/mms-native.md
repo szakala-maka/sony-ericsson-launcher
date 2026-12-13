@@ -10,6 +10,36 @@ The three internal entries in the bundled Sony menu open in `SonyMmsApp` (app ID
 
 Use the saved selection when testing an existing profile. Move the cursor, cancel and reopen to check the original mark. Select a different row, reopen to check persistence, then restore the original value. Creation mode's right softkey opens `NOTICE` for Info.
 
+## Voice recording and lookup in v0.32
+
+The Voice message choice and standby Voice message action open the recorder.
+The first recording needs an explicit start after any permission request.
+The recorder uses a private cache descriptor. Interruption cancels the
+current take. Reviewed bytes stay in memory until the user applies them.
+A retake keeps the previous audio available until valid audio arrives.
+The first Send saves a new private draft and opens recipient selection.
+A supplied standby number is editable. Save message opens the private
+drafts list. No audio bytes are placed in Android saved state.
+
+The Sound page offers From recorder and From file. An existing sound
+adds Play and Remove. Use replaces sound on the current slide after
+counting the space freed by the previous sound. A picture and its caption
+survive. The recorder compares the on-disk draft with its original
+under the MMS lock. A changed or missing record offers a separate
+copy with a fresh ID. Templates remain separate until explicitly saved. Audio uses
+AMR-NB speech frames and 20 ms timing with a one-second slide minimum.
+
+Contacts look-up also opens from the number editor. Filter the list with
+name digits or phone digits. A contact can have multiple numbers.
+Selecting a number returns to the editor for review. The final Send
+requires a rendered confirmation, the left softkey and SMS enrollment.
+
+See the [voice labels](voice-label-tests/README.md),
+[recorder artwork](voice-view-tests/README.md),
+[recording tests](voice-recorder-tests/README.md),
+[clip checks](voice-clip-tests/README.md) and
+[recipient tests](mms-recipient-tests/README.md).
+
 ## Templates and audio in v0.24
 
 See [original slide assets](stock-mms-tests/README.md),

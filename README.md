@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Voice messages and contact lookup
+
+![Voice message recording and recipient lookup with generated sound and sample contacts](docs/voice-0.32.0.gif)
+
+Choose **Messaging > Write new > Voice message**. Select **Record**, then **Stop**. Press Centre to listen, **Record new** to try again, or **Down** for draft options. The first **Send** opens addressing. Only the final **Send** softkey on the recipient review submits the message.
+
+In a picture message, choose **More > Add sound > From recorder**. The number editor now has a **Contacts** softkey. Search by keypad spelling or digits, then select the number to review.
+
+See [voice messages](docs/release-0.32.0.md) for recording limits and cancellation.
+
 ## Camera and video
 
 ![Sony camera controls on Android with a simulated viewfinder](docs/camera-0.31.0.gif)
@@ -298,7 +308,7 @@ If the theme supplies wallpaper, **Up** or **Down** switches between Android hom
 - Android apps catalog with component-specific launching, multilingual keypad search, folders, favourites and app information.
 - Native shared-volume and scoped file browsing, create/rename/delete, previews, Copy/Cut/Paste with destination readback verification and cooperative cancellation; sharing and unsupported-format viewers are explicit secondary Android boundaries.
 
-- SMS contact lookup, picture and voice MMS drafts and explicit transport, plus Email accounts, local folders and explicit TLS mail operations. Carrier and server compatibility depend on the device and account.
+- SMS and MMS contact lookup, picture and recorded voice MMS drafts and explicit transport, plus Email accounts, local folders and explicit TLS mail operations. Carrier and server compatibility depend on the device and account.
 - MusicDJ uses the four original MIDI banks. VideoDJ supports a local timeline and silent AVC/MP4 export. The Android export differs from the original 3GP output.
 - Games and Applications open the bundled Java ME catalogs. Applications also links to installed Android apps. See [the adapter notes](fidelity/jme-native.md) for missing features and Photo Mate compatibility changes.
 

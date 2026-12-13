@@ -294,7 +294,11 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
     @Override protected void onResume(){super.onResume();resumed=true;if(activityMenu!=null)activityMenu.start();immersive();if(originalView!=null)originalView.start();if(activeApp!=null)activeApp.resume();if(nav!=null&&nav.screen()==NativeNavigation.Screen.APPS)refreshApps();}
     @Override protected void onPause(){if(keySetup!=null)keySetup.close();interruptStandby();clearPress();resumed=false;if(activityMenu!=null)activityMenu.stop();if(idle!=null)idle.resetStandby();if(sounds!=null)sounds.onHostPause();if(activeApp!=null)activeApp.pause();if(originalView!=null)originalView.stop();super.onPause();}
     @Override protected void onDestroy(){if(activityMenu!=null)activityMenu.destroy();for(SonyApp app:sonyApps)app.destroy();super.onDestroy();}
-    @Override public void onWindowFocusChanged(boolean focused){super.onWindowFocusChanged(focused);if(focused)immersive();else{interruptStandby();clearPress();if(idle!=null)idle.resetStandby();}}
+    private void interruptVoice(){
+        if(activeApp instanceof dev.k770.nativeui.mms.SonyMmsApp)
+            ((dev.k770.nativeui.mms.SonyMmsApp)activeApp).interruptVoice();
+    }
+    @Override public void onWindowFocusChanged(boolean focused){if(!focused)interruptVoice();super.onWindowFocusChanged(focused);if(focused)immersive();else{interruptStandby();clearPress();if(idle!=null)idle.resetStandby();}}
     @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(nav==null){pendingApplicationIntent=intent;return;}if(!handleApplicationIntent(intent)&&Intent.ACTION_MAIN.equals(intent.getAction()))home();}
     @Override protected void onSaveInstanceState(Bundle out){
         if(nav==null){if(pendingState!=null)out.putAll(pendingState);super.onSaveInstanceState(out);return;}
@@ -496,7 +500,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         else if(nav.screen()==NativeNavigation.Screen.APPS){if(!shownApps.isEmpty()){appIndex=(appIndex+delta+shownApps.size())%shownApps.size();}}
         else nav.move(delta);redraw();
     }
-    private void showOptions(boolean apps){number="";helpText="";options=apps?appOptions():Arrays.asList(MAIN_OPTIONS);optionMode=apps?"apps":"launcher";optionIndex=0;redraw();}
+    private void showOptions(boolean apps){interruptVoice();number="";helpText="";options=apps?appOptions():Arrays.asList(MAIN_OPTIONS);optionMode=apps?"apps":"launcher";optionIndex=0;redraw();}
     private void activateOption(){
         int selected=optionIndex;boolean appOptions="apps".equals(optionMode);options=null;optionMode="";
         if(appOptions){
@@ -711,7 +715,7 @@ public final class NativeLauncherActivity extends Activity implements NativeLaun
         }
         if(event.getAction()!=KeyEvent.ACTION_DOWN)return super.dispatchKeyEvent(event);
         if(code==KeyEvent.KEYCODE_F3){
-            if(event.getRepeatCount()==0){if(activityMenu.visible())activityMenu.hide();else{options=null;optionMode="";activityMenu.show();}}
+            if(event.getRepeatCount()==0){interruptVoice();if(activityMenu.visible())activityMenu.hide();else{options=null;optionMode="";activityMenu.show();}}
             return true;
         }
         if(activityMenu.visible()){

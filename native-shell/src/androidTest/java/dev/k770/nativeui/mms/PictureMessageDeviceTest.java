@@ -58,7 +58,7 @@ public final class PictureMessageDeviceTest extends Instrumentation {
         @Override public int update(Uri u,ContentValues v,String s,String[] a){throw new AssertionError();}
         @Override public int delete(Uri u,String s,String[] a){throw new AssertionError();}
     }
-    private static final class Fixture extends Activity {
+    static final class Fixture extends Activity {
         final File root;
         final Set<String> preferences=new HashSet<>();
         Intent launch;
