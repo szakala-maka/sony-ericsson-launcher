@@ -654,17 +654,19 @@ public final class ShellImprovementsDeviceTest extends Instrumentation {
         SonyApp[] app={null};onUi(()->app[0]=open("MediaPlayer","media"));
         await("music persistence and read-only library complete",()->(Boolean)field(app[0],"stateLoaded")&&!(Boolean)field(app[0],"loading"));
         onUi(()->{
-            Field music=SonyMediaApp.class.getDeclaredField("MUSIC");music.setAccessible(true);check(Arrays.equals((String[])music.get(null),new String[]{"Tracks","Artists","Albums","Playlists","Now playing"}),"music menu order includes playlists");
-            for(int i=0;i<4;i++)key(app[0],SonyApp.DOWN);key(app[0],SonyApp.SELECT);check("NOW".equals(app[0].save().getString("page")),"passive Now playing opens");
+            Field music=SonyMediaApp.class.getDeclaredField("MUSIC");music.setAccessible(true);check(Arrays.equals((String[])music.get(null),new String[]{"Sony Ericsson","Now playing","Artists","Tracks","Playlists"}),"music menu order includes playlists");
+            key(app[0],SonyApp.SELECT);check("NOW".equals(app[0].save().getString("page")),"passive Now playing opens");
             Bundle saved=app[0].save();app[0].pause();app[0].restore(saved);app[0].resume();check("NOW".equals(app[0].save().getString("page")),"passive Now playing restores");render("passive Now playing");
         });
         await("passive restored library load settled",()->!(Boolean)field(app[0],"loading"));
         onUi(()->{
-            key(app[0],SonyApp.RSK);for(int i=0;i<3;i++)key(app[0],SonyApp.DOWN);key(app[0],SonyApp.SELECT);key(app[0],SonyApp.SELECT);
+            key(app[0],SonyApp.BACK);for(int i=0;i<3;i++)key(app[0],SonyApp.DOWN);key(app[0],SonyApp.SELECT);key(app[0],SonyApp.SELECT);
             check("PLAYLIST_NAME".equals(app[0].save().getString("page")),"new playlist editor opens");type(app[0],"Local playlist");key(app[0],SonyApp.LSK);
         });
         await("isolated empty playlist committed",()->!(Boolean)field(app[0],"playlistBusy"));
         onUi(()->{
+            check("PLAYLIST_ADD".equals(app[0].save().getString("page")),"new playlist enters mark picker");
+            key(app[0],SonyApp.BACK);
             check("PLAYLIST".equals(app[0].save().getString("page")),"new empty local playlist saved without playback");render("empty local playlist");
             Bundle saved=app[0].save();app[0].pause();app[0].restore(saved);app[0].resume();check("PLAYLISTS".equals(app[0].save().getString("page")),"playlist restore returns safe list");
             check(storage.creates==0,"passive music never requests service creation");if(!baselinePlayback)check(!SonyPlaybackService.running(),"open/restore/local playlist keep service stopped");stage.home();

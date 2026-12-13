@@ -8,28 +8,29 @@ there is no Android music/gallery/recorder player redirect.
 
 ## Implemented behavior
 
-Music queries actual `MediaStore.Audio.Media` content URIs on an IO executor,
-sorted by title. Artists and albums group those actual rows. Selecting a track
-creates a real service-owned `MediaPlayer` queue; app exit leaves active playback
-running. Play/pause, previous/next, five-second seek, shuffle without repeats
-within a traversal, and repeat off/all/one are implemented. Explicit Next escapes
-repeat-one. Previous restarts a track after three seconds; otherwise it selects
-the previous queue item. Now playing shows actual track/artist/album, elapsed and
-total time, and bounded decoded embedded cover art when present. Without cover
-art it uses the recovered `MEDIAPLAYER_DESKTOP_ICN`, never fabricated album art.
+**Music player** opens with **Now playing** selected. The recovered root order is
+Sony Ericsson, Now playing, Artists, Tracks and Playlists. The Sony Ericsson row
+opens three packaged tracks locally in place of the old online service. The
+root right softkey offers Android library access or a refresh. The app reads
+MediaStore audio on an IO executor, sorts by title and adds Wonderful alarm.
+Artists leads to albums and then tracks. All includes every item at that level.
 
-Music also provides independent named playlists under **Playlists**. **New
-playlist** creates an empty named list without playing anything; names use the
-shared SonyEditor and original Input image/font. Select a list, then More for
-Play, Add media, Rename playlist, Delete playlist, Delete from playlist, Move up,
-Move down, or Sort by (Artist/Title). Add media selects actual queried audio
-rows; an existing reference is marked and cannot be added twice to the same
-list. Multiple lists can reference the same source independently. Selecting a
-track explicitly plays that list in its saved order through SonyPlaybackService.
-Delete playlist and Delete from playlist both require a named Yes/No
-confirmation; Back/No cancels. These operations only delete playlist references,
-never MediaStore content or recordings. Manual Move up/down changes the selected
-track's saved position by one and stays within the list.
+The stopped player shows a title, elapsed time, track number, progress and
+mode icons. It uses the original background even when embedded art is absent.
+The service owns the queue. Leaving the app keeps active playback running.
+Previous restarts a track after three seconds and otherwise selects the previous
+item. With shuffle enabled each traversal avoids duplicates. Explicit Next
+escapes repeat-one. A restored queue waits for Play.
+
+Under **Playlists**, accept the suggested name or type a replacement with
+the keypad. Open Ringtones to mark individual bundled sounds. The right softkey
+on the unmarked folder can mark both sounds together. Open a track list and
+choose **More > Add to playlist** to append one track. Duplicate references in
+one list are ignored. Lists can share the same source. Highlight a saved list and
+use More to rename or delete it. Inside a list, More offers Add media, Information,
+Sort by Artist or Title, Send, Delete and manual reordering for populated lists.
+Delete and C ask for confirmation before removing a reference. No playlist
+operation deletes source files. Send uses the Android chooser for library URIs.
 
 `PlaylistModel`, `TrackRef`, and `PlaybackSnapshot` are Android-free models.
 Versioned, bounded, private SharedPreferences records persist playlist UUIDs,
@@ -38,11 +39,14 @@ queue, current queue index, position bookmark, shuffle and repeat. Writes run on
 the owning IO executor/audio worker and use commit with a visible failure state;
 failed playlist edits revert to the last saved model. Names are trimmed,
 nonempty, at most 80 UTF-16 code units, and unique without case; there are at most
-64 lists and 2,000 tracks per list/queue. Records have a 4 MiB encoded limit.
+64 lists and 2,000 tracks per list/queue. For larger libraries Play takes
+a contiguous range of 2,000 tracks around the selection. Records have a 4 MiB encoded limit.
 Invalid versions, counts, identities, duplicate playlist identities/names or
 tracks, truncation and trailing bytes are rejected as whole records. Malformed
 saved data displays an error and restores an empty, stopped model.
 
+Only three bundled resource URIs are accepted, for Wonderful alarm, Climb
+message and Drops message. The app validates the complete URI against this list.
 Source hints never authorize playback. MediaStore audio is resolved by its exact
 `content://media/<volume>/audio/media/<id>` identity, with a matching row ID and
 readable provider descriptor; titles, `_data` paths and external activities are
@@ -103,16 +107,31 @@ or automatically launched.
 
 ## Keys and integration
 
-All launcher-facing input uses `SonyApp` logical keys. In now playing, Select
-toggles playback; left/right select tracks; up/down seek forward/back five
-seconds; `#` toggles shuffle and `*` cycles repeat. LSK opens the same controls
-as an options list, including refresh library and Stop. RSK/Back navigates
-within media, then calls `SonyUi.exit()` to return to the original menu. End
-exits media without stopping music. Recorder Select/LSK means Record/Stop.
-The music root order is Tracks, Artists, Albums, Playlists, Now playing. In a
-playlist Select plays the selected track and LSK opens More; Add media uses
-Select/LSK to add one row at a time and Back returns. Name entry uses the shared
-physical/multitap editor; no Android text or confirmation dialogs are introduced.
+In **Now playing**, Select or the left softkey toggles playback. Left and Right
+change tracks. Up and Down seek five seconds. # toggles shuffle and * cycles
+repeat off, all and one. The right softkey opens More. Use Settings for Play mode,
+Equalizer and Stereo widening. File offers Information, Add to playlist, Send
+and Stop. Back steps out of the current view. End and Minimize leave music
+running. In Recorder use Select or the left softkey to record or stop.
+
+Play mode toggles Shuffle and Loop independently. Loop alternates On and Off.
+The recovered equalizer profiles use integer bar heights between 0 and 16.
+
+| Profile | Five bands from left to right |
+| --- | --- |
+| Normal | 8, 8, 8, 8, 8 |
+| Bass | 13, 8, 8, 8, 11 |
+| Voice | 8, 8, 8, 14, 8 |
+| Treble boost | 8, 8, 8, 8, 14 |
+
+Manual starts flat when opened from a preset. Left and Right choose a band,
+Up and Down change it, Done saves, Back discards. Settings persist locally.
+The Android mapping uses one dB per step relative to 8, limited by device
+support. Stereo widening requests the optional Virtualizer at half strength
+when adjustable. The effects attach only to a started player session and are
+released with it. Android 9 and newer also refresh effects on output route
+changes. Unsupported effects leave playback available. This mapping does
+not establish the frequency response of a physical K770.
 
 The host forwards lifecycle methods and `permissionResult`. Request codes are
 7730 audio, 7731 images, 7732 video, 7733 microphone, and 7734 notifications;
@@ -138,56 +157,31 @@ The exact IDs and original titles/icons come from bundled
 radio/video/PictureEditor/recorder under Entertainment, and LatestPicture under
 Hidden_Elements. Canvas screens use `SonyUi`, the original verified VanillaGlow
 background/highlight, original Sony fonts, theme colors, original title/softkey
-helpers, and recovered menu icons. Native music fallback and recorder icons use
-`MEDIAPLAYER_DESKTOP_ICN` and `ENTERTAINMENT_MENU_SOUNDRECORDER_ICN`.
-
-Playlist command evidence is separate from the desktop `menu.ml` route:
-`docs/k770-offline-files-recovery.md` and the `op.media-local.playlist` entry in
-`research/offline-files-recovery/outcomes.json` record New playlist, Add media,
-Sort by/Title, Rename playlist, Delete from playlist confirmation and Delete
-playlist. The recovery document also records Artist/Title sort choices and
-explicitly says manual drag/reorder was absent in the inspected menu. The later
-`docs/k770-offline-files-final-recovery.md` and matching
-`research/offline-files-final-recovery/semantic-inspections.json` record bounded
-original cold retention of the Title-sorted two-track list. These are existing
-firmware observations, not results of this Android implementation. Commands
-resolve exact English strings through SonyUi when recovered; fallback/status
-strings use the same Sony font. Move up/down, the combined More menu, Android
-MediaStore picker/checkmark projection, uniqueness/size limits and comparison
-rules are Android implementation choices. Their firmware layouts, geometry and
-manual-reorder behavior are unproved.
-
-This is functional native application behavior with original-resource styling.
-The media app body geometry, English adaptation/status strings, queue semantics,
-and video rectangle have not been qualified against physical K770 media screens.
-Exact English labels are resolved from the recovered language when available;
-explicit adaptation labels use that same original font. No media-player control
-sprites or handset-specific media-layout measurements are asserted as recovered.
-Android system permission dialogs, notifications, and hardware video decoding
-are platform adaptations. DRM, streaming, equalizer, artwork
-editing, recording sharing/export, background microphone capture, and FM tuning
-are not implemented. Library refresh is explicit; there is no provider observer.
-Gallery access follows the permission scope the OS grants, including limited
-photo/video selection compatibility behavior on newer Android versions.
+helpers, and recovered menu icons. The recorder uses
+`ENTERTAINMENT_MENU_SOUNDRECORDER_ICN`. The library uses bank records
+60669, 60635 and 60636. The stopped player uses 60695, 60471 and 60485.
+The EQ panel uses 60465 through 60467. The original stopped frames establish
+placement for the five EQ icons. Active progress, pause, playing and album art
+placement are estimates. Playlist reordering, Android permissions and sharing
+are adaptations. There is no streaming, DRM, recording export or FM tuner.
 
 ## Validation
 
-Executed without a root build or device interaction:
+- Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelity/media-native-tests/Test-Media.ps1` for queue and storage models. The v0.27 run passed 10,329 order checks and 53,423 playlist checks.
+- [Library](music-library-tests/check.py), [Now playing](now-playing-tests/README.md), [More](music-more-tests/verify.py), [Equalizer](equalizer-view-tests/Test-EqualizerView.ps1) and [session effects](session-effects-tests/Test-SessionEffects.ps1) have separate host checks. Reference comparisons require the local emulator capture workspace.
+- On the isolated AVD, `MusicDeviceTest` uses private preferences and intercepts the playback binding. It tests navigation, settings, playlists and in-memory AAC decoding. It sends no samples to an audio output. After installing both debug APKs on a disposable emulator with playback stopped, run the following command.
 
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File android-launcher/fidelity/media-native-tests/Test-Media.ps1`: PASS, 10,322 queue checks. Covers empty/clamped queues, natural completion, manual wrap, repeat-one escape, repeat-all, shuffle traversal for sizes 1–100, and shuffle previous history.
-- The same command also runs `PlaylistModelTest`: PASS, 53,413 checks (63,735 combined). Covers named-list isolation, rename/delete cancellation, add/remove/reorder/sort, exact provider/recording identities, round trips, unavailable-item resolution, clamped settings, no-autoplay model restoration, exhaustive byte truncation, invalid versions/counts and repeated randomized reorder persistence. This is host-model evidence; it does not simulate Android service lifecycle or prove device audio behavior.
-- Focused `javac -encoding UTF-8 -source 8 -target 8 -classpath <Android SDK>/platforms/android-35/android.jar -sourcepath android-launcher/native-shell/src/main/java -d <temporary-output> <media-package Java files>`: PASS. Compatibility deprecation warnings are expected for the API 26 code paths and legacy immersive flags. This also resolves the referenced shared original-resource helpers, without modifying them.
+```powershell
+adb -s <serial> shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.MusicDeviceTest
+```
 
-Device validation remains required: grant/deny/revoke each media permission;
-seed audio with known metadata/art and verify real playback plus seek, shuffle,
-repeat, notification, screen-off, focus interruption and unplug; save/play a
-short recording and test leaving while recording; open rotated/large images and
-real/unsupported videos; check API 26/32/33/35 foreground-service behavior. Do
-not start a microphone test without an explicit user Record action.
-Playlist-specific device checks remain with the integrating parent: create two
-named lists, edit/order each independently, cancel/confirm both deletion kinds,
-Play a selected playlist through the existing notification/session, revoke or
-remove a track, kill/reopen the process, and verify that the queue/settings return
-stopped with no service/foreground notification until an explicit Play. No root
-Gradle build, device control, real audio playback or recording was performed by
-the media implementation sub-agent.
+The runner writes 39 PNGs under the launcher's private `files/display-checks`
+directory. For a local firmware comparison use Pillow and
+`python now-playing-tests/compare_android.py <frames> <references>` from this
+directory. Frames must be unscaled music27 PNGs. References must contain the
+original files-recovery-a and files-final-b folders. The report compares 29
+screen bodies from y=28 through 289 and reports exact RGB matches and mean
+absolute channel differences. This excludes the status and softkey strips.
+Android rows, permissions, theme blending and fonts can differ.
+
+- Physical phone testing remains open for library grants and removal, audible playback, EQ and stereo output, focus interruptions, unplugging, notification controls, recording and vendor codecs.

@@ -10,6 +10,6 @@ final class MediaPersistence {
     static boolean playlists(Context context,PlaylistModel model){return context.getSharedPreferences(FILE,Context.MODE_PRIVATE).edit().putString(LISTS,model.encode()).commit();}
     static boolean queue(Context context,PlaybackSnapshot snapshot){return context.getSharedPreferences(FILE,Context.MODE_PRIVATE).edit().putString(QUEUE,snapshot.encode()).commit();}
     static TrackRef ref(MediaItem item){return new TrackRef(item.uri.toString(),item.title,item.artist,item.album,item.duration);}
-    static MediaItem item(TrackRef ref){return new MediaItem(android.net.Uri.parse(ref.uri),ref.title,ref.artist,ref.album,ref.duration,0);}
+    static MediaItem item(TrackRef ref){if(TrackRef.stock(ref.uri))return MediaLibrary.original(ref.uri);return new MediaItem(android.net.Uri.parse(ref.uri),ref.title,ref.artist,ref.album,ref.duration,0);}
     private MediaPersistence(){}
 }

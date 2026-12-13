@@ -36,6 +36,15 @@ public final class SonyPlaybackService extends Service {
     private final PlaybackOrder order=new PlaybackOrder();
     private List<MediaItem> queue=Collections.emptyList();
     private MediaPlayer player;
+    private final SessionEffects effects=new SessionEffects();
+    private volatile String effectNotice="";
+    private volatile int queueIndex=-1,queueLength;
+    private void updateSound(){
+        if(player==null||!ready)return;
+        MusicSound sound=MusicSound.read(this);
+        try{effectNotice=effects.apply(player.getAudioSessionId(),sound.gains(),sound.stereo);}
+        catch(RuntimeException unavailable){effectNotice="Audio effects unavailable on this device.";}
+    }
     private MediaSession session;
     private AudioManager audio;
     private AudioFocusRequest focus;
@@ -50,6 +59,10 @@ public final class SonyPlaybackService extends Service {
     private final BroadcastReceiver noisy=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){worker.post(()->pauseInternal(true));}};
     public final class LocalBinder extends Binder {
         public State state(){return state;}
+        public int index(){return queueIndex;}
+        public int count(){return queueLength;}
+        public String effectNotice(){return effectNotice;}
+        public void soundChanged(){worker.post(SonyPlaybackService.this::updateSound);}
         public void queue(List<MediaItem> rows,int index){
             List<MediaItem> copy=Collections.unmodifiableList(new ArrayList<>(rows));
             if(copy.isEmpty())return;
@@ -60,8 +73,9 @@ public final class SonyPlaybackService extends Service {
         }
         public void command(String action){startPlaybackService(action);}
         public void seek(int delta){worker.post(()->seekInternal((long)state.position+delta));}
-        public void shuffle(){worker.post(()->{order.toggleShuffle();publish(true);persistQueue();});}
-        public void repeat(){worker.post(()->{order.cycleRepeat();publish(true);persistQueue();});}
+        public void shuffle(){worker.post(()->{order.toggleShuffle();publish(foreground);persistQueue();});}
+        public void loop(){worker.post(()->{order.toggleLoop();publish(foreground);persistQueue();});}
+        public void repeat(){worker.post(()->{order.cycleRepeat();publish(foreground);persistQueue();});}
     }
     private void startPlaybackService(String action){
         Intent intent=new Intent(this,SonyPlaybackService.class).setAction(action);
@@ -152,7 +166,7 @@ public final class SonyPlaybackService extends Service {
     }
     private void selectCurrent(){if(restoredStopped){publish(false);persistQueue();idle();}else loadCurrent();}
     private void releasePlayer(){
-        worker.removeCallbacks(tick);if(player!=null){player.release();player=null;}preparing=false;ready=false;
+        worker.removeCallbacks(tick);effects.release();effectNotice="";if(player!=null){player.release();player=null;}preparing=false;ready=false;
     }
     private void loadCurrent(){
         worker.removeCallbacks(expire);releasePlayer();error="";MediaItem item=current();if(item==null){idle();return;}
@@ -160,6 +174,10 @@ public final class SonyPlaybackService extends Service {
         catch(java.io.IOException|IllegalArgumentException unavailable){failed("Track missing or unreadable. Refresh library or remove it from the playlist.");return;}
         wantPlay=true;resumeAfterFocus=false;persistQueue();
         player=new MediaPlayer();player.setAudioAttributes(attributes);player.setWakeMode(this,PowerManager.PARTIAL_WAKE_LOCK);if(ducked)player.setVolume(.2f,.2f);preparing=true;
+        // MediaPlayer only exposes routing callbacks on API 28 and later.
+        if(Build.VERSION.SDK_INT>=28)player.addOnRoutingChangedListener(route->{
+            if(route==player)updateSound();
+        },worker);
         player.setOnPreparedListener(value->{if(value!=player)return;preparing=false;ready=true;if(bookmarkPosition>0)seekInternal(bookmarkPosition);if(wantPlay)playInternal();else publish(true);});
         player.setOnCompletionListener(value->{if(value!=player)return;bookmarkPosition=0;if(order.next(true)>=0)loadCurrent();else{wantPlay=false;seekInternal(0);pauseInternal(true);}});
         player.setOnErrorListener((value,what,extra)->{if(value==player)failed("Cannot play this recording ("+what+"/"+extra+")");return true;});
@@ -182,7 +200,7 @@ public final class SonyPlaybackService extends Service {
         if(!ready)return;
         if(!foreground){try{promote();}catch(RuntimeException failure){failed("Playback service unavailable");return;}}
         if(!acquireFocus()){error="Audio is in use by another app";pauseInternal(true);return;}
-        try{error="";player.start();worker.removeCallbacks(tick);worker.post(tick);publish(true);}catch(RuntimeException failure){failed("Audio playback failed");}
+        try{error="";player.start();updateSound();worker.removeCallbacks(tick);worker.post(tick);publish(true);}catch(RuntimeException failure){failed("Audio playback failed");}
     }
     private void pauseInternal(boolean abandon){
         if(current()==null&&error.isEmpty()){wantPlay=false;idle();return;}
@@ -206,14 +224,15 @@ public final class SonyPlaybackService extends Service {
         publish(false);
     }
     private void failed(String reason){error=reason;releasePlayer();pauseInternal(true);}
-    private void stopInternal(){worker.removeCallbacks(expire);releasePlayer();bookmarkPosition=0;wantPlay=false;pauseInternal(true);worker.removeCallbacks(expire);idle();}
+    private void stopInternal(){worker.removeCallbacks(expire);releasePlayer();restoredStopped=true;bookmarkPosition=0;wantPlay=false;pauseInternal(true);worker.removeCallbacks(expire);idle();}
     private void idle(){if(foreground){stopForeground(STOP_FOREGROUND_REMOVE);foreground=false;}getSystemService(NotificationManager.class).cancel(NOTICE);stopSelf();}
-    private final Runnable expire=()->{if(!wantPlay&&!preparing){releasePlayer();idle();}};
+    private final Runnable expire=()->{if(!wantPlay&&!preparing){releasePlayer();restoredStopped=true;idle();}};
     private final Runnable tick=new Runnable(){@Override public void run(){publish(false);if(wantPlay&&ready)worker.postDelayed(this,1000);}};
     private void publish(boolean notify){
         int position=bookmarkPosition,duration=0;boolean playing=false;
         if(player!=null&&ready)try{position=player.getCurrentPosition();duration=player.getDuration();playing=player.isPlaying();}catch(RuntimeException ignored){}
         bookmarkPosition=position;
+        queueIndex=order.current();queueLength=queue.size();
         MediaItem item=current();state=new State(item,playing,preparing,order.shuffle(),order.repeat(),position,duration,error);
         int playback=!error.isEmpty()?PlaybackState.STATE_ERROR:preparing?PlaybackState.STATE_BUFFERING:playing?PlaybackState.STATE_PLAYING:item==null?PlaybackState.STATE_NONE:PlaybackState.STATE_PAUSED;
         PlaybackState.Builder builder=new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY|PlaybackState.ACTION_PAUSE|PlaybackState.ACTION_PLAY_PAUSE|PlaybackState.ACTION_SKIP_TO_NEXT|PlaybackState.ACTION_SKIP_TO_PREVIOUS|PlaybackState.ACTION_SEEK_TO|PlaybackState.ACTION_STOP)

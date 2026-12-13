@@ -34,6 +34,15 @@ public final class PlaylistModelTest {
         model.add(evening,a);model.add(evening,otherVolume);model.add(evening,own);PlaylistModel identities=PlaylistModel.decode(model.encode());equal(otherVolume.uri,identities.get(evening).tracks.get(2).uri);equal(own.uri,identities.get(evening).tracks.get(3).uri);
         for(String bad:new String[]{"https://example.test/a.mp3","content://evil/external/audio/media/1","content://media@evil/external/audio/media/1","content://media/external/video/media/1","content://media/external/audio/media/1?redirect=x","content://media/external/audio/media/1#fragment","content://media/external/audio/media/../1","content://media/external/audio/media/%31","file://evil/audio.m4a"})invalid(()->new TrackRef(bad,"bad","","",0));
         check(TrackRef.supported("content://media/ABCD-1234/audio/media/77"));
+        for(String suffix:new String[]{"wonderful","climb_message","drops_message"}){
+            String uri=TrackRef.STOCK+suffix;
+            TrackRef tone=new TrackRef(uri,"Stock","","",100);
+            PlaybackSnapshot snapshot=new PlaybackSnapshot(java.util.Collections.singletonList(tone),0,0,false,0);
+            equal(uri,PlaybackSnapshot.decode(snapshot.encode()).tracks.get(0).uri);
+        }
+        for(String suffix:new String[]{"wonderful/..","wonderful#foo","wonderful?foo","other","%77onderful","wonderful.m4a"})
+            check(!TrackRef.supported(TrackRef.STOCK+suffix));
+        check(!TrackRef.supported("android.resource://other.package/raw/alarm_wonderful"));
 
         PlaybackSnapshot saved=new PlaybackSnapshot(Arrays.asList(a,b,c,own),1,5400,true,PlaybackOrder.REPEAT_ONE);
         PlaybackSnapshot queue=PlaybackSnapshot.decode(saved.encode());equal(1,queue.index);equal(5400,queue.position);check(queue.shuffle);equal(PlaybackOrder.REPEAT_ONE,queue.repeat);equal(own.uri,queue.tracks.get(3).uri);check(!queue.shouldAutoPlay());

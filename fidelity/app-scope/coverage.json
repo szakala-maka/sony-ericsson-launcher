@@ -499,6 +499,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -2036,7 +2060,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 70,
+          "line": 109,
           "anchor": "\"FMRadio\""
         },
         {
@@ -2047,6 +2071,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "native_function_backend_implemented": false,
@@ -2273,7 +2321,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -2284,7 +2332,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 68,
+          "line": 107,
           "anchor": "\"MediaPlayer_Video\""
         },
         {
@@ -2295,6 +2343,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -2644,7 +2716,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -2655,7 +2727,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 69,
+          "line": 108,
           "anchor": "\"SoundRecorder\""
         },
         {
@@ -2666,6 +2738,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -7868,7 +7964,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -7890,6 +7986,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -23445,7 +23565,7 @@
       "classification": "native_functional_backend_implemented",
       "module": "media",
       "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
-      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped and never autoplay; equalizer/skin/DRM behavior remains absent. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
+      "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -23456,7 +23576,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 71,
+          "line": 110,
           "anchor": "\"LatestPicture\""
         },
         {
@@ -23467,6 +23587,30 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -50618,7 +50762,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[7]",
         "/mml[1]/menu[1]/element[1]/menu[1]/element[8]"
       ],
-      "task": "Qualify real playback/focus/recording/SAF/capture/edit-export and new local playlists/stopped queue restoration; finish image/camera menus and original command gaps.",
+      "task": "Qualify real playback, focus, session equalizer, widening, recording, SAF, camera capture, export and stopped queue restoration. Finish image and camera menus.",
       "acceptance_evidence_needed": "Read/save/reopen bytes, permission/lifecycle/failure paths and own media fixtures. Prior launcher-prototype SAF smoke pass cannot qualify new SonyFilesApp.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -50765,8 +50909,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 91861,
-      "sha256": "0354bba2a2e173b9207f0a536208eb24845e769a3fd1de2f6225de2854db9cdd"
+      "bytes": 92274,
+      "sha256": "f21a0d3ce8acc5ae04426ede83e0e4be0e78b365beb100f06c614e54584769e2"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -50800,8 +50944,8 @@
     },
     {
       "path": "android-launcher/fidelity/media-native.md",
-      "bytes": 13586,
-      "sha256": "5aa83c47ddf7a2f556d8426a9e2ebead2248de69efbcd721cf73ad89da6cec12"
+      "bytes": 12250,
+      "sha256": "5bfb305f48b5f0a4c9cd84bad38488419f3a7624a65c1eeb4541721c908b977b"
     },
     {
       "path": "android-launcher/fidelity/messages-native.md",
@@ -50846,7 +50990,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "d3fcc35aa4c2cf0d45463dc8f79cb473a2978a7157fc2ba98457a2a6a3ee32d2"
+      "sha256": "959141542ea6e97d9f514663e39f22b5747fff846d176ceacf6bb2032588abec"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -51025,8 +51169,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 47605,
-      "sha256": "a08d7eda07b7ff754df01d9c4314327a5a05a7d0f547297e680ce2e89f48553e"
+      "bytes": 48126,
+      "sha256": "bcf364127c8bcab70f5c1087ce514688ed766f70f743dbe85255310521c045af"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -51654,19 +51798,24 @@
       "sha256": "84e1c9a2327ce41b8db9b41193292fc2969e3dbb1448f4d9210919266a66e08d"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/EqualizerView.java",
+      "bytes": 5458,
+      "sha256": "3b7f3effa2e2bccbdf2d69f4b517924fe7a15e95db9acbf016c65a94b720f138"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaItem.java",
-      "bytes": 768,
-      "sha256": "8c192db07a1808631f2f07cf3f47e2ce129b3bc8fbf71a70b7098c603220c79f"
+      "bytes": 1250,
+      "sha256": "6231018f0ef8bcf346e8ae3378f5e265cd127e0dd64dd10bfe5b1dbcbe6e75ff"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaLibrary.java",
-      "bytes": 5641,
-      "sha256": "327309a2eb1671627f2616c71273c57c00a40fc8eb4fe78849daaa18edaedd1b"
+      "bytes": 6715,
+      "sha256": "9f2cd2e5ff1d889b260fd8a5719d7328fff0392837908919677ad29ab7b0281a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaPersistence.java",
-      "bytes": 1445,
-      "sha256": "0ec49f7fb2c33e3f7b7e3afc12bafd16bceb4d280df90d03b7855195c66d0fba"
+      "bytes": 1510,
+      "sha256": "9accf1d1664af86a01e9504a0b6b6688b8921e00c2af0be8c7128a22bf187d45"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MediaStateCodec.java",
@@ -51674,14 +51823,44 @@
       "sha256": "6752d7de9100d5784e855eda8092ac9c0fe511e0df819334b53091a436146df2"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLabels.java",
+      "bytes": 4378,
+      "sha256": "cda9e763a7fa0dac03975497279a2103847c63620ba2b4315edcb433601aa06b"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicLibraryView.java",
+      "bytes": 7461,
+      "sha256": "ae31429a1af26fec3bd5b88b6978ba059976a3a780c721ba46115c4b42c86df3"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicMoreView.java",
+      "bytes": 3801,
+      "sha256": "ca420ef13e1ef1b0fc466901431204b10f8fc1c7d4bf0ff99c43a689a08e2ee4"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java",
+      "bytes": 2145,
+      "sha256": "3b5316168f57820150e5b6d4802da18257fe96609c909e57078e2acebfb02da5"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java",
+      "bytes": 2435,
+      "sha256": "56f47c202208fe6fb9efaefef360303b852d3f3e57dfd7fc0b96a2e93d14f2d8"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NativeRecorder.java",
       "bytes": 2728,
       "sha256": "57e68fdb2b65b678ff065f1aa10d4bd5e1419336d3256382d2096af72dfe0ba8"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/NowPlayingView.java",
+      "bytes": 5826,
+      "sha256": "22c201a419ab3d54340704e2908f2402ff0ed5becd28bfec8106d89636fe720f"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaybackOrder.java",
-      "bytes": 2239,
-      "sha256": "567e95e3fed006aee2e34647e452e331a65d7251c359e96155e575f4ee9286e2"
+      "bytes": 2633,
+      "sha256": "f3bcae61ec389a2ba3ecdb3f776126bc4f0cd6353f4197624f47d43283e5d100"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaybackSnapshot.java",
@@ -51694,9 +51873,14 @@
       "sha256": "08ecfc404da33ee9a594f565f35457b13651483c48f7df8559a1f017321bb2bc"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SessionEffects.java",
+      "bytes": 5602,
+      "sha256": "0b2424ccc3739f8f51ccc51a33b5afbbebc0e698088219d2b13896956ec97e71"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "bytes": 35018,
-      "sha256": "095ae26e092847cdfbafa823c6a948d0ac092eae92abbc79d93a0def79123777"
+      "bytes": 50245,
+      "sha256": "d5a0f6a3fece9c76f04cde8bcc1293b86324ab345d2501bc5732fe1cae8d8743"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
@@ -51705,8 +51889,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
-      "bytes": 18505,
-      "sha256": "a3ab4d287d1922ca5bbd62ea41e1fef54a7ae5da3f1776ff1d61d5d442005719"
+      "bytes": 19717,
+      "sha256": "02e1c98f8b49db502762acaaab3aa6943d5e336f16da2682b5741c72dc9a4508"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
@@ -51715,8 +51899,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackRef.java",
-      "bytes": 1529,
-      "sha256": "d365b73d0f9fc5d737b3d798f27078cd7b92b55fdfe4f28238d3786d78933ce5"
+      "bytes": 1838,
+      "sha256": "ac0dceaf37f296deaadf943a8860d20f056ca72b99112952e30cf583d9dbca76"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MessageContacts.java",

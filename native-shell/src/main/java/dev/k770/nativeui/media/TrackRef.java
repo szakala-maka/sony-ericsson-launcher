@@ -12,7 +12,13 @@ public final class TrackRef {
         this.album=hint(album,"Unknown album");this.duration=Math.max(0,duration);
     }
     private static String hint(String value,String fallback){return value==null||value.isEmpty()?fallback:value.substring(0,Math.min(512,value.length()));}
+    static final String STOCK="android.resource://dev.k770.launcher/raw/alarm_";
+    static boolean stock(String value){
+        return (STOCK+"wonderful").equals(value)||(STOCK+"climb_message").equals(value)
+                ||(STOCK+"drops_message").equals(value);
+    }
     public static boolean supported(String value){
+        if(stock(value))return true;
         if(value==null||value.length()>4096)return false;
         try{
             URI u=new URI(value);

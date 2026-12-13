@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Music player
+
+![Music player on the Android emulator](docs/music-0.27.0.gif)
+
+- Open **Music player** and press Centre for **Now playing**. The first screen stays silent until you press **Play**. **Sony Ericsson** opens three bundled sounds. Choose **Allow** on the music menu to browse your Android audio library.
+- In **Now playing**, press **More > Settings** for Play mode, Equalizer or Stereo widening. Select **Manual** in Equalizer, use Left and Right to select a band and Up and Down to adjust it. Press **Done** to save.
+- Choose **Playlists > New playlist**, name the list and mark tracks with Centre. Press **Add** to save the selection.
+
+See [the music preview notes](docs/release-0.27.0.md) for all playback keys and audio compatibility.
+
 ## Contacts
 
 ![Phonebook on the Android emulator](docs/phonebook-0.26.0.gif)
@@ -204,16 +214,6 @@ If the theme supplies wallpaper, **Up** or **Down** switches between Android hom
 - **Settings > General > Time & date** opens the [Sony clock editors](fidelity/settings-native.md). Change fields with the D-pad or type digits. Press **Format** to customize the clock or date on standby. Press **#** for automatic time and access settings.
 - In Contacts, press a number key to jump by initial. Choose **More > Send contact** to draft a text containing the name and preferred number. Add the recipient yourself.
 - In a text message, the phone number editor and Send message review both have **More** menus. Edit the number or body, remove the recipient, or choose a contact. Only the displayed **Send** softkey dispatches the message.
-
-## Contacts
-
-![Phonebook on the Android emulator](docs/phonebook-0.26.0.gif)
-
-- Select **New contact** or choose **More > Edit contact**. Left and Right switch between five tabs. Press **Save** to submit changes.
-- Highlight a contact and press Left or Right to switch numbers. Centre opens details. The left softkey calls the displayed number.
-- On **New contact**, open **Options > Search** to type part of a number or one digit per letter. **Options > Groups** organizes contacts locally.
-
-See [the phonebook preview notes](docs/release-0.26.0.md) for storage, permissions and device limits.
 
 ## Activity menu and File manager
 

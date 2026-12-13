@@ -8,7 +8,15 @@ public final class MediaItem {
     public final String title, artist, album;
     public final long duration;
     public final int orientation;
+    public final long sizeBytes,addedMillis;
+    public final String format,location;
     public MediaItem(Uri uri,String title,String artist,String album,long duration,int orientation){
+        this(uri,title,artist,album,duration,orientation,-1,-1,"","");
+    }
+    MediaItem(Uri uri,String title,String artist,String album,long duration,int orientation,
+              long sizeBytes,long addedMillis,String format,String location){
+        this.sizeBytes=sizeBytes;this.addedMillis=addedMillis;
+        this.format=format==null?"":format;this.location=location==null?"":location;
         this.uri=uri;this.title=clean(title,"Untitled");this.artist=clean(artist,"Unknown artist");
         this.album=clean(album,"Unknown album");this.duration=Math.max(0,duration);this.orientation=orientation;
     }

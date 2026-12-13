@@ -18,15 +18,15 @@ import java.util.concurrent.Executors;
 /** Original-resource Canvas media surfaces with local Android media engines. */
 public final class SonyMediaApp implements SonyApp {
     public static final int PERMISSION_AUDIO=7730,PERMISSION_IMAGES=7731,PERMISSION_VIDEO=7732,PERMISSION_RECORD=7733,PERMISSION_NOTICES=7734;
-    private enum Page{MUSIC,TRACKS,ARTISTS,ALBUMS,GROUP,NOW,OPTIONS,PLAYLISTS,PLAYLIST,PLAYLIST_OPTIONS,PLAYLIST_ADD,PLAYLIST_NAME,PLAYLIST_DELETE,PLAYLIST_REMOVE,PLAYLIST_SORT,RECORDER,RECORDINGS,IMAGES,IMAGE,VIDEOS,RADIO}
+    private enum Page{MUSIC,TRACKS,ARTISTS,ALBUMS,GROUP,STOCK,NOW,DETAILS,PLAY_MODE,STEREO,EQUALIZER,APPEND,PLAYLISTS,PLAYLIST,PLAYLIST_ADD,PLAYLIST_NAME,PLAYLIST_DELETE,PLAYLIST_REMOVE,PLAYLIST_SORT,RECORDER,RECORDINGS,IMAGES,IMAGE,VIDEOS,RADIO}
     private final SonyUi ui;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService io=Executors.newSingleThreadExecutor(r->new Thread(r,"Sony media IO"));
     private final NativeRecorder recorder;
-    private Page page=Page.MUSIC,optionsReturn=Page.NOW;
+    private Page page=Page.MUSIC;
     private List<MediaItem> audio=Collections.emptyList(),images=Collections.emptyList(),videos=Collections.emptyList(),shown=Collections.emptyList(),recordings=Collections.emptyList();
     private List<String> groups=Collections.emptyList();
-    private boolean artistGroup,loading,bound,destroyed,visible,recording,recordBusy;
+    private boolean loading,bound,destroyed,visible,recording,recordBusy;
     private int selected,generation,bitmapGeneration,scroll;
     private long recordStarted;
     private String entry="MediaPlayer",status="",groupName="",artKey="";
@@ -41,9 +41,43 @@ public final class SonyMediaApp implements SonyApp {
     private List<MediaItem> pendingRows;
     private final Paint pixels=new Paint();
     private final Map<String,String> labels=new HashMap<>();
-    private static final String[] MUSIC={"Tracks","Artists","Albums","Playlists","Now playing"};
-    private static final String[] PLAYLIST_OPTIONS={"Play","Add media","Rename playlist","Delete playlist","Delete from playlist","Move up","Move down","Sort by"};
-    private static final String[] OPTIONS={"Play / Pause","Previous track","Next track","Seek back 5 sec","Seek forward 5 sec","Shuffle","Repeat","Refresh library","Stop"};
+    private static final String[] MUSIC={"Sony Ericsson","Now playing","Artists","Tracks","Playlists"};
+    private final MusicLibraryView library;
+    private final NowPlayingView playerView;
+    private final MusicLabels musicLabels;
+    private final MusicOptions options;
+    private final EqualizerView equalizer;
+    private MusicSound sound;
+    private int preset,band,artistIndex,albumIndex,priorRow,playlistRow;
+    private int[] draft;
+    private List<MediaItem> artistRows=Collections.emptyList();
+    private List<String> artists=Collections.emptyList();
+    private MediaItem details,append;
+    private Page prior;
+    private final LinkedHashMap<String,TrackRef> marked=new LinkedHashMap<>();
+    private boolean ringtones,suggestedName;
+    private int previewIndex;
+    private static List<MediaItem> builtins(){
+        return Arrays.asList(MediaLibrary.stock(0),MediaLibrary.stock(1),MediaLibrary.stock(2));
+    }
+    private String t(String key){return musicLabels.t(key);}
+    private static List<String> titles(List<MediaItem> items){
+        List<String> result=new ArrayList<>(items.size());
+        for(MediaItem item:items)result.add(item.title);
+        return result;
+    }
+    private List<String> categories(List<MediaItem> items,boolean artist){
+        TreeSet<String> unique=new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        for(MediaItem item:items)unique.add(artist?item.artist:item.album);
+        List<String> rows=new ArrayList<>();rows.add(t("All"));rows.addAll(unique);
+        return rows;
+    }
+    private static List<MediaItem> filter(List<MediaItem> sources,List<String> categories,int index,boolean artist){
+        if(index==0)return sources;
+        List<MediaItem> matches=new ArrayList<>();
+        for(MediaItem item:sources)if(categories.get(index).equalsIgnoreCase(artist?item.artist:item.album))matches.add(item);
+        return matches;
+    }
     private final ServiceConnection connection=new ServiceConnection(){
         @Override public void onServiceConnected(ComponentName name,IBinder service){
             playback=(SonyPlaybackService.LocalBinder)service;
@@ -57,7 +91,12 @@ public final class SonyMediaApp implements SonyApp {
             status="Audio service disconnected. Press Play to reconnect.";ui.invalidate();
         }
     };
-    public SonyMediaApp(SonyUi ui){this.ui=ui;recorder=new NativeRecorder(ui.activity);pixels.setFilterBitmap(false);playlistName.maximum=80;loadSavedMusic();}
+    public SonyMediaApp(SonyUi ui){
+        this.ui=ui;recorder=new NativeRecorder(ui.activity);pixels.setFilterBitmap(false);
+        library=new MusicLibraryView(ui);playerView=new NowPlayingView(ui);musicLabels=new MusicLabels(ui);
+        options=new MusicOptions(ui);equalizer=new EqualizerView(ui);sound=MusicSound.read(ui.activity);
+        playlistName.maximum=80;loadSavedMusic();
+    }
     @Override public String appId(){return "media";}
     private void connect(){connect(true);}
     private void connect(boolean create){if(!bound){try{bound=ui.activity.bindService(new Intent(ui.activity,SonyPlaybackService.class),connection,create?Context.BIND_AUTO_CREATE:0);if(!bound&&create)status="Audio service unavailable";}catch(RuntimeException failure){status="Audio service unavailable";}}}
@@ -72,7 +111,10 @@ public final class SonyMediaApp implements SonyApp {
             default:return false;
         }
         if(recording)stopRecording();
-        generation++;bitmapGeneration++;entry=originalEntryId;selected=0;scroll=0;status="";loading=false;visible=true;
+        generation++;bitmapGeneration++;entry=originalEntryId;previewIndex=0;selected=page==Page.MUSIC?1:0;scroll=0;
+        pendingRows=null;pendingAction=null;options.close();append=details=null;marked.clear();
+        audio=Collections.singletonList(MediaLibrary.stock(0));shown=artistRows=Collections.emptyList();
+        artists=groups=Collections.emptyList();status="";loading=false;visible=true;
         if(SonyPlaybackService.running())connect(false);
         if(page==Page.MUSIC)load(MediaLibrary.AUDIO);
         else if(page==Page.VIDEOS)load(MediaLibrary.VIDEO);
@@ -95,12 +137,21 @@ public final class SonyMediaApp implements SonyApp {
         ui.activity.requestPermissions(new String[]{permission},kind==MediaLibrary.AUDIO?PERMISSION_AUDIO:kind==MediaLibrary.IMAGES?PERMISSION_IMAGES:PERMISSION_VIDEO);
     }
     private void load(int kind){
-        if(!allowed(permission(kind))){status="Allow access to device media. Press Allow to continue.";loading=false;ui.invalidate();return;}
+        if(!allowed(permission(kind))){
+            if(kind==MediaLibrary.AUDIO)audio=Collections.singletonList(MediaLibrary.stock(0));
+            status="Allow access to device media. Press Allow to continue.";loading=false;ui.invalidate();return;}
         int token=++generation;loading=true;status="Loading…";ui.invalidate();
         io.execute(()->{
             try{List<MediaItem> result=Collections.unmodifiableList(MediaLibrary.query(ui.activity.getContentResolver(),kind));
-                main.post(()->{if(destroyed||token!=generation)return;loading=false;selected=0;status=result.isEmpty()?"No media found":"";
-                    if(kind==MediaLibrary.AUDIO){audio=result;if(page==Page.TRACKS)shown=audio;}
+                main.post(()->{if(destroyed||token!=generation)return;
+                    loading=false;
+                    if(!allowed(permission(kind))){status="Media permission denied";ui.invalidate();return;}
+                    if(kind!=MediaLibrary.AUDIO)selected=0;status=result.isEmpty()?"No media found":"";
+                    if(kind==MediaLibrary.AUDIO){
+                        List<MediaItem> rows=new ArrayList<>(result);
+                        rows.add(MediaLibrary.stock(0));audio=Collections.unmodifiableList(rows);status="";
+                        if(page==Page.TRACKS)shown=audio;
+                    }
                     else if(kind==MediaLibrary.IMAGES){images=result;if("LatestPicture".equals(entry)&&!images.isEmpty()){page=Page.IMAGE;decodePicture();}}
                     else videos=result;ui.invalidate();});
             }catch(RuntimeException unavailable){main.post(()->{if(destroyed||token!=generation)return;loading=false;status="Media unavailable. Use Allow to grant access, or refresh.";ui.invalidate();});}
@@ -109,6 +160,7 @@ public final class SonyMediaApp implements SonyApp {
     @Override public void permissionResult(int request,String[] permissions,int[] grants){
         if(request==PERMISSION_AUDIO||request==PERMISSION_IMAGES||request==PERMISSION_VIDEO){
             int kind=request==PERMISSION_AUDIO?MediaLibrary.AUDIO:request==PERMISSION_IMAGES?MediaLibrary.IMAGES:MediaLibrary.VIDEO;
+            if(kind==MediaLibrary.AUDIO&&page!=Page.MUSIC)return;
             if(allowed(permission(kind)))load(kind);else{status="Media permission denied. Press Allow to retry.";ui.invalidate();}
         }else if(request==PERMISSION_RECORD){status=allowed(Manifest.permission.RECORD_AUDIO)?"Microphone allowed. Press Record to start.":"Microphone permission denied.";ui.invalidate();}
         else if(request==PERMISSION_NOTICES){status="Use Play to start playback.";ui.invalidate();}
@@ -123,19 +175,30 @@ public final class SonyMediaApp implements SonyApp {
     @Override public void draw(Canvas canvas)throws IOException{
         ui.background(canvas);
         switch(page){
-            case MUSIC:ui.list(canvas,titleSymbol("MENU_MEDIAPLAYER_TXT","Music player"),translated(MUSIC),selected,label("Select"),label("Back"));break;
-            case TRACKS:case GROUP:drawItems(canvas,page==Page.GROUP?groupName:label("Tracks"),shown);break;
-            case ARTISTS:case ALBUMS:ui.list(canvas,label(page==Page.ARTISTS?"Artists":"Albums"),groups,selected,label("Select"),label("Back"));break;
+            case MUSIC:
+                library.draw(canvas,t("Music player"),translated(MUSIC),MusicLibraryView.ROOT_ICONS,selected,t("Open"),
+                        allowed(permission(MediaLibrary.AUDIO))?"Refresh":t("Allow"));break;
+            case TRACKS:case STOCK:case GROUP:
+                library.draw(canvas,page==Page.TRACKS?t("Tracks"):page==Page.STOCK?"Sony Ericsson":groupName,
+                    titles(shown),new int[]{MusicLibraryView.TRACK},selected,t("Play"),t("More"));break;
+            case ARTISTS:
+                library.draw(canvas,t("Artists"),artists,new int[]{MusicLibraryView.ARTIST},selected,t("Open"),t("More"));break;
+            case ALBUMS:
+                library.draw(canvas,artists.get(artistIndex),groups,new int[]{MusicLibraryView.ALBUM},selected,t("Open"),t("More"));break;
             case NOW:drawNow(canvas);break;
-            case OPTIONS:ui.list(canvas,label("More"),optionLabels(),selected,label("Select"),label("Back"));break;
-            case PLAYLISTS:ui.list(canvas,label("Playlists"),playlistNames(),selected,label("Select"),label("Back"));playlistStatus(canvas);break;
-            case PLAYLIST:drawPlaylist(canvas);break;
-            case PLAYLIST_OPTIONS:ui.list(canvas,label("More"),translated(PLAYLIST_OPTIONS),selected,label("Select"),label("Back"));playlistStatus(canvas);break;
+            case PLAY_MODE:
+                SonyPlaybackService.State s=playbackState();
+                equalizer.mode(canvas,s.shuffle,s.repeat,selected);break;
+            case STEREO:equalizer.stereo(canvas,sound.stereo);break;
+            case EQUALIZER:equalizer.draw(canvas,preset,draft,band);break;
+            case DETAILS:scroll=library.info(canvas,details,scroll);break;
+            case PLAYLISTS:case APPEND:
+                library.draw(canvas,t("Playlists"),playlistNames(),new int[]{MusicLibraryView.PLAYLIST},selected,
+                    t(selected==0?"Add":page==Page.APPEND?"Select":"Open"),page==Page.APPEND?"":t("More"));break;
+            case PLAYLIST:drawPlaylist(canvas,selected);break;
             case PLAYLIST_ADD:drawPlaylistAdd(canvas);break;
-            case PLAYLIST_NAME:ui.editor(canvas,label(renamePlaylist?"Rename playlist":"New playlist"),playlistName,label("OK"),label("Cancel"));playlistStatus(canvas);break;
-            case PLAYLIST_DELETE:ui.message(canvas,label("Delete playlist"),label("Delete playlist")+" \""+playlistTitle()+"\"?",scroll,label("Yes"),label("No"));break;
-            case PLAYLIST_REMOVE:ui.message(canvas,label("Delete from playlist"),label("Delete from playlist")+" \""+playlistTrackTitle()+"\"?",scroll,label("Yes"),label("No"));break;
-            case PLAYLIST_SORT:ui.list(canvas,label("Sort by"),translated(new String[]{"Artist","Title"}),selected,label("Select"),label("Back"));break;
+            case PLAYLIST_NAME:ui.playlistEditor(canvas,playlistName,t("OK"),t("Cancel"));break;
+            case PLAYLIST_DELETE:case PLAYLIST_REMOVE:case PLAYLIST_SORT:drawPlaylistPopup(canvas);break;
             case VIDEOS:drawItems(canvas,titleSymbol("MENU_VIDEO_PLAYER_TXT","Video player"),videos);break;
             case IMAGES:drawItems(canvas,titleSymbol("MENU_PICTURE_EDITOR_TXT","Pictures"),images);break;
             case IMAGE:
@@ -145,49 +208,139 @@ public final class SonyMediaApp implements SonyApp {
             case RECORDINGS:drawItems(canvas,label("Recordings"),recordings);break;
             case RADIO:ui.message(canvas,titleSymbol("FMR_FM_RADIO_TXT","FM radio"),"FM tuner unavailable. Android exposes no public FM tuner API and this device has no verified radio integration. No stations or reception are simulated.",scroll,"",label("Back"));break;
         }
+        if(options.visible()){options.draw(canvas);return;}
+        if("MediaPlayer".equals(entry)){
+            if(!status.isEmpty()&&page!=Page.NOW&&!status.startsWith("Allow access")){
+                Paint bar=new Paint();bar.setColor(0xe0202030);canvas.drawRect(0,262,240,290,bar);
+                ui.centered(canvas,status,282,14,Color.WHITE);
+            }
+            return;
+        }
         if(!playlistPage()&&!status.isEmpty()&&page!=Page.NOW&&page!=Page.RECORDER&&page!=Page.IMAGE&&page!=Page.RADIO){
             // A provider state is shown in the original theme, never an Android dialog.
             int save=canvas.save();canvas.clipRect(0,65,240,289);
             if(loading||currentCount()==0||status.startsWith("Playback")||status.startsWith("Audio service"))ui.message(canvas,label("Info"),status,scroll,loading?"":label("Allow"),label("Back"));canvas.restoreToCount(save);
             if(!loading&&currentCount()==0)ui.softkeys(canvas,label("Allow"),label("Back"));
-            if(page==Page.MUSIC&&!loading){List<String> lines=ui.wrap(status,16,230);for(int i=0;i<Math.min(3,lines.size());i++)ui.text(canvas,lines.get(i),5,235+i*19,16,ui.artwork.color("Text"));}
+
         }
     }
     private void drawItems(Canvas c,String title,List<MediaItem> rows)throws IOException{List<String> names=new ArrayList<>(rows.size());for(MediaItem item:rows)names.add(item.title);ui.list(c,title,names,selected,label("Open"),label("Back"));}
-    private boolean playlistPage(){return page==Page.PLAYLISTS||page==Page.PLAYLIST||page==Page.PLAYLIST_OPTIONS||page==Page.PLAYLIST_ADD||page==Page.PLAYLIST_NAME||page==Page.PLAYLIST_DELETE||page==Page.PLAYLIST_REMOVE||page==Page.PLAYLIST_SORT;}
+    private boolean playlistPage(){return page==Page.PLAYLISTS||page==Page.PLAYLIST||page==Page.APPEND||page==Page.PLAYLIST_ADD||page==Page.PLAYLIST_NAME||page==Page.PLAYLIST_DELETE||page==Page.PLAYLIST_REMOVE||page==Page.PLAYLIST_SORT;}
     private String playlistTitle(){PlaylistModel.Playlist p=playlists.get(playlistId);return p==null?label("Playlists"):p.name;}
-    private String playlistTrackTitle(){PlaylistModel.Playlist p=playlists.get(playlistId);return p==null||playlistTrack<0||playlistTrack>=p.tracks.size()?"":p.tracks.get(playlistTrack).title;}
-    private List<String> playlistNames(){List<String> rows=new ArrayList<>();rows.add(label("New playlist"));for(PlaylistModel.Playlist p:playlists.playlists())rows.add(p.name);return rows;}
-    private void playlistStatus(Canvas c)throws IOException{if(!status.isEmpty())line(c,status,286,13);}
-    private void drawPlaylist(Canvas c)throws IOException{
-        PlaylistModel.Playlist p=playlists.get(playlistId);List<String> names=new ArrayList<>();if(p!=null)for(TrackRef t:p.tracks)names.add(t.title);
-        if(names.isEmpty())ui.message(c,playlistTitle(),label("Add media"),0,label("More"),label("Back"));
-        else ui.list(c,playlistTitle(),names,selected,label("More"),label("Back"));playlistStatus(c);
+    private List<String> playlistNames(){List<String> rows=new ArrayList<>();rows.add(t("New playlist"));for(PlaylistModel.Playlist p:playlists.playlists())rows.add(p.name);return rows;}
+    private void drawPlaylist(Canvas c,int row)throws IOException{
+        PlaylistModel.Playlist p=playlists.get(playlistId);
+        List<String> names=new ArrayList<>();
+        if(p!=null)for(TrackRef track:p.tracks)names.add(track.title);
+        library.draw(c,playlistTitle(),names,null,row,t(names.isEmpty()?"Add":"Play"),t("More"));
+    }
+    private MediaItem addItem(int row){
+        return ringtones?MediaLibrary.stock(row+1):row==0?null:audio.get(row-1);
+    }
+    private void drawPlaylistPopup(Canvas c)throws IOException{
+        int save=c.save();c.clipRect(0,28,240,290);
+        if(prior==Page.PLAYLISTS)library.draw(c,t("Playlists"),playlistNames(),new int[]{MusicLibraryView.PLAYLIST},priorRow,"","");
+        else drawPlaylist(c,priorRow);
+        c.restoreToCount(save);
+        int dim=ui.artwork.color("Popup_dim");
+        pixels.setColor(dim==Color.WHITE?0x68d8e8d8:0x68000000|(dim&0xffffff));
+        c.drawRect(0,28,240,290,pixels);
+        pixels.setColor(Color.WHITE);
+        if(page==Page.PLAYLIST_SORT){
+            // files-recovery-a 090 crops the body in screen coordinates, one row higher.
+            save=c.save();c.clipRect(13,44,228,80);
+            c.drawBitmap(ui.artwork.icon(60669),13,44,null);
+            ui.centered(c,t("Sort by"),68,22,0xff181818);
+            c.restoreToCount(save);
+            save=c.save();c.clipRect(13,81,226,271);
+            c.drawBitmap(ui.artwork.icon(60635),0,63,null);
+            c.clipRect(13,81,217,271);
+            c.drawBitmap(ui.artwork.icon(60636),13,86+31*selected,null);
+            for(int i=0;i<2;i++)ui.text(c,t(i==0?"Artist":"Title"),17,110+31*i,25,i==selected?Color.WHITE:0xff292929);
+            Paint line=new Paint();line.setColor(0xff292929);c.drawRect(64,164,168,165,line);
+            c.restoreToCount(save);ui.softkeys(c,t("Select"),"");
+        }else{
+            c.drawBitmap(ui.artwork.themeImage("Popup_image"),13,41,null);
+            String question=t(page==Page.PLAYLIST_DELETE?"Delete playlist?":"Delete from playlist?");
+            List<String> lines=ui.wrap(question,25,194);
+            int y=166-15*(lines.size()-1);
+            for(String line:lines){ui.centered(c,line,y,25,ui.artwork.color("Popup_text"));y+=29;}
+            ui.softkeys(c,t("Yes"),t("No"));
+        }
+    }
+    private boolean checked(MediaItem item){
+        if(item!=null)return marked.containsKey(item.uri.toString());
+        return checked(MediaLibrary.stock(1))&&checked(MediaLibrary.stock(2));
     }
     private void drawPlaylistAdd(Canvas c)throws IOException{
-        if(audio.isEmpty())ui.message(c,label("Add media"),status.isEmpty()?"No media found":status,scroll,label("Allow"),label("Back"));
-        else{PlaylistModel.Playlist p=playlists.get(playlistId);Set<String> added=new HashSet<>();if(p!=null)for(TrackRef t:p.tracks)added.add(t.uri);List<String> rows=new ArrayList<>();for(MediaItem item:audio)rows.add((added.contains(item.uri.toString())?"✓ ":"")+item.title);ui.list(c,label("Add media"),rows,selected,label("Add"),label("Back"));playlistStatus(c);}
+        ui.title(c,"");
+        String title=t(ringtones?"Ringtones":"Add media");
+        Paint ink=new Paint();ink.setTypeface(ui.artwork.regular);ink.setTextSize(22);
+        int start=Math.max(4,Math.round((209-ink.measureText(title))/2));
+        c.drawBitmap(ui.artwork.icon(60012),start,35,null);
+        ui.text(c,title,start+31,58,22,ui.artwork.color("Title_text"));
+        int first=Math.max(0,selected-6),count=currentCount();
+        for(int i=first;i<count&&i<first+7;i++){
+            int y=64+31*(i-first);
+            MediaItem item=addItem(i);
+            if(i==selected)c.drawBitmap(ui.artwork.themeImage("Highlight_small_image"),null,new Rect(15,y,215,y+32),null);
+            c.drawBitmap(ui.artwork.icon(item==null?59954:59930),4,y+4,null);
+            boolean bundled=item!=null&&"android.resource".equals(item.uri.getScheme());
+            if(bundled)c.drawBitmap(ui.artwork.icon(59952),31,y+4,null);
+            String name=item==null?t("Ringtones"):item.title;
+            c.drawBitmap(ui.artwork.icon(checked(item)?58916:58912),202,y+4,null);
+            int x=bundled?57:31,pan=i==selected?ui.rowPan(i,name,25,201-x):0;
+            int saved=c.save();c.clipRect(x,y,201,y+31);
+            ui.text(c,name,x-pan,y+24,25,ui.artwork.color(i==selected?"Highlight_text":"Text"));c.restoreToCount(saved);
+        }
+        if(count<7){
+            int y=80+31*count;ink.setColor(ui.artwork.color("Text"));c.drawRect(57,y,175,y+1,ink);
+        }else if(count>7){
+            int height=Math.max(9,224*7/count),top=65+first*(224-height)/(count-7);
+            ink.setColor(ui.artwork.color("Scrollbar_slider"));c.drawRect(232,top,239,top+height,ink);
+        }
+        MediaItem focus=addItem(selected);
+        ui.softkeys(c,t(focus==null?"Open":checked(focus)?"Unmark":"Mark"),
+                marked.isEmpty()?(focus==null?t("Mark"):""):t("Add"));
     }
     private SonyPlaybackService.State playbackState(){
         if(playback!=null)return playback.state();
         MediaItem item=savedQueue.index<0?null:MediaPersistence.item(savedQueue.tracks.get(savedQueue.index));
-        return new SonyPlaybackService.State(item,false,false,savedQueue.shuffle,savedQueue.repeat,savedQueue.position,item==null?0:(int)Math.min(Integer.MAX_VALUE,item.duration),savedQueue.malformed?"Saved queue unavailable":"");
+        return new SonyPlaybackService.State(item,false,false,savedQueue.shuffle,savedQueue.repeat,savedQueue.position,
+                item==null?0:(int)Math.min(Integer.MAX_VALUE,item.duration),savedQueue.malformed?"Saved queue unavailable":"");
     }
-    private List<String> translated(String[] values){List<String> out=new ArrayList<>();for(String value:values)out.add(label(value));return out;}
-    private List<String> optionLabels(){List<String> result=translated(OPTIONS);SonyPlaybackService.State s=playbackState();result.set(5,label("Shuffle")+": "+label(s.shuffle?"On":"Off"));result.set(6,label("Repeat")+": "+label(repeatName(s.repeat)));return result;}
-    private static String repeatName(int repeat){return repeat==PlaybackOrder.REPEAT_ALL?"All":repeat==PlaybackOrder.REPEAT_ONE?"One":"Off";}
+    private List<String> translated(String[] values){
+        List<String> out=new ArrayList<>();
+        for(String value:values)out.add(t(value));
+        return out;
+    }
+    private int preview(){return Math.min(previewIndex,Math.max(0,audio.size()-1));}
+    private MediaItem currentItem(){
+        if(page==Page.PLAYLIST){
+            PlaylistModel.Playlist p=playlists.get(playlistId);
+            if(p==null||p.tracks.isEmpty())return null;
+            TrackRef ref=p.tracks.get(selected);
+            for(MediaItem item:audio)if(item.uri.toString().equals(ref.uri))return item;
+            return MediaPersistence.item(ref);
+        }
+        if(page==Page.NOW){
+            MediaItem item=playbackState().item;
+            return item!=null?item:audio.isEmpty()?null:audio.get(preview());
+        }
+        return selected<shown.size()?shown.get(selected):null;
+    }
     private void drawNow(Canvas c)throws IOException{
-        ui.title(c,label("Now playing"));SonyPlaybackService.State s=playbackState();
-        if(!s.error.isEmpty()){ui.message(c,label("Now playing"),s.error,scroll,label("More"),label("Back"));return;}
-        if(s==null||s.item==null){ui.message(c,label("Now playing"),"Select a track from the library to play.",0,label("More"),label("Back"));return;}
-        if(cover!=null)fit(c,cover,new RectF(65,65,175,166));
-        else{Bitmap original=ui.artwork.icon("MEDIAPLAYER_DESKTOP_ICN");c.drawBitmap(original,(240-original.getWidth())/2f,79,pixels);}
-        line(c,s.item.title,189,22);line(c,s.item.artist,212,18);line(c,s.item.album,232,16);
-        int color=ui.artwork.color("Text");
-        ui.centered(c,s.preparing?"Loading…":s.playing?label("Pause"):label("Play"),253,20,color);
-        ui.centered(c,time(s.position)+" / "+time(s.duration>0?s.duration:s.item.duration),274,17,color);
-        if(!s.error.isEmpty())line(c,s.error,285,13);else if(!status.isEmpty())line(c,status,285,13);else if(s.shuffle||s.repeat!=0)line(c,(s.shuffle?"Shuffle  ":"")+"Repeat: "+repeatName(s.repeat),287,12);
-        ui.softkeys(c,label("More"),label("Back"));
+        SonyPlaybackService.State s=playbackState();
+        MediaItem item=s.item==null?currentItem():s.item;
+        int index=playback==null?savedQueue.index:playback.index();
+        int count=playback==null?savedQueue.tracks.size():playback.count();
+        if(s.item==null){count=audio.size();index=preview();}
+        String notice=!s.error.isEmpty()?s.error:status;
+        if(notice.isEmpty()&&playback!=null)notice=playback.effectNotice();
+        int icon=sound.manual?60689:new int[]{60691,60688,60693,60692}[sound.preset];
+        playerView.draw(c,item==null?"":item.title,item==null?"":item.artist,item==null?"":item.album,
+                item!=null&&item.uri.toString().equals(artKey)?cover:null,index,count,s.position,
+                s.duration>0?s.duration:item==null?0:item.duration,s.playing,s.preparing,s.shuffle,s.repeat,icon,notice);
     }
     private void drawRecorder(Canvas c)throws IOException{
         String title=titleSymbol("MENU_VOICE_MEMO_TXT","Record sound");ui.title(c,title);
@@ -200,29 +353,187 @@ public final class SonyMediaApp implements SonyApp {
     private void line(Canvas canvas,String text,int y,int size)throws IOException{int saved=canvas.save();canvas.clipRect(3,y-size,237,y+5);ui.centered(canvas,text,y,size,ui.artwork.color("Text"));canvas.restoreToCount(saved);}
     private void fit(Canvas c,Bitmap bitmap,RectF box){float scale=Math.min(box.width()/bitmap.getWidth(),box.height()/bitmap.getHeight());float w=bitmap.getWidth()*scale,h=bitmap.getHeight()*scale;RectF target=new RectF(box.centerX()-w/2,box.centerY()-h/2,box.centerX()+w/2,box.centerY()+h/2);c.drawBitmap(bitmap,null,target,pixels);}
     private static String time(long millis){long seconds=Math.max(0,millis)/1000;return String.format(Locale.ROOT,"%d:%02d",seconds/60,seconds%60);}
-    private int currentCount(){switch(page){case MUSIC:return MUSIC.length;case OPTIONS:return OPTIONS.length;case PLAYLISTS:return playlists.playlists().size()+1;case PLAYLIST_OPTIONS:return PLAYLIST_OPTIONS.length;case PLAYLIST_SORT:return 2;case PLAYLIST:return playlists.get(playlistId)==null?0:playlists.get(playlistId).tracks.size();case PLAYLIST_ADD:return audio.size();case TRACKS:case GROUP:return shown.size();case ARTISTS:case ALBUMS:return groups.size();case VIDEOS:return videos.size();case IMAGES:case IMAGE:return images.size();case RECORDINGS:return recordings.size();default:return 0;}}
+    private int currentCount(){
+        switch(page){
+            case MUSIC:return MUSIC.length;
+            case PLAYLISTS:case APPEND:return playlists.playlists().size()+1;
+            case PLAYLIST_SORT:case PLAY_MODE:return 2;
+            case PLAYLIST:return playlists.get(playlistId)==null?0:playlists.get(playlistId).tracks.size();
+            case PLAYLIST_ADD:return ringtones?2:audio.size()+1;
+            case STOCK:case TRACKS:case GROUP:return shown.size();
+            case ARTISTS:return artists.size();
+            case ALBUMS:return groups.size();
+            case VIDEOS:return videos.size();
+            case IMAGES:case IMAGE:return images.size();
+            case RECORDINGS:return recordings.size();
+            default:return 0;
+        }
+    }
+    private void root(int index){page=Page.MUSIC;selected=index;status="";append=null;marked.clear();}
+    private void now(){page=Page.NOW;selected=0;status="";}
+    private void push(Page target){prior=page;priorRow=selected;selected=scroll=0;page=target;status="";}
+    private void pop(){page=prior;selected=priorRow;scroll=0;append=null;}
+    private void more(){
+        switch(page){
+            case MUSIC:requestLibrary(MediaLibrary.AUDIO);break;
+            case NOW:options.open("Settings","File","Minimize");break;
+            case ARTISTS:case ALBUMS:options.open("Now playing","Refresh library");break;
+            case STOCK:case GROUP:case TRACKS:
+                options.open("Now playing","Information","Add to playlist","Send");break;
+            case PLAYLISTS:
+                if(selected>0){playlistId=playlists.playlists().get(selected-1).id;options.open("Now playing","Rename","Delete playlist");}
+                else options.open("Now playing");
+                break;
+            case PLAYLIST:
+                if(currentCount()==0)options.open("Now playing","Add media","Rename","Delete playlist");
+                else options.open("Now playing","Add media","Information","Sort by","Send","Delete","Move up","Move down");
+                break;
+            default:back();
+        }
+    }
+    private void choose(String command){
+        if(command.isEmpty())return;
+        status="";
+        switch(command){
+            case "Now playing":now();break;
+            case "Information":
+                details=currentItem();if(details!=null)push(Page.DETAILS);break;
+            case "Play mode":page=Page.PLAY_MODE;selected=0;break;
+            case "Equalizer":
+                page=Page.EQUALIZER;preset=sound.preset;draft=sound.levels.clone();band=sound.manual?0:-1;break;
+            case "Stereo widening":page=Page.STEREO;break;
+            case "Minimize":leave();break;
+            case "Stop":command(SonyPlaybackService.STOP);break;
+            case "Refresh library":root(2);requestLibrary(MediaLibrary.AUDIO);break;
+            case "Send":
+                MediaItem item=currentItem();
+                if(item==null||!"content".equals(item.uri.getScheme())){status="Only Android library tracks can be shared.";break;}
+                Intent share=new Intent(Intent.ACTION_SEND).setType("audio/*").putExtra(Intent.EXTRA_STREAM,item.uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                share.setClipData(ClipData.newRawUri("Track",item.uri));
+                try{ui.activity.startActivity(Intent.createChooser(share,t("Send")));}
+                catch(RuntimeException denied){status="Sharing unavailable";}
+                break;
+            case "Add to playlist":
+                if(!stateLoaded||playlistBusy)return;
+                append=currentItem();if(append!=null)push(Page.APPEND);break;
+            default:playlistAction(command);
+        }
+    }
+    private void playlistAction(String action){
+        if(playlistBusy||!stateLoaded)return;
+        PlaylistModel.Playlist list=playlists.get(playlistId);
+        if(list==null)return;
+        playlistTrack=selected;
+        switch(action){
+            case "Add media":beginAdd();break;
+            case "Rename":suggestedName=false;renamePlaylist=true;playlistName.set(list.name);push(Page.PLAYLIST_NAME);break;
+            case "Delete playlist":push(Page.PLAYLIST_DELETE);break;
+            case "Delete":case "Delete from playlist":push(Page.PLAYLIST_REMOVE);break;
+            case "Move up":case "Move down":
+                int target=selected+("Move up".equals(action)?-1:1);
+                if(target>=0&&target<list.tracks.size()){
+                    playlists.move(playlistId,selected,target);selected=target;persistPlaylists();
+                }
+                break;
+            case "Sort by":push(Page.PLAYLIST_SORT);break;
+        }
+    }
+    private void beginAdd(){marked.clear();ringtones=false;page=Page.PLAYLIST_ADD;selected=0;}
+    private void addMarked(){
+        if(playlistBusy||marked.isEmpty())return;
+        PlaylistModel.Playlist p=playlists.get(playlistId);
+        if(p==null)return;
+        try{
+            int total=p.tracks.size();
+            Set<String> existing=new HashSet<>();
+            for(TrackRef track:p.tracks)existing.add(track.uri);
+            for(String uri:marked.keySet())if(!existing.contains(uri))total++;
+            if(total>MediaStateCodec.MAX_TRACKS){status="Playlist limit reached";return;}
+            for(TrackRef track:marked.values())playlists.add(playlistId,track);
+            marked.clear();page=Page.PLAYLIST;selected=p.tracks.size()<total?p.tracks.size():0;
+            if(total==p.tracks.size())status="Already in playlist";
+            else persistPlaylists();
+        }catch(IllegalArgumentException error){status=error.getMessage();}
+    }
+    private void sound(MusicSound next){
+        sound=next;sound.save(ui.activity);
+        if(playback!=null)playback.soundChanged();
+    }
+    private void adjust(int key){
+        if(key==BACK){now();return;}
+        if(key==RSK){
+            if(band<0){band=0;draft=sound.manual?sound.levels.clone():EqualizerView.preset(0);}
+            else{band=-1;draft=EqualizerView.preset(preset);}
+        }else if(key==LSK||key==SELECT){
+            sound(new MusicSound(band<0?preset:0,draft,band>=0,sound.stereo));now();
+        }else if(band>=0){
+            if(key==LEFT||key==RIGHT)band=Math.floorMod(band+(key==RIGHT?1:-1),5);
+            else if(key==UP||key==DOWN)draft[band]=Math.max(0,Math.min(EqualizerView.MAX,draft[band]+(key==UP?1:-1)));
+        }else if(key==UP||key==DOWN){
+            preset=Math.floorMod(preset+(key==UP?-1:1),4);draft=EqualizerView.preset(preset);
+        }
+    }
     @Override public boolean key(int key,int unicode,int repeat){
+        if(repeat!=0&&key!=UP&&key!=DOWN&&key!=LEFT&&key!=RIGHT&&page!=Page.PLAYLIST_NAME)return true;
         if(key==END){leave();return true;}
-        if(key==BACK||key==RSK){back();return true;}
+        if(options.visible()){
+            if(repeat==0||key==UP||key==DOWN)choose(options.key(key));
+            ui.invalidate();return true;
+        }
+        if(page==Page.EQUALIZER){adjust(key);ui.invalidate();return true;}
+        if(page==Page.DETAILS){
+            if(key==UP||key==DOWN)scroll=Math.max(0,scroll+(key==UP?-1:1));
+            else if(key==BACK||key==LSK||key==SELECT||key==RSK)pop();
+            ui.invalidate();return true;
+        }
+        if(key==BACK){back();return true;}
+        if(key==RSK){
+            if(repeat==0){
+                if(page==Page.PLAYLIST_ADD){
+                    if(!marked.isEmpty())addMarked();
+                    else if(addItem(selected)==null){
+                        for(int i=1;i<=2;i++){
+                            MediaItem track=MediaLibrary.stock(i);
+                            marked.put(track.uri.toString(),MediaPersistence.ref(track));
+                        }
+                    }
+                }
+                else more();
+            }
+            ui.invalidate();return true;
+        }
         if(page==Page.PLAYLIST_NAME){
-            if((key==SELECT||key==LSK)&&repeat==0)savePlaylistName();else playlistName.key(key,unicode,repeat);ui.invalidate();return true;
+            if((key==SELECT||key==LSK)&&repeat==0)savePlaylistName();
+            else{
+                if(suggestedName&&unicode>=32&&key!=CLEAR)playlistName.set("");
+                suggestedName=false;
+                playlistName.key(key,unicode,repeat);
+            }
+            ui.invalidate();return true;
         }
         if(page==Page.PLAYLIST_DELETE||page==Page.PLAYLIST_REMOVE){
             if((key==SELECT||key==LSK)&&repeat==0&&!playlistBusy){
-                if(page==Page.PLAYLIST_DELETE){playlists.delete(playlistId,true);playlistId="";page=Page.PLAYLISTS;selected=0;}
-                else{PlaylistModel.Playlist p=playlists.get(playlistId);if(p!=null&&playlistTrack>=0&&playlistTrack<p.tracks.size())playlists.remove(playlistId,playlistTrack);page=Page.PLAYLIST;selected=Math.min(playlistTrack,Math.max(0,currentCount()-1));}
+                if(page==Page.PLAYLIST_DELETE){
+                    playlists.delete(playlistId,true);playlistId="";page=Page.PLAYLISTS;selected=0;
+                }else{
+                    playlists.remove(playlistId,playlistTrack);page=Page.PLAYLIST;
+                    selected=Math.min(playlistTrack,Math.max(0,currentCount()-1));
+                }
                 status="";persistPlaylists();
-            }else if(key==UP||key==DOWN)scroll=Math.max(0,scroll+(key==DOWN?1:-1));ui.invalidate();return true;
+            }
+            ui.invalidate();return true;
         }
-        if(page==Page.PLAYLIST&&key==LSK){playlistTrack=selected;page=Page.PLAYLIST_OPTIONS;selected=0;status="";ui.invalidate();return true;}
+        if(key==CLEAR&&page==Page.PLAYLIST&&currentCount()>0){playlistAction("Delete from playlist");ui.invalidate();return true;}
         if(page==Page.NOW){
-            if(key==LSK){optionsReturn=page;page=Page.OPTIONS;selected=0;}
-            else if(key==SELECT)command(SonyPlaybackService.TOGGLE);
-            else if(key==LEFT)command(SonyPlaybackService.PREVIOUS);
-            else if(key==RIGHT)command(SonyPlaybackService.NEXT);
-            else if(key==UP||key==DOWN){if(playback!=null)playback.seek(key==UP?5000:-5000);}
-            else if(unicode=='#'){changePlaybackMode(true);}
-            else if(unicode=='*'){changePlaybackMode(false);}
+            if(key==LSK||key==SELECT){
+                if(playbackState().item==null&&!audio.isEmpty())start(audio,preview());
+                else command(SonyPlaybackService.TOGGLE);
+            }else if(key==LEFT||key==RIGHT){
+                if(playbackState().item==null&&!audio.isEmpty())previewIndex=(preview()+(key==LEFT?audio.size()-1:1))%audio.size();
+                else if(repeat==0)command(key==LEFT?SonyPlaybackService.PREVIOUS:SonyPlaybackService.NEXT);
+            }else if(key==UP||key==DOWN){if(playback!=null)playback.seek(key==UP?5000:-5000);}
+            else if(unicode=='#'||unicode=='*')changePlaybackMode(unicode=='#');
             ui.invalidate();return true;
         }
         if(page==Page.RECORDER){
@@ -241,45 +552,99 @@ public final class SonyMediaApp implements SonyApp {
         ui.invalidate();return true;
     }
     private void activate(){
-        if(loading)return;
+        if(loading&&page!=Page.MUSIC)return;
         if(page==Page.MUSIC){
-            if(selected==4){page=Page.NOW;status="";return;}
-            if(selected==3){page=Page.PLAYLISTS;selected=0;status=stateLoaded?"":"Loading playlists…";return;}
-            if(!allowed(permission(MediaLibrary.AUDIO))){requestLibrary(MediaLibrary.AUDIO);return;}
-            if(audio.isEmpty()){load(MediaLibrary.AUDIO);return;}
-            if(selected==0){page=Page.TRACKS;shown=audio;}
-            else{artistGroup=selected==1;page=artistGroup?Page.ARTISTS:Page.ALBUMS;TreeSet<String> values=new TreeSet<>(String.CASE_INSENSITIVE_ORDER);for(MediaItem row:audio)values.add(artistGroup?row.artist:row.album);groups=new ArrayList<>(values);}
-            selected=0;status="";return;
+            if(!stateLoaded||loading)return;
+            status="";
+            switch(selected){
+                case 0:page=Page.STOCK;shown=builtins();selected=0;break;
+                case 1:now();break;
+                case 2:page=Page.ARTISTS;artists=categories(audio,true);selected=artists.size()>1?1:0;break;
+                case 3:page=Page.TRACKS;shown=audio;selected=0;break;
+                case 4:page=Page.PLAYLISTS;selected=0;break;
+            }
+            return;
         }
-        if(page==Page.PLAYLISTS){
+        if(page==Page.PLAY_MODE){changePlaybackMode(selected==0);return;}
+        if(page==Page.STEREO){sound(new MusicSound(sound.preset,sound.levels,sound.manual,!sound.stereo));return;}
+        if(page==Page.PLAYLISTS||page==Page.APPEND){
             if(!stateLoaded||playlistBusy)return;
-            if(selected==0){renamePlaylist=false;playlistName.set("");page=Page.PLAYLIST_NAME;status="";}
-            else{playlistId=playlists.playlists().get(selected-1).id;playlists.select(playlistId);page=Page.PLAYLIST;selected=0;status="";persistPlaylists();}return;
+            if(selected==0){
+                renamePlaylist=false;suggestedName=true;playlistName.set(nextPlaylistName());
+                if(page==Page.APPEND)page=Page.PLAYLIST_NAME;
+                else push(Page.PLAYLIST_NAME);
+            }else if(page==Page.APPEND){
+                String target=playlists.playlists().get(selected-1).id;
+                try{
+                    boolean added=playlists.add(target,MediaPersistence.ref(append));
+                    pop();if(added)persistPlaylists();else status="Already in playlist";
+                }catch(IllegalArgumentException ex){status=ex.getMessage();}
+            }else{
+                playlistRow=selected;playlistId=playlists.playlists().get(selected-1).id;
+                playlists.select(playlistId);page=Page.PLAYLIST;selected=0;status="";persistPlaylists();
+            }
+            return;
         }
-        if(page==Page.PLAYLIST){playPlaylist(selected);return;}
-        if(page==Page.PLAYLIST_OPTIONS){playlistOption();return;}
-        if(page==Page.PLAYLIST_SORT){if(!playlistBusy){if(selected==0)playlists.sortByArtist(playlistId);else playlists.sortByTitle(playlistId);page=Page.PLAYLIST;selected=0;status="";persistPlaylists();}return;}
+        if(page==Page.PLAYLIST){
+            if(currentCount()==0)beginAdd();else playPlaylist(selected);
+            return;
+        }
+        if(page==Page.PLAYLIST_SORT){
+            if(!playlistBusy){
+                if(selected==0)playlists.sortByArtist(playlistId);else playlists.sortByTitle(playlistId);
+                page=Page.PLAYLIST;selected=0;status="";persistPlaylists();
+            }
+            return;
+        }
         if(page==Page.PLAYLIST_ADD){
-            if(playlistBusy)return;if(audio.isEmpty()){requestLibrary(MediaLibrary.AUDIO);return;}
-            try{status=playlists.add(playlistId,MediaPersistence.ref(audio.get(selected)))?"Added":"Already in playlist";persistPlaylists();}catch(IllegalArgumentException failure){status=failure.getMessage();}return;
+            MediaItem item=addItem(selected);
+            if(item==null){ringtones=true;selected=0;return;}
+            String key=item.uri.toString();
+            if(marked.remove(key)==null)marked.put(key,MediaPersistence.ref(item));
+            return;
         }
-        if(page==Page.ARTISTS||page==Page.ALBUMS){if(groups.isEmpty())return;groupName=groups.get(selected);List<MediaItem> rows=new ArrayList<>();for(MediaItem item:audio)if(groupName.equalsIgnoreCase(artistGroup?item.artist:item.album))rows.add(item);shown=rows;page=Page.GROUP;selected=0;return;}
-        if(page==Page.TRACKS||page==Page.GROUP||page==Page.RECORDINGS){List<MediaItem> rows=page==Page.RECORDINGS?recordings:shown;if(rows.isEmpty())return;start(rows,selected);return;}
+        if(page==Page.ARTISTS){
+            artistIndex=selected;artistRows=filter(audio,artists,selected,true);groups=categories(artistRows,false);
+            page=Page.ALBUMS;selected=groups.size()>1?1:0;return;
+        }
+        if(page==Page.ALBUMS){
+            albumIndex=selected;shown=filter(artistRows,groups,selected,false);groupName=groups.get(selected);
+            page=Page.GROUP;selected=0;return;
+        }
+        if(page==Page.TRACKS||page==Page.GROUP||page==Page.STOCK||page==Page.RECORDINGS){
+            List<MediaItem> rows=page==Page.RECORDINGS?recordings:shown;
+            if(selected<rows.size())start(rows,selected);
+            return;
+        }
         if(page==Page.IMAGES){if(images.isEmpty()){requestLibrary(MediaLibrary.IMAGES);return;}page=Page.IMAGE;decodePicture();return;}
         if(page==Page.VIDEOS){
             if(videos.isEmpty()){requestLibrary(MediaLibrary.VIDEO);return;}
             MediaItem item=videos.get(selected);command(SonyPlaybackService.PAUSE);
             ui.activity.startActivity(new Intent(ui.activity,SonyVideoActivity.class).setData(item.uri).putExtra("title",item.title));return;
         }
-        if(page==Page.OPTIONS){int choice=selected;page=optionsReturn;selected=0;
-            switch(choice){case 0:command(SonyPlaybackService.TOGGLE);break;case 1:command(SonyPlaybackService.PREVIOUS);break;case 2:command(SonyPlaybackService.NEXT);break;
-                case 3:if(playback!=null)playback.seek(-5000);break;case 4:if(playback!=null)playback.seek(5000);break;case 5:changePlaybackMode(true);break;
-                case 6:changePlaybackMode(false);break;case 7:page=Page.MUSIC;requestLibrary(MediaLibrary.AUDIO);break;case 8:command(SonyPlaybackService.STOP);break;}return;}
+    }
+    private String nextPlaylistName(){
+        String base=t("My playlist"),name=base;
+        Set<String> names=new HashSet<>();
+        for(PlaylistModel.Playlist p:playlists.playlists())names.add(p.name.toLowerCase(Locale.ROOT));
+        for(int i=2;names.contains(name.toLowerCase(Locale.ROOT));i++)name=base+" "+i;
+        return name;
     }
     private void savePlaylistName(){
         if(!stateLoaded||playlistBusy)return;
-        try{if(renamePlaylist)playlists.rename(playlistId,playlistName.text);else playlistId=playlists.create(playlistName.text);playlistName.commit();page=Page.PLAYLIST;selected=0;status="";persistPlaylists();}
-        catch(IllegalArgumentException invalid){status=invalid.getMessage();}
+        try{
+            if(renamePlaylist){playlists.rename(playlistId,playlistName.text);pop();}
+            else{
+                String id=playlists.create(playlistName.text);
+                if(append!=null){playlists.add(id,MediaPersistence.ref(append));pop();}
+                else{
+                    playlistId=id;playlistRow=playlists.playlists().size();
+                    if(allowed(permission(MediaLibrary.AUDIO))||!audio.isEmpty())beginAdd();
+                    else{page=Page.PLAYLIST;selected=0;}
+                }
+            }
+            playlistName.commit();status="";persistPlaylists();
+        }catch(IllegalArgumentException invalid){status=invalid.getMessage();}
     }
     private void persistPlaylists(){
         playlistBusy=true;String encoded;
@@ -287,25 +652,20 @@ public final class SonyMediaApp implements SonyApp {
         // Snapshot before crossing threads; subsequent UI mutations cannot change the pending write.
         io.execute(()->{boolean saved;try{saved=MediaPersistence.playlists(ui.activity,PlaylistModel.decode(encoded));}catch(RuntimeException failure){saved=false;}final boolean success=saved;main.post(()->{playlistBusy=false;if(!destroyed){if(success)lastSavedPlaylists=encoded;else playlistSaveFailed();ui.invalidate();}});});
     }
-    private void playlistSaveFailed(){playlists=PlaylistModel.decode(lastSavedPlaylists);playlistId=playlists.selected();if(playlistPage()){page=Page.PLAYLISTS;selected=0;}status="Cannot save playlists. Changes were not saved.";}
+    private void playlistSaveFailed(){options.close();append=null;marked.clear();playlists=PlaylistModel.decode(lastSavedPlaylists);playlistId=playlists.selected();if(playlistPage()){page=Page.PLAYLISTS;selected=0;}status="Cannot save playlists. Changes were not saved.";}
     private void playPlaylist(int index){PlaylistModel.Playlist p=playlists.get(playlistId);if(p==null||p.tracks.isEmpty())return;List<MediaItem> rows=new ArrayList<>();for(TrackRef ref:p.tracks)rows.add(MediaPersistence.item(ref));start(rows,Math.max(0,Math.min(index,rows.size()-1)));}
-    private void playlistOption(){
-        if(playlistBusy)return;int choice=selected;PlaylistModel.Playlist p=playlists.get(playlistId);if(p==null){page=Page.PLAYLISTS;selected=0;return;}
-        page=Page.PLAYLIST;selected=Math.min(playlistTrack,Math.max(0,p.tracks.size()-1));status="";
-        switch(choice){
-            case 0:playPlaylist(selected);break;
-            case 1:page=Page.PLAYLIST_ADD;selected=0;if(!allowed(permission(MediaLibrary.AUDIO)))requestLibrary(MediaLibrary.AUDIO);else load(MediaLibrary.AUDIO);break;
-            case 2:renamePlaylist=true;playlistName.set(p.name);page=Page.PLAYLIST_NAME;break;
-            case 3:page=Page.PLAYLIST_DELETE;scroll=0;break;
-            case 4:if(!p.tracks.isEmpty()){page=Page.PLAYLIST_REMOVE;scroll=0;}break;
-            case 5:if(selected>0){playlists.move(playlistId,selected,selected-1);selected--;persistPlaylists();}break;
-            case 6:if(selected+1<p.tracks.size()){playlists.move(playlistId,selected,selected+1);selected++;persistPlaylists();}break;
-            case 7:page=Page.PLAYLIST_SORT;selected=0;break;
-        }
-    }
     private void start(List<MediaItem> rows,int index){
         if(queueBusy){status="Saving playback settings. Press Play again.";return;}
-        if(playback==null){pendingRows=new ArrayList<>(rows);pendingIndex=index;pendingAction=null;status="Audio service connecting…";connect();return;}
+        if(rows.size()>MediaStateCodec.MAX_TRACKS){
+            int first=PlaybackOrder.queueStart(rows.size(),index);
+            rows=rows.subList(first,first+MediaStateCodec.MAX_TRACKS);
+            index-=first;
+        }
+        if(playback==null){
+            pendingRows=new ArrayList<>(rows);pendingIndex=index;pendingAction=null;status="Connecting...";connect();
+            if(!bound)pendingRows=null;
+            return;
+        }
         if(Build.VERSION.SDK_INT>=33&&!allowed(Manifest.permission.POST_NOTIFICATIONS)&&!ui.activity.getPreferences(Context.MODE_PRIVATE).getBoolean("sony-notification-requested",false)){
             ui.activity.getPreferences(Context.MODE_PRIVATE).edit().putBoolean("sony-notification-requested",true).apply();
             ui.activity.requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},PERMISSION_NOTICES);return;
@@ -315,15 +675,16 @@ public final class SonyMediaApp implements SonyApp {
     private void command(String action){
         if(queueBusy){status="Saving playback settings. Press Play again.";return;}
         if(playback==null){
+            if(savedQueue.index<0)return;
             if(SonyPlaybackService.PLAY.equals(action)||SonyPlaybackService.TOGGLE.equals(action)||SonyPlaybackService.NEXT.equals(action)||SonyPlaybackService.PREVIOUS.equals(action)){pendingAction=action;connect();}return;
         }
         try{playback.command(action);}catch(RuntimeException failure){status="Playback service unavailable";}
     }
     private void changePlaybackMode(boolean shuffle){
-        if(playback!=null){if(shuffle)playback.shuffle();else playback.repeat();return;}
+        if(playback!=null){if(shuffle)playback.shuffle();else if(page==Page.PLAY_MODE)playback.loop();else playback.repeat();return;}
         if(bound){status="Audio service connecting. Try again.";return;}
         if(!stateLoaded||queueBusy)return;PlaybackSnapshot previous=savedQueue;
-        savedQueue=new PlaybackSnapshot(previous.tracks,previous.index,previous.position,shuffle?!previous.shuffle:previous.shuffle,shuffle?previous.repeat:(previous.repeat+1)%3);
+        savedQueue=new PlaybackSnapshot(previous.tracks,previous.index,previous.position,shuffle?!previous.shuffle:previous.shuffle,shuffle?previous.repeat:page==Page.PLAY_MODE?PlaybackOrder.toggleLoop(previous.repeat):(previous.repeat+1)%3);
         PlaybackSnapshot updated=savedQueue;queueBusy=true;
         io.execute(()->{boolean saved;try{saved=MediaPersistence.queue(ui.activity,updated);}catch(RuntimeException failure){saved=false;}final boolean success=saved;
             main.post(()->{queueBusy=false;if(!destroyed){if(!success){savedQueue=previous;status="Cannot save playback settings";}ui.invalidate();}});});
@@ -351,22 +712,41 @@ public final class SonyMediaApp implements SonyApp {
     }
     private void loadRecordings(){io.execute(()->{File[] files=recorder.files();List<MediaItem> result=new ArrayList<>();for(File file:files)result.add(new MediaItem(Uri.fromFile(file),file.getName(),"Sound recorder","Recordings",0,0));main.post(()->{if(!destroyed){recordings=result;selected=Math.min(selected,Math.max(0,result.size()-1));ui.invalidate();}});});}
     private void back(){
-        switch(page){case MUSIC:case RECORDER:case RADIO:case VIDEOS:case IMAGES:leave();return;
-            case PLAYLIST_NAME:page=renamePlaylist?Page.PLAYLIST:Page.PLAYLISTS;break;
-            case PLAYLIST_DELETE:case PLAYLIST_REMOVE:case PLAYLIST_SORT:case PLAYLIST_OPTIONS:case PLAYLIST_ADD:page=Page.PLAYLIST;break;
-            case PLAYLIST:page=Page.PLAYLISTS;break;
-            case PLAYLISTS:page=Page.MUSIC;break;
-            case NOW:page="SoundRecorder".equals(entry)?Page.RECORDINGS:Page.MUSIC;break;
-            case OPTIONS:page=optionsReturn;break;
-            case GROUP:page=artistGroup?Page.ARTISTS:Page.ALBUMS;break;
+        pendingRows=null;pendingAction=null;
+        switch(page){
+            case MUSIC:case RECORDER:case RADIO:case VIDEOS:case IMAGES:leave();return;
+            case APPEND:case DETAILS:case PLAYLIST_NAME:case PLAYLIST_DELETE:case PLAYLIST_REMOVE:case PLAYLIST_SORT:pop();break;
+            case PLAYLIST_ADD:
+                if(ringtones){ringtones=false;selected=0;}
+                else{marked.clear();page=Page.PLAYLIST;selected=0;}
+                break;
+            case PLAYLIST:page=Page.PLAYLISTS;selected=Math.min(playlistRow,playlists.playlists().size());break;
+            case PLAYLISTS:root(4);break;
+            case PLAY_MODE:case STEREO:now();break;
+            case NOW:
+                if("SoundRecorder".equals(entry)){page=Page.RECORDINGS;selected=0;}
+                else root(1);
+                break;
+            case STOCK:root(0);break;
+            case ARTISTS:root(2);break;
+            case ALBUMS:page=Page.ARTISTS;selected=artistIndex;break;
+            case GROUP:page=Page.ALBUMS;selected=albumIndex;break;
+            case TRACKS:root(3);break;
             case IMAGE:bitmapGeneration++;picture=null;page=Page.IMAGES;if("LatestPicture".equals(entry)){leave();return;}break;
-            case RECORDINGS:page=Page.RECORDER;break;
-            default:page=Page.MUSIC;break;}
-        selected=0;status="";ui.invalidate();
+            case RECORDINGS:page=Page.RECORDER;selected=0;break;
+            default:root(1);break;
+        }
+        status="";ui.invalidate();
     }
     private void leave(){visible=false;pendingRows=null;pendingAction=null;generation++;bitmapGeneration++;if(recording)stopRecording();main.removeCallbacks(refresh);ui.exit();}
-    @Override public void resume(){visible=true;if(SonyPlaybackService.running())connect(false);main.removeCallbacks(refresh);main.post(refresh);}
-    @Override public void pause(){visible=false;main.removeCallbacks(refresh);if(recording)stopRecording();}
+    @Override public void resume(){
+        visible=true;
+        if("MediaPlayer".equals(entry)&&!allowed(permission(MediaLibrary.AUDIO))&&audio.size()>1){
+            options.close();root(1);audio=Collections.singletonList(MediaLibrary.stock(0));
+            shown=artistRows=Collections.emptyList();artists=groups=Collections.emptyList();
+        }
+        if(SonyPlaybackService.running())connect(false);main.removeCallbacks(refresh);main.post(refresh);}
+    @Override public void pause(){visible=false;pendingRows=null;pendingAction=null;main.removeCallbacks(refresh);if(recording)stopRecording();}
     @Override public Bundle save(){Bundle b=new Bundle();b.putString("entry",entry);b.putString("page",page.name());b.putInt("selected",selected);return b;}
     @Override public void restore(Bundle state){if(state==null)return;open(state.getString("entry","MediaPlayer"),null);if("MediaPlayer".equals(entry)){String saved=state.getString("page","");if("NOW".equals(saved))page=Page.NOW;else if(saved.startsWith("PLAYLIST")){page=Page.PLAYLISTS;selected=0;}}/* Passive restore never connects a stopped audio service or resumes recording. */}
     @Override public void destroy(){

@@ -13,6 +13,11 @@ public final class PlaybackOrder {
     private boolean shuffle;
     public PlaybackOrder(){this(new Random());}
     public PlaybackOrder(Random random){this.random=random;}
+    /** Bound a large library to a contiguous queue around the requested track. */
+    static int queueStart(int count,int selected){
+        int limit=MediaStateCodec.MAX_TRACKS;
+        return Math.max(0,Math.min(count-limit,selected-limit/2));
+    }
     public int current(){return index;}
     public boolean shuffle(){return shuffle;}
     public int repeat(){return repeat;}
@@ -25,6 +30,8 @@ public final class PlaybackOrder {
     }
     private void refill(){bag.clear();for(int i=0;i<count;i++)if(i!=index)bag.add(i);}
     public void toggleShuffle(){shuffle=!shuffle;history.clear();refill();}
+    static int toggleLoop(int mode){return mode==REPEAT_OFF?REPEAT_ALL:REPEAT_OFF;}
+    public void toggleLoop(){repeat=toggleLoop(repeat);}
     public void cycleRepeat(){repeat=(repeat+1)%3;}
     public int next(boolean completed){
         if(index<0)return -1;

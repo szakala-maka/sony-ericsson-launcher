@@ -161,6 +161,13 @@ public final class SonyUi {
         }
         softkeys(c,artwork.language.slot(2270),right);
     }
+    /** Full-height playlist input from the original Music player. */
+    public void playlistEditor(Canvas c,SonyEditor editor,String left,String right)throws IOException{
+        c.drawBitmap(artwork.themeImage("Input_image"),0,24,pixels);
+        c.drawBitmap(artwork.icon(60318),138,32,pixels);
+        drawEditorText(c,editor,11,92,218,8,21,25,26,0,284);
+        softkeys(c,left,right);
+    }
     public void editor(Canvas c,String title,SonyEditor editor,String left,String right)throws IOException{
         // Original Input1 is 240x266: its header starts at y24 and ends above
         // the original y290 softkey row. Preserve this image and input ink.
@@ -445,6 +452,9 @@ public final class SonyUi {
     }
     /** Scroll long selected values without retaining the displayed contact data in MenuMotion. */
     public int contactPan(int row,String value,int size,int available){
+        return rowPan(row,value,size,available);
+    }
+    public int rowPan(int row,String value,int size,int available){
         if(motion==null||!motion.enabled()||value==null||value.isEmpty())return 0;
         font.setTextSize(size);
         float overflow=font.measureText(value)-available;
