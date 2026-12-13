@@ -29,7 +29,7 @@ public final class SonyEmailApp implements SonyApp {
     private EmailData.Message compose;
     private EmailData.Folder folder=EmailData.Folder.INBOX;
     private Page page=Page.HOME,noticeReturn=Page.HOME,busyReturn=Page.HOME,editReturn=Page.ACCOUNT,moreReturn=Page.BODY;
-    private String incomingBody="";
+    private String incomingBody="",incomingAddress="";
     private String notice="",messageId="",accountId="",editField="",pendingEntry="";
     private int row,accountRow,fieldRow,advancedRow,messageRow,composeRow,option,symbol,scroll,epoch;
     private boolean active,destroyed,readOnly,passwordChanged,smtpPasswordChanged;
@@ -41,6 +41,9 @@ public final class SonyEmailApp implements SonyApp {
         if(destroyed)return false;
         pause();compose=null;editor.set("");editField="";messageId=accountId="";accountRow=0;
         incomingBody="Msg_Email_WriteNew".equals(id)&&arguments!=null?bounded(arguments.getString("body",""),EmailData.MAX_BODY):"";
+        incomingAddress="";
+        if("Msg_Email_WriteNew".equals(id)&&arguments!=null&&arguments.containsKey("to"))
+            try{incomingAddress=EmailData.mailbox(arguments.getString("to",""));}catch(IOException ignored){}
         active=true;pendingEntry=id;page=Page.HOME;load();return true;
     }
     @Override public void resume(){if(!active&&!destroyed){active=true;load();}}
@@ -101,8 +104,8 @@ public final class SonyEmailApp implements SonyApp {
         switch(id){
             case "Msg_Email_WriteNew":
                 newMessage();
-                if(compose!=null)compose.body=incomingBody;
-                incomingBody="";break;
+                if(compose!=null){compose.body=incomingBody;compose.to=incomingAddress;}
+                incomingAddress=incomingBody="";break;
             case "Msg_Email_Inbox":openFolder(EmailData.Folder.INBOX);break;
             case "Msg_Email_Drafts":openFolder(EmailData.Folder.DRAFTS);break;
             case "Msg_Email_Outbox":openFolder(EmailData.Folder.OUTBOX);break;

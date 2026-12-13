@@ -3,7 +3,7 @@
   "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
   "rules_version": 2,
   "bounds": {
-    "max_files": 352,
+    "max_files": 368,
     "max_file_bytes": 8388608,
     "max_total_bytes": 33554432,
     "menu_declarations_expected": 309,
@@ -127,6 +127,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -1128,7 +1158,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1181,7 +1211,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1234,7 +1264,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -1287,7 +1317,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         }
       ]
@@ -2109,7 +2139,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         }
       ],
@@ -8011,8 +8041,8 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "phone",
-      "implemented_behavior": "Provider contacts list, detail, name and number editing, number selection/addition and confirmed deletion.",
-      "remaining_or_runtime_limits": "Read/write grants and writable contact rows required. Aggregation, account restrictions and provider mutations unverified. No SIM contact parity.",
+      "implemented_behavior": "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups and confirmed deletion.",
+      "remaining_or_runtime_limits": "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization or voice tags. Provider mutations unverified on hardware.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8023,7 +8053,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 141,
+          "line": 212,
           "anchor": "\"Phonebook\""
         },
         {
@@ -8045,9 +8075,54 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java",
+          "line": 244,
+          "anchor": "source.save(card.copy()"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java",
+          "line": 202,
+          "anchor": "resolver.applyBatch"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java",
+          "line": 19,
+          "anchor": "new AppSearch("
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 352,
-          "anchor": "case EDIT_PICK:startEdit"
+          "line": 444,
+          "anchor": "groups.open(contacts)"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
@@ -8287,7 +8362,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 135,
+          "line": 206,
           "anchor": "\"Calls\""
         },
         {
@@ -8307,6 +8382,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/UssdPanel.java"
@@ -8463,7 +8568,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-          "line": 125,
+          "line": 126,
           "anchor": ".jme.JmeActivity"
         },
         {
@@ -15054,7 +15159,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 163,
+          "line": 234,
           "anchor": "\"SpeedDial\""
         },
         {
@@ -15074,6 +15179,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -25044,7 +25179,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 188,
+          "line": 262,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -25064,6 +25199,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25092,7 +25257,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 188,
+          "line": 262,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -25112,6 +25277,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -34165,7 +34360,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-          "line": 188,
+          "line": 262,
           "anchor": "case EDIT_NUMBER:"
         },
         {
@@ -34185,6 +34380,36 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/CallHistoryLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java"
         }
       ]
     },
@@ -50355,7 +50580,7 @@
         "/mml[1]/menu[1]/element[1]/menu[1]/element[14]/menu[1]/element[4]/menu[1]/element[6]",
         "/mml[1]/menu[1]/element[2]/menu[1]/element[8]"
       ],
-      "task": "Qualify speed dial and expand contact search/groups/fields and exact native call settings where Android APIs allow; document per-operation carrier/OEM restrictions.",
+      "task": "Qualify provider writes, group membership, speed dial and call settings under carrier and OEM restrictions.",
       "acceptance_evidence_needed": "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification.",
       "authorization": "planning only; this source audit performs none of the runtime actions"
     },
@@ -50540,8 +50765,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 91309,
-      "sha256": "7f51715611e3aac9cf1951fa06b26f242f09e7a6dbb561932e081e9d6c5ce6c0"
+      "bytes": 91861,
+      "sha256": "0354bba2a2e173b9207f0a536208eb24845e769a3fd1de2f6225de2854db9cdd"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -50595,8 +50820,8 @@
     },
     {
       "path": "android-launcher/fidelity/phone-native.md",
-      "bytes": 23683,
-      "sha256": "77f7376b92c7ee169d34cb7ac17624f9f9b313873fc3e2fcc4ed9ee50eff62a5"
+      "bytes": 25191,
+      "sha256": "366f191360c57a58b929f9e2e619e8125a7800e7c3c178daa97160d779322e44"
     },
     {
       "path": "android-launcher/fidelity/profiles-native.md",
@@ -50621,12 +50846,12 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "e37a9832947bb219a886d5ed830a8548ade7898f0761f5dc37a29b6820bee6e8"
+      "sha256": "d3fcc35aa4c2cf0d45463dc8f79cb473a2978a7157fc2ba98457a2a6a3ee32d2"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
-      "bytes": 13288,
-      "sha256": "37b1316c5f169b5f47cfea1297353559c46c42536aa647fa8d156fb43695e07c"
+      "bytes": 13423,
+      "sha256": "07e7ceef1725050f5f4f5db1354c42647368e624ddeead2cd1d64b145394b31b"
     },
     {
       "path": "android-launcher/native-shell/src/main/assets/sony/factory-ca.json",
@@ -50800,8 +51025,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/SonyUi.java",
-      "bytes": 47160,
-      "sha256": "a2a5041fac0d93c9355664e59e0ea2389e5a6163a5687dd6e44a4c6a5fe9ee7e"
+      "bytes": 47605,
+      "sha256": "a08d7eda07b7ff754df01d9c4314327a5a05a7d0f547297e680ce2e89f48553e"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/StandbyDial.java",
@@ -51005,8 +51230,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/email/SonyEmailApp.java",
-      "bytes": 36070,
-      "sha256": "ee2ceb330df2ec6f56451209960c37509048ba570342d183a257a0b36c53e36a"
+      "bytes": 36365,
+      "sha256": "149a9558280aeff55fbb16058fed88433edd373f7b9e5250eaa5e958770c3b98"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/AndroidFiles.java",
@@ -51799,6 +52024,56 @@
       "sha256": "f60387d192ce65316d10d8911c3332f3e116c717ecb2bf4fd39457623faf3bc2"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCard.java",
+      "bytes": 2642,
+      "sha256": "bbd09aabd71232c6b932def9fa57969c1b2de9f519772aa6a4d2f6938a2bb0f9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardStore.java",
+      "bytes": 15779,
+      "sha256": "5658ee3a9f9da6c97634a62a75f2dd36985d10b8ebf869e9e5748a475058f7c3"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactCardView.java",
+      "bytes": 6800,
+      "sha256": "7ce134795bab545b8363de9f9e40f7824d4ffca3b50c30532ff54bb0a7158435"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFieldView.java",
+      "bytes": 2928,
+      "sha256": "52c981076ea3be529300126313ad5e24068c01854446804af74bff19a3160780"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactFinder.java",
+      "bytes": 4154,
+      "sha256": "44f7531ef02fc73a10f9380ec568e5004130bef5b4e756ce086aa3f7100e663c"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactGroups.java",
+      "bytes": 17320,
+      "sha256": "b5fb4c285e1b70515f8c709f966e4ee485f0be2b3fc83ccac58277f6dfe00e9b"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactLabels.java",
+      "bytes": 3584,
+      "sha256": "6b0a547e22ab81fbefbf84aeec5afd46f956f08487b174a2a34eb8771c7d0543"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactMedia.java",
+      "bytes": 5849,
+      "sha256": "00667cedf5c852f4958fcaec01d29c1d3af8df8224a7e4f50082601ad4f458c7"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/ContactPanel.java",
+      "bytes": 21372,
+      "sha256": "080ef8182dd1ef011b0800b46a755a2a9470ba637c6af95b437b63357858391a"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/GroupStore.java",
+      "bytes": 3031,
+      "sha256": "07bc1ab091bc3ac532a57c604476ad0bec317b270688d382c3c343c2ac43e9b9"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/InCallLabels.java",
       "bytes": 3008,
       "sha256": "96a2998fba89b7e4cf47dcbc030589f7fb51f70a2fcacf907e2e5f242f470c2d"
@@ -51820,8 +52095,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneData.java",
-      "bytes": 11580,
-      "sha256": "d3e691535d3866dc6ba51231458e99407015143f0590260ac4081405e901c991"
+      "bytes": 11572,
+      "sha256": "a40d20e6dffcab929361e4cab7a8c3cb055a1c6d3ea50690bae56d25c5c88b19"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/PhoneLogic.java",
@@ -51835,8 +52110,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SonyPhoneApp.java",
-      "bytes": 46031,
-      "sha256": "e810961630de6f98160db84a2be27e3f73c141af4cdb9cf1c7e1bda2771266c0"
+      "bytes": 54126,
+      "sha256": "4b621b646861934d7e24f8fe43957b8d9bd582623dd9d0d38dcda2f84af1f3b9"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/phone/SpeedDial.java",

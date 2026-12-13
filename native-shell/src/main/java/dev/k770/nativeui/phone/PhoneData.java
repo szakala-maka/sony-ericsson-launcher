@@ -92,7 +92,7 @@ final class PhoneData {
     }
     void stopObserving(){resolver.unregisterContentObserver(observer);observing=false;}
     void close(){closed=true;stopObserving();worker.shutdown();}
-    private <T> void submit(Work<T> work,Result<T> result){
+    <T> void submit(Work<T> work,Result<T> result){
         if(closed)return;
         worker.execute(()->{T value=null;String error=null;try{value=work.run();}
             catch(SecurityException ex){error="Permission denied. Allow access in Android app permissions.";}

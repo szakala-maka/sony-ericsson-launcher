@@ -69,6 +69,7 @@
         <intent><action android:name="android.intent.action.VOICE_COMMAND"/></intent>
         <intent><action android:name="android.settings.WIFI_SETTINGS"/></intent>
         <intent><action android:name="android.settings.BLUETOOTH_SETTINGS"/></intent>
+        <intent><action android:name="android.intent.action.EDIT"/><data android:mimeType="vnd.android.cursor.item/contact"/></intent>
     </queries>
     <application android:requestLegacyExternalStorage="true" android:label="K770 Native Launcher" android:allowBackup="false" android:usesCleartextTraffic="true" android:theme="@android:style/Theme.Material.NoActionBar" android:enableOnBackInvokedCallback="false">
         <provider android:name=".files.FilesShareProvider" android:authorities="${applicationId}.files.share" android:exported="false" android:grantUriPermissions="true"/>

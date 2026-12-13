@@ -102,18 +102,47 @@ observers refresh visible lists; observers/listeners/timers stop on pause and
 executors shut down on destruction. Incoming caller-name lookup also runs on a
 service-owned background executor when `READ_CONTACTS` is granted.
 
-Contacts support local-account creation, name and selected-number editing,
-adding another number, clearing a number without deleting other numbers, and
-whole-contact deletion. For a contact with several numbers, `Edit` opens a
-native number picker. Writes use provider batches and expected row counts.
-Read-only raw contacts are refused, provider failures are reported, and
-deletion requires a dedicated confirmation that explains whole-contact and
-sync effects. Deletion uses the provider's stable lookup URI. A recreated
-screen after an in-flight write asks the user to check Contacts rather than
-replaying the write.
-Recreation resolves the original contact and phone-data IDs through a versioned
-query, including after READ_CONTACTS is regranted; Save waits for resolution.
-New-contact drafts retain no identity from a previously viewed contact.
+### Contact cards, groups and search
+
+Select New contact for a blank card. On a saved row Left and Right cycle
+numbers for this visit. The left softkey calls the displayed number.
+Centre opens the reader. Choose More > Edit contact for the tabbed form.
+Move between tabs with Left and Right. Up and Down select fields. OK
+accepts one field. A phone number then gets a Mobile, Home, Work, Fax
+or Other label. Hold 0 at the beginning for +. C on a filled field asks
+before clearing it. Dates take DDMMYYYY, with an underline for the cursor.
+An existing birthday without a year stays yearless if only day and month
+are changed. Save submits the card. Back asks whether to save changes.
+
+The reader can start a draft for the selected number or email address.
+The email app requires a configured account. Website and address rows
+show the stored text. The system Contacts editor handles picture and
+ringtone changes after confirmation if Android offers a handler. The
+Picture row shows a bounded thumbnail. Voice tags remain unavailable.
+
+The store writes a new local raw contact or targets one writable raw
+contact. It checks the lookup key, raw identity and version in the same
+batch as the data changes. Only modified data rows are written. Additional
+emails, websites and other rows outside the displayed fields are preserved.
+Merged and read-only records offer a limited reader and Android editor.
+Deletion has a separate whole-contact confirmation and can affect synced
+accounts. A failed lookup asks the user to refresh.
+
+Five-tab edits survive ordinary pause. Full recreation drops unsaved
+fields and asks the user to check Contacts if a write was pending.
+Permission grants never replay a write. The quick name and number dialog
+remains available from a dialled number and call history.
+
+Highlight New contact and use Options > Groups for private lists of
+contact references. Group changes stay local to this launcher. A missing
+member can be removed. Group messaging is disabled. Options > Search
+accepts one digit per letter, initials and number fragments. Selecting
+a match returns to the corresponding Contacts row.
+
+Run PhonebookDeviceTest with the test APK on an isolated emulator. It uses
+an injected provider and router and uniquely named preferences. See
+contact-card-tests, contact-field-tests, contact-view-tests,
+contact-media-tests and contact-group-tests for host verification.
 
 ### Phonebook keypad and local default
 
@@ -158,8 +187,9 @@ preferred number as editable body text. The recipient stays empty. No
 vCard, attachment, automatic send or provider update is requested. Messages
 owns local draft retention and Back behavior after the handoff. The Call
 key is ignored in More and Default number. Back returns directly to Contacts.
-The menu layout, absent video calling and omitted number arrows differ
-from the capture. Long rows can clip.
+The list uses text arrows for switching numbers. Long selected numbers
+scroll when animation is enabled. Long names can clip. Video calls are
+unavailable.
 
 Only explicit selection stores a private Android preference keyed by contact
 ID with the phone-data ID as value. No phone text is copied, no provider
@@ -384,8 +414,7 @@ calls, and audio/hold/DTMF controls using an authorized isolated test call.
 Those outcomes are **not established by the domain tests or compilation**.
 No external test call has been placed.
 
-Include these contact-recovery sequences in device acceptance: view an existing
-contact, start New contact, recreate, and verify Save creates a distinct contact;
-edit an existing number, revoke/regrant READ_CONTACTS, recreate again, and verify
-Save updates the original phone-data row. These cases are code-reviewed but
-not claimed as device-tested here.
+On a disposable provider, check a new card after viewing another contact,
+a conflicting change to a saved phone row, and permission loss during
+editing. Confirm that no write is replayed after recreation. Verify that
+the installed system editor opens the chosen contact.

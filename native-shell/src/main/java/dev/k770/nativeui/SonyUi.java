@@ -443,6 +443,13 @@ public final class SonyUi {
         }
         c.restoreToCount(save);softkeys(c,left,right);
     }
+    /** Scroll long selected values without retaining the displayed contact data in MenuMotion. */
+    public int contactPan(int row,String value,int size,int available){
+        if(motion==null||!motion.enabled()||value==null||value.isEmpty())return 0;
+        font.setTextSize(size);
+        float overflow=font.measureText(value)-available;
+        return overflow<=0?0:motion.list.pan(row,Integer.toString(value.hashCode()),overflow);
+    }
     public MenuMotion.Rows messageMotion(String key,int y,int count){
         if(motion==null||!motion.enabled())return null;
         motion.list.sample("SMS:"+key,0,1,y,count);

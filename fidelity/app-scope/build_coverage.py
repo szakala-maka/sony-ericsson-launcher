@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 352
+MAX_FILES = 368
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -116,7 +116,7 @@ def build(a):
         "bluetooth": ("bluetooth/SonyBluetoothApp.java", ["bluetooth/AndroidBluetoothBackend.java"]),
         "answer": ("answer/SonyAnswerApp.java", ["answer/CallerAnnouncer.java","phone/InCallPanel.java","phone/SonyInCallService.java"]),
         "connections": ("connections/SonyConnectionsApp.java", ["connections/NetworkSnapshot.java","connections/SystemPage.java"]),
-        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java"]),
+        "phone": ("phone/SonyPhoneApp.java", ["phone/PhoneData.java", "phone/SonyInCallService.java", "phone/SpeedDial.java", "phone/CallHistory.java", "phone/CallHistoryView.java", "phone/CallHistoryLabels.java", "phone/ContactPanel.java", "phone/ContactCard.java", "phone/ContactCardView.java", "phone/ContactLabels.java", "phone/ContactFieldView.java", "phone/ContactMedia.java", "phone/ContactCardStore.java", "phone/ContactGroups.java", "phone/GroupStore.java", "phone/ContactFinder.java"]),
         "counters": ("counters/SonyCountersApp.java", ["counters/AndroidCounters.java", "counters/CounterTotals.java"]),
         "email": ("email/SonyEmailApp.java", ["email/EmailStore.java", "email/EmailEngine.java", "email/EmailTransport.java", "email/EmailMime.java"]),
         "mms": ("mms/SonyMmsApp.java", ["mms/MmsBackend.java", "mms/MmsOperations.java", "mms/MmsStore.java", "mms/MmsPdu.java", "mms/MmsTransferProvider.java", "messages/MmsDeliverReceiver.java"]),
@@ -213,9 +213,12 @@ def build(a):
          "No native MMS profile editor. Carrier provisioning is external.", "not_implemented")
     rule("SpeedDial", NATIVE, "phone", "Nine private number snapshots with contact selection, replacement, deletion and digit plus Call review.",
          "Contacts permission for the picker. Saved numbers do not track provider edits. An additional explicit Call is required.")
-    rule("Phonebook", NATIVE, "phone", "Provider contacts list, detail, name and number editing, number selection/addition and confirmed deletion.",
-         "Read/write grants and writable contact rows required. Aggregation, account restrictions and provider mutations unverified. No SIM contact parity.")
-    rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/SonyPhoneApp.java", "case EDIT_PICK:startEdit"),
+    rule("Phonebook", NATIVE, "phone", "Provider phonebook with five-tab editor, field reader, multiple numbers, keypad search, local groups and confirmed deletion.",
+         "Requires access. Editor targets one writable raw contact. Picture and ringtone use Android Contacts. No SIM synchronization or voice tags. Provider mutations unverified on hardware.")
+    rules["Phonebook"]["evidence"].extend([E(JAVA + "phone/ContactPanel.java", "source.save(card.copy()"),
+                                          E(JAVA + "phone/ContactCardStore.java", "resolver.applyBatch"),
+                                          E(JAVA + "phone/ContactFinder.java", "new AppSearch("),
+                                          E(JAVA + "phone/SonyPhoneApp.java", "groups.open(contacts)"),
                                           E(JAVA + "phone/PhoneData.java", "resolver.applyBatch"),
                                           E(JAVA + "phone/PhoneData.java", "RAW_CONTACT_IS_READ_ONLY")])
     rule("UICLH_MenuItem_CallInfo_CallTime UICLH_MenuItem_CallInfo_SMSCounter", NATIVE, "counters",
@@ -553,7 +556,7 @@ def build(a):
          "Verify draft recovery, Keystore persistence and test account outcomes. Distinguish SMTP acceptance from recipient delivery."),
         ("P1", "rss", "RSS_Reader", "Qualify native feed profiles/parser/cache/reader/refresh on device; extend unsupported enclosure/authentication/background workflows.",
          "Local feed fixtures and controlled endpoint; malformed/redirect/TLS/charset handling; no generic browser navigation counted as RSS."),
-        ("P1", "contacts-and-call-settings", "Phonebook SpeedDial UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id", "Qualify speed dial and expand contact search/groups/fields and exact native call settings where Android APIs allow; document per-operation carrier/OEM restrictions.",
+        ("P1", "contacts-and-call-settings", "Phonebook SpeedDial UINW_SS_CALL_WAITING UINW_SS_CALLER_ID AllowedCallers_Id", "Qualify provider writes, group membership, speed dial and call settings under carrier and OEM restrictions.",
          "Use existing original functioninventory branches and independent provider fixtures; no speculative blanket 'Android impossible' classification."),
         ("P1", "codememo", "Menu_CodeWallet", "Qualify native keystore/filesystem/lifecycle implementation and original workflow fidelity; module is registered before Organizer.",
          "Original route, own-record create/edit/delete, persistence/recreation and credential/checkword semantics need evidence; no original security equivalence claim."),
@@ -682,7 +685,7 @@ def readme(report):
         "- Firmware TrackID `MusicRecognition` now reaches its native service-status page. Recognition/fingerprint/backend remain unimplemented; endpoint availability is a separate unknown.",
         "- `RSS_Reader` has a dedicated native subscription/parser/cache/reader/refresh implementation. Full original parity, enclosures, authentication and background scheduling remain open. PlayNow has no verified service endpoint.",
         "- FM has an unsupported page and no tuner backend/public Android API. Hardware/vendor feasibility remains open.",
-        "- Phonebook reads provider contacts, supports name and number edits, and checks for read-only rows before deletion. Multiple-number edits, aggregation and permissions still need provider tests.",
+        "- Phonebook has a five-tab editor, local groups and keypad search. Validate multiple-number edits, aggregation and permissions on a disposable Android provider.",
         "- Write new routes picture and voice messages to MMS and email to Email. MMS uses picked media, private drafts, a separate non-draft list, bounded PDUs and manual carrier downloads. Layout and size are local preferences. The profile page offers Android APN settings. No carrier transaction is verified.",
         "- Email has local accounts, encrypted storage, folders, text composition and TLS transport code for IMAP, POP3 and SMTP. AutoConfig gives manual guidance and Debug shows counts. OAuth, full attachment support and verified delivery remain open.",
         "- MusicDJ has a four-lane pattern editor, local save/open, MIDI conversion and playback code. VideoDJ has a visual timeline, preview and silent MP4 export. Pattern packaging, audible output, codec compatibility and exported media remain unverified.",
@@ -697,7 +700,7 @@ def readme(report):
         "Reproduce from the full emulator research workspace root (Python 3.12 standard library). The Android-only public source snapshot retains this report but does not include the separate research registry inputs:", "", "```powershell",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root .",
         "python android-launcher/fidelity/app-scope/build_coverage.py --project-root . --check", "```", "",
-        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 352 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
+        "The first command writes only `coverage.json` and this README beside the script. `--check` writes nothing and compares deterministic regenerated bytes. Source hashes, exact routing anchors, original menu equality, counts and unique occurrence paths are validated; drift fails rather than silently expanding the census. Bounds: 368 input files, 8 MiB each, 32 MiB total, XML depth 64 / 5,000 nodes, output 8 MiB. No recursive project-wide search is performed. Classification judgments are explicit rules in the script and require review when implementation changes; structural checks are not functional tests.", "",
         "All source pins and historical evidence references are project-relative and kept in the JSON. No root files or project-memory files are edited. The root integrator can capture these findings in project memory after integration.", ""]
     return "\n".join(lines)
 
