@@ -32,7 +32,7 @@ final class FilesSession {
     private final ExecutorService thumbnails=Executors.newSingleThreadExecutor();
     private CancellationSignal pageSignal,previewSignal;
     private int pageStart=-1;
-    private final Bitmap[] page=new Bitmap[PictureBrowser.PAGE];
+    private Bitmap[] page=new Bitmap[PictureBrowser.PAGE];
     PictureBrowser pictures=new PictureBrowser(Collections.emptyList(),"");
     int imageWidth,imageHeight;
     final List<String> path=new ArrayList<>();
@@ -44,6 +44,7 @@ final class FilesSession {
     String originTree;boolean clipboardCut;
     final List<String> originPath=new ArrayList<>();
     FilesTransfer.Info clipboardItem;
+    List<FilesTransfer.Info> clipboardBatch;
     boolean ready,enrolling;
     boolean loading,busy,writable,closed,started;
     int generation,resultVersion,previewVersion,boundaryVersion;
@@ -325,11 +326,47 @@ final class FilesSession {
         clipboardItem=item;clipboardCut=move;originTree=tree;originPath.clear();originPath.addAll(path);
         locations();
     }
+    void chooseBatchDestination(List<FilesTransfer.Info> items,boolean move){
+        clipboardBatch=new ArrayList<>(items);
+        chooseDestination(clipboardBatch.get(0),move);
+    }
+    void runBatch(List<FilesTransfer.Info> selected,boolean delete){
+        if(closed||busy||loading||current()==null)return;
+        List<FilesTransfer.Info> rows=new ArrayList<>(selected);
+        String destination=delete?null:current(),source=delete?tree:originTree;
+        boolean move=!delete&&clipboardCut;
+        final FilesTransfer.Info expectedFolder=folder;
+        FilesTransfer.Job job=new FilesTransfer.Job();transfer=job;
+        mutate((delete?"Deleting ":move?"Moving ":"Copying ")+rows.size()+" files",store->{
+            requireAccess(source,delete||move);
+            if(!delete&&(expectedFolder==null||!expectedFolder.identity.equals(store.info(destination).identity)))
+                throw new IOException("Destination changed. Select the folder again.");
+            return FilesBatch.run(store,rows,destination,move,job);
+        },delete?null:this::clearClipboard);
+    }
+    // A user-confirmed share is discarded if its screen went away during validation.
+    void checkShare(List<FilesTransfer.Info> rows,Runnable onReady){
+        if(closed||busy||loading||current()==null)return;
+        String source=tree;
+        busy=true;message="Checking selected files";notifyUi();
+        worker.execute(()->{
+            String reason=null;
+            try(AndroidFiles store=new AndroidFiles(context,null)){
+                requireAccess(source,false);FilesBatch.validate(store,rows,false);
+            }catch(Exception e){reason=explain(e);}
+            final String failure=reason;
+            main.post(()->{
+                busy=false;if(closed)return;
+                if(failure!=null)publish(failure);
+                else{notifyUi();onReady.run();}
+            });
+        });
+    }
     void cancelDestination(){
         tree=originTree;path.clear();path.addAll(originPath);clearClipboard();load();
     }
     private void clearClipboard(){
-        clipboardItem=null;clipboardCut=false;originTree=null;originPath.clear();
+        clipboardBatch=null;clipboardItem=null;clipboardCut=false;originTree=null;originPath.clear();
     }
     void paste(String name) {
         if(clipboardItem==null||busy||loading)return;
@@ -406,10 +443,13 @@ final class FilesSession {
         pageSignal=null;pageStart=-1;
         Arrays.fill(page,null);
     }
-    // Only the visible nine cells are retained. Slow providers must never queue ahead of a user action.
-    Bitmap[] thumbnails(int first){
-        if(pageStart==first||closed)return page;
-        clearPage();pageStart=first;
+    // Only the current page of up to 25 cells is retained. Slow providers must never queue ahead of a user action.
+    Bitmap[] thumbnails(int first){return thumbnails(first,PictureBrowser.PAGE);}
+    Bitmap[] thumbnails(int first,int count){
+        if(count<1||count>25||first<0||first>entries.size())throw new IllegalArgumentException("Invalid thumbnail page");
+        if(closed)return new Bitmap[count];
+        if(pageStart==first&&page.length==count)return page;
+        clearPage();pageStart=first;page=new Bitmap[count];
         final CancellationSignal signal=pageSignal=new CancellationSignal();
         final String chosen=tree;
         List<FilesTransfer.Info> snapshot=new ArrayList<>(entries.subList(first,Math.min(first+page.length,entries.size())));
@@ -419,13 +459,16 @@ final class FilesSession {
                 for(int i=0;i<snapshot.size();i++){
                     signal.throwIfCanceled();
                     FilesTransfer.Info entry=snapshot.get(i);
-                    if(!PictureBrowser.isPicture(entry))continue;
+                    boolean video=PictureBrowser.isVideo(entry);
+                    if(!video&&!PictureBrowser.isPicture(entry))continue;
                     requireAccess(chosen,false);
                     try{
                         if(!entry.sameVersion(store.info(entry.uri)))continue;
-                        OriginalGif gif=animation(store,entry,signal);
-                        Bitmap image=gif==null?decode(store,entry,144,signal,new BitmapFactory.Options()):still(gif,true);
+                        OriginalGif gif=video?null:animation(store,entry,signal);
+                        Bitmap image=video?VideoThumbnail.read(context,entry,144,signal):
+                                gif==null?decode(store,entry,144,signal,new BitmapFactory.Options()):still(gif,true);
                         if(image==null)continue;
+                        if(signal.isCanceled()||!entry.sameVersion(store.info(entry.uri))){image.recycle();continue;}
                         final int cell=i;
                         main.post(()->{
                             if(closed||pageSignal!=signal){image.recycle();return;}

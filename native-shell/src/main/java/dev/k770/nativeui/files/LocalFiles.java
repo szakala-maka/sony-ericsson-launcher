@@ -48,6 +48,10 @@ final class LocalFiles implements FilesTransfer.Store, Closeable {
     static String mime(String name) {
         String lower=name.toLowerCase(Locale.ROOT);
         if(lower.endsWith(".thm"))return "application/vnd.sonyericsson.theme";
+        if(lower.endsWith(".mp4")||lower.endsWith(".m4v"))return "video/mp4";
+        if(lower.endsWith(".3gp")||lower.endsWith(".3gpp"))return "video/3gpp";
+        if(lower.endsWith(".mkv"))return "video/x-matroska";
+        if(lower.endsWith(".webm"))return "video/webm";
         if(lower.endsWith(".webp"))return "image/webp";
         if(lower.endsWith(".heic"))return "image/heic";
         if(lower.endsWith(".heif"))return "image/heif";

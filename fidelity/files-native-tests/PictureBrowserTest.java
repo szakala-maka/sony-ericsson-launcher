@@ -38,6 +38,26 @@ public final class PictureBrowserTest {
                 }
             }
         }
+        rows.clear();
+        for(String extension:new String[]{"MP4","m4v","3gp","3gpp","webm","mkv"}){
+            Info clip=item("demo."+extension,"application/octet-stream",false,true);
+            check(PictureBrowser.isVideo(clip)&&!PictureBrowser.isPicture(clip),"video extension "+extension);
+            rows.add(clip);
+        }
+        check(!PictureBrowser.isVideo(item("temp.mp4","video/mp4",false,false)),"virtual video");
+        for(int size=rows.size();size<=60;size++){
+            PictureBrowser videos=new PictureBrowser(rows,"Movies");
+            check(videos.videoFolder&&videos.defaultGrid&&videos.count()==0,"no video in image slideshow");
+            for(int selected=0;selected<size;selected++){
+                for(int columns:new int[]{3,5}){
+                    int next=videos.move(selected,0,1,columns);
+                    check(next<size&&next>=0,"bounded rows");
+                    check(videos.move(selected,1,0,columns)==(selected+1)%size,"right wraps");
+                    if(selected+columns<size)check(next==selected+columns,"move within column");
+                }
+            }
+            rows.add(item("track"+size,"video/mp4",false,true));
+        }
         check(PictureBrowser.sample(4000,3000,144)==32&&PictureBrowser.sample(640,320,640)==1,"sample bounds");
         check(PictureBrowser.sample(0,20,144)==0&&PictureBrowser.sample(10001,10000,640)==0,"malformed or oversized");
         check("a.b".equals(PictureBrowser.caption("a.b.jpeg"))&&".hidden".equals(PictureBrowser.caption(".hidden")),"picture label");

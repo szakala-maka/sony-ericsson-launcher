@@ -676,6 +676,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -8059,8 +8077,8 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "files",
-      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, animated grid, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
-      "remaining_or_runtime_limits": "Requires Android storage approval or a selected SAF tree. No directory copy/cut/recursive deletion; bounded text/images. External share or unsupported-format viewer is an explicit secondary boundary; native browser is primary. Old 56-check SAF fixture report tested dev.k770.launcher.FilesActivity, not this new SonyFilesApp.",
+      "implemented_behavior": "All-files mounted storage browser with SAF fallback, keypad filename search, folder sorting, Memory status category totals, four folder layouts, marked file operations, video thumbnails and internal player, PhotoDJ handoff, slideshow, themes and Use as wallpaper, text/image preview, create file/folder, rename, confirmed deletion, verified file copy/cut/paste, share/details.",
+      "remaining_or_runtime_limits": "Requires Android storage approval or a selected SAF tree. Batch operations cover up to 32 regular files. No directory transfers or recursive deletion. Providers can fail partway through. Sharing and Open with require explicit handoff. Test provider access is temporary.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
       "evidence": [
@@ -8071,7 +8089,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 58,
+          "line": 75,
           "anchor": "\"FileManager\""
         },
         {
@@ -8112,6 +8130,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -25479,7 +25515,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 189,
+          "line": 230,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -25520,6 +25556,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25548,7 +25602,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 398,
+          "line": 460,
           "anchor": "session.view.sort=menuSelected"
         },
         {
@@ -25589,6 +25643,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25617,7 +25689,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 417,
+          "line": 479,
           "anchor": "memory.open(session.places"
         },
         {
@@ -25658,6 +25730,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25686,7 +25776,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 418,
+          "line": 480,
           "anchor": "show(place.title"
         },
         {
@@ -25727,6 +25817,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25755,7 +25863,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 189,
+          "line": 230,
           "anchor": "\"Send opens Android's share chooser."
         },
         {
@@ -25796,6 +25904,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25824,7 +25950,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 639,
+          "line": 841,
           "anchor": "startActivity(photoIntent(item))"
         },
         {
@@ -25865,6 +25991,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -25933,7 +26077,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 572,
+          "line": 761,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -25974,6 +26118,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -26002,7 +26164,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 572,
+          "line": 761,
           "anchor": "if(action.equals(\"New file\")||action.equals(\"New folder\")"
         },
         {
@@ -26043,6 +26205,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -26071,7 +26251,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 583,
+          "line": 772,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -26112,6 +26292,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -26140,7 +26338,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 583,
+          "line": 772,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -26181,6 +26379,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -26209,7 +26425,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 583,
+          "line": 772,
           "anchor": "if(action.equals(\"Copy\")||action.equals(\"Move\"))"
         },
         {
@@ -26250,6 +26466,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -26278,7 +26512,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 589,
+          "line": 778,
           "anchor": "if(action.equals(\"Rename\"))"
         },
         {
@@ -26319,6 +26553,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ],
       "original_function_parity": "adapted_function"
@@ -38927,6 +39179,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ]
     },
@@ -39016,6 +39286,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ]
     },
@@ -39304,7 +39592,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 119,
+          "line": 148,
           "anchor": "private void slideKey"
         },
         {
@@ -39345,6 +39633,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ]
     },
@@ -39468,12 +39774,12 @@
         }
       ],
       "module": "files",
-      "implemented_behavior": "Three tabs over mounted primary and secondary roots, with per-tab selection.",
+      "implemented_behavior": "Three storage tabs with per-tab selection and four persistent folder layouts. Android file types and sources differ from the original categories.",
       "original_function_parity": "adapted_function",
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-          "line": 474,
+          "line": 571,
           "anchor": "storageRows[storageTab]=selected"
         },
         {
@@ -39514,6 +39820,24 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java"
         }
       ]
     },
@@ -50909,8 +51233,8 @@
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 92274,
-      "sha256": "f21a0d3ce8acc5ae04426ede83e0e4be0e78b365beb100f06c614e54584769e2"
+      "bytes": 92520,
+      "sha256": "e4f772ba49640a97bfaacf08f7d647da2b892d5ffd493ed6422be0ddd1cd2cba"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -50929,8 +51253,8 @@
     },
     {
       "path": "android-launcher/fidelity/files-native.md",
-      "bytes": 18073,
-      "sha256": "90bea834578bb6472cbd61232e6145fcf510a76c2cdcb7c0bf82d1b0c82e7585"
+      "bytes": 20571,
+      "sha256": "26e7ea8ca9c4e520324a2e85d064d7f80e7cfb17258b5f2b330f762318f87cf4"
     },
     {
       "path": "android-launcher/fidelity/imaging-native.md",
@@ -50990,7 +51314,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 2676,
-      "sha256": "959141542ea6e97d9f514663e39f22b5747fff846d176ceacf6bb2032588abec"
+      "sha256": "5a054c1fbe8fae783b35f11d1e29c0d4cdd92ea2062ae8e7fca0134292c961fd"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -51383,9 +51707,29 @@
       "sha256": "b2be383bde4f6e5fd26211b63c1ac229e64adc119ee825fe513831d7ab62c917"
     },
     {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileListView.java",
+      "bytes": 7116,
+      "sha256": "808c7cef8494fdea6a73b65da7238a266eb2b3d07ac39c8c8a376dcb8fd31521"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsLabels.java",
+      "bytes": 3823,
+      "sha256": "f91bea18acca9cc7a872cdf30de98872e09741ca474f37cbd975fb6d55941cca"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FileOptionsView.java",
+      "bytes": 6765,
+      "sha256": "8d3796236754bc30d660347d0a3cc72a8b18d3f1b7b0deb5234cce48675ff5c3"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesBatch.java",
+      "bytes": 5475,
+      "sha256": "c9dd471f0da28e2c7033c7c0635bb3b7d1486e35453cb3859bba94f88c2d7832"
+    },
+    {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesSession.java",
-      "bytes": 30412,
-      "sha256": "88619bac6005ea971b7e09c9371613e0d1108ffc13b67b8646261a1af613d0ae"
+      "bytes": 32966,
+      "sha256": "a24ca75d722f066e9108a20864f6aae2f2119e2059df29977cd09f5582eb7fb1"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesShareProvider.java",
@@ -51394,8 +51738,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FilesTransfer.java",
-      "bytes": 10329,
-      "sha256": "34d0c9532d7ceb6a92992049f97f2740fa85882c057af1a0bd25ce60b2ebddcd"
+      "bytes": 11985,
+      "sha256": "761726f4bc56a9dc01162b2621a5d89c22726bfd5a76f3f75f843dc64c98f485"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderLayouts.java",
+      "bytes": 2241,
+      "sha256": "c9c049e18bf3d5957b34a1329488530d9fe6bfbb0db655cb090b7e469fa7bfa4"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/FolderView.java",
@@ -51404,8 +51753,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/LocalFiles.java",
-      "bytes": 6906,
-      "sha256": "b2642b34fe491aa61b7521f7a004b66d1e943b7f6ae66719c52e60992fccbc88"
+      "bytes": 7181,
+      "sha256": "3ba468b9836376da60c795043f50beb9bc71efb5506bba8e530ea912aff6889d"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/MemoryStatus.java",
@@ -51419,13 +51768,13 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureBrowser.java",
-      "bytes": 2124,
-      "sha256": "703c8aeff781b2890ac514e1f6f56da9590b5f8a2edc589b37cc7ac65cb5d11b"
+      "bytes": 2606,
+      "sha256": "54dc2bcb7b2a5dc2eb9f5edc40fadc082611e39582543690239dbc182f142700"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureCanvas.java",
-      "bytes": 5750,
-      "sha256": "3f54ac6078ccf865ef273ee0373d8520f317347daaabebcd7111211f61c55daa"
+      "bytes": 8378,
+      "sha256": "c84097d92b07be50e2f3fcb2929996b58d3304eae942fea36fce258ef19b77c6"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/PictureMotion.java",
@@ -51439,13 +51788,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/SonyFilesApp.java",
-      "bytes": 47108,
-      "sha256": "069c4c90ac85a12372e29702759773ceb0f8377f539acacbbecaf7963daa999d"
+      "bytes": 57865,
+      "sha256": "70b99a36317993cabb7b7b7e8c7f98fe5e2ce0dcf0603c30cc7d5eb83488f59a"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/StorageLocations.java",
       "bytes": 2089,
       "sha256": "d1af6e36ec551e041628e547c46ddd1d66b344c120f784634392fc2a12b2bec9"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/files/VideoThumbnail.java",
+      "bytes": 7045,
+      "sha256": "2d4ab32475331f7ebb46f8c48f4caee00af3e5dc426ce132f2f29508b2378396"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/idle/AlarmPictures.java",

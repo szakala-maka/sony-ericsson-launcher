@@ -2,14 +2,17 @@ package dev.k770.nativeui.files;
 
 import android.graphics.*;
 import java.io.IOException;
+import java.util.Locale;
+import java.util.Set;
 import dev.k770.nativeui.SonyUi;
 import dev.k770.nativeui.files.FilesTransfer.Info;
 
-/** Geometry from files-deep-a steps 31, 37 and 100 on the 240 x 320 LCD. */
+/** Grid from files-final-b 031-034, 059/065, 093/099 and 113/115. Viewer from files-deep-a. */
 final class PictureCanvas {
     private final Paint paint=new Paint();
     private final Paint lettering=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final PictureMotion motion=new PictureMotion();
+    private int liveColumns;
     private final SonyUi ui;
     PictureCanvas(SonyUi ui){
         this.ui=ui;
@@ -20,18 +23,32 @@ final class PictureCanvas {
     }
 
     void grid(Canvas canvas,FilesSession session,int selected,String heading,String left,String right) throws IOException {
-        int first=PictureBrowser.page(selected);
-        Bitmap[] page=session.thumbnails(first);
+        grid(canvas,session,selected,heading,left,right,3,null);
+    }
+
+    void grid(Canvas canvas,FilesSession session,int selected,String heading,String left,String right,
+              int columns,Set<String> marks) throws IOException {
+        if(columns!=3&&columns!=5)throw new IllegalArgumentException("Expected 3 or 5 columns");
+        boolean small=columns==5;
+        int count=columns*columns,first=selected/count*count;
+        int width=small?45:75,height=small?35:57,top=small?101:108;
+        Bitmap[] page=session.thumbnails(first,count);
         long now=ui.motionTime();
+        if(now>=0&&columns!=liveColumns){
+            // Both sizes can have the same page start. Restart the reveal only on live draws.
+            motion.viewer(now);
+            liveColumns=columns;
+        }
         Info current=session.entries.get(motion.grid(session.pictures,first,selected,now));
         paint.setColor(0xffcdcbd6);
         canvas.drawRect(5,28,234,96,paint);
         canvas.drawBitmap(ui.artwork.icon(60012),3,35,null);
-        if(!current.directory)canvas.drawBitmap(ui.artwork.icon(60014),2,62,null);
+        if(!current.directory)canvas.drawBitmap(ui.artwork.icon(storageIcon(session)),2,62,null);
         int save=canvas.save();
         canvas.clipRect(0,28,233,96);
         ui.text(canvas,heading,33,58,22,0xff440044);
-        ui.text(canvas,PictureBrowser.isPicture(current)?PictureBrowser.caption(current.name):current.name,
+        boolean media=PictureBrowser.isPicture(current)||PictureBrowser.isVideo(current);
+        ui.text(canvas,media?PictureBrowser.caption(current.name):current.name,
                 current.directory?3:31,current.directory?77:83,18,0xff440044);
         canvas.restoreToCount(save);
         paint.setColor(Color.BLACK);
@@ -39,31 +56,66 @@ final class PictureCanvas {
         int rank=0;
         for(int i=0;i<page.length&&first+i<session.entries.size();i++){
             Info item=session.entries.get(first+i);
-            int x=41+75*(i%3),y=137+57*(i/3);
-            if(item.directory)canvas.drawBitmap(ui.artwork.icon(59975),x-21,y-16,null);
-            else if(PictureBrowser.isPicture(item)){
-                boolean ready=motion.visible(first+i,rank++,now);
-                Bitmap image=ready?page[i]:null;
-                if(first+i==selected&&ready&&now>=0){
-                    Bitmap frame=session.animatedThumbnail(selected,ui.animationTime());
-                    if(frame!=null)image=frame;
-                }
-                if(image!=null)fit(canvas,image,x,y,72,54,true);
-                else border(canvas,x-36,y-27,72,54,0xff525552);
+            int x=3+width*(i%columns),y=top+height*(i/columns);
+            int cx=x+(width+1)/2,cy=y+(height+1)/2;
+            boolean picture=PictureBrowser.isPicture(item),video=PictureBrowser.isVideo(item);
+            boolean ready=!(picture||video)||motion.visible(first+i,rank++,now);
+            Bitmap image=picture||video?page[i]:null;
+            if(picture&&first+i==selected&&ready&&now>=0){
+                Bitmap frame=session.animatedThumbnail(selected,ui.animationTime());
+                if(frame!=null)image=frame;
             }
+            if(!ready)border(canvas,x+2,y+2,width-3,height-3,0xff525552);
+            else if(image!=null)thumbnail(canvas,image,x+2,y+2,width-3,height-3);
             else{
-                save=canvas.save();canvas.clipRect(x-34,y-26,x+34,y+26);
-                ui.text(canvas,item.name,x-32,y+6,16,Color.LTGRAY);
-                canvas.restoreToCount(save);
+                Bitmap icon=ui.artwork.icon(typeIcon(item,picture,video));
+                canvas.drawBitmap(icon,cx-icon.getWidth()/2,cy-icon.getHeight()/2,null);
+            }
+            boolean marking=marks!=null&&item.regular;
+            if(video){
+                // Keep the filmstrip visible beside the checkbox in marking mode.
+                int badgeX=marking?x-8:x+(small?18:49);
+                canvas.drawBitmap(ui.artwork.icon(60016),badgeX,y+(small?6:31),null);
+            }
+            if(marking){
+                int check=marks.contains(item.uri)?58916:58912;
+                canvas.drawBitmap(ui.artwork.icon(check),x+(small?19:49),y+(small?9:31),null);
             }
             if(first+i==selected){
-                border(canvas,x-38,y-29,75,57,Color.WHITE);
+                border(canvas,x,y,width,height,Color.WHITE);
                 paint.setColor(0xff9c999c);
-                canvas.drawRect(x+37,y-29,x+38,y+29,paint);
-                canvas.drawRect(x-38,y+28,x+37,y+29,paint);
+                canvas.drawRect(x+width,y,x+width+1,y+height+1,paint);
+                canvas.drawRect(x,y+height,x+width,y+height+1,paint);
             }
         }
         ui.softkeys(canvas,left,right);
+    }
+
+    private static int storageIcon(FilesSession session){
+        for(StorageLocations.Place place:session.places)
+            if(place.path.equals(session.tree))return place.root.primary?60014:60013;
+        return 60014;
+    }
+
+    private static int typeIcon(Info item,boolean picture,boolean video){
+        if(item.directory)return 59975;
+        if(picture)return 59982;
+        if(video)return 60008;
+        String name=item.name.toLowerCase(Locale.ROOT);
+        if(item.mime.startsWith("audio/")||LocalFiles.mime(name).startsWith("audio/"))return 59984;
+        if(name.endsWith(".thm"))return 60003;
+        if(name.endsWith(".jar")||name.endsWith(".jad"))return 59976;
+        if(name.endsWith(".swf"))return 59974;
+        return 59919;
+    }
+
+    private void thumbnail(Canvas canvas,Bitmap bitmap,int x,int y,int width,int height){
+        // The LCD truncates both the scaled size and the left/top margins.
+        int w=Math.max(1,Math.min(width,bitmap.getWidth()*height/bitmap.getHeight()));
+        int h=Math.max(1,Math.min(height,bitmap.getHeight()*width/bitmap.getWidth()));
+        x+=(width-w)/2;
+        y+=(height-h)/2;
+        canvas.drawBitmap(bitmap,null,new Rect(x,y,x+w,y+h),null);
     }
 
     private void border(Canvas canvas,int x,int y,int w,int h,int color){

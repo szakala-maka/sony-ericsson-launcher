@@ -38,9 +38,15 @@ public final class FilesTransfer {
         public volatile long bytes,size=-1;
         public volatile String phase="Checking source and destination";
         public volatile boolean cancelled,deletionStarted;
-        public synchronized boolean cancel() {if(deletionStarted)return false;cancelled=true;return true;}
+        private boolean moreItems;
+        // A delete already in progress cannot be undone. Cancellation can still stop later items.
+        public synchronized boolean cancel() {if(deletionStarted&&!moreItems)return false;cancelled=true;return true;}
         public synchronized boolean beginDelete() {if(cancelled||deletionStarted)return false;deletionStarted=true;return true;}
         public void check() throws IOException {if(cancelled)throw new IOException("Transfer cancelled.");}
+        synchronized void startBatchItem(boolean more) throws IOException {
+            check();moreItems=more;bytes=0;size=-1;phase="Checking source and destination";
+        }
+        synchronized void finishBatchItem() {deletionStarted=false;moreItems=false;}
     }
     public static String validName(String value) throws IOException {
         if(value==null||value.trim().isEmpty()||!value.equals(value.trim())||value.equals(".")||value.equals("..")
@@ -78,11 +84,23 @@ public final class FilesTransfer {
         return run(store,sourceUri,folder,name,cut,job,null);
     }
     static String run(Store store,String sourceUri,String folder,String name,boolean cut,Job job,Info selection) {
+        return run(store,sourceUri,folder,name,cut,job,selection,null,null).message;
+    }
+    static final class Result {
+        final boolean completed;
+        final String message;
+        Result(boolean completed,String message){this.completed=completed;this.message=message;}
+    }
+    // A batch pins the destination folder and guards all selected and previously seen identities.
+    static Result run(Store store,String sourceUri,String folder,String name,boolean cut,Job job,Info selection,
+                      String folderIdentity,Set<String> reserved) {
         String created=null;boolean attempted=false,closed=false;
         try {
             validName(name);job.check();Info source=store.info(sourceUri),parent=store.info(folder);
             if(selection!=null&&!selection.sameVersion(source))throw new IOException("Selected source changed. Select it again.");
-            if(!source.regular)throw new IOException("Directory, virtual, and partial-document transfers are unsupported. Select a regular file.");
+            if(folderIdentity!=null&&(!folderIdentity.equals(parent.identity)||!folder.equals(parent.uri)||!sourceUri.equals(source.uri)))
+                throw new IOException("Source or destination changed. Select it again.");
+            if(!source.regular||source.directory)throw new IOException("Directory, virtual, and partial-document transfers are unsupported. Select a regular file.");
             if(source.identity.equals(parent.identity))throw new IOException("Source and destination are the same document.");
             if(cut&&!source.deletable)throw new IOException("Source cannot be deleted. Use Copy.");
             if(!parent.directory||!parent.creatable)throw new IOException("Destination is read-only or cannot create files.");
@@ -94,8 +112,10 @@ public final class FilesTransfer {
                 if(created==null)throw new IOException("Provider did not confirm creation.");
                 destination=store.info(created);
                 if(destination.identity.equals(source.identity)||destination.identity.equals(parent.identity)
-                        ||previous.contains(destination.identity))throw new IOException("Provider returned an existing document; nothing was written.");
-                if(!destination.regular||!destination.writable||!name.equals(destination.name))
+                        ||previous.contains(destination.identity)||(reserved!=null&&!reserved.add(destination.identity)))
+                    throw new IOException("Provider returned an existing document; nothing was written.");
+                if(!destination.regular||destination.directory||!destination.writable||!name.equals(destination.name)
+                        ||destination.identity.isEmpty()||!created.equals(destination.uri))
                     throw new IOException("Provider did not create the requested writable regular file/name.");
                 // Detect a concurrent name collision after creation, before writing.
                 checkNames(store,folder,name,destination.identity);
@@ -111,7 +131,7 @@ public final class FilesTransfer {
             }
             closed=true;job.check();
             String copied="Copied "+name+" ("+job.bytes+" bytes). ";
-            if(!cut)return copied+"Source kept.";
+            if(!cut)return new Result(true,copied+"Source kept.");
             job.phase="Verifying destination (SHA-256)";
             byte[] expected=digest.digest();
             Info afterDestination=store.info(created);
@@ -124,18 +144,20 @@ public final class FilesTransfer {
                 throw new IOException("Source identity/version or metadata cannot be verified; inspect both files.");
             // Re-read the original too: unchanged metadata alone is not proof of unchanged content.
             if(!MessageDigest.isEqual(expected,hash(store,sourceUri,job.bytes,job)))throw new IOException("Source bytes changed while copying.");
-            if(!source.sameVersion(store.info(sourceUri)))throw new IOException("Source metadata changed during verification.");
+            Info latest=store.info(sourceUri);
+            if(!source.sameVersion(latest)||!latest.deletable||latest.directory||!sourceUri.equals(latest.uri))
+                throw new IOException("Source metadata changed during verification.");
             if(!afterDestination.sameVersion(store.info(created)))throw new IOException("Destination changed during verification.");
-            if(!job.beginDelete())return copied+"Cut cancelled; source kept.";
+            if(!job.beginDelete())return new Result(false,copied+"Cut cancelled; source kept.");
             job.phase="Removing original";
-            if(!store.delete(sourceUri))return copied+"Source deletion was not confirmed. Inspect both locations before retrying.";
-            return "Moved "+name+" ("+job.bytes+" bytes). Source deletion confirmed.";
+            if(!store.delete(sourceUri))return new Result(false,copied+"Source deletion was not confirmed. Inspect both locations before retrying.");
+            return new Result(true,"Moved "+name+" ("+job.bytes+" bytes). Source deletion confirmed.");
         } catch(Exception error) {
             String reason=error.getMessage()==null?error.getClass().getSimpleName():error.getMessage();
-            if(job.deletionStarted)return "Copy completed. Source deletion is uncertain; inspect both locations. "+reason;
-            if(closed)return "Copy completed. Source kept; final verification/cancellation: "+reason;
-            return "Source kept. "+(created!=null?"Destination may be partial; inspect or delete it before retrying. ":attempted
-                    ?"Provider may have created a partial destination; inspect the folder before retrying. ":"No destination created. ")+reason;
+            if(job.deletionStarted)return new Result(false,"Copy completed. Source deletion is uncertain; inspect both locations. "+reason);
+            if(closed)return new Result(false,"Copy completed. Source kept; final verification/cancellation: "+reason);
+            return new Result(false,"Source kept. "+(created!=null?"Destination may be partial; inspect or delete it before retrying. ":attempted
+                    ?"Provider may have created a partial destination; inspect the folder before retrying. ":"No destination created. ")+reason);
         }
     }
 }

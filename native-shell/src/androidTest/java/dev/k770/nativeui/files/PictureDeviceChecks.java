@@ -98,7 +98,10 @@ public final class PictureDeviceChecks {
         for(String name:new String[]{"Call.jpg","Contour.jpg","Sony Ericsson.gif","Picture_Sony Ericsson_6023.1.png"})
             session.entries.add(new FilesTransfer.Info(session.tree+"/"+name,name,name,"image/test",101,0,false,true,true,true,false));
         session.pictures=new PictureBrowser(session.entries,"Pictures");
-        Bundle state=session.save();app.restore(state);
+        Bundle state=session.save();
+        // Pin the original 3x3 motion sequence independently of folder layout defaults.
+        state.putString("view_folder",session.tree);state.putInt("view_mode",FolderLayouts.THREE);
+        app.restore(state);
         Bitmap[] page=session.thumbnails(0);
         android.content.Intent photo=app.photoIntent(session.entries.get(0));
         require(photo.getComponent().getClassName().endsWith(".imaging.NativePhotoActivity")

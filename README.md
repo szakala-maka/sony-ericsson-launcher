@@ -4,6 +4,16 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## File manager views and marking
+
+![Changing File manager views and marking files on Android](docs/files-0.28.0.gif)
+
+- In a populated folder choose **More > View mode** for either grid, the thumbnail list or the compact list. The launcher remembers your choice per folder.
+- **More > Mark > Mark several** lets you select files with Centre. Use **More** to send them, copy or move them under **Manage file**, or request deletion.
+- Press Centre on a video to open the internal player. **More > Open with** offers an Android viewer.
+
+See [the File manager preview notes](docs/release-0.28.0.md) for permissions, transfer limits and cancellation.
+
 ## Music player
 
 ![Music player on the Android emulator](docs/music-0.27.0.gif)
