@@ -3,7 +3,7 @@
   "scope": "FULL native firmware app-shell work queue; bounded source census, not full app fidelity acceptance and not the original firmware hardware goal",
   "rules_version": 2,
   "bounds": {
-    "max_files": 453,
+    "max_files": 456,
     "max_file_bytes": 8388608,
     "max_total_bytes": 33554432,
     "menu_declarations_expected": 309,
@@ -659,6 +659,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         }
       ],
       "manifest_reviewed": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -1759,7 +1768,7 @@
       "evidence": [
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 119,
+          "line": 126,
           "anchor": "case \"MusicRecognition\":"
         }
       ]
@@ -2342,7 +2351,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 123,
+          "line": 130,
           "anchor": "\"FMRadio\""
         },
         {
@@ -2416,6 +2425,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/RadioApps.java",
@@ -2593,7 +2611,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 119,
+          "line": 126,
           "anchor": "\"MusicRecognition\""
         },
         {
@@ -2669,6 +2687,15 @@
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
         },
         {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
+        },
+        {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackIdPanel.java",
           "line": 287,
           "anchor": "SongPrint.match(fingerprint,prints)"
@@ -2731,7 +2758,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "media",
-      "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+      "implemented_behavior": "Real MediaStore music/video/picture queries, keypad search by title, artist or album, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
       "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -2743,7 +2770,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 121,
+          "line": 128,
           "anchor": "\"MediaPlayer_Video\""
         },
         {
@@ -2817,6 +2844,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -3216,7 +3252,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "media",
-      "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+      "implemented_behavior": "Real MediaStore music/video/picture queries, keypad search by title, artist or album, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
       "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -3228,7 +3264,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 122,
+          "line": 129,
           "anchor": "\"SoundRecorder\""
         },
         {
@@ -3302,6 +3338,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -8974,7 +9019,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "media",
-      "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+      "implemented_behavior": "Real MediaStore music/video/picture queries, keypad search by title, artist or album, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
       "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -8986,7 +9031,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 34,
+          "line": 38,
           "anchor": "\"MediaPlayer\""
         },
         {
@@ -9060,6 +9105,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -25428,7 +25482,7 @@
       "fidelity_verified": false,
       "classification": "native_functional_backend_implemented",
       "module": "media",
-      "implemented_behavior": "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+      "implemented_behavior": "Real MediaStore music/video/picture queries, keypad search by title, artist or album, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
       "remaining_or_runtime_limits": "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.",
       "original_function_parity": "partial",
       "gap_kind": "unfinished_native_port",
@@ -25440,7 +25494,7 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-          "line": 124,
+          "line": 131,
           "anchor": "\"LatestPicture\""
         },
         {
@@ -25514,6 +25568,15 @@
         },
         {
           "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/RadioLabels.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java"
+        },
+        {
+          "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java"
         }
       ],
       "native_function_backend_implemented": true,
@@ -53608,13 +53671,13 @@
     },
     {
       "path": "android-launcher/docs/native-validation.md",
-      "bytes": 37402,
-      "sha256": "a733d1e6f97f68bdcd2ebd00c5bcd1ec27b1cb6dd8ed83d3d0aab7bb6f16c265"
+      "bytes": 39372,
+      "sha256": "4088e33d9fcbae221284053513cbd18e66144f56566bcf73c72a97e78660e940"
     },
     {
       "path": "android-launcher/fidelity/app-scope/build_coverage.py",
-      "bytes": 99865,
-      "sha256": "8f1adef1e012a7844ee1b78f1283e3bd06d65a2ad451fd53264d8fcc0b94821b"
+      "bytes": 99987,
+      "sha256": "3456205061a1eca7d36b36011f83f0cdadbad8088f4fa619db1393a2bbc06103"
     },
     {
       "path": "android-launcher/fidelity/build_musicdj_pack.py",
@@ -53694,7 +53757,7 @@
     {
       "path": "android-launcher/native-shell/build.gradle",
       "bytes": 6716,
-      "sha256": "4c4604690a8d79da3f78073168f597d8054a8401c20d197bb197c6ab8a6e7b97"
+      "sha256": "483bf3a69488c1592d11924b7c0167175a93f97483295248cceb335159c5c82b"
     },
     {
       "path": "android-launcher/native-shell/src/main/AndroidManifest.xml",
@@ -54683,8 +54746,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicOptions.java",
-      "bytes": 2145,
-      "sha256": "3b5316168f57820150e5b6d4802da18257fe96609c909e57078e2acebfb02da5"
+      "bytes": 2238,
+      "sha256": "f80f180b4b0f9d347787ca8f2de442dfc8be982825f54dabde97eefdb6f5de0d"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/MusicSound.java",
@@ -54708,8 +54771,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaybackSnapshot.java",
-      "bytes": 3325,
-      "sha256": "b72cea16fc84cdf8d3488d8e51d250528836648ea456b4ebfddfe8c97d8798a1"
+      "bytes": 3418,
+      "sha256": "4982ecad4ddc46841b89f991608728e229a6ea751369a22007b69b7dd270deff"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/PlaylistModel.java",
@@ -54768,8 +54831,8 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaApp.java",
-      "bytes": 52318,
-      "sha256": "dc50d185be10431b820b8eb7e97a1eed2ced44ccccaf12b2b238953e55ec46b3"
+      "bytes": 60531,
+      "sha256": "1fa920359b506158acd6c9bbad79b4ad594750beb7ff235fe8f68943ab0b46b0"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyMediaButtonReceiver.java",
@@ -54778,13 +54841,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyPlaybackService.java",
-      "bytes": 21252,
-      "sha256": "80033d4da77a02852b65ab7d78913b780b159fa433f0d2ee7ef6d04173773727"
+      "bytes": 24574,
+      "sha256": "96f2667b96197c73d27bea7d49df9e6c5acc3665e979e4f45cce31403eb27849"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/SonyVideoActivity.java",
       "bytes": 9539,
       "sha256": "b48ef1548cef1433365712de449b51b1d48c7eaabbf9881495fdc06d94795058"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackFinder.java",
+      "bytes": 5079,
+      "sha256": "05b1326977167c5336e019fc5060c21610545b9ba50d8fc8353d806cbbccc455"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackIdLabels.java",
@@ -54803,8 +54871,18 @@
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackRef.java",
-      "bytes": 1838,
-      "sha256": "ac0dceaf37f296deaadf943a8860d20f056ca72b99112952e30cf583d9dbca76"
+      "bytes": 1967,
+      "sha256": "bc00c7eb4121d72820c215e51059e0f4c0afd03f5deb032056c82cad5d991f0e"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearch.java",
+      "bytes": 6725,
+      "sha256": "a58d3c82cd15991e485e3bad817ce276c7d396e4a4c1d14eed6e6ddaec1d1db7"
+    },
+    {
+      "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/media/TrackSearchLabels.java",
+      "bytes": 1708,
+      "sha256": "9dc572ab61b955d823b50e93441bde040b146641d18ad21f218cbd7a2359d354"
     },
     {
       "path": "android-launcher/native-shell/src/main/java/dev/k770/nativeui/messages/MailActionLabels.java",

@@ -16,6 +16,7 @@
     <instrumentation android:name="dev.k770.nativeui.OriginalResourceDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.files.SoundDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.files.FileManagerDeviceTest" android:targetPackage="dev.k770.launcher"/>
+    <instrumentation android:name="dev.k770.nativeui.TrackSearchDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.MusicDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.VCardDeviceTest" android:targetPackage="dev.k770.launcher"/>
     <instrumentation android:name="dev.k770.nativeui.BookOptionsDeviceTest" android:targetPackage="dev.k770.launcher"/>

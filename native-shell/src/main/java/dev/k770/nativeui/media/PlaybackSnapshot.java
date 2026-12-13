@@ -25,9 +25,10 @@ public final class PlaybackSnapshot {
         return new PlaybackSnapshot(rows,chosen,same?position:0,shuffle,repeat,removed,malformed);
     }
     public String encode(){try{ByteArrayOutputStream bytes=new ByteArrayOutputStream();DataOutputStream out=new DataOutputStream(bytes);out.writeInt(MAGIC);out.writeInt(1);out.writeInt(index);out.writeInt(position);out.writeBoolean(shuffle);out.writeInt(repeat);out.writeInt(tracks.size());
-        // Keep the three display hints within 1.5 MiB even for 2,000 tracks
-        // encoded as three-byte modified UTF-8. Never shorten a source URI.
-        int hintLimit=Math.min(512,1572864/9/Math.max(1,tracks.size()));
+        // Android preferences rewrite the whole Base64 string on every bookmark.
+        // Cap all three display hints to 512 KiB even for three-byte modified UTF-8.
+        // Playback always resolves the complete original URI and current tags.
+        int hintLimit=Math.min(512,524288/9/Math.max(1,tracks.size()));
         for(TrackRef t:tracks)MediaStateCodec.track(out,t,hintLimit);
         out.flush();return MediaStateCodec.encoded(bytes);}catch(IOException impossible){throw new IllegalStateException(impossible);}}
     public static PlaybackSnapshot decode(String value){if(value==null||value.isEmpty())return empty();try{DataInputStream in=MediaStateCodec.input(value,MAGIC);int index=in.readInt(),position=in.readInt();boolean shuffle=in.readBoolean();int repeat=in.readInt(),count=MediaStateCodec.count(in,MediaStateCodec.MAX_TRACKS);List<TrackRef> rows=new ArrayList<>();for(int i=0;i<count;i++)rows.add(MediaStateCodec.track(in));MediaStateCodec.end(in);return new PlaybackSnapshot(rows,index,position,shuffle,repeat);}catch(IOException|IllegalArgumentException invalid){return new PlaybackSnapshot(Collections.emptyList(),-1,0,false,0,0,true);}}

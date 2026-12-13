@@ -32,6 +32,11 @@ public final class SonyPlaybackService extends Service {
     private volatile State state=new State(null,false,false,false,0,0,0,"");
     private HandlerThread thread;
     private Handler worker;
+    private HandlerThread storageThread;
+    private Handler storage;
+    private final Object bookmarkToken=new Object();
+    private long bookmarkGeneration;
+    private boolean closing;
     private final LocalBinder binder=new LocalBinder();
     private final PlaybackOrder order=new PlaybackOrder();
     private List<MediaItem> queue=Collections.emptyList();
@@ -50,6 +55,9 @@ public final class SonyPlaybackService extends Service {
     private AudioFocusRequest focus;
     private boolean hasFocus,preparing,wantPlay,resumeAfterFocus,ducked,ready;
     private volatile boolean foreground;
+    // A user-selected queue supersedes cold bookmark resolution. Do not query
+    // thousands of obsolete provider rows before opening the selected file.
+    private volatile boolean replacementQueued;
     private String error="";
     private int bookmarkPosition;
     private long lastBookmark;
@@ -57,10 +65,24 @@ public final class SonyPlaybackService extends Service {
     public static boolean running(){return active!=null;}
     private final AudioAttributes attributes=new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build();
     private final BroadcastReceiver noisy=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){worker.post(()->pauseInternal(true));}};
+    // Pending selection is immutable and visible to the UI before the worker
+    // starts any provider IO. Older requests cannot clear a newer selection.
+    private static final class Pending {
+        final State state;
+        final int index,count;
+        Pending(MediaItem item,int index,int count,State previous){
+            state=new State(item,false,true,previous.shuffle,previous.repeat,0,0,"");
+            this.index=index;
+            this.count=count;
+        }
+    }
+    private final java.util.concurrent.atomic.AtomicReference<Pending> pending=
+            new java.util.concurrent.atomic.AtomicReference<>();
     public final class LocalBinder extends Binder {
-        public State state(){return state;}
-        public int index(){return queueIndex;}
-        public int count(){return queueLength;}
+        public boolean queuePending(){return pending.get()!=null;}
+        public State state(){Pending p=pending.get();return p==null?state:p.state;}
+        public int index(){Pending p=pending.get();return p==null?queueIndex:p.index;}
+        public int count(){Pending p=pending.get();return p==null?queueLength:p.count;}
         public String effectNotice(){return effectNotice;}
         public void soundChanged(){worker.post(SonyPlaybackService.this::updateSound);}
         public void queue(List<MediaItem> rows,int index){
@@ -68,8 +90,22 @@ public final class SonyPlaybackService extends Service {
             if(copy.isEmpty())return;
             if(copy.size()>MediaStateCodec.MAX_TRACKS)throw new IllegalArgumentException("Queue limit reached");
             for(MediaItem item:copy)MediaPersistence.ref(item);
+            Pending request=new Pending(copy.get(index),index,copy.size(),state);
             startPlaybackService(QUEUE);
-            worker.post(()->{queue=copy;order.reset(copy.size(),index);bookmarkPosition=0;restoredStopped=false;loadCurrent();});
+            replacementQueued=true;
+            pending.set(request);
+            if(!worker.post(()->{
+                try{
+                    queue=copy;
+                    order.reset(copy.size(),index);
+                    bookmarkPosition=0;
+                    restoredStopped=false;
+                    loadCurrent();
+                }finally{pending.compareAndSet(request,null);}
+            })){
+                pending.compareAndSet(request,null);
+                throw new IllegalStateException("Audio worker stopped");
+            }
         }
         public void command(String action){startPlaybackService(action);}
         public void seek(int delta){worker.post(()->seekInternal((long)state.position+delta));}
@@ -85,6 +121,9 @@ public final class SonyPlaybackService extends Service {
     }
     @Override public void onCreate(){
         super.onCreate();thread=new HandlerThread("Sony audio");thread.start();worker=new Handler(thread.getLooper());
+        storageThread=new HandlerThread("Sony queue storage",android.os.Process.THREAD_PRIORITY_BACKGROUND);
+        storageThread.start();
+        storage=new Handler(storageThread.getLooper());
         audio=(AudioManager)getSystemService(AUDIO_SERVICE);
         focus=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(attributes)
             .setOnAudioFocusChangeListener(this::focusChanged,worker).setWillPauseWhenDucked(false).build();
@@ -142,19 +181,44 @@ public final class SonyPlaybackService extends Service {
     private MediaItem current(){return order.current()<0||order.current()>=queue.size()?null:queue.get(order.current());}
     private void restoreQueue(){
         PlaybackSnapshot saved=MediaPersistence.queue(this);
-        PlaybackSnapshot restored=saved.resolve(ref->{try{return MediaPersistence.ref(MediaLibrary.audio(this,ref));}catch(java.io.IOException unavailable){return null;}});
+        PlaybackSnapshot restored=saved.resolve(ref->{
+            if(replacementQueued)return null;
+            try{return MediaPersistence.ref(MediaLibrary.audio(this,ref));}
+            catch(java.io.IOException unavailable){return null;}
+        });
+        if(replacementQueued){
+            order.restore(0,-1,saved.shuffle,saved.repeat);
+            return;
+        }
         List<MediaItem> rows=new ArrayList<>();for(TrackRef ref:restored.tracks)rows.add(MediaPersistence.item(ref));queue=rows;
         order.restore(rows.size(),restored.index,restored.shuffle,restored.repeat);bookmarkPosition=restored.position;
         error=saved.malformed?"Saved queue unavailable":restored.missing>0?restored.missing+" missing or unreadable track(s)":"";
         wantPlay=false;resumeAfterFocus=false;publish(false);
     }
     private void persistQueue(){
-        List<TrackRef> refs=new ArrayList<>();boolean failed=false;try{
-            for(MediaItem item:queue)refs.add(MediaPersistence.ref(item));
-            failed=!MediaPersistence.queue(this,new PlaybackSnapshot(refs,order.current(),bookmarkPosition,order.shuffle(),order.repeat()));
-        }catch(RuntimeException unavailable){failed=true;}
+        if(closing)return;
+        // The audio thread replaces queue lists, never mutates a published one.
+        // Capture every scalar here. The storage thread must never read order or player.
+        List<MediaItem> rows=queue;
+        int index=order.current(),position=bookmarkPosition,repeat=order.repeat();
+        boolean shuffle=order.shuffle();
+        long token=++bookmarkGeneration;
         lastBookmark=SystemClock.elapsedRealtime();
-        if(failed){error="Cannot save playback queue";publish(false);}
+        // Keep only the newest waiting bookmark behind any write already in progress.
+        storage.removeCallbacksAndMessages(bookmarkToken);
+        storage.postAtTime(()->{
+            try{
+                List<TrackRef> refs=new ArrayList<>(rows.size());
+                for(MediaItem item:rows)refs.add(MediaPersistence.ref(item));
+                if(MediaPersistence.queue(this,new PlaybackSnapshot(refs,index,position,shuffle,repeat)))return;
+            }catch(RuntimeException unavailable){/* Report only a still-current failure. */}
+            worker.post(()->{
+                if(!closing&&token==bookmarkGeneration){
+                    error="Cannot save playback queue";
+                    publish(false);
+                }
+            });
+        },bookmarkToken,SystemClock.uptimeMillis());
     }
     private void commandInternal(String action){
         if(PAUSE.equals(action))pauseInternal(true);
@@ -172,7 +236,7 @@ public final class SonyPlaybackService extends Service {
         worker.removeCallbacks(expire);releasePlayer();error="";MediaItem item=current();if(item==null){idle();return;}
         try{item=MediaLibrary.audio(this,MediaPersistence.ref(item));List<MediaItem> updated=new ArrayList<>(queue);updated.set(order.current(),item);queue=updated;}
         catch(java.io.IOException|IllegalArgumentException unavailable){failed("Track missing or unreadable. Refresh library or remove it from the playlist.");return;}
-        wantPlay=true;resumeAfterFocus=false;persistQueue();
+        wantPlay=true;resumeAfterFocus=false;lastBookmark=SystemClock.elapsedRealtime();
         try{
             player=new MediaPlayer();
             player.setAudioAttributes(attributes);
@@ -193,6 +257,7 @@ public final class SonyPlaybackService extends Service {
             publish(true);
             player.setDataSource(this,item.uri);
             player.prepareAsync();
+            persistQueue();
         }catch(java.io.IOException|RuntimeException unavailable){
             failed("Cannot open audio: "+unavailable.getClass().getSimpleName());
         }
@@ -310,7 +375,19 @@ public final class SonyPlaybackService extends Service {
     static void mediaButton(KeyEvent key){SonyPlaybackService service=active;if(service!=null)service.worker.post(()->service.handleButton(key));}
     @Override public void onDestroy(){
         active=null;try{unregisterReceiver(noisy);}catch(IllegalArgumentException ignored){}
-        worker.post(()->{publish(false);persistQueue();releasePlayer();abandonFocus();session.setActive(false);session.release();thread.quitSafely();});
+        worker.post(()->{
+            publish(false);
+            persistQueue();
+            closing=true;
+            releasePlayer();
+            abandonFocus();
+            session.setActive(false);
+            session.release();
+            // The final bookmark is due now. Drain it without blocking the main looper.
+            storageThread.quitSafely();
+            try{storageThread.join();}catch(InterruptedException stopped){Thread.currentThread().interrupt();}
+            thread.quitSafely();
+        });
         super.onDestroy();
     }
 }

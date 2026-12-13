@@ -4,6 +4,12 @@ Native Android HOME launcher for physical-key phones such as the Qin F22. The So
 
 `native-shell` is the active application. The retained `app` directory contains historical prototype sources and secondary adapters; the Sony applications use native Canvas screens.
 
+## Find music on the keypad
+
+In **Music player**, start typing digits or open **Tracks > More > Find**. Type **966337385** for ?Wonderful? and press **Centre**. The player searches titles, artists and albums. Use **#** for a space or **Star** to switch to multi-tap. Press **Play** on the result you want. **Back** from Now playing returns to the selected result.
+
+[Music search controls and walkthrough](docs/release-0.48.0.md)
+
 ## Radio
 
 Open **Entertainment > Radio**. Press **Choose**, use the keypad to find your Android radio app, then **Save**. Press **Open** to launch it. **Down** opens 20 local channel slots. Enter **1017** for 101.7 MHz. Your radio app handles tuning and audio. Enter the frequency there to listen.

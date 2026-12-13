@@ -9,11 +9,12 @@ import static dev.k770.nativeui.SonyApp.*;
 
 /** Selector over the caller's current library or playback screen. */
 final class MusicOptions {
+    private final SonyUi ui;
     private final MusicMoreView more;
     private final MusicLabels labels;
     private String[] rows,child;
     private int row,cursor;
-    MusicOptions(SonyUi ui){more=new MusicMoreView(ui);labels=new MusicLabels(ui);}
+    MusicOptions(SonyUi ui){this.ui=ui;more=new MusicMoreView(ui);labels=new MusicLabels(ui);}
     boolean visible(){return rows!=null;}
     void close(){rows=child=null;row=cursor=0;}
     void open(String... values){close();rows=values;}
@@ -26,7 +27,7 @@ final class MusicOptions {
     }
     private List<String> translate(String[] items){
         List<String> result=new ArrayList<>(items.length);
-        for(String item:items)result.add(labels.t(item));
+        for(String item:items)result.add("Find".equals(item)?TrackSearchLabels.text(ui,item):labels.t(item));
         return result;
     }
     void draw(Canvas canvas)throws IOException{

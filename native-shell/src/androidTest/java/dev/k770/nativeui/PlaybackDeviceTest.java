@@ -14,6 +14,7 @@ import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.view.KeyEvent;
 import dev.k770.nativeui.media.MediaItem;
+import dev.k770.nativeui.media.PlaybackSnapshot;
 import dev.k770.nativeui.media.SonyMediaApp;
 import dev.k770.nativeui.media.SonyPlaybackService;
 import java.io.File;
@@ -21,7 +22,9 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import static android.view.KeyEvent.*;
 
 /** Dedicated muted emulator only. Real launcher, service, MediaSession, MediaPlayer and notification. */
@@ -151,6 +154,136 @@ public final class PlaybackDeviceTest extends Instrumentation {
             for(int i=0;i<5;i++)audioFrames.writeTo(out);
         }
     }
+    private void library(List<MediaItem> rows){
+        ui(()->{
+            try{
+                Field audioRows=SonyMediaApp.class.getDeclaredField("audio");
+                audioRows.setAccessible(true);audioRows.set(app,rows);
+            }catch(Exception e){throw new AssertionError(e);}
+        });
+    }
+    private void awaitMissing(Uri uri){
+        long limit=SystemClock.elapsedRealtime()+15000;
+        SonyPlaybackService.State s;
+        do{
+            s=player.state();
+            if(s.item!=null&&uri.equals(s.item.uri)&&!s.error.isEmpty()){
+                check(s.error.contains("missing")&&!s.playing&&!s.preparing,"missing track fails safely");
+                return;
+            }
+            SystemClock.sleep(60);
+        }while(SystemClock.elapsedRealtime()<limit);
+        throw new AssertionError("Missing track timeout "+s.error);
+    }
+    private void searchPlay(Uri own){
+        List<MediaItem> rows=new ArrayList<>();
+        rows.add(new MediaItem(Uri.parse(STOCK+"wonderful"),"Moon","Blue","Studio",0,0));
+        rows.add(new MediaItem(own,"Moon","Amber","Stage",0,0));
+        library(Collections.unmodifiableList(rows));
+        keys(KEYCODE_6,KEYCODE_6,KEYCODE_6,KEYCODE_6,KEYCODE_DPAD_CENTER);
+        long end=SystemClock.elapsedRealtime()+15000;
+        boolean[] ready={false};
+        do{
+            ui(()->ready[0]="RESULTS".equals(app.save().getString("page")));
+            if(!ready[0])SystemClock.sleep(50);
+        }while(!ready[0]&&SystemClock.elapsedRealtime()<end);
+        check(ready[0],"search Moon by keypad");
+        keys(KEYCODE_DPAD_DOWN);
+        frame("search-second");
+        // Hold the service worker until both Play presses have been delivered.
+        SonyPlaybackService service;
+        try{
+            Field active=SonyPlaybackService.class.getDeclaredField("active");
+            active.setAccessible(true);
+            service=(SonyPlaybackService)active.get(null);
+        }catch(ReflectiveOperationException error){throw new AssertionError(error);}
+        android.os.Handler worker=(android.os.Handler)field(service,"worker");
+        java.util.concurrent.CountDownLatch release=new java.util.concurrent.CountDownLatch(1);
+        try{
+            check(worker.post(()->{
+                try{release.await(10,java.util.concurrent.TimeUnit.SECONDS);}
+                catch(InterruptedException interrupted){Thread.currentThread().interrupt();}
+            }),"queue delay");
+            keys(KEYCODE_DPAD_CENTER,KEYCODE_DPAD_CENTER);
+            check(player.queuePending()&&player.state().preparing&&player.index()==1
+                    &&player.count()==2&&own.equals(player.state().item.uri),"pending search selection");
+        }finally{release.countDown();}
+        await(own.toString(),true,500);
+        check(player.count()==2&&player.index()==1,"second identically titled hit is the real MP3");
+        keys(KEYCODE_DPAD_CENTER);await(own.toString(),false,100);
+        keys(KEYCODE_BACK);
+        ui(()->{
+            Bundle state=app.save();
+            check("RESULTS".equals(state.getString("page"))&&state.getInt("selected")==1,
+                    "Back retains exact search hit");
+        });
+        keys(KEYCODE_BACK,KEYCODE_BACK);
+        log.append("PASS search > Play second duplicate, MediaStore identity and Back\n");
+    }
+    private void largeLibraryPlay(Uri own)throws Exception{
+        Context c=getTargetContext();
+        final int count=10003,selected=count-2,window=2000,first=count-window;
+        // Every row has identical hints. Only our pending MP3 can resolve. The other
+        // identities name nonexistent private files, never guessed MediaStore IDs.
+        File absent=new File(c.getFilesDir(),"missing-"+java.util.UUID.randomUUID());
+        String tag=String.join("",Collections.nCopies(256,"音楽🎵"));
+        MediaItem playable=new MediaItem(own,tag,tag,tag,0,0);
+        List<MediaItem> rows=new ArrayList<>(count);
+        for(int i=0;i<count;i++){
+            rows.add(i==selected?playable:new MediaItem(Uri.fromFile(new File(absent,i+".m4a")),
+                    playable.title,playable.artist,playable.album,0,0));
+        }
+        library(Collections.unmodifiableList(rows));
+        keys(KEYCODE_DPAD_DOWN,KEYCODE_DPAD_DOWN,KEYCODE_DPAD_CENTER,KEYCODE_DPAD_UP,KEYCODE_DPAD_UP);
+        ui(()->{
+            check("TRACKS".equals(field(app,"page").toString())&&(int)field(app,"selected")==selected,
+                    "Tracks selected row 10001");
+            stage.originalView.copyNativeFrame().recycle();
+            check(stage.originalView.renderError()==null,"large Tracks render");
+        });
+        // Stall the bookmark writer to prove startup, ticks and pause do not depend on disk.
+        Object service=field(player,"this$0");
+        android.os.Handler storage=(android.os.Handler)field(service,"storage");
+        android.os.Handler audioWorker=(android.os.Handler)field(service,"worker");
+        java.util.concurrent.CountDownLatch release=new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.CountDownLatch blocked=new java.util.concurrent.CountDownLatch(1);
+        check(storage.post(()->{
+            blocked.countDown();
+            try{release.await(45,java.util.concurrent.TimeUnit.SECONDS);}
+            catch(InterruptedException interrupted){Thread.currentThread().interrupt();}
+        }),"delay bookmark storage");
+        try{
+            check(blocked.await(5,java.util.concurrent.TimeUnit.SECONDS),"storage blocked");
+            long started=SystemClock.elapsedRealtime();
+            keys(KEYCODE_SOFT_LEFT);
+            await(own.toString(),true,500);
+            log.append("Large queue Play to 500 ms observed in ").append(SystemClock.elapsedRealtime()-started).append(" ms\n");
+            check(player.count()==window&&player.index()==selected-first,"bounded live queue and selected index");
+            keys(KEYCODE_DPAD_CENTER);await(own.toString(),false,100);
+        }finally{release.countDown();}
+        java.util.concurrent.CountDownLatch flushed=new java.util.concurrent.CountDownLatch(1);
+        check(audioWorker.post(()->storage.post(flushed::countDown)),"bookmark barrier");
+        check(flushed.await(30,java.util.concurrent.TimeUnit.SECONDS),"save paused queue");
+
+        PlaybackSnapshot saved=PlaybackSnapshot.decode(c.getSharedPreferences("sony-native-music-v1",0).getString("queue",""));
+        check(!saved.malformed&&saved.tracks.size()==window&&saved.index==selected-first&&saved.position>=100,"saved paused queue window");
+        for(int i=0;i<window;i++){
+            if(!saved.tracks.get(i).uri.equals(rows.get(first+i).uri.toString()))
+                throw new AssertionError("Queue identity mismatch at "+i);
+        }
+        String hint=saved.tracks.get(0).title;
+        check(!hint.isEmpty()&&tag.startsWith(hint)&&!Character.isHighSurrogate(hint.charAt(hint.length()-1)),
+                "saved Unicode title preserves whole code points");
+        keys(KEYCODE_DPAD_RIGHT);
+        awaitMissing(rows.get(selected+1).uri);
+        check(player.index()==window-1,"unreadable next row retains its index");
+        keys(KEYCODE_DPAD_LEFT);
+        await(own.toString(),true,500);
+        check(player.count()==window&&player.index()==selected-first,"previous recovers selected identity");
+        keys(KEYCODE_DPAD_CENTER);await(own.toString(),false,100);
+        keys(KEYCODE_BACK);
+        log.append("PASS Tracks > Play, 10003 duplicate Unicode titles, row 10001, 2000 ordered identities, missing next and recovery\n");
+    }
     private void storagePlay()throws Exception{
         Context c=getTargetContext();
         ContentValues metadata=new ContentValues();
@@ -166,13 +299,8 @@ public final class PlaybackDeviceTest extends Instrumentation {
             check(row.title.length()==512&&row.artist.length()==512&&row.album.length()==512,"bounded tags");
             // Insert our own pending row into the UI list without broad library permission.
             // The real service must resolve the MediaStore identity and open it again.
-            ui(()->{
-                check(field(app,"playback")==null,"cold service");
-                try{
-                    Field audioRows=SonyMediaApp.class.getDeclaredField("audio");
-                    audioRows.setAccessible(true);audioRows.set(app,Collections.singletonList(row));
-                }catch(Exception e){throw new AssertionError(e);}
-            });
+            ui(()->check(field(app,"playback")==null,"cold service"));
+            library(Collections.singletonList(row));
             keys(KEYCODE_DPAD_DOWN,KEYCODE_DPAD_DOWN,KEYCODE_DPAD_CENTER);
             frame("storage-tracks");
             keys(KEYCODE_SOFT_LEFT);
@@ -192,11 +320,12 @@ public final class PlaybackDeviceTest extends Instrumentation {
             keys(KEYCODE_DPAD_CENTER);await(own.toString(),false,100);
             keys(KEYCODE_BACK);
             log.append("PASS Tracks > Play, cold service, MediaStore MP3 with 1024px APIC, pause\n");
+            searchPlay(own);
+            largeLibraryPlay(own);
+            library(Collections.singletonList(row));
         }finally{check(c.getContentResolver().delete(own,null,null)==1,"delete pending MP3");}
         keys(KEYCODE_DPAD_DOWN,KEYCODE_DPAD_DOWN,KEYCODE_DPAD_CENTER,KEYCODE_SOFT_LEFT);
-        long limit=SystemClock.elapsedRealtime()+8000;
-        while(player.state().error.isEmpty()&&SystemClock.elapsedRealtime()<limit)SystemClock.sleep(60);
-        check(player.state().error.contains("missing")&&!player.state().playing,"deleted track fails safely");
+        awaitMissing(own);
         frame("storage-deleted");
         keys(KEYCODE_BACK);
         log.append("PASS removed MediaStore file returns a playback error\n");
@@ -226,6 +355,8 @@ public final class PlaybackDeviceTest extends Instrumentation {
         Context c=getTargetContext();
         audio=c.getSystemService(AudioManager.class);muted();
         check(!SonyPlaybackService.running(),"player already running");
+        String readAudio=Build.VERSION.SDK_INT>=33?android.Manifest.permission.READ_MEDIA_AUDIO:android.Manifest.permission.READ_EXTERNAL_STORAGE;
+        check(c.checkSelfPermission(readAudio)!=android.content.pm.PackageManager.PERMISSION_GRANTED,"requires no audio library grant");
         SharedPreferences music=c.getSharedPreferences("sony-native-music-v1",0);
         check(!music.contains("queue"),"requires fresh test queue");
         stage=(NativeLauncherActivity)startActivitySync(new Intent(c,NativeLauncherActivity.class)

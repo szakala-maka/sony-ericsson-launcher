@@ -22,7 +22,7 @@ REGISTRY = "research/offline-feature-inventory/registry.json"
 OUT = "android-launcher/fidelity/app-scope"
 MAX_FILE = 8 * 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
-MAX_FILES = 453
+MAX_FILES = 456
 NATIVE = "native_functional_backend_implemented"
 MENU_ONLY = "original_menu_only"
 UNAVAILABLE = "explicit_unavailable_or_unsupported"
@@ -133,7 +133,7 @@ def build(a):
         "imaging": ("imaging/SonyImagingApp.java", ["imaging/NativeCameraActivity.java", "imaging/NativePhotoActivity.java", "imaging/NativeBrowserActivity.java", "imaging/ImagingStore.java",
             "imaging/CameraSession.java", "imaging/CameraControls.java", "imaging/CameraConfig.java", "imaging/CameraMovie.java",
             "imaging/CameraOption.java", "imaging/CameraPanel.java", "imaging/CameraLabels.java", "imaging/CameraView.java"]),
-        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java", "media/TrackIdPanel.java", "media/TrackIdView.java", "media/TrackIdLabels.java", "media/SongLibrary.java", "media/SongMic.java", "media/SongDecoder.java", "media/SongPrint.java", "media/SongIndex.java","RadioApps.java","media/RadioPanel.java","media/RadioView.java","media/RadioChannels.java","media/RadioLabels.java"]),
+        "media": ("media/SonyMediaApp.java", ["media/MediaLibrary.java", "media/SonyPlaybackService.java", "media/NativeRecorder.java", "media/MusicLibraryView.java", "media/NowPlayingView.java", "media/MusicOptions.java", "media/MusicMoreView.java", "media/MusicLabels.java", "media/EqualizerView.java", "media/MusicSound.java", "media/SessionEffects.java", "media/TrackIdPanel.java", "media/TrackIdView.java", "media/TrackIdLabels.java", "media/SongLibrary.java", "media/SongMic.java", "media/SongDecoder.java", "media/SongPrint.java", "media/SongIndex.java","RadioApps.java","media/RadioPanel.java","media/RadioView.java","media/RadioChannels.java","media/RadioLabels.java","media/TrackSearch.java","media/TrackFinder.java","media/TrackSearchLabels.java"]),
         "organizer": ("organizer/SonyOrganizerApp.java", ["organizer/OrganizerStore.java", "organizer/OrganizerAlarms.java",
             "organizer/PlannerFields.java","organizer/NotesView.java","organizer/NotesViewLayout.java",
             "organizer/AlarmPanel.java","organizer/AlarmView.java","organizer/AlarmFace.java","organizer/AlarmActivity.java",
@@ -300,7 +300,7 @@ def build(a):
             E(JAVA+"media/SongLibrary.java", "SongDecoder.read(context,uri,seconds)"),
             E(JAVA+"media/SongMic.java","new AudioRecord(")])
     rule("MediaPlayer MediaPlayer_Video SoundRecorder LatestPicture", NATIVE, "media",
-         "Real MediaStore music/video/picture queries, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
+         "Real MediaStore music/video/picture queries, keypad search by title, artist or album, service-owned audio queue/transport, own video surface, private AAC recording; LatestPicture selects newest image.",
          "Media/microphone permissions, hardware/codecs/focus/storage apply. Named playlist CRUD/order/sort and queue snapshots are app-local adaptations. Cold queues restore stopped. K770 presets and five manual bands map to per-session Android effects where available. Hardware sound, skins and DRM remain gaps. LatestPicture is hidden/unreachable from the main tree; implementation does not prove a visible route.")
     rule("FMRadio", REDIRECT, "media", "Physical-key app picker, saved target, launch and 20 local frequency notes.",
          "The selected Android app owns radio playback and tuning. Availability depends on installed apps. No automatic tuning, RDS, headset control or radio alarm.")

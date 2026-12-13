@@ -1,5 +1,20 @@
 # Native Android validation
 
+## Music search and playback
+
+Use a disposable ranchu emulator with both APKs installed, empty music settings and no audio-library grant. Run the following separately. Disable emulator audio output and mute the media stream before the playback test.
+
+```sh
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.TrackSearchDeviceTest
+adb -s SERIAL shell am instrument -w dev.k770.launcher.test/dev.k770.nativeui.PlaybackDeviceTest
+```
+
+The search test supplies 10,001 synthetic rows and blocks provider access, external activities and service launches. It checks access to the last row from a worker, keypad and multi-tap input, no matches, cancellation, Information, page navigation, restoring a bundled result by URI and Back. Look in the debug application's `files/display-checks` directory for `music48-*.png`.
+
+The playback test needs API 29 or later for the private MediaStore cases. It inserts a temporary pending MP3 with a generated cover. The same file is the second of two identically titled search hits. The test briefly holds the service worker during two Centre presses and checks the pending selection and actual playback. A second fixture places the MP3 near the end of 10,003 matching titles with long Unicode tags. The test blocks the bookmark writer until playback and pause have succeeded, then checks all 2,000 saved queue identities, tries an inaccessible next file, then presses Previous. The surrounding rows are synthetic. Restore the original media volume after stopping playback.
+
+See [matcher checks](../fidelity/track-search-tests/README.md) and [original LCD and language evidence](../fidelity/track-search-label-tests/README.md).
+
 ## Radio
 
 Use a disposable ranchu emulator with both APKs installed, empty Radio preferences and the Zinnia K770 launcher fixture. Run separately from the other instrumentation suites.
